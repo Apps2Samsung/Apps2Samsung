@@ -538,7 +538,14 @@ public static class InstallCommand
     private static async Task<(int Exit, string? File)> PullRequestPackageAsync(CliServices s, PullRequestRef pr, CancellationToken ct)
     {
         s.Out.Progress($"Looking up pull request {pr.Display} on GitHub…");
-        var builds = new PullRequestBuilds(s.Http, () => s.Options.GitHubToken);
+        // --github-token / GITHUB_TOKEN, else the sign-in `login` kept (the desktop app's token field).
+        var gitHubToken = s.Options.GitHubToken;
+        if (string.IsNullOrWhiteSpace(gitHubToken))
+        {
+            try { gitHubToken = s.Desktop.GitHubToken; }
+            catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException) { }
+        }
+        var builds = new PullRequestBuilds(s.Http, () => gitHubToken);
         var build = await builds.FindAsync(pr, ct);
         var details = new { pullRequest = pr.Display, url = pr.WebUrl, status = build.Status.ToString() };
         switch (build.Status)
@@ -556,7 +563,7 @@ public static class InstallCommand
             case PullRequestBuildStatus.RateLimited:
                 return (s.Out.Fail("GitHub's hourly limit for requests without a sign-in is used up. Pass --github-token <token> (or set GITHUB_TOKEN), or try again in an hour.", details: details), null);
             case PullRequestBuildStatus.SignInRefused:
-                return (s.Out.Fail("GitHub refused the token from --github-token / GITHUB_TOKEN. Check that it has not expired.", details: details), null);
+                return (s.Out.Fail("GitHub refused the token (--github-token, GITHUB_TOKEN, or the sign-in `login` kept). Check that it has not expired, or run `login` again.", details: details), null);
             default:
                 return (s.Out.Fail($"GitHub could not be asked about {pr.Display}. Check the connection and try again.", details: details), null);
         }
@@ -576,8 +583,8 @@ public static class InstallCommand
             ? "This is the build of a pull request, not a release. It replaces the copy of the app that is on the TV."
             : "This build comes from a pull request that has not been reviewed. It replaces the copy of the app that is on the TV.");
 
-        if (string.IsNullOrWhiteSpace(s.Options.GitHubToken))
-            return (s.Out.Fail("GitHub only hands build files to a signed-in user. Pass --github-token <token> or set GITHUB_TOKEN; any token of your own account will do for a public repository.",
+        if (string.IsNullOrWhiteSpace(gitHubToken))
+            return (s.Out.Fail($"GitHub only hands build files to a signed-in user. {(new GitHubDeviceFlow(s.Http).IsConfigured ? "Run `apps2samsung-cli login`, or pass" : "Pass")} --github-token <token> or set GITHUB_TOKEN; any token of your own account will do for a public repository.",
                 Output.Usage, details), null);
 
         var folder = Path.Combine(CliPaths.Downloads, "pull-request");

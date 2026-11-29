@@ -31,6 +31,8 @@ public static class Help
           tvstore sources --tv <ip>    hand your signed repositories to TV-Store; the TV asks before adding each
           leftovers --tv <ip>          the packages left in the TV's install staging folder; --clear deletes
                                        them, --delete <file> one file (the toolbox's Install leftovers)
+          login | logout               sign in to GitHub, for installing the build of a pull request; logout
+                                       forgets the sign-in
           logs [show]                  where the session logs are; `logs show` prints the newest, for a bug report
           self-update                  replace this CLI with the newest release; --check only says whether
                                        there is one, --channel stable|beta picks which releases count
@@ -88,8 +90,9 @@ public static class Help
           <pull request>        the build of a pull request on GitHub, to try a fix before it is merged
                                 (issue #1192): its page (https://github.com/<owner>/<name>/pull/<n>),
                                 <owner>/<name>#<n>, or an install link with repo=<owner>/<name>&pr=<n>.
-                                Takes the newest finished build of its newest commit; needs
-                                --github-token or GITHUB_TOKEN, GitHub hands build files to nobody else.
+                                Takes the newest finished build of its newest commit; needs a GitHub
+                                sign-in (`login`, --github-token or GITHUB_TOKEN), GitHub hands build
+                                files to nobody else.
                                 The build is unreviewed code and replaces the app on the TV
           --file <name>         which file or variant of the app, when it has several (default: the app's default file);
                                 for a pull request: which of the build's files, or which package in it
@@ -369,6 +372,20 @@ public static class Help
         In the menu, "Session log" shows the log the menu is writing right now.
         """;
 
+    private const string Login = """
+        usage: apps2samsung-cli login
+               apps2samsung-cli logout
+
+        Signs in to GitHub, for the one thing GitHub only hands to a signed-in user: the build of a
+        pull request (`install <owner>/<name>#<n>`, issue #1192). login prints a short code and the
+        address github.com/login/device; you sign in there in a browser, on this device or another,
+        and enter the code. No password passes through this tool, and it asks GitHub for nothing
+        beyond reading what is public. The sign-in is kept in the settings file the desktop app
+        uses (its Settings > Advanced shows it), so the two share it. logout forgets it.
+
+        --github-token <token> and GITHUB_TOKEN still work and take precedence for one run.
+        """;
+
     private const string SelfUpdate = """
         usage: apps2samsung-cli self-update [--check] [--channel stable|beta] [--json]
 
@@ -452,6 +469,7 @@ public static class Help
         "leftovers" or "staging" => Leftovers,
         "logs" or "log" => Logs,
         "self-update" or "selfupdate" => SelfUpdate,
+        "login" or "logout" => Login,
         _ => Usage,
     };
 }

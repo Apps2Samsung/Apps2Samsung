@@ -605,6 +605,141 @@ namespace Apps2Samsung.Services
             AskForTextAsync("lblGitHubSignInTitle".Localized(), "lblGitHubSignInBody".Localized(), "ghp_xxxxxxxxxxxxxxxxxxxx",
                 "lblGitHubSignInSave".Localized(), secret: true, linkText: "lblGitHubSignInCreate".Localized(), linkUrl: "https://github.com/settings/tokens");
 
+        public async Task<string?> ShowGitHubSignInAsync(System.Net.Http.HttpClient http)
+        {
+            var flow = new Apps2Samsung.Catalog.GitHubDeviceFlow(http);
+            if (!flow.IsConfigured)
+                return await ShowGitHubTokenPromptAsync();
+            var (token, useToken) = await ShowGitHubDeviceFlowAsync(flow);
+            return useToken ? await ShowGitHubTokenPromptAsync() : token;
+        }
+
+        // The token GitHub handed out, or UseToken when the user would rather paste one.
+        private Task<(string? Token, bool UseToken)> ShowGitHubDeviceFlowAsync(Apps2Samsung.Catalog.GitHubDeviceFlow flow) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null)
+                    return ((string?)null, false);
+                string? token = null;
+                var useToken = false;
+                using var cancel = new System.Threading.CancellationTokenSource();
+
+                var panel = new StackPanel { Spacing = 14 };
+                var body = LinkText("lblGitHubDeviceBody".Localized());
+                panel.Children.Add(body);
+
+                // The code, once GitHub has given one.
+                var code = new TextBlock
+                {
+                    FontSize = 30, FontWeight = FontWeight.SemiBold, FontFamily = new FontFamily("Consolas, Menlo, monospace"),
+                    HorizontalAlignment = HorizontalAlignment.Center, LetterSpacing = 2,
+                };
+                var copy = LinkButton("lblGitHubDeviceCopy".Localized(), primary: false);
+                copy.HorizontalAlignment = HorizontalAlignment.Center;
+                var codeBox = new Border
+                {
+                    Background = DesignTheme.Brush("Surface2"), CornerRadius = new CornerRadius(12), Padding = new Thickness(14, 16),
+                    IsVisible = false,
+                    Child = new StackPanel { Spacing = 10, Children = { code, copy } },
+                };
+                panel.Children.Add(codeBox);
+                var status = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Foreground = DesignTheme.Brush("Muted"), IsVisible = false };
+                panel.Children.Add(status);
+
+                var signIn = LinkButton("lblGitHubDeviceSignIn".Localized(), primary: true);
+                signIn.HorizontalAlignment = HorizontalAlignment.Stretch;
+                signIn.HorizontalContentAlignment = HorizontalAlignment.Center;
+                panel.Children.Add(signIn);
+
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
+                var withToken = LinkButton("lblGitHubDeviceUseToken".Localized(), primary: false);
+                var close = LinkButton("lblCancel".Localized(), primary: false);
+                row.Children.Add(withToken);
+                row.Children.Add(close);
+                panel.Children.Add(row);
+
+                var dialog = CreateStyledDialog("lblGitHubDeviceTitle".Localized(), panel);
+                close.IsCancel = true;
+                close.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                withToken.Click += (_, _) => { useToken = true; Dispatcher.UIThread.Post(dialog.Close); };
+                dialog.Closed += (_, _) => cancel.Cancel();
+
+                string? page = null;
+                void OpenPage()
+                {
+                    if (page is null)
+                        return;
+                    try { Process.Start(new ProcessStartInfo { FileName = page, UseShellExecute = true }); }
+                    catch (Exception ex) { Trace.WriteLine($"[github-sign-in] could not open {page}: {ex.Message}"); }
+                }
+                copy.Click += async (_, _) =>
+                {
+                    try
+                    {
+                        if (dialog.Clipboard is { } clipboard && !string.IsNullOrEmpty(code.Text))
+                            await clipboard.SetTextAsync(code.Text);
+                    }
+                    catch (Exception ex) { Trace.WriteLine($"[github-sign-in] clipboard: {ex.Message}"); }
+                };
+                signIn.Click += async (_, _) =>
+                {
+                    // A second click, with the code already on screen: GitHub's page again.
+                    if (page is not null)
+                    {
+                        OpenPage();
+                        return;
+                    }
+                    signIn.IsEnabled = false;
+                    status.IsVisible = false;
+                    try
+                    {
+                        var device = await flow.StartAsync(cancel.Token);
+                        if (device is null)
+                        {
+                            status.Text = "lblGitHubDeviceFailed".Localized();
+                            status.IsVisible = true;
+                            signIn.IsEnabled = true;
+                            return;
+                        }
+                        code.Text = device.UserCode;
+                        codeBox.IsVisible = true;
+                        body.Text = "lblGitHubDeviceEnter".Localized();
+                        status.Text = "lblGitHubDeviceWaiting".Localized();
+                        status.IsVisible = true;
+                        page = device.VerificationUri;
+                        signIn.Content = "lblGitHubDeviceOpen".Localized();
+                        signIn.IsEnabled = true;
+                        OpenPage();
+
+                        var result = await flow.WaitAsync(device, cancel.Token);
+                        if (result.Status == Apps2Samsung.Catalog.GitHubSignInStatus.Ok)
+                        {
+                            token = result.Token;
+                            dialog.Close();
+                            return;
+                        }
+                        // Declined or run out: the same dialog, ready for another try.
+                        page = null;
+                        codeBox.IsVisible = false;
+                        body.Text = "lblGitHubDeviceBody".Localized();
+                        signIn.Content = "lblGitHubDeviceSignIn".Localized();
+                        status.Text = (result.Status switch
+                        {
+                            Apps2Samsung.Catalog.GitHubSignInStatus.Denied => "lblGitHubDeviceDenied",
+                            Apps2Samsung.Catalog.GitHubSignInStatus.Expired => "lblGitHubDeviceExpired",
+                            _ => "lblGitHubDeviceFailed",
+                        }).Localized();
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        // The dialog was closed while waiting.
+                    }
+                };
+                await dialog.ShowDialog(window);
+                return (token, useToken);
+            });
+
         public Task<string?> ShowPullRequestInputAsync() =>
             AskForTextAsync("lblPrInputTitle".Localized(), "lblPrInputBody".Localized(), "https://github.com/owner/app/pull/12",
                 "lblPrInputFind".Localized(), secret: false);

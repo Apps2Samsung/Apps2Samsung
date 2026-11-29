@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Apps2Samsung.Mobile.Localization"
+             x:Class="Apps2Samsung.Mobile.Pages.GitHubSignInSheetPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource BgColor}">
+    <!-- Sign in with GitHub (#1192): the code to enter on github.com, and the wait for it. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8,16,24" Spacing="14">
+            <BoxView WidthRequest="36" HeightRequest="5" CornerRadius="3" HorizontalOptions="Center"
+                     Color="{DynamicResource HairColor}" />
+
+            <Label Text="{l:Localize lblGitHubDeviceTitle}" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="Body" Text="{l:Localize lblGitHubDeviceBody}" FontSize="15" LineHeight="1.3"
+                   TextColor="{DynamicResource MutedColor}" />
+
+            <Border x:Name="CodeBox" IsVisible="False" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,18"
+                    BackgroundColor="{DynamicResource SurfaceColor}">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="Code" FontSize="32" FontAttributes="Bold" CharacterSpacing="2" HorizontalOptions="Center" />
+                    <Button Text="{l:Localize lblGitHubDeviceCopy}" Style="{StaticResource SoftButton}" CornerRadius="22"
+                            HeightRequest="44" HorizontalOptions="Center" Padding="18,0" Clicked="OnCopyClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="Status" IsVisible="False" FontSize="13" TextColor="{DynamicResource MutedColor}" />
+
+            <VerticalStackLayout Spacing="8">
+                <Button x:Name="SignInBtn" Text="{l:Localize lblGitHubDeviceSignIn}" Style="{StaticResource PrimaryButton}"
+                        CornerRadius="12" HeightRequest="50" Clicked="OnSignInClicked" />
+                <Button Text="{l:Localize lblGitHubDeviceUseToken}" BackgroundColor="Transparent" TextColor="{DynamicResource AccentColor}"
+                        FontAttributes="Bold" HeightRequest="44" Clicked="OnUseTokenClicked" />
+                <Button Text="{l:Localize lblCancel}" BackgroundColor="Transparent" TextColor="{DynamicResource InkColor}"
+                        FontAttributes="Bold" HeightRequest="44" Clicked="OnCancelClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
