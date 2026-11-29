@@ -923,6 +923,16 @@ namespace Apps2Samsung.ViewModels
             SaveOwnSources(sources);
         }
 
+        /// <summary>Set by the main window: asks for a pull request and puts its build ready to install (#1192).</summary>
+        public Func<Task>? InstallFromPullRequestHandler { get; set; }
+
+        [RelayCommand]
+        private async Task InstallFromPullRequestAsync()
+        {
+            if (InstallFromPullRequestHandler is { } handler)
+                await handler();
+        }
+
         /// <summary>A source link (#1066): the Add a source form, filled in with it; stored only when the user adds it.</summary>
         public async Task AddUserSourceFromLinkAsync(string url)
         {

@@ -659,6 +659,7 @@ namespace Apps2Samsung.ViewModels
             _settingsViewModel.CheckForUpdatesHandler = () => CheckForUpdatesAsync(manual: true);
             // Settings > Installing > Prepare the certificate now: for the selected TV.
             _settingsViewModel.PrepareCertificateHandler = PrepareCertificateAsync;
+            _settingsViewModel.Application.InstallFromPullRequestHandler = InstallFromPullRequestAsync;
             // Settings > Backup > Saved TVs > Restore (#1069): the sheet opens in On the TV, against the selected TV.
             _settingsViewModel.Application.RestoreProfile = async profile =>
             {

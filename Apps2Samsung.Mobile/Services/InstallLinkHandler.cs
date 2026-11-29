@@ -31,6 +31,8 @@ public static class InstallLinkHandler
 			}
 			if (link.Kind == InstallLinkKind.Source)
 				await AddSourceAsync(link.SourceUrl!, navigation);
+			else if (link.Kind == InstallLinkKind.PullRequest)
+				await PullRequestBuildFlow.RunAsync(link.PullRequest!, page);
 			else
 				await OpenAppAsync(link, page);
 		}

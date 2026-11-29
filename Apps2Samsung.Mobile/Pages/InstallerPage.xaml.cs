@@ -156,6 +156,8 @@ public partial class InstallerPage : ContentPage
 		// where installs run.
 		CatalogStore.Open = request => OpenAppAsync(request.Release, SublineFor(request.Release), request.InstalledVersion, request.IsUpdate, request.Asset, request.FromLink);
 		CatalogStore.Search = text => SearchEntry.Text = text;
+		// The build of a pull request (#1192): fetched by its own flow, installed here like a picked file.
+		CatalogStore.InstallFile = path => _busy ? Task.CompletedTask : InstallAsync(null, null, path);
 		// Install links (#1066), from now on and any that came while the app started.
 		InstallLinkInbox.Subscribe(link => _ = InstallLinkHandler.HandleAsync(link, Navigation, this));
 		CatalogStore.UpdateAll = items => UpdateAllAsync(items);

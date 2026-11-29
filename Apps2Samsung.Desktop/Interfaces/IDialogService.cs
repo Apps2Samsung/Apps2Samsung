@@ -71,6 +71,15 @@ namespace Apps2Samsung.Interfaces
 
         /// <summary>An install link that names nothing to open (#1066): the message, and true when the user takes the action.</summary>
         Task<bool> ShowLinkProblemAsync(string title, string message, string actionText, string closeText);
+        /// <summary>The build of a pull request (#1192): what it is and the warning; the file to fetch, or null when cancelled.</summary>
+        Task<Apps2Samsung.Catalog.PullRequestArtifact?> ShowPullRequestBuildAsync(Apps2Samsung.Catalog.PullRequestBuild build);
+
+        /// <summary>GitHub wants a sign-in for a build download (#1192): the token the user pasted, or null when cancelled.</summary>
+        Task<string?> ShowGitHubTokenPromptAsync();
+
+        /// <summary>Settings > Advanced > Install from a pull request (#1192): the link the user pasted, or null when cancelled.</summary>
+        Task<string?> ShowPullRequestInputAsync();
+
         /// <summary>A signed repository whose key changed (#1018): its new key, to trust or not; the source to store instead, or null.</summary>
         Task<Apps2Samsung.Catalog.UserSource?> ShowReviewRepositoryKeyAsync(Apps2Samsung.Catalog.UserSource source);
 

@@ -11,6 +11,7 @@ using Apps2Samsung.Helpers;
 using Apps2Samsung.Interfaces;
 using Apps2Samsung.Extensions;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using System.IO;
 using System.Diagnostics;
@@ -512,6 +513,155 @@ namespace Apps2Samsung.Services
                 action.Click += (_, _) => { act = true; Dispatcher.UIThread.Post(dialog.Close); };
                 await dialog.ShowDialog(window);
                 return act;
+            });
+
+        // ---- builds of a pull request (#1192) ----
+
+        public Task<Apps2Samsung.Catalog.PullRequestArtifact?> ShowPullRequestBuildAsync(Apps2Samsung.Catalog.PullRequestBuild build) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null || build.Artifacts.Count == 0)
+                    return null;
+                Apps2Samsung.Catalog.PullRequestArtifact? picked = null;
+                var panel = new StackPanel { Spacing = 14 };
+
+                var rows = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, RowSpacing = 8 };
+                void Row(string label, string value)
+                {
+                    var index = rows.RowDefinitions.Count;
+                    rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                    var name = new TextBlock { Text = label, FontSize = 13, Foreground = DesignTheme.Brush("Muted") };
+                    var text = new TextBlock { Text = value, FontSize = 13, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Right, TextAlignment = TextAlignment.Right };
+                    Grid.SetRow(name, index);
+                    Grid.SetRow(text, index);
+                    Grid.SetColumn(text, 1);
+                    rows.Children.Add(name);
+                    rows.Children.Add(text);
+                }
+                Row("lblPrBuildRepository".Localized(), build.PullRequest.Repo);
+                Row("lblPrBuildPullRequest".Localized(), $"#{build.PullRequest.Number} {build.Title}".Trim());
+                Row("lblPrBuildAuthor".Localized(), build.Author ?? "?");
+                Row("lblPrBuildCommit".Localized(), build.BuiltAt is { } at
+                    ? $"{build.ShortSha}, {at.LocalDateTime:g}"
+                    : build.ShortSha ?? "?");
+                panel.Children.Add(new Border
+                {
+                    Background = DesignTheme.Brush("Surface2"),
+                    CornerRadius = new CornerRadius(12),
+                    Padding = new Thickness(14, 12),
+                    Child = rows,
+                });
+
+                // More than one file in the build: which one. The one whose name says "TV package" is first.
+                ComboBox? files = null;
+                if (build.Artifacts.Count > 1)
+                {
+                    files = new ComboBox
+                    {
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                        ItemsSource = build.Artifacts.Select(a => a.Name).ToList(),
+                        SelectedIndex = 0,
+                    };
+                    var choose = new StackPanel { Spacing = 6 };
+                    choose.Children.Add(new TextBlock { Text = "lblPrBuildFile".Localized(), FontSize = 13, Foreground = DesignTheme.Brush("Muted") });
+                    choose.Children.Add(files);
+                    panel.Children.Add(choose);
+                }
+
+                panel.Children.Add(new Border
+                {
+                    Background = DesignTheme.Brush("WarnSoft"),
+                    CornerRadius = new CornerRadius(12),
+                    Padding = new Thickness(14, 12),
+                    Child = new TextBlock
+                    {
+                        Text = (build.State == "merged" ? "lblPrBuildWarningMerged" : "lblPrBuildWarning").Localized(),
+                        FontSize = 13,
+                        TextWrapping = TextWrapping.Wrap,
+                    },
+                });
+
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
+                var cancel = LinkButton("lblCancel".Localized(), primary: false);
+                var use = LinkButton("lblPrBuildUse".Localized(), primary: true);
+                row.Children.Add(cancel);
+                row.Children.Add(use);
+                panel.Children.Add(row);
+                var dialog = CreateStyledDialog("lblPrBuildTitle".Localized(), panel);
+                cancel.IsCancel = true;
+                cancel.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                use.Click += (_, _) =>
+                {
+                    var index = files?.SelectedIndex ?? 0;
+                    picked = build.Artifacts[index < 0 ? 0 : index];
+                    Dispatcher.UIThread.Post(dialog.Close);
+                };
+                await dialog.ShowDialog(window);
+                return picked;
+            });
+
+        public Task<string?> ShowGitHubTokenPromptAsync() =>
+            AskForTextAsync("lblGitHubSignInTitle".Localized(), "lblGitHubSignInBody".Localized(), "ghp_xxxxxxxxxxxxxxxxxxxx",
+                "lblGitHubSignInSave".Localized(), secret: true, linkText: "lblGitHubSignInCreate".Localized(), linkUrl: "https://github.com/settings/tokens");
+
+        public Task<string?> ShowPullRequestInputAsync() =>
+            AskForTextAsync("lblPrInputTitle".Localized(), "lblPrInputBody".Localized(), "https://github.com/owner/app/pull/12",
+                "lblPrInputFind".Localized(), secret: false);
+
+        // One line of text and two buttons; null when cancelled or left empty.
+        private Task<string?> AskForTextAsync(string title, string message, string watermark, string actionText, bool secret, string? linkText = null, string? linkUrl = null) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null)
+                    return null;
+                string? result = null;
+                var panel = new StackPanel { Spacing = 14 };
+                panel.Children.Add(LinkText(message));
+                var box = new TextBox { Watermark = watermark, AcceptsReturn = false };
+                if (secret)
+                    box.PasswordChar = '*';
+                panel.Children.Add(box);
+                if (linkText is not null && linkUrl is not null)
+                {
+                    var link = new Button
+                    {
+                        Content = linkText,
+                        Padding = new Thickness(0),
+                        Background = Brushes.Transparent,
+                        BorderThickness = new Thickness(0),
+                        Foreground = DesignTheme.Brush("Accent"),
+                        Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+                    };
+                    link.Click += (_, _) =>
+                    {
+                        try { Process.Start(new ProcessStartInfo { FileName = linkUrl, UseShellExecute = true }); }
+                        catch (Exception ex) { Trace.WriteLine($"[dialog] could not open {linkUrl}: {ex.Message}"); }
+                    };
+                    panel.Children.Add(link);
+                }
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
+                var cancel = LinkButton("lblCancel".Localized(), primary: false);
+                var action = LinkButton(actionText, primary: true);
+                row.Children.Add(cancel);
+                row.Children.Add(action);
+                panel.Children.Add(row);
+                var dialog = CreateStyledDialog(title, panel);
+                cancel.IsCancel = true;
+                action.IsDefault = true;
+                cancel.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                action.Click += (_, _) =>
+                {
+                    var text = box.Text?.Trim();
+                    if (string.IsNullOrEmpty(text))
+                        return;
+                    result = text;
+                    Dispatcher.UIThread.Post(dialog.Close);
+                };
+                dialog.Opened += (_, _) => box.Focus();
+                await dialog.ShowDialog(window);
+                return result;
             });
 
         private static TextBlock LinkText(string text) => new()
