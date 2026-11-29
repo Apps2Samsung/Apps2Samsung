@@ -40,6 +40,16 @@
 				<TextBlock Classes="hint" Text="{Binding LblManualDuidsHint}"/>
 			</StackPanel>
 			<Border Classes="rowline"/>
+			<!-- for testing (#1192): the build of a pull request, to try a fix before it is merged -->
+			<StackPanel Spacing="6" Margin="14,10">
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+					<TextBlock Classes="settinglabel" Text="{l:Localize lblPrInstall}" VerticalAlignment="Center"/>
+					<Button Grid.Column="1" VerticalAlignment="Center" Content="{l:Localize lblPrInstallButton}"
+					        Command="{Binding InstallFromPullRequestCommand}"/>
+				</Grid>
+				<TextBlock Classes="hint" Text="{l:Localize lblPrInstallHint}"/>
+			</StackPanel>
+			<Border Classes="rowline"/>
 			<!-- for testing (#1026): install to a TV that reports Developer Mode off -->
 			<StackPanel Spacing="6" Margin="14,10">
 				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">

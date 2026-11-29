@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -40,12 +41,122 @@ namespace Apps2Samsung.ViewModels
                     await _settingsViewModel.Application.AddUserSourceFromLinkAsync(link.SourceUrl!);
                     return;
                 }
+                if (link.Kind == InstallLinkKind.PullRequest)
+                {
+                    await OpenPullRequestBuildAsync(link.PullRequest!);
+                    return;
+                }
                 await OpenLinkedAppAsync(link);
             }
             finally
             {
                 _linkGate.Release();
             }
+        }
+
+        /// <summary>Settings > Advanced > Install from a pull request (#1192): asks for the link, then as a link would.</summary>
+        private async Task InstallFromPullRequestAsync()
+        {
+            var text = await _dialogService.ShowPullRequestInputAsync();
+            if (text is null)
+                return;
+            PullRequestRef? pr = null;
+            if (InstallLink.TryParse(text, out var link) && link?.Kind == InstallLinkKind.PullRequest)
+                pr = link.PullRequest;
+            else
+                PullRequestRef.TryParse(text, out pr);
+            if (pr is null)
+            {
+                await _dialogService.ShowMessageAsync(L("lblPrBuildTitle"), L("lblPrInputBad"));
+                return;
+            }
+            await _linkGate.WaitAsync();
+            try
+            {
+                await OpenPullRequestBuildAsync(pr);
+            }
+            finally
+            {
+                _linkGate.Release();
+            }
+        }
+
+        /// <summary>
+        /// The build of a pull request (#1192): looked up on GitHub, shown with its warning, fetched,
+        /// and put where a picked .wgt or .tpk goes. The install itself is the user's click, as always.
+        /// </summary>
+        private async Task OpenPullRequestBuildAsync(PullRequestRef pr)
+        {
+            // The token Settings > Advanced holds, else GITHUB_TOKEN or the GitHub CLI's, read once for this run.
+            var gitHubToken = Apps2Samsung.Helpers.Core.GitHubAuthHandler.ResolveToken(AppSettings.Default);
+            var builds = new PullRequestBuilds(_httpClient, () => gitHubToken);
+            StatusBar = string.Format(L("lblPrBuildLooking"), pr.Display);
+            var build = await builds.FindAsync(pr);
+            StatusBar = string.Empty;
+            if (build.Status != PullRequestBuildStatus.Found)
+            {
+                var key = build.Status switch
+                {
+                    PullRequestBuildStatus.NotFound => "lblPrBuildNotFound",
+                    PullRequestBuildStatus.Building => "lblPrBuildBuilding",
+                    PullRequestBuildStatus.NoBuild => "lblPrBuildNone",
+                    PullRequestBuildStatus.Expired => "lblPrBuildExpired",
+                    PullRequestBuildStatus.RateLimited => "lblPrBuildRateLimited",
+                    PullRequestBuildStatus.SignInRefused => "lblPrBuildTokenRefused",
+                    _ => "lblPrBuildFailed",
+                };
+                // The pull request's own page shows its checks, which is where "no build" is answered.
+                if (await _dialogService.ShowLinkProblemAsync(L("lblPrBuildTitle"), string.Format(L(key), pr.Display), L("lblPrBuildOpenGitHub"), L("lblLinkClose")))
+                    OpenInBrowser(pr.WebUrl);
+                return;
+            }
+
+            var artifact = await _dialogService.ShowPullRequestBuildAsync(build);
+            if (artifact is null)
+                return;
+
+            var folder = Path.Combine(Path.GetTempPath(), "Apps2Samsung", "pull-request");
+            try { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Trace.WriteLine($"[pr-build] {ex.Message}"); }
+
+            PullRequestDownload download;
+            while (true)
+            {
+                StatusBar = string.Format(L("lblPrBuildDownloading"), artifact.Name);
+                download = await builds.DownloadAsync(pr, artifact, folder);
+                StatusBar = string.Empty;
+                if (download.Status != PullRequestDownloadStatus.SignInNeeded)
+                    break;
+                // GitHub hands build files to signed-in users only: ask once, keep it where Settings > Advanced shows it.
+                var token = await _dialogService.ShowGitHubTokenPromptAsync();
+                if (token is null)
+                    return;
+                _settingsViewModel.Application.GitHubToken = token;
+                gitHubToken = token;
+            }
+
+            if (download.Status != PullRequestDownloadStatus.Ok)
+            {
+                var message = download.Status switch
+                {
+                    PullRequestDownloadStatus.Expired => string.Format(L("lblPrBuildExpired"), pr.Display),
+                    PullRequestDownloadStatus.NoPackage => string.Format(L("lblPrBuildNoPackage"), artifact.Name),
+                    _ => string.Format(L("lblPrBuildDownloadFailed"), artifact.Name),
+                };
+                await _dialogService.ShowMessageAsync(L("lblPrBuildTitle"), message);
+                return;
+            }
+
+            // Where a picked file goes: the Install button then says what it will install.
+            SelectedSection = Section.Install;
+            CustomWgtPath = string.Join(";", download.Packages);
+            StatusBar = string.Format(L("lblPrBuildReady"), pr.Display);
+        }
+
+        private static void OpenInBrowser(string url)
+        {
+            try { Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true }); }
+            catch (Exception ex) { Trace.WriteLine($"[links] could not open {url}: {ex.Message}"); }
         }
 
         private async Task OpenLinkedAppAsync(InstallLink link)
