@@ -30,7 +30,10 @@ public sealed class TvStoreArmLogTests
             san.AddUri(new Uri("URN:tizen:deviceid=" + duid));
         request.CertificateExtensions.Add(san.Build());
         var serial = RandomNumberGenerator.GetBytes(8);
-        return request.Create(ca, DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(1), serial);
+        // Valid from the moment its CA is, not from a second reading of the clock: a clock that
+        // steps back between the two (a time sync, seen on WSL) made the leaf start before its
+        // issuer, which Create refuses, and the test failed about one run in ten.
+        return request.Create(ca, ca.NotBefore.ToUniversalTime(), DateTimeOffset.UtcNow.AddYears(1), serial);
     }
 
     private static X509Certificate2 Author(DateTimeOffset notAfter)
