@@ -25,8 +25,13 @@ namespace Apps2Samsung.Catalog
     /// <summary>
     /// "Sign in with GitHub" without a password or a token to paste (#1192): GitHub's device flow.
     /// The app shows a short code, the person enters it on github.com where they sign in as they
-    /// always do, and GitHub hands the app a token. No scope is asked for, so the token only reads
-    /// what is public; that is what a build download of a public repository needs.
+    /// always do, and GitHub hands the app a token.
+    /// <para>The sign-in asks for <see cref="Scope"/>. GitHub refuses a build download to a token
+    /// without a scope ("You must have the actions scope to download artifacts"), and
+    /// <c>public_repo</c> is the least it takes (tried 2026-11-29 on the organisation's own
+    /// repository, a personal one and another organisation's). GitHub has no read-only form of it:
+    /// the person grants read and write on public repositories, and the app only ever downloads
+    /// builds with it. The heads say so before the sign-in starts.</para>
     /// </summary>
     public sealed class GitHubDeviceFlow
     {
@@ -34,7 +39,13 @@ namespace Apps2Samsung.Catalog
         /// The client id of the Apps2Samsung OAuth App (device flow on). Not a secret; the device
         /// flow has none. Empty until the app is registered: the heads then only offer the token field.
         /// </summary>
-        public const string DefaultClientId = "";
+        public const string DefaultClientId = "Ov23lizGyFt9UcuyY9WR";
+
+        /// <summary>Added to every wait between two polls, so none arrives a moment early.</summary>
+        public static readonly TimeSpan PollMargin = TimeSpan.FromSeconds(2);
+
+        /// <summary>What the sign-in asks GitHub for: read and write on public repositories, the least a build download takes.</summary>
+        public const string Scope = "public_repo";
 
         private const string CodeUrl = "https://github.com/login/device/code";
         private const string TokenUrl = "https://github.com/login/oauth/access_token";
@@ -58,7 +69,7 @@ namespace Apps2Samsung.Catalog
                 return null;
             try
             {
-                using var json = await PostAsync(CodeUrl, new Dictionary<string, string> { ["client_id"] = _clientId }, ct).ConfigureAwait(false);
+                using var json = await PostAsync(CodeUrl, new Dictionary<string, string> { ["client_id"] = _clientId, ["scope"] = Scope }, ct).ConfigureAwait(false);
                 if (json is null)
                     return null;
                 var root = json.RootElement;
@@ -103,8 +114,11 @@ namespace Apps2Samsung.Catalog
             };
             while (waited < code.ExpiresIn)
             {
-                await delay(interval, ct).ConfigureAwait(false);
-                waited += interval;
+                // A little longer than GitHub asks: a poll that lands exactly on the interval is
+                // answered with slow_down, which raises the interval, and so on without end.
+                var pause = interval + PollMargin;
+                await delay(pause, ct).ConfigureAwait(false);
+                waited += pause;
                 JsonDocument? json;
                 try
                 {
@@ -126,6 +140,10 @@ namespace Apps2Samsung.Catalog
                 {
                     var root = json.RootElement;
                     var token = Text(root, "access_token");
+                    // Never the token itself: only what kind of answer this was.
+                    System.Diagnostics.Trace.WriteLine(root.ValueKind == JsonValueKind.Object
+                        ? $"[github-sign-in] poll after {(int)waited.TotalSeconds}s: {(string.IsNullOrEmpty(token) ? Text(root, "error") ?? "an answer without a token or an error" : "token received")} (keys: {string.Join(", ", System.Linq.Enumerable.Select(root.EnumerateObject(), p => p.Name))})"
+                        : $"[github-sign-in] poll after {(int)waited.TotalSeconds}s: not an object");
                     if (!string.IsNullOrEmpty(token))
                         return new GitHubSignIn(GitHubSignInStatus.Ok, token);
                     switch (Text(root, "error"))
@@ -156,7 +174,10 @@ namespace Apps2Samsung.Catalog
             request.Headers.Accept.ParseAdd("application/json");
             using var response = await _http.SendAsync(request, ct).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
+            {
+                System.Diagnostics.Trace.WriteLine($"[github-sign-in] {new Uri(url).AbsolutePath}: HTTP {(int)response.StatusCode}");
                 return null;
+            }
             var text = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
             return JsonDocument.Parse(text);
         }

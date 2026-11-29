@@ -20,7 +20,7 @@ public class GitHubDeviceFlowTests
     }
 
     [Fact]
-    public async Task Asks_for_a_code_without_a_scope()
+    public async Task Asks_for_a_code_with_the_least_scope_a_build_download_takes()
     {
         var github = new Script(CodeAnswer);
         var code = await new GitHubDeviceFlow(new HttpClient(github), "client-1").StartAsync();
@@ -28,7 +28,7 @@ public class GitHubDeviceFlowTests
         Assert.Equal("WDJB-MJHT", code!.UserCode);
         Assert.Equal("https://github.com/login/device", code.VerificationUri);
         Assert.Equal(TimeSpan.FromSeconds(5), code.Interval);
-        Assert.Equal("client_id=client-1", github.Forms.Single());
+        Assert.Equal("client_id=client-1&scope=public_repo", github.Forms.Single());
     }
 
     [Theory]
@@ -48,7 +48,7 @@ public class GitHubDeviceFlowTests
             """{"error":"authorization_pending"}""",
             """{"error":"slow_down","interval":10}""",
             """{"error":"authorization_pending"}""",
-            """{"access_token":"gho_abc","token_type":"bearer","scope":""}""");
+            """{"access_token":"gho_abc","token_type":"bearer","scope":"public_repo"}""");
         var waits = new List<TimeSpan>();
         var code = new GitHubDeviceCode("U", "https://github.com/login/device", "dev-1", TimeSpan.FromMinutes(15), TimeSpan.FromSeconds(5));
 
@@ -57,7 +57,8 @@ public class GitHubDeviceFlowTests
 
         Assert.Equal(GitHubSignInStatus.Ok, result.Status);
         Assert.Equal("gho_abc", result.Token);
-        Assert.Equal(new[] { 5, 5, 10, 10 }, waits.Select(w => (int)w.TotalSeconds).ToArray());
+        // Each wait is GitHub's interval plus the margin; after slow_down it is the interval GitHub named.
+        Assert.Equal(new[] { 7, 7, 12, 12 }, waits.Select(w => (int)w.TotalSeconds).ToArray());
         Assert.All(github.Forms, f => Assert.Contains("device_code=dev-1", f));
     }
 
@@ -80,7 +81,7 @@ public class GitHubDeviceFlowTests
         var code = new GitHubDeviceCode("U", "https://github.com/login/device", "d", TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(5));
         var result = await new GitHubDeviceFlow(new HttpClient(github), "client-1").WaitAsync(code, default, (_, _) => Task.CompletedTask);
         Assert.Equal(GitHubSignInStatus.Expired, result.Status);
-        Assert.Equal(4, github.Forms.Count);
+        Assert.Equal(3, github.Forms.Count);
     }
 
     /// <summary>Answers each request with the next line of the script.</summary>

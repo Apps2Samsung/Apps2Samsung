@@ -379,11 +379,14 @@ public static class Help
         Signs in to GitHub, for the one thing GitHub only hands to a signed-in user: the build of a
         pull request (`install <owner>/<name>#<n>`, issue #1192). login prints a short code and the
         address github.com/login/device; you sign in there in a browser, on this device or another,
-        and enter the code. No password passes through this tool, and it asks GitHub for nothing
-        beyond reading what is public. The sign-in is kept in the settings file the desktop app
-        uses (its Settings > Advanced shows it), so the two share it. logout forgets it.
+        and enter the code. No password passes through this tool. GitHub asks you to allow read and
+        write on public repositories: it hands out build files for nothing less and has no
+        read-only form of it. This tool only downloads builds with it. The sign-in is kept in the
+        settings file the desktop app uses (its Settings > Advanced shows it), so the two share
+        it. logout forgets it; github.com > Settings > Applications takes the permission back.
 
-        --github-token <token> and GITHUB_TOKEN still work and take precedence for one run.
+        --github-token <token> and GITHUB_TOKEN still work and take precedence for one run; a
+        classic token needs the public_repo scope for a build download.
         """;
 
     private const string SelfUpdate = """
