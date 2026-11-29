@@ -127,7 +127,7 @@ public partial class InstallerPage : ContentPage
 			}
 			// Show adult (18+) apps / Show root apps changed from another tab's ⋯ while this one was hidden (#850).
 			if (_listedAdult != MobileSettings.ShowAdultApps || _listedRoot != MobileSettings.ShowRootApps
-				|| _listedClosedSource != MobileSettings.ShowClosedSourceApps)
+				|| _listedClosedSource != MobileSettings.ShowClosedSourceApps || _listedBeta != MobileSettings.ShowBetaVersions)
 				RebuildCatalog();
 			// Back on this tab: the moment to show a catalog that arrived meanwhile (#1157).
 			_ = CheckForNewerCatalogAsync();
@@ -301,6 +301,7 @@ public partial class InstallerPage : ContentPage
 	// The same for the root entries ("Show root apps").
 	private bool _listedRoot;
 	private bool _listedClosedSource;
+	private bool _listedBeta;
 	// The user's own sources (UserSources) the catalog was last read with; a change reloads it.
 	private string _loadedSources = string.Empty;
 	// The last install on the selected TV failed: the card stays amber until the TV changes or the next install starts.
@@ -331,6 +332,7 @@ public partial class InstallerPage : ContentPage
 		_listedAdult = MobileSettings.ShowAdultApps;
 		_listedRoot = MobileSettings.ShowRootApps;
 		_listedClosedSource = MobileSettings.ShowClosedSourceApps;
+		_listedBeta = MobileSettings.ShowBetaVersions;
 		// With Show closed-source apps off a grouped app keeps only its open-source variants (#1016).
 		foreach (var release in CommunityAppList.Visible(_allReleases, _listedAdult, _listedRoot, _listedClosedSource))
 		{
@@ -569,7 +571,8 @@ public partial class InstallerPage : ContentPage
 	private static View TaggedSubline(GitHubRelease release, Version? tvVersion, string subline)
 	{
 		var rest = new Label { Text = subline, FontSize = 13, TextColor = DesignTheme.ColorOf("Muted"), LineBreakMode = LineBreakMode.TailTruncation };
-		var tags = Apps2Samsung.Design.CatalogTags.For(release, tvVersion, L10n.Get);
+		// With Show beta versions on (#1191), an app with a beta gets a "Beta x" tag.
+		var tags = Apps2Samsung.Design.CatalogTags.For(release, tvVersion, L10n.Get, MobileSettings.ShowBetaVersions);
 		if (tags.Count == 0)
 			return rest;
 		var text = new FormattedString();
@@ -730,6 +733,7 @@ public partial class InstallerPage : ContentPage
 		entries.Add((new(L10n.Get("lblShowAdultApps"), MoreMenu.IconShow, Checked: MobileSettings.ShowAdultApps), ToggleAdultAppsAsync));
 		entries.Add((new(L10n.Get("lblShowRootApps"), MoreMenu.IconShow, Checked: MobileSettings.ShowRootApps), ToggleRootAppsAsync));
 		entries.Add((new(L10n.Get("lblShowClosedSourceApps"), MoreMenu.IconShow, Checked: MobileSettings.ShowClosedSourceApps), ToggleClosedSourceAppsAsync));
+		entries.Add((new(L10n.Get("lblShowBetaVersions"), MoreMenu.IconShow, Checked: MobileSettings.ShowBetaVersions), ToggleBetaVersionsAsync));
 		// A source of the user's own (a repository, release or file link), listed from the next refresh.
 		entries.Add((new(L10n.Get("lblAddSource"), MoreMenu.IconAdd), AddSourceAsync));
 		entries.Add((new(L10n.Get("lblReloadCatalog"), MoreMenu.IconRescan), ReloadCatalogAsync));
@@ -754,6 +758,15 @@ public partial class InstallerPage : ContentPage
 	private Task ToggleRootAppsAsync()
 	{
 		MobileSettings.ShowRootApps = !MobileSettings.ShowRootApps;
+		RebuildCatalog();
+		return Task.CompletedTask;
+	}
+
+	// Show beta versions (#1191): off by default. On, an app with a beta says so and its sheet offers it;
+	// the stable version stays the one that is selected.
+	private Task ToggleBetaVersionsAsync()
+	{
+		MobileSettings.ShowBetaVersions = !MobileSettings.ShowBetaVersions;
 		RebuildCatalog();
 		return Task.CompletedTask;
 	}

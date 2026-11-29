@@ -20,7 +20,8 @@ namespace Apps2Samsung.Design
     /// </summary>
     public static class CatalogTags
     {
-        public static IReadOnlyList<CatalogTag> For(GitHubRelease release, Version? tvVersion, Func<string, string> localize)
+        /// <param name="betaVersions">"Show beta versions" (#1191): an app with a beta gets a last, grey tag naming it.</param>
+        public static IReadOnlyList<CatalogTag> For(GitHubRelease release, Version? tvVersion, Func<string, string> localize, bool betaVersions = false)
         {
             ArgumentNullException.ThrowIfNull(release);
             ArgumentNullException.ThrowIfNull(localize);
@@ -35,6 +36,8 @@ namespace Apps2Samsung.Design
                 tags.Add(new CatalogTag(string.Format(CultureInfo.CurrentCulture, localize("lblNeedsTizenBadge"), TizenRequirement.Lowest(release.Assets)), true, null));
             if (release.IsClosedSource)
                 tags.Add(new CatalogTag(Capital(localize("lblClosedSourceBadge")), false, localize("lblClosedSourcePackage")));
+            if (betaVersions && BetaVersions.Label(release) is { } beta)
+                tags.Add(new CatalogTag(string.Format(CultureInfo.CurrentCulture, localize("lblBetaLabel"), beta), false, localize("hintBetaVersion")));
             return tags;
         }
 

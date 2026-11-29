@@ -341,7 +341,7 @@ public partial class InstalledAppsPage : ContentPage
 	{
 		if (!_matches.TryGetValue(app.TizenId, out var match))
 			return;
-		await CatalogStore.OpenOnInstallTabAsync(new CatalogOpenRequest(match.Release, app.Version, match.HasUpdate, match.Asset));
+		await CatalogStore.OpenOnInstallTabAsync(new CatalogOpenRequest(match.Release, app.Version, match.HasUpdate, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(match)));
 	}
 
 	private static string? CatalogLine(Apps2Samsung.Catalog.CatalogMatch match) => match.State switch
@@ -442,8 +442,9 @@ public partial class InstalledAppsPage : ContentPage
 				}
 				// With the variant this TV got last time (#975), so an app with several files is
 				// compared with the right one and Update opens the sheet on that one.
+				// With Show beta versions on, a TV that runs an app's beta is compared with the beta (#1191).
 				if (Apps2Samsung.Catalog.InstalledAppUpdates.Find(apps[i], catalog, MobileSettings.PackageIdRenamesJson,
-						MobileSettings.InstalledVariantsJson, _tvIp) is not { } match)
+						MobileSettings.InstalledVariantsJson, _tvIp, betaVersions: MobileSettings.ShowBetaVersions) is not { } match)
 					continue;
 				_matches[apps[i].TizenId] = match;
 				apps[i] = apps[i] with { CatalogLine = CatalogLine(match), HasUpdate = match.HasUpdate };
@@ -718,7 +719,7 @@ public partial class InstalledAppsPage : ContentPage
 	private List<(GitHubRelease Release, Asset Asset, string Name)> UpdateTargets() =>
 		(AppsList.ItemsSource as IEnumerable<InstalledApp> ?? Enumerable.Empty<InstalledApp>())
 			.Where(a => a.HasUpdate && _matches.TryGetValue(a.TizenId, out var m) && m.State == Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable)
-			.Select(a => (_matches[a.TizenId].Release, _matches[a.TizenId].Asset, a.DisplayName))
+			.Select(a => (_matches[a.TizenId].Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(_matches[a.TizenId]), a.DisplayName))
 			.ToList();
 
 	private void ShowUpdatesCard()

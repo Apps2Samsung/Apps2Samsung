@@ -228,11 +228,26 @@ namespace Apps2Samsung.ViewModels
             SourceCodeText = localize("lblSourceCode");
             VersionsTitle = localize(release.HasVariants ? "lblVariant" : "lblVersion");
             Published = DateTime.TryParse(release.PublishedAt, out var date) ? date.ToShortDateString() : string.Empty;
-            Assets = new ObservableCollection<Asset>(release.Assets);
+            // With Show beta versions on (#1191), a file's beta is listed right under it. The stable
+            // file stays the selected one; the beta is a deliberate click.
+            var listed = new System.Collections.Generic.List<Asset>();
+            foreach (var asset in release.Assets)
+            {
+                listed.Add(asset);
+                if (Helpers.AppSettings.Default.ShowBetaVersions && asset.Beta is not null)
+                {
+                    var beta = BetaVersions.Pick(asset, beta: true);
+                    beta.BetaRowLabel = string.Format(localize("lblBetaLabel"), BetaVersions.Label(asset));
+                    listed.Add(beta);
+                }
+            }
+            Assets = new ObservableCollection<Asset>(listed);
+            BetaHint = localize("hintBetaVersion");
             // Land on a build this TV runs when the default is too new for it (TV-Store#47).
-            SelectedAsset = TizenRequirement.FirstFitting(Assets, Assets.FirstOrDefault(a => a.IsDefault) ?? Assets.FirstOrDefault(), tvVersion);
+            var stable = Assets.Where(a => !a.IsBeta).ToList();
+            SelectedAsset = TizenRequirement.FirstFitting(stable, stable.FirstOrDefault(a => a.IsDefault) ?? stable.FirstOrDefault(), tvVersion);
             // The file an install link names (#1066) is the one selected, even where the TV may be too old for it: the sheet then says so.
-            if (linkFile is not null && Assets.FirstOrDefault(a => string.Equals(a.FileName, linkFile, StringComparison.OrdinalIgnoreCase)) is { } linked)
+            if (linkFile is not null && stable.FirstOrDefault(a => string.Equals(a.FileName, linkFile, StringComparison.OrdinalIgnoreCase)) is { } linked)
                 SelectedAsset = linked;
             FromLink = fromLink;
             FromLinkText = localize("lblOpenedFromLink");
@@ -253,8 +268,13 @@ namespace Apps2Samsung.ViewModels
 
         partial void OnPreviewChanged(Bitmap? value) => OnPropertyChanged(nameof(HasPreview));
 
+        /// <summary>What a beta is, shown while one is selected (#1191).</summary>
+        public string BetaHint { get; }
+        public bool IsBetaSelected => SelectedAsset is { IsBeta: true };
+
         partial void OnSelectedAssetChanged(Asset? value)
         {
+            OnPropertyChanged(nameof(IsBetaSelected));
             OnPropertyChanged(nameof(CanInstall));
             OnPropertyChanged(nameof(TizenBadgeText));
             OnPropertyChanged(nameof(HasTizenBadgeWarn));

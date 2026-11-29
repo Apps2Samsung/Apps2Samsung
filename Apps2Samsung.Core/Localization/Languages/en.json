@@ -1538,5 +1538,9 @@
   "lblGitHubSignInTitle": "GitHub wants to know who you are",
   "lblGitHubSignInBody": "Builds from a pull request are only handed out to people who are signed in to GitHub. Paste a token of your own account once. It is kept in Settings > Advanced.",
   "lblGitHubSignInCreate": "Create a token on GitHub",
-  "lblGitHubSignInSave": "Save and download"
+  "lblGitHubSignInSave": "Save and download",
+  "lblShowBetaVersions": "Show beta versions",
+  "hintShowBetaVersions": "Offers the beta version of apps that have one. Betas are newer and less tested. The stable version stays the selected one.",
+  "lblBetaLabel": "Beta {0}",
+  "hintBetaVersion": "A beta is newer and less tested. It replaces the version on your TV. To go back, pick the stable version and install again."
 }

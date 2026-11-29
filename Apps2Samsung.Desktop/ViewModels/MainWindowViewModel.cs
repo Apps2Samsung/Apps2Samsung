@@ -381,7 +381,7 @@ namespace Apps2Samsung.ViewModels
                 DesignTheme.TileBrush(release.Category, release.Name), subline, needsTizen,
                 Apps2Samsung.Catalog.CatalogSourceLabels.Line(release.Source, L))
             {
-                Tags = Apps2Samsung.Design.CatalogTags.For(release, SelectedTvVersion, L),
+                Tags = Apps2Samsung.Design.CatalogTags.For(release, SelectedTvVersion, L, AppSettings.Default.ShowBetaVersions),
                 IsNew = _catalogNews.IsNew(release),
             };
             // The icon arrives when it is on disk (a cached one at once); the letter tile holds the place.
@@ -680,6 +680,12 @@ namespace Apps2Samsung.ViewModels
             };
             // The catalog ⋯ > Show root apps: the same.
             _settingsViewModel.Application.ShowRootAppsChanged += () =>
+            {
+                RebuildCategories();
+                ApplyCategoryFilter();
+            };
+            // The catalog ⋯ > Show beta versions (#1191): the rows gain or lose their Beta tag.
+            _settingsViewModel.Application.ShowBetaVersionsChanged += () =>
             {
                 RebuildCategories();
                 ApplyCategoryFilter();

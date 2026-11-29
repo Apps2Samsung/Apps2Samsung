@@ -229,6 +229,10 @@ namespace Apps2Samsung.Models
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public Asset? Beta { get; set; }
 
+        /// <summary>True on the file <c>BetaVersions.Pick</c> hands out for a beta: what is being installed is the beta. Never serialized.</summary>
+        [JsonIgnore]
+        public bool IsBeta { get; set; }
+
         /// <summary>On a beta (<see cref="Beta"/>) from a provider's own releases: the tag of the prerelease it comes from.</summary>
         [JsonPropertyName("release_tag")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -333,9 +337,18 @@ namespace Apps2Samsung.Models
 
         /// <summary>What the desktop's version/variant dropdown shows: the variant label, then the file, when there is one.</summary>
         [JsonIgnore]
-        public string LongDisplayText => string.IsNullOrWhiteSpace(Variant)
-            ? DisplayText
-            : $"{Variant}: {DisplayText}";
+        public string LongDisplayText
+        {
+            get
+            {
+                var text = string.IsNullOrWhiteSpace(Variant) ? DisplayText : $"{Variant}: {DisplayText}";
+                return string.IsNullOrWhiteSpace(BetaRowLabel) ? text : $"{BetaRowLabel}: {text}";
+            }
+        }
+
+        /// <summary>On a beta a head lists next to its stable file (#1191): the localized "Beta 1.5.0" its row starts with. Never serialized.</summary>
+        [JsonIgnore]
+        public string? BetaRowLabel { get; set; }
 
         private static string FormatFileSize(long bytes)
         {
