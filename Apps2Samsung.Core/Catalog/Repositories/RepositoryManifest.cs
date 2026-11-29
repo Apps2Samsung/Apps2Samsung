@@ -89,5 +89,13 @@ namespace Apps2Samsung.Catalog.Repositories
 
         [JsonPropertyName("releases")]
         public List<GitHubRelease> Releases { get; set; } = new();
+
+        /// <summary>
+        /// The app's beta (#1191): one release in the shape of <see cref="Releases"/>, there when a
+        /// prerelease is newer than the first of them. Its packages become the beta of the stable
+        /// package with the same package id (<c>BetaVersions.Attach</c>). Null for most apps.
+        /// </summary>
+        [JsonPropertyName("beta")]
+        public GitHubRelease? Beta { get; set; }
     }
 }

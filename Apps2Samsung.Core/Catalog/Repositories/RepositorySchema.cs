@@ -100,6 +100,10 @@ namespace Apps2Samsung.Catalog.Repositories
             var releases = Arr(p["releases"], $"{at}/releases", max: 20);
             for (var j = 0; j < releases.Count; j++)
                 Release(Obj(releases[j], $"{at}/releases/{j}"), $"{at}/releases/{j}");
+
+            // The app's beta (#1191): one more release, held to the same rules.
+            if (p["beta"] is { } beta)
+                Release(Obj(beta, $"{at}/beta"), $"{at}/beta");
         }
 
         private static void Release(JsonObject r, string at)
