@@ -27,6 +27,8 @@ public sealed class CliOptions
     public bool All { get; set; }
     /// <summary>List the entries the catalog flags adult-only (#850); left out otherwise, as in the apps.</summary>
     public bool Adult { get; set; }
+    /// <summary>Beta versions of catalog apps (#1191): listed by `catalog`, installed by `install`, followed by `update`.</summary>
+    public bool Beta { get; set; }
     /// <summary>Most downloaded first, as the apps' "Most downloaded" group, instead of A-Z.</summary>
     public bool Popular { get; set; }
     public string GitHubToken { get; set; } = Environment.GetEnvironmentVariable("GITHUB_TOKEN") ?? string.Empty;
@@ -154,6 +156,7 @@ public sealed class CliOptions
                 case "--all-versions": o.AllVersions = true; break;
                 case "--all": o.All = true; break;
                 case "--adult": o.Adult = true; break;
+                case "--beta": o.Beta = true; break;
                 case "--popular": o.Popular = true; break;
                 case "--github-token": { var t = Next(arg); if (t is null) return (o, "--github-token needs a token"); o.GitHubToken = t; break; }
                 case "--source":

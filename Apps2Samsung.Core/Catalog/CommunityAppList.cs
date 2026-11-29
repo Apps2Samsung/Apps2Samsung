@@ -42,6 +42,7 @@ namespace Apps2Samsung.Catalog
                     asset.IsSelfUpdating = entry?.IsSelfUpdating == true;
                     asset.CatalogRepo = Clean(entry?.Repo);
                     asset.MovedTo = entry?.MovedTo is { Url.Length: > 0, Fingerprint.Length: > 0 } moved ? moved : null;
+                    asset.Beta = BetaVersions.FromBundle(asset, entry?.Beta, r.BetaAssets);
 
                     if (entry != null && !string.IsNullOrWhiteSpace(entry.Group))
                     {

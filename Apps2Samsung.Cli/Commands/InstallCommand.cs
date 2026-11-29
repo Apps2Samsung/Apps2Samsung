@@ -137,6 +137,15 @@ public static class InstallCommand
                     s.Out.Warn($"{release.Name} has {release.Assets.Count} variants; installing '{asset.VariantLabel}'. --file picks another: {string.Join(", ", release.Assets.Select(a => a.VariantLabel))}");
             }
 
+            // The app's beta instead of its stable version (#1191): only when asked for, and it installs over it.
+            if (s.Options.Beta)
+            {
+                if (asset.Beta is null)
+                    return s.Out.Fail($"{release.Name} has no beta version{(release.Assets.Count > 1 ? $" for '{asset.VariantLabel}'" : "")}. Leave --beta out to install {(asset.PackageVersion is { } stable ? $"v{stable}" : "its stable version")}.");
+                s.Out.Warn($"Installing the beta {BetaVersions.Label(asset)} of {release.Name}: newer and less tested than {(asset.PackageVersion is { } current ? $"v{current}" : "the stable version")}. It replaces the copy on the TV; install without --beta to go back.");
+                asset = BetaVersions.Pick(asset, beta: true);
+            }
+
             // A repository that failed its last check is listed from its last verified copy, never installed from (#1018).
             if (!release.Source.CanInstall)
                 return s.Out.Fail(release.Source.InstallBlockedReason!);

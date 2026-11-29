@@ -188,6 +188,9 @@ namespace Apps2Samsung.Helpers.Core
                     r.CatalogUrl = r.Assets?
                         .FirstOrDefault(a => string.Equals(a.FileName, CatalogFileName, StringComparison.OrdinalIgnoreCase))
                         ?.DownloadUrl;
+                    // The bundle's beta files (#1191) are no apps of their own: kept aside for Expand.
+                    var betas = r.Assets?.Where(a => BetaVersions.IsBetaFile(a.FileName)).ToList();
+                    r.BetaAssets = betas is { Count: > 0 } ? betas : null;
                     r.Assets = r.Assets?
                         .Where(a => !string.IsNullOrWhiteSpace(a.FileName) &&
                             (a.FileName.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase) ||
@@ -198,6 +201,10 @@ namespace Apps2Samsung.Helpers.Core
                 releases = releases.Where(r => r.Assets.Count > 0).ToList();
                 if (releases.Count == 0)
                     return (new List<GitHubRelease>(), true); // reached GitHub fine, just nothing installable
+
+                // A provider's own prereleases (#1191): never the normal version while there is a
+                // stable release; the newest one that is newer than it becomes that release's beta.
+                releases = BetaVersions.SplitPrereleases(releases);
 
                 var result = releases.Count > take ? releases.GetRange(0, take) : releases;
                 foreach (var r in result)

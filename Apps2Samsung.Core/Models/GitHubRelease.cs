@@ -26,8 +26,22 @@ namespace Apps2Samsung.Models
         [JsonPropertyName("draft")]
         public bool Draft { get; set; }
 
+        /// <summary>GitHub's own mark for a release that is not the stable one. See <c>BetaVersions</c> (#1191).</summary>
+        [JsonPropertyName("prerelease")]
+        public bool Prerelease { get; set; }
+
         [JsonPropertyName("assets")]
         public List<Asset> Assets { get; set; } = new();
+
+        /// <summary>
+        /// The community bundle's beta files (<c>Overscan.wgt.beta</c>, #1191): kept apart from
+        /// <see cref="Assets"/>, where every file is an app. The bundle's catalog names the stable
+        /// file each one belongs to; <c>CommunityAppList.Expand</c> hangs it on that file's
+        /// <see cref="Asset.Beta"/>. Null when the release has none.
+        /// </summary>
+        [JsonPropertyName("beta_assets")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<Asset>? BetaAssets { get; set; }
 
         [JsonIgnore]
         public string? PrimaryDownloadUrl => Assets?.FirstOrDefault()?.DownloadUrl;
@@ -204,6 +218,21 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonPropertyName("digest")]
         public string? Digest { get; set; }
+
+        /// <summary>
+        /// The beta version of this file, when its developer has published one that is newer than
+        /// the stable release (#1191). It keeps this file's name, so it installs over it; its
+        /// <see cref="DownloadUrl"/>, <see cref="Digest"/>, version and ids are its own. The heads
+        /// only offer it while "Show beta versions" is on. Null for the usual file.
+        /// </summary>
+        [JsonPropertyName("beta")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public Asset? Beta { get; set; }
+
+        /// <summary>On a beta (<see cref="Beta"/>) from a provider's own releases: the tag of the prerelease it comes from.</summary>
+        [JsonPropertyName("release_tag")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? ReleaseTag { get; set; }
 
         /// <summary>The repository this file's app moved to (#1018), from the community catalog; stamped, never serialized.</summary>
         [JsonIgnore]

@@ -105,7 +105,7 @@ public static class InstalledCommand
 
         // An app the catalog removed (#1033) gets no catalog comparison: no update is coming for it.
         var gone = apps.Select(a => RemovedApps.Find(a, removed, catalog, s.Config.PackageIdRenamesJson)).ToList();
-        var matches = apps.Select((a, i) => catalog.Count == 0 || gone[i] is not null ? null : InstalledAppUpdates.Find(a, catalog, s.Config.PackageIdRenamesJson, variants, ip)).ToList();
+        var matches = apps.Select((a, i) => catalog.Count == 0 || gone[i] is not null ? null : InstalledAppUpdates.Find(a, catalog, s.Config.PackageIdRenamesJson, variants, ip, betaVersions: s.Options.Beta)).ToList();
         // Apps that moved to their author's repository (#1018): the command that adds it, with the key the official catalog names.
         foreach (var hint in Apps2Samsung.Catalog.Repositories.MovedApps.Hints(matches, UserSources.Parse(s.Desktop.UserSourcesJson)))
             s.Out.Warn($"{string.Join(", ", hint.AppNames)} moved to its author's repository at {hint.Domain}. Keep getting updates with: " +
