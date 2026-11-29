@@ -584,7 +584,7 @@ public static class InstallCommand
             : "This build comes from a pull request that has not been reviewed. It replaces the copy of the app that is on the TV.");
 
         if (string.IsNullOrWhiteSpace(gitHubToken))
-            return (s.Out.Fail($"GitHub only hands build files to a signed-in user. {(new GitHubDeviceFlow(s.Http).IsConfigured ? "Run `apps2samsung-cli login`, or pass" : "Pass")} --github-token <token> or set GITHUB_TOKEN; any token of your own account will do for a public repository.",
+            return (s.Out.Fail($"GitHub only hands build files to a signed-in user. {(new GitHubDeviceFlow(s.Http).IsConfigured ? "Run `apps2samsung-cli login`, or pass" : "Pass")} --github-token <token> or set GITHUB_TOKEN; a classic token needs the public_repo scope.",
                 Output.Usage, details), null);
 
         var folder = Path.Combine(CliPaths.Downloads, "pull-request");
@@ -596,7 +596,7 @@ public static class InstallCommand
             case PullRequestDownloadStatus.Ok:
                 break;
             case PullRequestDownloadStatus.SignInNeeded:
-                return (s.Out.Fail("GitHub did not accept the token for this download. Check that it has not expired and that its account can see the repository.", details: details), null);
+                return (s.Out.Fail("GitHub did not accept the token for this download. A classic token needs the public_repo scope (repo for a private repository); check also that it has not expired.", details: details), null);
             case PullRequestDownloadStatus.Expired:
                 return (s.Out.Fail($"GitHub no longer keeps '{artifact.Name}'. Ask the author of {pr.Display} to run the build again.", details: details), null);
             case PullRequestDownloadStatus.NoPackage:
