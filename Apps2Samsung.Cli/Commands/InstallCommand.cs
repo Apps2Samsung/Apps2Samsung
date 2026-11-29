@@ -33,6 +33,22 @@ public static class InstallCommand
                 return s.Out.Fail($"that link adds a source, it does not install an app: `apps2samsung-cli sources add {link.SourceUrl}` adds it", Output.Usage);
         }
 
+        // The build of a pull request (#1192): a link that names one, the pull request's page on
+        // GitHub, or owner/name#12. It ends in a local package, so the rest is the normal install.
+        string? pullRequestFile = null;
+        var pullRequest = link?.PullRequest;
+        if (pullRequest is null && link is null && !File.Exists(target))
+            PullRequestRef.TryParse(target, out pullRequest);
+        if (pullRequest is not null)
+        {
+            var (exit, file) = await PullRequestPackageAsync(s, pullRequest, ct);
+            if (file is null)
+                return exit;
+            pullRequestFile = file;
+            target = file;
+            link = null;
+        }
+
         // ---- What to install: a local file, or a catalog app and one of its files ----
         GitHubRelease? release = null;
         Asset? asset = null;
@@ -224,6 +240,13 @@ public static class InstallCommand
             Directory.CreateDirectory(staging);
             packagePath = Path.Combine(staging, Path.GetFileName(localFile));
             File.Copy(localFile, packagePath, overwrite: true);
+            // The fetched build of a pull request has served: the working copy is what installs.
+            if (pullRequestFile is not null)
+            {
+                try { Directory.Delete(Path.GetDirectoryName(pullRequestFile)!, recursive: true); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
         }
         else
         {
@@ -497,6 +520,99 @@ public static class InstallCommand
                     ? "On the TV, TV-Store shows the file: press Install on this TV (TV-Store signs it with its certificate)."
                     : "Open TV-Store on the TV: it shows the file, press Install on this TV (TV-Store signs it with its certificate).",
             });
+    }
+
+    /// <summary>
+    /// Finds the build of a pull request, says what it is, and fetches its package (#1192).
+    /// The file is null when there is nothing to install; the exit code then says why.
+    /// </summary>
+    private static async Task<(int Exit, string? File)> PullRequestPackageAsync(CliServices s, PullRequestRef pr, CancellationToken ct)
+    {
+        s.Out.Progress($"Looking up pull request {pr.Display} on GitHub…");
+        var builds = new PullRequestBuilds(s.Http, () => s.Options.GitHubToken);
+        var build = await builds.FindAsync(pr, ct);
+        var details = new { pullRequest = pr.Display, url = pr.WebUrl, status = build.Status.ToString() };
+        switch (build.Status)
+        {
+            case PullRequestBuildStatus.Found:
+                break;
+            case PullRequestBuildStatus.NotFound:
+                return (s.Out.Fail($"GitHub has no pull request {pr.Display} (or it is in a private repository this sign-in cannot see).", details: details), null);
+            case PullRequestBuildStatus.Building:
+                return (s.Out.Fail($"The newest commit of {pr.Display} ({build.ShortSha}) is still being built. Try again when its checks are done: {pr.WebUrl}/checks", Output.Stopped, details), null);
+            case PullRequestBuildStatus.NoBuild:
+                return (s.Out.Fail($"The newest commit of {pr.Display} ({build.ShortSha}) has no finished build with files to download: {pr.WebUrl}/checks", details: details), null);
+            case PullRequestBuildStatus.Expired:
+                return (s.Out.Fail($"GitHub no longer keeps the build files of {pr.Display} (they are removed after a while). Ask its author to run the build again.", details: details), null);
+            case PullRequestBuildStatus.RateLimited:
+                return (s.Out.Fail("GitHub's hourly limit for requests without a sign-in is used up. Pass --github-token <token> (or set GITHUB_TOKEN), or try again in an hour.", details: details), null);
+            case PullRequestBuildStatus.SignInRefused:
+                return (s.Out.Fail("GitHub refused the token from --github-token / GITHUB_TOKEN. Check that it has not expired.", details: details), null);
+            default:
+                return (s.Out.Fail($"GitHub could not be asked about {pr.Display}. Check the connection and try again.", details: details), null);
+        }
+
+        // Which of the build's files: --file names one, else the one whose name says it is a TV package.
+        var artifact = build.Artifacts[0];
+        if (!string.IsNullOrWhiteSpace(s.Options.File)
+            && build.Artifacts.FirstOrDefault(a => string.Equals(a.Name, s.Options.File, StringComparison.OrdinalIgnoreCase)) is { } named)
+            artifact = named;
+        else if (build.Artifacts.Count > 1 && build.Artifacts.Count(a => a.LikelyPackage) != 1)
+            s.Out.Warn($"The build has {build.Artifacts.Count} files; taking '{artifact.Name}'. --file picks another: {string.Join(", ", build.Artifacts.Select(a => a.Name))}");
+
+        var state = build.State is "open" or null ? "" : $" ({build.State})";
+        s.Out.Notice($"Pull request {pr.Display}{state}: {build.Title}");
+        s.Out.Notice($"By {build.Author ?? "an unknown author"}, commit {build.ShortSha}{(build.BuiltAt is { } at ? $", built {Ago(at)}" : "")}, file '{artifact.Name}'.");
+        s.Out.Warn(build.State == "merged"
+            ? "This is the build of a pull request, not a release. It replaces the copy of the app that is on the TV."
+            : "This build comes from a pull request that has not been reviewed. It replaces the copy of the app that is on the TV.");
+
+        if (string.IsNullOrWhiteSpace(s.Options.GitHubToken))
+            return (s.Out.Fail("GitHub only hands build files to a signed-in user. Pass --github-token <token> or set GITHUB_TOKEN; any token of your own account will do for a public repository.",
+                Output.Usage, details), null);
+
+        var folder = Path.Combine(CliPaths.Downloads, "pull-request");
+        try { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        s.Out.Progress($"Downloading '{artifact.Name}' from the build…");
+        var download = await builds.DownloadAsync(pr, artifact, folder, null, ct);
+        switch (download.Status)
+        {
+            case PullRequestDownloadStatus.Ok:
+                break;
+            case PullRequestDownloadStatus.SignInNeeded:
+                return (s.Out.Fail("GitHub did not accept the token for this download. Check that it has not expired and that its account can see the repository.", details: details), null);
+            case PullRequestDownloadStatus.Expired:
+                return (s.Out.Fail($"GitHub no longer keeps '{artifact.Name}'. Ask the author of {pr.Display} to run the build again.", details: details), null);
+            case PullRequestDownloadStatus.NoPackage:
+                return (s.Out.Fail($"'{artifact.Name}' holds no .wgt or .tpk.{(build.Artifacts.Count > 1 ? $" --file picks another of the build's files: {string.Join(", ", build.Artifacts.Select(a => a.Name))}" : "")}", details: details), null);
+            default:
+                return (s.Out.Fail($"Downloading '{artifact.Name}' failed{(download.Error is null ? "" : $": {download.Error}")}.", details: details), null);
+        }
+
+        var package = download.Packages[0];
+        if (download.Packages.Count > 1)
+        {
+            // --file may name the package inside the download too.
+            var wanted = download.Packages.FirstOrDefault(p =>
+                string.Equals(Path.GetFileName(p), s.Options.File, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(Path.GetFileNameWithoutExtension(p), s.Options.File, StringComparison.OrdinalIgnoreCase));
+            if (wanted is null)
+                return (s.Out.Fail($"'{artifact.Name}' holds {download.Packages.Count} packages; pick one with --file: {string.Join(", ", download.Packages.Select(Path.GetFileName))}",
+                    Output.Usage, details), null);
+            package = wanted;
+        }
+        // --file chose among the build's files; it says nothing about the package from here on.
+        s.Options.File = null;
+        return (Output.Ok, package);
+    }
+
+    private static string Ago(DateTimeOffset at)
+    {
+        var age = DateTimeOffset.UtcNow - at;
+        if (age < TimeSpan.FromMinutes(2)) return "just now";
+        if (age < TimeSpan.FromHours(2)) return $"{(int)age.TotalMinutes} minutes ago";
+        if (age < TimeSpan.FromDays(2)) return $"{(int)age.TotalHours} hours ago";
+        return $"{(int)age.TotalDays} days ago";
     }
 
     private static IReadOnlyCollection<string> SafeLocalIps(CliServices s)

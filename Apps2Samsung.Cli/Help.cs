@@ -84,7 +84,14 @@ public static class Help
                                 https://apps2samsung.com/install; app is the exact catalog name, or a
                                 package id or app id from the catalog; the rest of the options still apply
           <file>                a local .wgt or .tpk instead of a catalog app
-          --file <name>         which file or variant of the app, when it has several (default: the app's default file)
+          <pull request>        the build of a pull request on GitHub, to try a fix before it is merged
+                                (issue #1192): its page (https://github.com/<owner>/<name>/pull/<n>),
+                                <owner>/<name>#<n>, or an install link with repo=<owner>/<name>&pr=<n>.
+                                Takes the newest finished build of its newest commit; needs
+                                --github-token or GITHUB_TOKEN, GitHub hands build files to nobody else.
+                                The build is unreviewed code and replaces the app on the TV
+          --file <name>         which file or variant of the app, when it has several (default: the app's default file);
+                                for a pull request: which of the build's files, or which package in it
           --version <tag>       which release, for an app with a version history (implies --all-versions)
           --from <source>       which source, when several offer the app: official, or a repository's name
                                 or id (`catalog` labels each app with its source)
