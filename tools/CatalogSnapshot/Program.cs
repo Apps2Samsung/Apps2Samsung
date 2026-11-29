@@ -128,6 +128,8 @@ foreach (var provider in manifest.Providers)
     // TV-Store (#1000). Unchanged assets keep last snapshot's values; only new releases are
     // downloaded.
     await ManifestInfo.FillAsync(downloads, entry.Id, list, old, icons, rereadMissingIcons, rereadWebVersions);
+    // The same for each file's beta (#1191): its version is what the heads show and compare with.
+    await ManifestInfo.FillBetasAsync(downloads, entry.Id, list, old);
 
     okCount++;
     var assets = list.Sum(r => r.Assets.Count);
