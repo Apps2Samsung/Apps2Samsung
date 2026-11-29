@@ -69,6 +69,17 @@ public static class CatalogStore
 	/// mid tab switch) and on an Install page rebuilt for a language change (#888), so the sheet is
 	/// opened here, once the switch has finished.
 	/// </summary>
+	/// <summary>Set by the Install tab: installs a .wgt or .tpk that is already on the phone, as "Your own package" does.</summary>
+	public static Func<string, Task>? InstallFile { get; set; }
+
+	/// <summary>A package fetched elsewhere (the build of a pull request, #1192): the Install tab installs it.</summary>
+	public static async Task InstallFileOnInstallTabAsync(string path)
+	{
+		await Shell.Current.GoToAsync("//install");
+		if (InstallFile is { } install)
+			await Shell.Current.Dispatcher.DispatchAsync(() => install(path));
+	}
+
 	public static async Task OpenOnInstallTabAsync(CatalogOpenRequest request)
 	{
 		await Shell.Current.GoToAsync("//install");

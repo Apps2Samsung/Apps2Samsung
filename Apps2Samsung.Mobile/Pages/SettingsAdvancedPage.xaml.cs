@@ -42,6 +42,13 @@ public partial class SettingsAdvancedPage : ContentPage
 			MobileSettings.SkipDevModeChecks = e.Value;
 	}
 
+	// For testing (#1192): the build of a pull request, by its address.
+	private async void OnInstallFromPullRequestClicked(object? sender, EventArgs e)
+	{
+		try { await PullRequestBuildFlow.AskAndRunAsync(this); }
+		catch (Exception ex) { System.Diagnostics.Trace.WriteLine($"[pr-build] {ex}"); }
+	}
+
 	private void OnDuidsUnfocused(object? sender, FocusEventArgs e)
 	{
 		if (_loaded)

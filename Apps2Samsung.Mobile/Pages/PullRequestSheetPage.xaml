@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:l="clr-namespace:Apps2Samsung.Mobile.Localization"
+             x:Class="Apps2Samsung.Mobile.Pages.PullRequestSheetPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource BgColor}">
+    <!-- The build of a pull request (#1192): what it is, the warning that it is unreviewed code, and
+         the button that fetches and installs it. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8,16,24" Spacing="14">
+            <BoxView WidthRequest="36" HeightRequest="5" CornerRadius="3" HorizontalOptions="Center"
+                     Color="{DynamicResource HairColor}" />
+
+            <Label Text="{l:Localize lblPrBuildTitle}" FontSize="20" FontAttributes="Bold" />
+
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceColor}">
+                <VerticalStackLayout x:Name="Rows" />
+            </Border>
+
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,12"
+                    BackgroundColor="{DynamicResource WarnSoftColor}">
+                <Label x:Name="Warning" FontSize="13" LineHeight="1.3" />
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Button Text="{l:Localize lblPrBuildInstall}" Style="{StaticResource PrimaryButton}"
+                        CornerRadius="12" HeightRequest="50" Clicked="OnInstallClicked" />
+                <Button Text="{l:Localize lblCancel}" BackgroundColor="Transparent" TextColor="{DynamicResource InkColor}"
+                        FontAttributes="Bold" HeightRequest="44" Clicked="OnCancelClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

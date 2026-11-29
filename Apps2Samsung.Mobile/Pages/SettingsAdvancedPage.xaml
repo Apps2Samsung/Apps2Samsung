@@ -48,6 +48,15 @@
                                Text="{l:Localize hintManualDuids}" />
                     </VerticalStackLayout>
                 </Border>
+                <!-- for testing (#1192): the build of a pull request, to try a fix before it is merged -->
+                <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,12,0,0">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{l:Localize lblPrInstall}" FontSize="16" />
+                        <Label Style="{StaticResource RowHint}" Text="{l:Localize lblPrInstallHint}" />
+                        <Button Text="{l:Localize lblPrInstallButton}" Style="{StaticResource SoftButton}"
+                                CornerRadius="12" HeightRequest="44" Clicked="OnInstallFromPullRequestClicked" />
+                    </VerticalStackLayout>
+                </Border>
                 <!-- for testing (#1026): install to a TV that reports Developer Mode off -->
                 <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                     <Grid Style="{StaticResource SettingRow}">
