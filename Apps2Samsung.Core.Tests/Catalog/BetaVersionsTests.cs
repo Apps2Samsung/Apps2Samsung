@@ -181,6 +181,61 @@ public class BetaVersionsTests
     }
 
     [Fact]
+    public void A_repository_beta_goes_to_the_stable_file_with_the_same_package_id()
+    {
+        var stable = new GitHubRelease
+        {
+            TagName = "v1.2.0",
+            Assets =
+            {
+                new Asset { FileName = "Player.wgt", DownloadUrl = "https://example.org/s/Player.wgt", PackageId = "pkgPlayer", PackageVersion = "1.2.0" },
+                new Asset { FileName = "Remote.wgt", DownloadUrl = "https://example.org/s/Remote.wgt", PackageId = "pkgRemote", PackageVersion = "1.2.0" },
+            },
+        };
+        var beta = new GitHubRelease
+        {
+            TagName = "v1.3.0-beta.1",
+            Assets =
+            {
+                // Another file name, the same package: it is still Player's beta.
+                new Asset { FileName = "Player-beta.wgt", DownloadUrl = "https://example.org/b/Player-beta.wgt", PackageId = "pkgPlayer", PackageVersion = "1.3.0", Digest = "sha256:ab" },
+                // The same file name, another package: not Remote's beta.
+                new Asset { FileName = "Remote.wgt", DownloadUrl = "https://example.org/b/Remote.wgt", PackageId = "pkgOther", PackageVersion = "9.0.0" },
+            },
+        };
+
+        BetaVersions.Attach(stable, beta);
+
+        var player = stable.Assets[0].Beta!;
+        Assert.Equal("Player.wgt", player.FileName);
+        Assert.Equal("https://example.org/b/Player-beta.wgt", player.DownloadUrl);
+        Assert.Equal("1.3.0", player.PackageVersion);
+        Assert.Equal("sha256:ab", player.Digest);
+        Assert.Equal("v1.3.0-beta.1", player.ReleaseTag);
+        Assert.Null(stable.Assets[1].Beta);
+    }
+
+    [Fact]
+    public void A_repository_file_may_carry_a_beta_release_and_it_is_held_to_the_release_rules()
+    {
+        var text = System.IO.File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Catalog", "Repositories", "Fixtures", "valid.signed"));
+        var payload = (System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(text[(text.IndexOf('\n') + 1)..])!;
+        var provider = payload["providers"]![0]!.AsObject();
+        Assert.Null(Apps2Samsung.Catalog.Repositories.RepositorySchema.Check(payload));
+
+        var beta = provider["releases"]![0]!.DeepClone().AsObject();
+        beta["tag_name"] = "v9.9.9-beta.1";
+        provider["beta"] = beta;
+        Assert.Null(Apps2Samsung.Catalog.Repositories.RepositorySchema.Check(payload));
+
+        beta["assets"]![0]!["browser_download_url"] = "http://example.org/not-https.wgt";
+        Assert.NotNull(Apps2Samsung.Catalog.Repositories.RepositorySchema.Check(payload));
+
+        provider["beta"] = "v9.9.9";
+        Assert.NotNull(Apps2Samsung.Catalog.Repositories.RepositorySchema.Check(payload));
+    }
+
+    [Fact]
     public void A_row_gets_its_beta_tag_only_with_the_setting_on()
     {
         var asset = File("Overscan.wgt", "1.4.2");

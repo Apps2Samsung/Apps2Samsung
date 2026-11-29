@@ -72,27 +72,49 @@ namespace Apps2Samsung.Catalog
             var since = Published(newest);
             var beta = releases.FirstOrDefault(r => r.Prerelease && !r.Draft && Published(r) > since);
             if (beta is not null)
-            {
-                foreach (var asset in newest.Assets)
-                {
-                    var match = beta.Assets.FirstOrDefault(a => string.Equals(a.FileName, asset.FileName, StringComparison.OrdinalIgnoreCase));
-                    if (match is null || string.IsNullOrWhiteSpace(match.DownloadUrl))
-                        continue;
-                    asset.Beta = new Asset
-                    {
-                        FileName = asset.FileName,
-                        DownloadUrl = match.DownloadUrl,
-                        Size = match.Size,
-                        Digest = match.Digest,
-                        PackageVersion = match.PackageVersion,
-                        AppId = match.AppId,
-                        PackageId = match.PackageId,
-                        RequiredVersion = match.RequiredVersion,
-                        ReleaseTag = Clean(beta.TagName),
-                    };
-                }
-            }
+                Attach(newest, beta);
             return stable;
+        }
+
+        /// <summary>
+        /// Hangs the packages of a beta release on the files of the stable release they belong to:
+        /// the one with the same file name, else the one with the same package id when that id
+        /// names exactly one file on each side (builds of one app per Tizen version share an id, and
+        /// then only the name says which is which). A beta package with no stable counterpart is
+        /// left out; there is nothing it would install over.
+        /// </summary>
+        public static void Attach(GitHubRelease stable, GitHubRelease beta)
+        {
+            foreach (var asset in stable.Assets)
+            {
+                var id = Clean(asset.PackageId);
+                var match = beta.Assets.FirstOrDefault(a => string.Equals(a.FileName, asset.FileName, StringComparison.OrdinalIgnoreCase));
+                if (match is null && id is not null
+                    && stable.Assets.Count(a => string.Equals(Clean(a.PackageId), id, StringComparison.Ordinal)) == 1)
+                {
+                    var sameId = beta.Assets.Where(a => string.Equals(Clean(a.PackageId), id, StringComparison.Ordinal)).ToList();
+                    if (sameId.Count == 1)
+                        match = sameId[0];
+                }
+                if (match is null || string.IsNullOrWhiteSpace(match.DownloadUrl))
+                    continue;
+                // A package that is some other app's (its id differs from this file's) is not this file's beta.
+                if (id is not null && Clean(match.PackageId) is { } other && !string.Equals(other, id, StringComparison.Ordinal))
+                    continue;
+                asset.Beta = new Asset
+                {
+                    // The stable file's name: what is downloaded is saved, signed and installed as that file.
+                    FileName = asset.FileName,
+                    DownloadUrl = match.DownloadUrl,
+                    Size = match.Size,
+                    Digest = match.Digest,
+                    PackageVersion = match.PackageVersion,
+                    AppId = match.AppId,
+                    PackageId = match.PackageId,
+                    RequiredVersion = match.RequiredVersion,
+                    ReleaseTag = Clean(beta.TagName),
+                };
+            }
         }
 
         /// <summary>Whether any file of the app has a beta.</summary>

@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Apps2Samsung.Catalog;
 using Apps2Samsung.Models;
 
 namespace Apps2Samsung.Catalog.Repositories
@@ -186,6 +187,9 @@ namespace Apps2Samsung.Catalog.Repositories
                 var releases = p.Releases.Where(r => !r.Draft && r.Assets.Count > 0).ToList();
                 if (releases.Count == 0)
                     continue;
+                // The repository's beta of this app (#1191), offered only while Show beta versions is on.
+                if (p.Beta is { Draft: false } beta)
+                    BetaVersions.Attach(releases[0], beta);
                 foreach (var release in releases)
                 {
                     if (string.IsNullOrWhiteSpace(release.Name))
