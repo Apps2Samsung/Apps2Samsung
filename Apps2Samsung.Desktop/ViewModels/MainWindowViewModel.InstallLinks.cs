@@ -128,7 +128,7 @@ namespace Apps2Samsung.ViewModels
                 if (download.Status != PullRequestDownloadStatus.SignInNeeded)
                     break;
                 // GitHub hands build files to signed-in users only: ask once, keep it where Settings > Advanced shows it.
-                var token = await _dialogService.ShowGitHubTokenPromptAsync();
+                var token = await _dialogService.ShowGitHubSignInAsync(_httpClient);
                 if (token is null)
                     return;
                 _settingsViewModel.Application.GitHubToken = token;

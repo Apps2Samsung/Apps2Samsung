@@ -77,6 +77,13 @@ namespace Apps2Samsung.Interfaces
         /// <summary>GitHub wants a sign-in for a build download (#1192): the token the user pasted, or null when cancelled.</summary>
         Task<string?> ShowGitHubTokenPromptAsync();
 
+        /// <summary>
+        /// Sign in with GitHub (#1192): the code to enter on github.com, and the wait for it; "Use a
+        /// token instead" leads to <see cref="ShowGitHubTokenPromptAsync"/>. Without the OAuth App's
+        /// client id it is the token prompt straight away. The token, or null when cancelled.
+        /// </summary>
+        Task<string?> ShowGitHubSignInAsync(System.Net.Http.HttpClient http);
+
         /// <summary>Settings > Advanced > Install from a pull request (#1192): the link the user pasted, or null when cancelled.</summary>
         Task<string?> ShowPullRequestInputAsync();
 

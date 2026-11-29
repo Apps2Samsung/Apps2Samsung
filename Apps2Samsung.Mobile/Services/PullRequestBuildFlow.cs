@@ -83,11 +83,8 @@ public static class PullRequestBuildFlow
 			if (download.Status != PullRequestDownloadStatus.SignInNeeded)
 				break;
 			// GitHub hands build files to signed-in users only: ask once, keep it where Settings > Advanced shows it.
-			var token = await page.DisplayPromptAsync(L10n.Get("lblGitHubSignInTitle"), L10n.Get("lblGitHubSignInBody"),
-				L10n.Get("lblGitHubSignInSave"), L10n.Get("lblCancel"), "ghp_xxxxxxxxxxxxxxxxx");
-			if (string.IsNullOrWhiteSpace(token))
+			if (!await GitHubSignInSheetPage.AskAsync(page))
 				return;
-			await MobileSettings.SetGitHubTokenAsync(token);
 		}
 
 		if (download.Status != PullRequestDownloadStatus.Ok)

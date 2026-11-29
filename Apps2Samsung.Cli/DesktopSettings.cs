@@ -57,6 +57,13 @@ public sealed class DesktopSettings
     /// --tizen-cert or --samsung-cert.</summary>
     public string CertificateKind => Apps2Samsung.Certificate.CertificateKind.Normalize(Get("CertificateKind"));
 
+    /// <summary>The GitHub token of Settings > Advanced, also where `login` keeps its sign-in (#1192).</summary>
+    public string GitHubToken
+    {
+        get => Get("GitHubToken");
+        set => Set("GitHubToken", value ?? string.Empty, "the GitHub sign-in");
+    }
+
     public string PackageIdRenamesJson
     {
         get => Get(RenamesKey);
