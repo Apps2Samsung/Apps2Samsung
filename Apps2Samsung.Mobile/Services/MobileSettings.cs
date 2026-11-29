@@ -18,6 +18,7 @@ public static class MobileSettings
 	private const string KeyShowAllJf = "show_all_jellyfin_versions";
 	private const string KeyShowAdult = "show_adult_apps";
 	private const string KeyShowRoot = "show_root_apps";
+	private const string KeyShowBeta = "show_beta_versions";
 	private const string KeyShowClosedSource = "show_closed_source_apps";
 	private const string KeyUserSources = "user_sources_json";
 	private const string KeyInstalledOrder = "installed_apps_order";
@@ -82,6 +83,13 @@ public static class MobileSettings
 	{
 		get => Preferences.Get(KeyShowRoot, true);
 		set => Preferences.Set(KeyShowRoot, value);
+	}
+
+	/// <summary>Offer the beta version of the apps that have one (#1191); off by default. Stable stays the preselected choice.</summary>
+	public static bool ShowBetaVersions
+	{
+		get => Preferences.Get(KeyShowBeta, false);
+		set => Preferences.Set(KeyShowBeta, value);
 	}
 
 	/// <summary>List the catalog files flagged closed-source (#1016); on by default. Off, a grouped app keeps its open-source variants.</summary>

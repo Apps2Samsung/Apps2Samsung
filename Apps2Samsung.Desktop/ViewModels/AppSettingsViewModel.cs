@@ -178,6 +178,12 @@ namespace Apps2Samsung.ViewModels
         private bool showRootApps;
         public event Action? ShowRootAppsChanged;
 
+        // The catalog ⋯ > Show beta versions (#1191): off by default, no confirmation (the sheet says what a beta is).
+        // Fires ShowBetaVersionsChanged for the main window to rebuild its rows.
+        [ObservableProperty]
+        private bool showBetaVersions;
+        public event Action? ShowBetaVersionsChanged;
+
         // The catalog ⋯ > Show closed-source apps (#1016): on by default, no confirmation.
         // Fires ShowClosedSourceAppsChanged for the main window to refilter the catalog.
         [ObservableProperty]
@@ -255,6 +261,7 @@ namespace Apps2Samsung.ViewModels
         public string LblIncludeBetaUpdates => _localizationService.GetString("lblIncludeBetaUpdates");
         public string LblShowAdultApps => _localizationService.GetString("lblShowAdultApps");
         public string LblShowRootApps => _localizationService.GetString("lblShowRootApps");
+        public string LblShowBetaVersions => _localizationService.GetString("lblShowBetaVersions");
         public string LblShowClosedSourceApps => _localizationService.GetString("lblShowClosedSourceApps");
         public string LblUserSources => _localizationService.GetString("lblUserSources");
         public string LblAddSource => _localizationService.GetString("lblAddSource");
@@ -347,6 +354,7 @@ namespace Apps2Samsung.ViewModels
             OnPropertyChanged(nameof(LblIncludeBetaUpdates));
             OnPropertyChanged(nameof(LblShowAdultApps));
             OnPropertyChanged(nameof(LblShowRootApps));
+            OnPropertyChanged(nameof(LblShowBetaVersions));
             OnPropertyChanged(nameof(LblShowClosedSourceApps));
             OnPropertyChanged(nameof(LblUserSources));
             OnPropertyChanged(nameof(LblAddSource));
@@ -386,6 +394,7 @@ namespace Apps2Samsung.ViewModels
             KeepWGTFile = AppSettings.Default.KeepWGTFile;
             ShowAdultApps = AppSettings.Default.ShowAdultApps;
             ShowRootApps = AppSettings.Default.ShowRootApps;
+            ShowBetaVersions = AppSettings.Default.ShowBetaVersions;
             ShowClosedSourceApps = AppSettings.Default.ShowClosedSourceApps;
             LoadOwnSources();
             DarkMode = AppSettings.Default.DarkMode;
@@ -863,6 +872,15 @@ namespace Apps2Samsung.ViewModels
             AppSettings.Default.ShowAdultApps = false;
             AppSettings.Default.Save();
             ShowAdultAppsChanged?.Invoke();
+        }
+
+        partial void OnShowBetaVersionsChanged(bool value)
+        {
+            if (value == AppSettings.Default.ShowBetaVersions)
+                return;
+            AppSettings.Default.ShowBetaVersions = value;
+            AppSettings.Default.Save();
+            ShowBetaVersionsChanged?.Invoke();
         }
 
         partial void OnShowRootAppsChanged(bool value)

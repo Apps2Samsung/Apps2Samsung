@@ -181,6 +181,39 @@ public class BetaVersionsTests
     }
 
     [Fact]
+    public void A_row_gets_its_beta_tag_only_with_the_setting_on()
+    {
+        var asset = File("Overscan.wgt", "1.4.2");
+        asset.Beta = new Asset { FileName = "Overscan.wgt", PackageVersion = "1.5.0" };
+        var release = new GitHubRelease { Name = "Overscan", Assets = { asset } };
+        string L(string key) => key == "lblBetaLabel" ? "Beta {0}" : key;
+
+        Assert.Empty(Apps2Samsung.Design.CatalogTags.For(release, null, L));
+        var tag = Assert.Single(Apps2Samsung.Design.CatalogTags.For(release, null, L, betaVersions: true));
+        Assert.Equal("Beta 1.5.0", tag.Text);
+        Assert.False(tag.IsWarning);
+        Assert.Empty(Apps2Samsung.Design.CatalogTags.For(new GitHubRelease { Name = "Other", Assets = { File("Other.wgt", "1.0") } }, null, L, betaVersions: true));
+    }
+
+    [Fact]
+    public void An_update_installs_the_beta_only_for_a_tv_on_the_beta()
+    {
+        var asset = File("Overscan.wgt", "1.4.2");
+        asset.Beta = new Asset { FileName = "Overscan.wgt", PackageVersion = "1.5.0", DownloadUrl = "https://example.org/beta" };
+        var release = new GitHubRelease { Name = "Overscan", Assets = { asset } };
+
+        var onBeta = BetaVersions.UpdateAsset(new CatalogMatch(release, asset, CatalogVersionState.UpdateAvailable, OnBeta: true));
+        Assert.True(onBeta.IsBeta);
+        Assert.Equal("https://example.org/beta", onBeta.DownloadUrl);
+        Assert.Same(asset, BetaVersions.UpdateAsset(new CatalogMatch(release, asset, CatalogVersionState.UpdateAvailable)));
+
+        // The row a head lists for a beta starts with what the head calls it.
+        onBeta.BetaRowLabel = "Beta 1.5.0";
+        Assert.StartsWith("Beta 1.5.0: Overscan.wgt", onBeta.LongDisplayText);
+        Assert.StartsWith("Overscan.wgt", asset.LongDisplayText);
+    }
+
+    [Fact]
     public void The_snapshot_carries_betas_through()
     {
         var asset = File("Moonfin.wgt", "2.1.0");

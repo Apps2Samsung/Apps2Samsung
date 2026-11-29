@@ -125,6 +125,8 @@ namespace Apps2Samsung.Helpers
         public bool ShowAdultApps { get; set; } = false;
         // Catalog entries flagged root (they gain root on the TV) are listed unless this is turned off.
         public bool ShowRootApps { get; set; } = true;
+        /// <summary>Offer the beta version of the apps that have one (#1191); off by default.</summary>
+        public bool ShowBetaVersions { get; set; } = false;
         // Catalog files flagged closed-source (#1016) are listed unless this is turned off; then a
         // grouped app keeps its open-source variants.
         public bool ShowClosedSourceApps { get; set; } = true;

@@ -243,6 +243,16 @@ public partial class AppSheetPage : ContentPage
 				if (asset.HasRequiredVersion)
 					label += " · " + asset.RequiredVersionText;
 				Versions.Add(VersionRow(release, asset, label));
+				// Show beta versions (#1191): the file's beta as a row of its own, right under it.
+				if (MobileSettings.ShowBetaVersions && asset.Beta is not null)
+				{
+					var beta = BetaVersions.Pick(asset, beta: true);
+					var betaLabel = string.Format(L10n.Get("lblBetaLabel"), BetaVersions.Label(asset));
+					if (release.Assets.Count > 1)
+						betaLabel += " · " + asset.VariantLabel;
+					Versions.Add(new BoxView { HeightRequest = 1, Margin = new Thickness(16, 0, 0, 0), Color = DesignThemeColor("Hair") });
+					Versions.Add(VersionRow(release, beta, betaLabel));
+				}
 			}
 		}
 
@@ -251,6 +261,10 @@ public partial class AppSheetPage : ContentPage
 		// newest release's; else land on a build this TV runs when the default is too new for it (TV-Store#47).
 		var defaultAsset = newest.Assets.FirstOrDefault(a => _openOn is not null && string.Equals(a.FileName, _openOn.FileName, StringComparison.OrdinalIgnoreCase))
 			?? TizenRequirement.FirstFitting(newest.Assets, newest.Assets.FirstOrDefault(a => a.IsDefault) ?? newest.Assets.FirstOrDefault(), _tvVersion);
+		// Opened for a TV that runs the beta (#1191): its beta row. Otherwise always the stable file.
+		if (_openOn is { IsBeta: true } && defaultAsset is not null
+			&& _rows.FirstOrDefault(r => r.asset.IsBeta && string.Equals(r.asset.FileName, defaultAsset.FileName, StringComparison.OrdinalIgnoreCase)).asset is { } betaRow)
+			defaultAsset = betaRow;
 		Select(defaultAsset is null ? null : new AppSheetChoice(newest, defaultAsset));
 
 		// An app the TV runs an older (or other) version of: the same install, called an update (#888).
@@ -277,6 +291,7 @@ public partial class AppSheetPage : ContentPage
 			TizenBadge.BackgroundColor = DesignThemeColor(needs ? "WarnSoft" : "Fill");
 			TizenBadgeLabel.TextColor = DesignThemeColor(needs ? "Warn" : "Muted");
 		}
+		BetaHint.IsVisible = asset is { IsBeta: true };
 		TizenHintFrame.IsVisible = needs;
 		if (needs && asset is not null)
 			TizenHint.Text = string.Format(L10n.Get("hintNeedsTizen"), _selected!.Release.Name, asset.RequiredVersion, _tvName, _tvVersion);

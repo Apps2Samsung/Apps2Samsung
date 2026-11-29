@@ -130,6 +130,7 @@ namespace Apps2Samsung.Catalog
                 PackageId = b.PackageId ?? asset.PackageId,
                 RequiredVersion = b.RequiredVersion ?? asset.RequiredVersion,
                 ReleaseTag = b.ReleaseTag,
+                IsBeta = true,
                 Icon = asset.Icon,
                 IconDigest = asset.IconDigest,
                 Variant = asset.Variant,
@@ -140,6 +141,9 @@ namespace Apps2Samsung.Catalog
                 MovedTo = asset.MovedTo,
             };
         }
+
+        /// <summary>The file an update installs: the beta for a TV on the beta line, else the file itself.</summary>
+        public static Asset UpdateAsset(CatalogMatch match) => Pick(match.Asset, match.OnBeta);
 
         /// <summary>
         /// Whether the version on the TV is from this file's beta line: the update check then

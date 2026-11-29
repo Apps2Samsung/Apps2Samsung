@@ -117,6 +117,9 @@
             <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceColor}">
                 <VerticalStackLayout x:Name="Versions" />
             </Border>
+            <!-- a beta is selected (#1191): what that means -->
+            <Label x:Name="BetaHint" IsVisible="False" Text="{l:Localize hintBetaVersion}" FontSize="13"
+                   TextColor="{DynamicResource MutedColor}" Margin="4,0" />
 
             <!-- the same app from other sources (#1018): a row opens that copy's sheet instead -->
             <VerticalStackLayout x:Name="AlsoOfferedSection" IsVisible="False" Spacing="8">

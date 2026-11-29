@@ -238,7 +238,8 @@ namespace Apps2Samsung.ViewModels
                     // With the variant this TV got last time (#975), so an app with several files is
                     // compared with the right one and Update installs that one again.
                     if (Apps2Samsung.Catalog.InstalledAppUpdates.Find(apps[i], catalog, Apps2Samsung.Helpers.AppSettings.Default.PackageIdRenamesJson,
-                            Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson, _tvIp) is { } match)
+                            Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson, _tvIp,
+                            betaVersions: Apps2Samsung.Helpers.AppSettings.Default.ShowBetaVersions) is { } match)
                     {
                         _matches[apps[i].TizenId] = match;
                         apps[i] = apps[i] with { CatalogLine = CatalogLine(match), HasUpdate = match.HasUpdate };
@@ -340,7 +341,8 @@ namespace Apps2Samsung.ViewModels
         {
             if (app is null || _update is null || !_matches.TryGetValue(app.TizenId, out var match))
                 return;
-            await _update(match.Release, match.Asset);
+            // A TV on the beta line (#1191) is updated to the beta, not back to the stable version.
+            await _update(match.Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(match));
         }
 
         /// <summary>Reloads the catalog and the TV's list, then says how many apps have a newer version (#820).</summary>

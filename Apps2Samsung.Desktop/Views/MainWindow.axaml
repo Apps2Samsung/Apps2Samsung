@@ -148,6 +148,9 @@
 								<MenuItem Header="{Binding Settings.Application.LblShowRootApps}" ToggleType="CheckBox"
 								          IsChecked="{Binding Settings.Application.ShowRootApps, Mode=TwoWay}"
 								          ToolTip.Tip="{l:Localize hintShowRootApps}"/>
+								<MenuItem Header="{Binding Settings.Application.LblShowBetaVersions}" ToggleType="CheckBox"
+								          IsChecked="{Binding Settings.Application.ShowBetaVersions, Mode=TwoWay}"
+								          ToolTip.Tip="{l:Localize hintShowBetaVersions}"/>
 								<MenuItem Header="{Binding Settings.Application.LblShowClosedSourceApps}" ToggleType="CheckBox"
 								          IsChecked="{Binding Settings.Application.ShowClosedSourceApps, Mode=TwoWay}"
 								          ToolTip.Tip="{l:Localize hintShowClosedSourceApps}"/>
