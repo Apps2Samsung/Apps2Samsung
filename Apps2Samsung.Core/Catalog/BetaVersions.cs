@@ -76,12 +76,26 @@ namespace Apps2Samsung.Catalog
             return stable;
         }
 
+        // A version inside a file name: 3.1.1, v2.10.0, 3.2.0-beta.1, and a build date such as 2026-11-29-0547.
+        private static readonly System.Text.RegularExpressions.Regex VersionInName = new(
+            @"v?\d+(?:\.\d+)+(?:[-.]?(?:alpha|beta|rc|pre|preview|dev|nightly)[-.]?\d*(?:\.\d+)*)?|\d{4}-\d{2}-\d{2}(?:-\d{4})?",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// A file name without the version in it: <c>Moonfin_Tizen_Oblong_v3.1.1.wgt</c> and
+        /// <c>Moonfin_Tizen_Oblong_v3.2.0-beta.1.wgt</c> give the same key. Apps that put the version
+        /// in the file name never have a beta under the stable file's own name.
+        /// </summary>
+        public static string NameWithoutVersion(string? fileName) =>
+            VersionInName.Replace(fileName ?? string.Empty, string.Empty).ToLowerInvariant();
+
         /// <summary>
         /// Hangs the packages of a beta release on the files of the stable release they belong to:
-        /// the one with the same file name, else the one with the same package id when that id
-        /// names exactly one file on each side (builds of one app per Tizen version share an id, and
-        /// then only the name says which is which). A beta package with no stable counterpart is
-        /// left out; there is nothing it would install over.
+        /// the one with the same file name; else the one whose name is the same once the version is
+        /// taken out of both, when that names exactly one file on each side; else the one with the
+        /// same package id, again when it names one file on each side (builds of one app per Tizen
+        /// version share an id, and then only the name says which is which). A beta package with no
+        /// stable counterpart is left out; there is nothing it would install over.
         /// </summary>
         public static void Attach(GitHubRelease stable, GitHubRelease beta)
         {
@@ -89,6 +103,17 @@ namespace Apps2Samsung.Catalog
             {
                 var id = Clean(asset.PackageId);
                 var match = beta.Assets.FirstOrDefault(a => string.Equals(a.FileName, asset.FileName, StringComparison.OrdinalIgnoreCase));
+                if (match is null)
+                {
+                    var key = NameWithoutVersion(asset.FileName);
+                    if (key != asset.FileName.ToLowerInvariant()
+                        && stable.Assets.Count(a => NameWithoutVersion(a.FileName) == key) == 1)
+                    {
+                        var sameKey = beta.Assets.Where(a => NameWithoutVersion(a.FileName) == key).ToList();
+                        if (sameKey.Count == 1)
+                            match = sameKey[0];
+                    }
+                }
                 if (match is null && id is not null
                     && stable.Assets.Count(a => string.Equals(Clean(a.PackageId), id, StringComparison.Ordinal)) == 1)
                 {

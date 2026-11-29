@@ -33,6 +33,71 @@ internal static class ManifestInfo
     // Package downloads in flight at once; GitHub's release CDN takes this without complaint.
     private const int Parallelism = 8;
 
+    /// <summary>
+    /// The version, ids and digest of each file's beta (#1191), read out of the beta package the
+    /// same way as for the file itself. Without the version the heads could only call a beta by
+    /// its tag, and could not tell that a TV runs it. A beta that was in the previous snapshot is
+    /// carried over; only a new one is downloaded. (The community bundle's betas are not here:
+    /// its catalog.json already carries all of this.)
+    /// </summary>
+    public static async Task FillBetasAsync(HttpClient downloads, string providerId, List<GitHubRelease> releases, ResolvedProvider? previous)
+    {
+        var known = (previous?.Releases ?? new List<GitHubRelease>())
+            .SelectMany(r => r.Assets)
+            .Where(a => a.Beta is { PackageVersion: not null } && !string.IsNullOrWhiteSpace(a.Beta.DownloadUrl))
+            .GroupBy(a => a.Beta!.DownloadUrl, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Beta!, StringComparer.OrdinalIgnoreCase);
+
+        var betas = releases.SelectMany(r => r.Assets).Where(a => a.Beta is not null).Select(a => a.Beta!).ToList();
+        if (betas.Count == 0)
+            return;
+        int read = 0, reused = 0, failed = 0;
+        await Parallel.ForEachAsync(betas, new ParallelOptions { MaxDegreeOfParallelism = Parallelism }, async (beta, _) =>
+        {
+            if (known.TryGetValue(beta.DownloadUrl, out var old) && old.Size == beta.Size)
+            {
+                beta.PackageVersion = old.PackageVersion;
+                beta.AppId = old.AppId;
+                beta.PackageId = old.PackageId;
+                beta.RequiredVersion = old.RequiredVersion;
+                beta.Digest ??= old.Digest;
+                Interlocked.Increment(ref reused);
+                return;
+            }
+            var tmp = Path.Combine(Path.GetTempPath(), $"a2s-snapshot-beta-{Guid.NewGuid():N}{Path.GetExtension(beta.FileName)}");
+            try
+            {
+                using (var response = await downloads.GetAsync(beta.DownloadUrl, HttpCompletionOption.ResponseHeadersRead))
+                {
+                    response.EnsureSuccessStatusCode();
+                    await using var file = File.Create(tmp);
+                    await response.Content.CopyToAsync(file);
+                }
+                if (beta.Digest is null)
+                {
+                    await using var bytes = File.OpenRead(tmp);
+                    beta.Digest = "sha256:" + Convert.ToHexStringLower(await System.Security.Cryptography.SHA256.HashDataAsync(bytes));
+                }
+                var info = await WgtManifest.ReadPackageInfoAsync(tmp);
+                beta.PackageVersion = info.Version;
+                beta.AppId = info.ApplicationId;
+                beta.PackageId = info.PackageId;
+                beta.RequiredVersion = info.RequiredVersion;
+                Interlocked.Increment(ref read);
+            }
+            catch (Exception ex)
+            {
+                Interlocked.Increment(ref failed);
+                Console.WriteLine($"::warning::{providerId}: the beta of {beta.FileName} could not be read ({ex.Message}); it is listed by its tag only");
+            }
+            finally
+            {
+                try { File.Delete(tmp); } catch { }
+            }
+        });
+        Console.WriteLine($"{providerId}: {betas.Count} beta file(s), {read} read, {reused} carried over, {failed} failed");
+    }
+
     /// <param name="rereadMissingIcons">Read every asset without an icon again, as the first icon
     /// pass did: for a run after the icon reader learned a new place to look (#1000).</param>
     /// <param name="rereadWebVersions">Read every Jellyfin build without a jellyfin-web version

@@ -235,6 +235,50 @@ public class BetaVersionsTests
         Assert.NotNull(Apps2Samsung.Catalog.Repositories.RepositorySchema.Check(payload));
     }
 
+    [Theory]
+    [InlineData("Moonfin_Tizen_Oblong_v3.1.1.wgt", "Moonfin_Tizen_Oblong_v3.2.0-beta.1.wgt")]
+    [InlineData("Litefin-2.10.0-Tizen-Legacy.wgt", "Litefin-2.11.0-Tizen-Legacy.wgt")]
+    [InlineData("Jellyfin-AVPlay-SmartHub-Oblonged-2026-11-29-0547.wgt", "Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-01-0100.wgt")]
+    [InlineData("App-1.2.wgt", "App-1.3rc1.wgt")]
+    public void A_version_in_the_file_name_does_not_hide_the_beta(string stableName, string betaName)
+    {
+        Assert.Equal(BetaVersions.NameWithoutVersion(stableName), BetaVersions.NameWithoutVersion(betaName));
+        var stable = new GitHubRelease { TagName = "s", Assets = { new Asset { FileName = stableName, DownloadUrl = "https://example.org/s" } } };
+        var beta = new GitHubRelease { TagName = "b", Assets = { new Asset { FileName = betaName, DownloadUrl = "https://example.org/b" } } };
+
+        BetaVersions.Attach(stable, beta);
+
+        Assert.Equal("https://example.org/b", stable.Assets[0].Beta!.DownloadUrl);
+        Assert.Equal(stableName, stable.Assets[0].Beta!.FileName);
+    }
+
+    [Fact]
+    public void Variants_with_a_version_in_their_names_each_get_their_own_beta()
+    {
+        string[] kinds = { "Legacy", "Oblong", "Regular" };
+        var stable = new GitHubRelease { TagName = "3.1.1", Assets = kinds.Select(k => new Asset { FileName = $"Moonfin_Tizen_{k}_v3.1.1.wgt", DownloadUrl = $"https://example.org/s/{k}" }).ToList() };
+        // No Legacy build in the beta: that variant simply has none.
+        var beta = new GitHubRelease { TagName = "3.2.0-beta.1", Assets = kinds.Skip(1).Reverse().Select(k => new Asset { FileName = $"Moonfin_Tizen_{k}_v3.2.0-beta.1.wgt", DownloadUrl = $"https://example.org/b/{k}" }).ToList() };
+
+        BetaVersions.Attach(stable, beta);
+
+        Assert.Null(stable.Assets[0].Beta);
+        Assert.Equal("https://example.org/b/Oblong", stable.Assets[1].Beta!.DownloadUrl);
+        Assert.Equal("https://example.org/b/Regular", stable.Assets[2].Beta!.DownloadUrl);
+    }
+
+    [Fact]
+    public void Names_that_differ_in_more_than_the_version_are_not_matched()
+    {
+        Assert.NotEqual(BetaVersions.NameWithoutVersion("Litefin-2.10.0-Tizen-Legacy.wgt"), BetaVersions.NameWithoutVersion("Litefin-2.10.0-Tizen-Modern.wgt"));
+        // "Tizen8" is not a version: a digit glued to a word stays.
+        Assert.NotEqual(BetaVersions.NameWithoutVersion("App-Tizen8.wgt"), BetaVersions.NameWithoutVersion("App-Tizen9.wgt"));
+        var stable = new GitHubRelease { Assets = { new Asset { FileName = "Player.wgt", DownloadUrl = "https://example.org/s" } } };
+        var beta = new GitHubRelease { Assets = { new Asset { FileName = "Remote.wgt", DownloadUrl = "https://example.org/b" } } };
+        BetaVersions.Attach(stable, beta);
+        Assert.Null(stable.Assets[0].Beta);
+    }
+
     [Fact]
     public void A_row_gets_its_beta_tag_only_with_the_setting_on()
     {
