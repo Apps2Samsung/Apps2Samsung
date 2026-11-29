@@ -29,12 +29,16 @@ namespace Apps2Samsung.Catalog
     /// <param name="InstalledVersionUnknown">The catalog has such a version for the file but nothing
     /// says which one the TV got (installed by another device, or before it was recorded): the state
     /// is <see cref="CatalogVersionState.Unknown"/> and one more install settles it.</param>
+    /// <param name="OnBeta">The TV runs the file's beta line (#1191), and "Show beta versions" is on:
+    /// the comparison is with the beta, and an update installs the beta.</param>
     public sealed record CatalogMatch(GitHubRelease Release, Asset Asset, CatalogVersionState State, bool VariantRemembered = false,
-        string? InstalledVersion = null, bool InstalledVersionUnknown = false)
+        string? InstalledVersion = null, bool InstalledVersionUnknown = false, bool OnBeta = false)
     {
         public bool HasUpdate => State is CatalogVersionState.UpdateAvailable or CatalogVersionState.Different;
-        /// <summary>The version the comparison is with: a Jellyfin build's jellyfin-web version, else the manifest's.</summary>
-        public string? CatalogVersion => string.IsNullOrWhiteSpace(Asset.WebVersion) ? Asset.PackageVersion : Asset.WebVersion;
+        /// <summary>The version the comparison is with: a Jellyfin build's jellyfin-web version, the beta's on the beta line, else the manifest's.</summary>
+        public string? CatalogVersion => !string.IsNullOrWhiteSpace(Asset.WebVersion) ? Asset.WebVersion
+            : OnBeta && Asset.Beta is { } beta ? beta.PackageVersion
+            : Asset.PackageVersion;
     }
 
     /// <summary>
@@ -60,12 +64,21 @@ namespace Apps2Samsung.Catalog
         /// so an app with several variants at one version reads as up to date or as an update of the
         /// variant that is on the TV, never of the app's default file.</param>
         /// <param name="tvIp">The TV the apps were read from, the store's key; <paramref name="tvDuid"/> when known.</param>
+        /// <param name="betaVersions">"Show beta versions" (#1191): a TV that runs a file's beta is then
+        /// compared with the beta, so it is offered the next beta and never the older stable version.
+        /// Off, or for a TV on the stable version, nothing changes.</param>
         public static CatalogMatch? Find(InstalledApp app, IEnumerable<GitHubRelease> catalog, string? packageIdRenamesJson = null,
-            string? installedVariantsJson = null, string? tvIp = null, string? tvDuid = null)
+            string? installedVariantsJson = null, string? tvIp = null, string? tvDuid = null, bool betaVersions = false)
         {
             var match = FindByManifest(app, catalog, packageIdRenamesJson, installedVariantsJson, tvIp, tvDuid);
-            if (match is null || string.IsNullOrWhiteSpace(match.Asset.WebVersion))
-                return match;
+            if (match is null)
+                return null;
+            if (string.IsNullOrWhiteSpace(match.Asset.WebVersion))
+            {
+                return betaVersions && BetaVersions.OnBeta(match.Asset, app.Version)
+                    ? match with { State = Compare(app.Version, match.Asset.Beta!.PackageVersion), OnBeta = true }
+                    : match;
+            }
 
             // A Jellyfin build (#1113): the TV reports 0.1.0 whatever jellyfin-web is inside, so the
             // manifest comparison above always reads "same version". The web version decides, and

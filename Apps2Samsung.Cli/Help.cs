@@ -58,7 +58,7 @@ public static class Help
         """;
 
     private const string Catalog = """
-        usage: apps2samsung-cli catalog [words...] [--category <id>] [--all-versions] [--adult] [--popular] [--source <link>] [--json]
+        usage: apps2samsung-cli catalog [words...] [--category <id>] [--all-versions] [--adult] [--beta] [--popular] [--source <link>] [--json]
 
         Lists the apps Apps2Samsung can install: name, category, description, the files or variants to
         choose from (with the version each would install) and where the source lives. Words narrow the
@@ -68,7 +68,8 @@ public static class Help
         history (Jellyfin) instead of only the newest. Apps the catalog marks adult-only are left out
         unless --adult is given; they are listed with (18+) then. Apps that gain root on the TV are
         listed with (root); `install` needs --allow-root for them. Each app shows its all-time downloads
-        when apps2samsung.com has the counts; --popular lists the most downloaded first.
+        when apps2samsung.com has the counts; --popular lists the most downloaded first. --beta adds
+        the beta version of the apps that have one; `install <app> --beta` installs it.
 
         An app that needs values from you before it installs (an API key, a server address) lists them
         under "settings"; pass them to `install` with --set key=value. Apps from your own sources
@@ -93,6 +94,10 @@ public static class Help
           --file <name>         which file or variant of the app, when it has several (default: the app's default file);
                                 for a pull request: which of the build's files, or which package in it
           --version <tag>       which release, for an app with a version history (implies --all-versions)
+          --beta                the app's beta version instead of its stable one, when it has one
+                                (`catalog --beta` shows which do; issue #1191). Newer and less
+                                tested; it replaces the copy on the TV, and installing without
+                                --beta goes back
           --from <source>       which source, when several offer the app: official, or a repository's name
                                 or id (`catalog` labels each app with its source)
           --set key=value       a value the app asks for before it installs (repeatable; `catalog` lists the keys)
@@ -184,6 +189,8 @@ public static class Help
         gets the ones given with --set, else the ones the desktop app saved. A failure does not stop
         the run; the summary at the end says what was updated and what failed. Install options such
         as --yes, --partner, --tizen-cert, --allow-remove, --allow-root and --local-ip apply to every app.
+        With --beta an app that runs its beta version is updated to the next beta; an app on its
+        stable version is never moved to a beta by an update.
         With --json: one document with each app's result and its install answer.
         """;
 

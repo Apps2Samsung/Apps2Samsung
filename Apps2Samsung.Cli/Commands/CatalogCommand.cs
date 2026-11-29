@@ -6,7 +6,9 @@ namespace Apps2Samsung.Cli.Commands;
 public static class CatalogCommand
 {
     /// <param name="Tizen">The Tizen version the file asks for ("6.0"), from the catalog; null when it does not say (TV-Store#47).</param>
-    public sealed record FileInfo(string File, string? Variant, string? Version, long Size, bool Default, IReadOnlyList<SettingInfo>? Settings, string? Tizen = null);
+    /// <param name="Beta">The file's beta version (#1191), listed with --beta; `install --beta` installs it.</param>
+    public sealed record FileInfo(string File, string? Variant, string? Version, long Size, bool Default, IReadOnlyList<SettingInfo>? Settings, string? Tizen = null,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Beta = null);
     public sealed record SettingInfo(string Key, string Label, string Type, bool Required, string? Pattern, string? HelpUrl,
         string? Default, long? Min, long? Max, IReadOnlyList<long>? Disallow);
     /// <param name="OwnSource">True for an app from a source the user added (`sources`, --source), not the catalog.</param>
@@ -49,7 +51,7 @@ public static class CatalogCommand
 
         if (s.Options.Popular)
             entries = entries.OrderByDescending(e => e.Downloads);
-        var list = entries.Select(ToEntry).ToList();
+        var list = entries.Select(e => ToEntry(e, s.Options.Beta)).ToList();
         var text = new List<string>();
         if (list.Count == 0)
             text.Add("No app matches.");
@@ -81,8 +83,9 @@ public static class CatalogCommand
                 // The package's own version when the catalog knows it, else the release tag.
                 var version = e.Files[0].Version is not null ? $"v{e.Files[0].Version}" : e.Tag;
                 var tizen = e.Files[0].Tizen is not null ? $"Tizen {e.Files[0].Tizen}+" : null;
-                if (version is not null || tizen is not null)
-                    text.Add($"    {string.Join("  ", new[] { version, tizen }.Where(x => x is not null))}");
+                var beta = e.Files[0].Beta is not null ? $"beta {e.Files[0].Beta} (install --beta)" : null;
+                if (version is not null || tizen is not null || beta is not null)
+                    text.Add($"    {string.Join("  ", new[] { version, tizen, beta }.Where(x => x is not null))}");
             }
         }
         if (list.Count > 0)
@@ -90,7 +93,7 @@ public static class CatalogCommand
         return s.Out.Result(new { ok = true, count = list.Count, apps = list }, text, rich: Views.Catalog(list, s.Out.Width, s.Out.Unicode));
     }
 
-    public static Entry ToEntry(GitHubRelease r)
+    public static Entry ToEntry(GitHubRelease r, bool beta = false)
     {
         var files = r.Assets.Select(a => new FileInfo(
             a.FileName,
@@ -101,7 +104,8 @@ public static class CatalogCommand
             a.UserSettings is null ? null : a.UserSettings.Fields.Select(f =>
                 new SettingInfo(f.Key, f.Label, f.Type, f.Required, f.Pattern, a.UserSettings.HelpUrl,
                     f.Default, f.Min, f.Max, f.Disallow)).ToList(),
-            string.IsNullOrWhiteSpace(a.RequiredVersion) ? null : a.RequiredVersion)).ToList();
+            string.IsNullOrWhiteSpace(a.RequiredVersion) ? null : a.RequiredVersion,
+            beta ? BetaVersions.Label(a) : null)).ToList();
         var published = DateTime.TryParse(r.PublishedAt, out var date) ? date.ToString("yyyy-MM-dd") : null;
         return new Entry(r.Name, AppCategories.Normalize(r.Category), r.Description, r.RequiresPartner, r.HasVariants, r.IsAdult, r.IsRoot,
             string.IsNullOrWhiteSpace(r.TagName) ? null : r.TagName, published, r.Author, r.SourceUrl,

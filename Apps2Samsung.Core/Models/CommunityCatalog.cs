@@ -153,6 +153,14 @@ namespace Apps2Samsung.Models
         public MovedTo? MovedTo { get; set; }
 
         /// <summary>
+        /// The beta version of this file (#1191), in the bundle as <c>&lt;file&gt;.beta</c>. Present when
+        /// the app's newest prerelease is newer than its stable release. Written only when present,
+        /// so the snapshot round-trips it as-is.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public CommunityCatalogBeta? Beta { get; set; }
+
+        /// <summary>
         /// HTTPS URL of the app's 16:9 screenshot (<c>preview_image</c> in the manifest), copied onto
         /// each of its files. Takes over from the name-matched <c>communityApps</c> list in
         /// third-party-apps.json. Null when the package has none; written only when present.
@@ -203,6 +211,20 @@ namespace Apps2Samsung.Models
     /// value that lands in several places). The schema lives in tizen-community-packages
     /// (<c>packages.schema.json</c>); the catalog copies the block through as-is.
     /// </summary>
+    /// <summary>The beta of a bundle file (#1191): where it is, its hash, and what its own manifest says.</summary>
+    public sealed class CommunityCatalogBeta
+    {
+        public string File { get; set; } = "";
+        public string? Sha256 { get; set; }
+        public string? Version { get; set; }
+        [JsonPropertyName("app_id")]
+        public string? AppId { get; set; }
+        [JsonPropertyName("package_id")]
+        public string? PackageId { get; set; }
+        [JsonPropertyName("required_version")]
+        public string? RequiredVersion { get; set; }
+    }
+
     public sealed class UserSettingsSpec
     {
         /// <summary>A page that explains where the values come from; shown as a link above the form.</summary>
