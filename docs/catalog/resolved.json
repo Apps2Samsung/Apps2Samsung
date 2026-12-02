@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T07:35:12.6637335+00:00",
+  "generatedAt": "2026-12-02T10:06:49.8601188+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -2824,21 +2824,21 @@
       "id": "jellyfin-avplay",
       "url": "https://api.github.com/repos/PatrickSt1991/tizen-jellyfin-avplay/releases",
       "ok": true,
-      "latestTag": "v0.1.0-2026-11-29-0529",
+      "latestTag": "v0.1.0-2026-12-02-1004",
       "releases": [
         {
-          "url": "https://api.github.com/repos/PatrickSt1991/tizen-jellyfin-avplay/releases/462095784",
+          "url": "https://api.github.com/repos/PatrickSt1991/tizen-jellyfin-avplay/releases/466110701",
           "name": "Jellyfin - AVPlay",
-          "tag_name": "v0.1.0-2026-11-29-0529",
-          "published_at": "2026-11-29T05:29:24Z",
+          "tag_name": "v0.1.0-2026-12-02-1004",
+          "published_at": "2026-12-02T10:04:29Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Jellyfin-AVPlay.wgt",
-              "browser_download_url": "https://github.com/PatrickSt1991/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-11-29-0529/Jellyfin-AVPlay.wgt",
-              "size": 36365082,
-              "digest": "sha256:5cc1ebe00be5addacd3657813d7ba4be5940b53fd83a33cef76919198d616f47",
+              "browser_download_url": "https://github.com/PatrickSt1991/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-02-1004/Jellyfin-AVPlay.wgt",
+              "size": 36365089,
+              "digest": "sha256:9736b3d2ac947823e5248352614b62b6536b22109c88ed7099427a02c6763a1b",
               "package_version": "0.1.0",
               "app_id": "AprZAARz4r.Jellyfin",
               "package_id": "AprZAARz4r",
