@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T10:06:49.8601188+00:00",
+  "generatedAt": "2026-12-02T10:38:59.2445553+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -2855,21 +2855,21 @@
       "id": "jellyfin-avplay-smarthub",
       "url": "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases",
       "ok": true,
-      "latestTag": "v0.1.0-2026-12-01-0135",
+      "latestTag": "v0.1.0-2026-12-02-1013",
       "releases": [
         {
-          "url": "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases/464161991",
+          "url": "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases/466121280",
           "name": "Jellyfin - AVPlay - 10.10z SmartHub",
-          "tag_name": "v0.1.0-2026-12-01-0135",
-          "published_at": "2026-12-01T01:35:35Z",
+          "tag_name": "v0.1.0-2026-12-02-1013",
+          "published_at": "2026-12-02T10:13:41Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-01-0135.wgt",
-              "browser_download_url": "https://github.com/asamahy/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-01-0135/Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-01-0135.wgt",
-              "size": 11143677,
-              "digest": "sha256:1536fd45e49221b179db539c4dd95000dbff673bf6c0a1778bad12338c32d3d9",
+              "name": "Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-02-1013.wgt",
+              "browser_download_url": "https://github.com/asamahy/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-02-1013/Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-02-1013.wgt",
+              "size": 11143676,
+              "digest": "sha256:2de158c44c52130ac8d55dd93d1343838aba0280a6490e3ecbb5fab9029bbf4d",
               "package_version": "0.1.0",
               "app_id": "AprZAARz4r.Jellyfin",
               "package_id": "AprZAARz4r",
