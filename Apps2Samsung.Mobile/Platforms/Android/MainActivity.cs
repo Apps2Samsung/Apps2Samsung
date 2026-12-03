@@ -19,6 +19,15 @@ public class MainActivity : MauiAppCompatActivity
         InstallLinkInbox.Deliver(Intent?.DataString);
     }
 
+    // MAUI swaps the splash theme for its Material 3 theme inside OnCreate. Lay the app's colour
+    // scheme (Resources/values/styles.xml) over whatever theme is set, so the native controls use
+    // the app's accent and surfaces instead of Material's default purple.
+    public override void SetTheme(int resid)
+    {
+        base.SetTheme(resid);
+        Theme?.ApplyStyle(Resource.Style.AppColorScheme, true);
+    }
+
     // SingleTop: a link while the app runs comes here instead of a new activity.
     protected override void OnNewIntent(Intent? intent)
     {
