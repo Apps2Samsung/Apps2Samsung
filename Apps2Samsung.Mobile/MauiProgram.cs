@@ -28,6 +28,10 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+#if ANDROID
+		// Fit the pages' field styling to the native Material 3 controls (see NativeControls).
+		NativeControls.Configure();
+#endif
 
 		// --------------------
 		// Shared Core services

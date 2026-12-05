@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's colours as a Material 3 colour scheme, for the native controls (UseMaterial3).
+     It replaces MAUI's own Material 3 base theme (same name; the app's resources win), so every
+     context MAUI makes, dialogs included, gets it. Without it the controls and dialogs fall back to
+     Material's default purple.
+     Values follow the design tokens in Apps2Samsung.Core/Design/DesignTokens.cs (light theme;
+     values-night/styles.xml has the dark one). Containers with alpha in the tokens are flattened
+     onto the surface, since Material expects opaque colours. Keep in step by hand. -->
+<resources>
+    <style name="Maui.Material3.Theme.Base" parent="Theme.Material3.DayNight">
+        <!-- MAUI's own items for this style (Microsoft.Maui.Core, styles-material3.xml) -->
+        <item name="maui_edgetoedge_optout">true</item>
+        <item name="maui_splash">false</item>
+        <item name="bottomNavigationViewStyle">@style/Widget.Material3.BottomNavigationView</item>
+        <item name="materialButtonStyle">@style/MauiMaterialButton</item>
+        <!-- Accent / OnAccent -->
+        <item name="colorPrimary">#10B981</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D1FAE5</item>
+        <item name="colorOnPrimaryContainer">#064E3B</item>
+        <!-- AccentHover; AccentSoft on Surface -->
+        <item name="colorSecondary">#059669</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#E2F7F0</item>
+        <item name="colorOnSecondaryContainer">#1C1C1E</item>
+        <item name="colorTertiary">#059669</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <!-- Bad -->
+        <item name="colorError">#D93025</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <!-- Bg, Surface, Surface2, Ink, Muted, Hair -->
+        <item name="android:colorBackground">#F2F2F7</item>
+        <item name="colorOnBackground">#1C1C1E</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#1C1C1E</item>
+        <item name="colorSurfaceVariant">#E5E5EA</item>
+        <item name="colorOnSurfaceVariant">#6C6C70</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F7F7FA</item>
+        <item name="colorSurfaceContainer">#F2F2F7</item>
+        <item name="colorSurfaceContainerHigh">#EBEBF0</item>
+        <item name="colorSurfaceContainerHighest">#E5E5EA</item>
+        <item name="colorOutline">#6C6C70</item>
+        <item name="colorOutlineVariant">#C6C6C8</item>
+        <!-- Keep today's status bar (values/colors.xml); Material 3 would paint it differently. -->
+        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+    </style>
+</resources>
