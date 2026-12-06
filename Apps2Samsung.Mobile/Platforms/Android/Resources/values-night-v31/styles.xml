@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme of values-v31/styles.xml: light status-bar icons. -->
+<resources>
+    <style name="StatusBarOverlay">
+        <item name="android:statusBarColor">@android:color/system_neutral1_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="SystemColors">
+        <item name="a2sColorPrimary">@color/m3_sys_color_dynamic_dark_primary</item>
+        <item name="a2sColorOnPrimary">@color/m3_sys_color_dynamic_dark_on_primary</item>
+        <item name="a2sColorPrimaryContainer">@color/m3_sys_color_dynamic_dark_primary_container</item>
+        <item name="a2sColorOnPrimaryContainer">@color/m3_sys_color_dynamic_dark_on_primary_container</item>
+        <item name="a2sColorSecondary">@color/m3_sys_color_dynamic_dark_secondary</item>
+        <item name="a2sColorOnSecondary">@color/m3_sys_color_dynamic_dark_on_secondary</item>
+        <item name="a2sColorSecondaryContainer">@color/m3_sys_color_dynamic_dark_secondary_container</item>
+        <item name="a2sColorOnSecondaryContainer">@color/m3_sys_color_dynamic_dark_on_secondary_container</item>
+        <item name="a2sColorTertiary">@color/m3_sys_color_dynamic_dark_tertiary</item>
+        <item name="a2sColorOnTertiary">@color/m3_sys_color_dynamic_dark_on_tertiary</item>
+        <item name="a2sColorError">@color/material_dynamic_color_dark_error</item>
+        <item name="a2sColorOnError">@color/material_dynamic_color_dark_on_error</item>
+        <item name="a2sColorBackground">@color/m3_sys_color_dynamic_dark_background</item>
+        <item name="a2sColorOnBackground">@color/m3_sys_color_dynamic_dark_on_background</item>
+        <item name="a2sColorSurface">@color/m3_sys_color_dynamic_dark_surface</item>
+        <item name="a2sColorOnSurface">@color/m3_sys_color_dynamic_dark_on_surface</item>
+        <item name="a2sColorSurfaceVariant">@color/m3_sys_color_dynamic_dark_surface_variant</item>
+        <item name="a2sColorOnSurfaceVariant">@color/m3_sys_color_dynamic_dark_on_surface_variant</item>
+        <item name="a2sColorSurfaceContainerLowest">@color/m3_sys_color_dynamic_dark_surface_container_lowest</item>
+        <item name="a2sColorSurfaceContainerLow">@color/m3_sys_color_dynamic_dark_surface_container_low</item>
+        <item name="a2sColorSurfaceContainer">@color/m3_sys_color_dynamic_dark_surface_container</item>
+        <item name="a2sColorSurfaceContainerHigh">@color/m3_sys_color_dynamic_dark_surface_container_high</item>
+        <item name="a2sColorSurfaceContainerHighest">@color/m3_sys_color_dynamic_dark_surface_container_highest</item>
+        <item name="a2sColorOutline">@color/m3_sys_color_dynamic_dark_outline</item>
+        <item name="a2sColorOutlineVariant">@color/m3_sys_color_dynamic_dark_outline_variant</item>
+    </style>
+</resources>

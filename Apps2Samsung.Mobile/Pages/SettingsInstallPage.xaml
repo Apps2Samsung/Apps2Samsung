@@ -44,10 +44,7 @@
             <Setter Property="VerticalOptions" Value="Center" />
         </Style>
         <!-- one third of the certificate switch -->
-        <Style x:Key="Segment" TargetType="Button">
-            <Setter Property="HeightRequest" Value="36" />
-            <Setter Property="MinimumHeightRequest" Value="36" />
-            <Setter Property="CornerRadius" Value="7" />
+        <Style x:Key="Segment" TargetType="Button" BasedOn="{StaticResource SegmentButton}">
             <Setter Property="Padding" Value="0" />
             <Setter Property="BorderWidth" Value="0" />
             <Setter Property="FontFamily" Value="OpenSansSemibold" />
@@ -114,8 +111,8 @@
                         <BoxView Style="{StaticResource RowDivider}" />
                         <VerticalStackLayout Padding="16,12" Spacing="10">
                             <Label Text="{l:Localize lblCertificateLevel}" FontSize="16" />
-                            <Border Padding="2" StrokeThickness="0" StrokeShape="RoundRectangle 9" BackgroundColor="{DynamicResource FillColor}">
-                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="2">
+                            <Border Style="{DynamicResource SegmentBar}">
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{DynamicResource SegmentSpacing}">
                                     <Button x:Name="CertAuto" Grid.Column="0" Style="{StaticResource Segment}"
                                             Text="{l:Localize lblCertificateAutomatic}" Clicked="OnCertificateClicked" />
                                     <Button x:Name="CertPublic" Grid.Column="1" Style="{StaticResource Segment}" Clicked="OnCertificateClicked" />

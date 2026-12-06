@@ -10,10 +10,7 @@
 
     <ContentPage.Resources>
         <!-- one third of the level filter -->
-        <Style x:Key="Segment" TargetType="Button">
-            <Setter Property="HeightRequest" Value="36" />
-            <Setter Property="MinimumHeightRequest" Value="36" />
-            <Setter Property="CornerRadius" Value="7" />
+        <Style x:Key="Segment" TargetType="Button" BasedOn="{StaticResource SegmentButton}">
             <Setter Property="Padding" Value="0" />
             <Setter Property="BorderWidth" Value="0" />
             <Setter Property="FontFamily" Value="OpenSansSemibold" />
@@ -30,8 +27,8 @@
                              Action="More" MoreTapped="OnMoreClicked" />
 
         <VerticalStackLayout Grid.Row="1" Padding="16,4,16,10" Spacing="10">
-            <Border Padding="2" StrokeThickness="0" StrokeShape="RoundRectangle 9" BackgroundColor="{DynamicResource FillColor}">
-                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="2">
+            <Border Style="{DynamicResource SegmentBar}">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{DynamicResource SegmentSpacing}">
                     <Button x:Name="FilterAll" Grid.Column="0" Style="{StaticResource Segment}" Text="{l:Localize lblLogAll}" Clicked="OnFilterClicked" />
                     <Button x:Name="FilterWarnings" Grid.Column="1" Style="{StaticResource Segment}" Text="{l:Localize lblLogWarnings}" Clicked="OnFilterClicked" />
                     <Button x:Name="FilterErrors" Grid.Column="2" Style="{StaticResource Segment}" Text="{l:Localize lblLogErrors}" Clicked="OnFilterClicked" />

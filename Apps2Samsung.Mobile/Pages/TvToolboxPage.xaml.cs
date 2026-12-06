@@ -507,8 +507,8 @@ public partial class TvToolboxPage : ContentPage
 		agentList &= _agent is not null;
 		KnownAppsSection.IsVisible = !agentList;
 		AgentSection.IsVisible = agentList;
-		KnownAppsSegment.BackgroundColor = agentList ? Colors.Transparent : Apps2Samsung.Mobile.Resources.Styles.DesignTheme.ColorOf("Surface");
-		AgentAppsSegment.BackgroundColor = agentList ? Apps2Samsung.Mobile.Resources.Styles.DesignTheme.ColorOf("Surface") : Colors.Transparent;
+		KnownAppsSegment.BackgroundColor = Apps2Samsung.Mobile.Resources.Styles.DesignTheme.SegmentFill(!agentList);
+		AgentAppsSegment.BackgroundColor = Apps2Samsung.Mobile.Resources.Styles.DesignTheme.SegmentFill(agentList);
 	}
 
 	private void OnAppListSwitchClicked(object? sender, EventArgs e) => ShowAppList(ReferenceEquals(sender, AgentAppsSegment));

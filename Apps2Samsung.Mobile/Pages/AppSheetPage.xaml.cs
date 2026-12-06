@@ -288,7 +288,7 @@ public partial class AppSheetPage : ContentPage
 		{
 			TizenBadgeLabel.Text = string.Format(L10n.Get(needs ? "lblNeedsTizenBadge" : "lblTizenOrNewer"), asset.RequiredVersion);
 			TizenBadge.Stroke = new SolidColorBrush(DesignThemeColor(needs ? "Warn" : "Hair"));
-			TizenBadge.BackgroundColor = DesignThemeColor(needs ? "WarnSoft" : "Fill");
+			TizenBadge.BackgroundColor = DesignThemeColor(needs ? "WarnSoft" : "IconButtonFill");
 			TizenBadgeLabel.TextColor = DesignThemeColor(needs ? "Warn" : "Muted");
 		}
 		BetaHint.IsVisible = asset is { IsBeta: true };
@@ -321,6 +321,16 @@ public partial class AppSheetPage : ContentPage
 		foreach (var (release, asset, radio) in _rows)
 		{
 			var on = choice is not null && ReferenceEquals(release, choice.Release) && ReferenceEquals(asset, choice.Asset);
+			if (Apps2Samsung.Mobile.Resources.Styles.DesignTheme.SystemLook)
+			{
+				// Material 3 radio button: a ring, with a dot when chosen.
+				radio.Stroke = new SolidColorBrush(DesignThemeColor(on ? "Accent" : "Muted"));
+				radio.Padding = new Thickness(4);
+				radio.Content = on
+					? new Microsoft.Maui.Controls.Shapes.Ellipse { Fill = new SolidColorBrush(DesignThemeColor("Accent")), WidthRequest = 10, HeightRequest = 10 }
+					: null;
+				continue;
+			}
 			radio.Stroke = new SolidColorBrush(DesignThemeColor(on ? "Accent" : "Hair"));
 			radio.BackgroundColor = on ? DesignThemeColor("Accent") : Colors.Transparent;
 		}

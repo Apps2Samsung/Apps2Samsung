@@ -1,3 +1,4 @@
+using Apps2Samsung.Mobile.Resources.Styles;
 using Microsoft.Maui.Handlers;
 
 namespace Apps2Samsung.Mobile;
@@ -6,7 +7,8 @@ namespace Apps2Samsung.Mobile;
 /// Fits the app's forms to the native Material 3 controls (UseMaterial3) on Android. The controls
 /// take their colours from the theme (Resources/values/styles.xml); two things in the pages'
 /// own field styling don't fit them, and are adjusted here, in one place, instead of in every page.
-/// iOS doesn't change.
+/// iOS doesn't change. With "Use system theme" on, lists also take the Material 3 style
+/// (<see cref="DesignTheme.SystemLook"/>).
 /// </summary>
 internal static class NativeControls
 {
@@ -48,5 +50,39 @@ internal static class NativeControls
                 && handler.PlatformView is Android.Widget.EditText text)
                 text.Background = null;
         });
+
+        // System look: Material 3 lists don't draw a hairline between rows or an iOS disclosure
+        // chevron (">") on a row that opens a page. Both are drawn the same way everywhere: a
+        // 1-high BoxView, and a Path with the chevron's data, so hide those two shapes wherever
+        // they are. Read when a view is built; switching the look recreates the activity.
+        ShapeViewHandler.Mapper.AppendToMapping("NativeLists", (_, view) =>
+        {
+            if (!DesignTheme.SystemLook)
+                return;
+            if (view is BoxView { HeightRequest: 1 } divider)
+                divider.IsVisible = false;
+            else if (view is Microsoft.Maui.Controls.Shapes.Path { Data: Microsoft.Maui.Controls.Shapes.PathGeometry geometry } path
+                     && IsChevron(geometry))
+                path.IsVisible = false;
+        });
+    }
+
+    // "M1,1 L7,6.5 L1,12", the row chevron every list uses.
+    private static bool IsChevron(Microsoft.Maui.Controls.Shapes.PathGeometry geometry)
+    {
+        if (geometry.Figures.Count != 1)
+            return false;
+        var figure = geometry.Figures[0];
+        var points = new List<Point> { figure.StartPoint };
+        foreach (var segment in figure.Segments)
+        {
+            if (segment is Microsoft.Maui.Controls.Shapes.LineSegment line)
+                points.Add(line.Point);
+            else if (segment is Microsoft.Maui.Controls.Shapes.PolyLineSegment poly)
+                points.AddRange(poly.Points);
+            else
+                return false;
+        }
+        return points.Count == 3 && points[0] == new Point(1, 1) && points[1] == new Point(7, 6.5) && points[2] == new Point(1, 12);
     }
 }

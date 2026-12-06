@@ -58,10 +58,7 @@
             <Setter Property="VerticalOptions" Value="Center" />
         </Style>
         <!-- a half of the Navigation | Media switch -->
-        <Style x:Key="Segment" TargetType="Button">
-            <Setter Property="HeightRequest" Value="36" />
-            <Setter Property="MinimumHeightRequest" Value="36" />
-            <Setter Property="CornerRadius" Value="7" />
+        <Style x:Key="Segment" TargetType="Button" BasedOn="{StaticResource SegmentButton}">
             <Setter Property="Padding" Value="0" />
             <Setter Property="BorderWidth" Value="0" />
             <Setter Property="FontFamily" Value="OpenSansSemibold" />
@@ -77,9 +74,8 @@
                              TitleTapped="OnChangeTvClicked" PowerTapped="OnPowerTapped" />
 
         <!-- Navigation | Media -->
-        <Border Grid.Row="1" Margin="16,6,16,0" Padding="2" StrokeThickness="0" StrokeShape="RoundRectangle 9"
-                BackgroundColor="{DynamicResource FillColor}">
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="2">
+        <Border Grid.Row="1" Margin="16,6,16,0" Style="{DynamicResource SegmentBar}">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="{DynamicResource SegmentSpacing}">
                 <Button x:Name="NavTab" Grid.Column="0" Style="{StaticResource Segment}" Text="{l:Localize lblRemoteNavigation}"
                         Clicked="OnNavTabClicked" />
                 <Button x:Name="MediaTab" Grid.Column="1" Style="{StaticResource Segment}" Text="{l:Localize lblRemoteMedia}"
