@@ -13,7 +13,8 @@
 //
 // A provider the API fails on is written with ok:false and the releases carried over from the
 // previous file at <out>, so one flaky upstream never removes an app from everyone's list; the
-// heads skip ok:false entries and fetch those providers live themselves. Exit code 1 when nothing
+// heads skip ok:false entries and fetch those providers live themselves. The community bundle is
+// the exception: it is carried over as ok:true with staleSince set (see below). Exit code 1 when nothing
 // at all could be resolved (the file is then left untouched), so the workflow never publishes an
 // empty catalog.
 
@@ -108,10 +109,23 @@ foreach (var provider in manifest.Providers)
 
     if (!ok)
     {
-        entry.Ok = false;
         entry.LatestTag = old?.LatestTag ?? string.Empty;
         entry.Releases = old?.Releases ?? new List<GitHubRelease>();
         entry.Catalog = old?.Catalog;
+        // The community bundle stays ok:true on its last resolved list. ok:false sends a head to
+        // list the newest release itself, and in delta mode that release only holds the files
+        // that changed (tizen-community-packages#362): heads without CommunityBundle.Complete
+        // would show a handful of apps. The carried list is whole and its files still exist; it
+        // only misses the newest bundle. staleSince says since when, and the workflow fails once
+        // that is a day ago, so a generator that stays broken does not go unnoticed.
+        if (provider.ExpandAssets && entry.Releases.Any(r => r.Assets.Count > 0))
+        {
+            entry.Ok = true;
+            entry.StaleSince = old!.StaleSince ?? snapshot.GeneratedAt;
+            Console.WriteLine($"::warning::{provider.Id} ({provider.Url}): fetch failed; serving the bundle {entry.LatestTag} from the previous snapshot (stale since {entry.StaleSince:u})");
+            continue;
+        }
+        entry.Ok = false;
         Console.WriteLine($"::warning::{provider.Id} ({provider.Url}): fetch failed; carried over {entry.Releases.Count} release(s) from the previous snapshot as ok:false");
         continue;
     }
