@@ -15,28 +15,33 @@ namespace Apps2Samsung.Mobile.Services;
 /// </summary>
 internal sealed class SamsungCallbackListener : IDisposable
 {
-    private readonly TcpListener _listener;
+    private readonly LoopbackCallbackListener _listener;
+    private readonly string _state;
 
-    public SamsungCallbackListener()
+    /// <param name="state">This attempt's state (<see cref="SamsungOAuth.NewState"/>), the one in
+    /// the authorize URL the WebView loads; a callback has to hand it back to be accepted.</param>
+    public SamsungCallbackListener(string state)
     {
-        // Dual-stack: a mobile browser often resolves the redirect's "localhost" to the IPv6 loopback
-        // (::1), so an IPv4-only (127.0.0.1) listener never receives the callback POST and the login
-        // page hangs on signInComplete. Accepting both ::1 and 127.0.0.1 fixes it.
-        _listener = new TcpListener(IPAddress.IPv6Any, SamsungOAuth.CallbackPort);
-        _listener.Server.DualMode = true;
+        _state = state;
+        // Both loopback addresses: a mobile browser often resolves the redirect's "localhost" to the
+        // IPv6 loopback (::1), so an IPv4-only (127.0.0.1) listener never receives the callback POST
+        // and the login page hangs on signInComplete. Loopback only, so nothing else on the Wi-Fi
+        // can reach the port.
+        _listener = new LoopbackCallbackListener(SamsungOAuth.CallbackPort);
     }
 
     /// <summary>Where the SignInGate is told to send the token: this listener, over plain HTTP.</summary>
     public static string RedirectUri => SamsungOAuth.LoopbackRedirectUri;
 
     /// <summary>
-    /// Serves requests until a POST to the callback path carries a <c>code</c> field, and returns that
-    /// field URL-decoded: SignInGate's token bundle as JSON. Stops listening on return or cancellation.
+    /// Serves requests until a POST to the callback path carries this attempt's <c>state</c> and a
+    /// <c>code</c> field, and returns that field URL-decoded: SignInGate's token bundle as JSON.
+    /// Stops listening on return or cancellation.
     /// </summary>
     public async Task<string> WaitForTokenAsync(CancellationToken ct)
     {
         _listener.Start();
-        Trace.WriteLine($"[SamsungLogin] callback listener up on :{SamsungOAuth.CallbackPort} (dual-stack)");
+        Trace.WriteLine($"[SamsungLogin] callback listener up on :{SamsungOAuth.CallbackPort} (loopback)");
         try
         {
             while (true)
@@ -56,6 +61,12 @@ internal sealed class SamsungCallbackListener : IDisposable
 
                 if (method == "POST" && path.StartsWith(SamsungOAuth.CallbackPath, StringComparison.Ordinal))
                 {
+                    var state = ParseFormField(body, "state");
+                    if (!SamsungOAuth.IsValidState(_state, state is null ? null : WebUtility.UrlDecode(state)))
+                    {
+                        Trace.WriteLine("[SamsungLogin] callback ignored: state mismatch");
+                        continue;
+                    }
                     var code = ParseFormField(body, "code");
                     if (!string.IsNullOrWhiteSpace(code))
                         return Uri.UnescapeDataString(code);
@@ -120,7 +131,7 @@ internal sealed class SamsungCallbackListener : IDisposable
 
     private void Stop()
     {
-        try { _listener.Stop(); } catch { /* already stopped */ }
+        _listener.Stop();
     }
 
     public void Dispose() => Stop();
