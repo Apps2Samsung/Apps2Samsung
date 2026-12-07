@@ -36,6 +36,16 @@ namespace Apps2Samsung.Models
         /// such a provider as absent and takes its own live path.
         /// </summary>
         public bool Ok { get; set; }
+        /// <summary>
+        /// Set while the generator could not fetch the community bundle and serves the last one it
+        /// resolved instead, as <see cref="Ok"/> true: when that started. Such a list is complete and
+        /// every file in it still exists, it only misses the newest bundle, and that is better than
+        /// sending a client to list the newest release itself: in delta mode that release only holds
+        /// the files that changed (tizen-community-packages#362). Clients ignore the field; the
+        /// snapshot workflow fails once it is a day old. Null, and left out, on a fresh provider.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public DateTimeOffset? StaleSince { get; set; }
         /// <summary>Latest release tag, as <c>BuildInfoService.GetLatestReleaseTagAsync</c> reports it.</summary>
         public string LatestTag { get; set; } = "";
         /// <summary>

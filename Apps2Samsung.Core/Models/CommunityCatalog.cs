@@ -112,6 +112,19 @@ namespace Apps2Samsung.Models
         public string? RequiredVersion { get; set; }
 
         /// <summary>
+        /// Where the file is (tizen-community-packages docs/catalog.md, "Where the files are"): a
+        /// release asset of the community repository, with its size in bytes and its SHA-256 (hex).
+        /// Not always an asset of the release this catalog came with: a bundle in delta mode only
+        /// uploads the files that changed, and an unchanged file keeps the URL of the older release
+        /// it was uploaded to. <c>CommunityBundle.Complete</c> puts such files on the release's
+        /// asset list. Null in a bundle built before these were recorded.
+        /// </summary>
+        [JsonPropertyName("download_url")]
+        public string? DownloadUrl { get; set; }
+        public long? Size { get; set; }
+        public string? Sha256 { get; set; }
+
+        /// <summary>
         /// Values the user has to supply before this file installs (a per-user API key, a server
         /// address), written into the package by <c>UserSettingsPatcher</c>. Null for the usual
         /// package that needs nothing (#791).
@@ -223,6 +236,11 @@ namespace Apps2Samsung.Models
         public string? PackageId { get; set; }
         [JsonPropertyName("required_version")]
         public string? RequiredVersion { get; set; }
+
+        /// <summary>Where the beta file is and its size, as <see cref="CommunityCatalogEntry.DownloadUrl"/>. Null in an older bundle.</summary>
+        [JsonPropertyName("download_url")]
+        public string? DownloadUrl { get; set; }
+        public long? Size { get; set; }
     }
 
     public sealed class UserSettingsSpec

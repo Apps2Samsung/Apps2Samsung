@@ -198,6 +198,24 @@ namespace Apps2Samsung.Helpers.Core
                         .ToList() ?? new List<Asset>();
                 }
 
+                // The community bundle in delta mode (tizen-community-packages#362): its release only
+                // holds the files that changed, sometimes none at all, and catalog.json says where the
+                // other files are. Put those on the asset list before anything looks at it, so the
+                // bundle reads the same as one that carries every file. A bundle whose catalog cannot
+                // be read is a failed fetch, not a short app list: the caller then falls back to a
+                // snapshot it has instead of showing a handful of apps.
+                var newest = releases.FirstOrDefault(r => !r.Draft);
+                if (newest is not null && !string.IsNullOrWhiteSpace(newest.CatalogUrl))
+                {
+                    var catalog = await GetCommunityCatalogAsync(newest.CatalogUrl);
+                    if (catalog is null)
+                    {
+                        Trace.WriteLine($"[AddLatestRelease] {url}: {newest.TagName} has a catalog.json that could not be read; not listing the bundle from its own assets.");
+                        return (new List<GitHubRelease>(), false);
+                    }
+                    CommunityBundle.Complete(newest, catalog);
+                }
+
                 releases = releases.Where(r => r.Assets.Count > 0).ToList();
                 if (releases.Count == 0)
                     return (new List<GitHubRelease>(), true); // reached GitHub fine, just nothing installable
