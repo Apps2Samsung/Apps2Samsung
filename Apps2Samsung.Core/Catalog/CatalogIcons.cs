@@ -61,6 +61,21 @@ namespace Apps2Samsung.Catalog
         }
 
         /// <summary>
+        /// The asset whose icon stands for one file of a grouped app in its sheet: the file's own,
+        /// else that of another file from the same repository, and nothing otherwise: a fork is not
+        /// shown under the icon of another repository in the group. Without a file, and for an app
+        /// that is not grouped, it is <see cref="IconAssetOf(GitHubRelease?)"/>.
+        /// </summary>
+        public static Asset? IconAssetOf(GitHubRelease? release, Asset? asset)
+        {
+            if (asset is null || release is not { HasVariants: true })
+                return IconAssetOf(release);
+            if (Hex(asset) is not null)
+                return asset;
+            return release.Assets.FirstOrDefault(a => Hex(a) is not null && VariantDetails.SameRepository(a, asset));
+        }
+
+        /// <summary>
         /// The lower-case hex SHA-256 an asset's icon fields name, or null when the asset has no icon
         /// or the fields are not what the snapshot writes (an https URL and <c>sha256:&lt;64 hex&gt;</c>).
         /// </summary>
@@ -74,8 +89,11 @@ namespace Apps2Samsung.Catalog
             return match.Success ? match.Groups[1].Value.ToLowerInvariant() : null;
         }
 
-        /// <summary>The local file for the release's icon (<see cref="IconAssetOf"/>), or null when there is none to show.</summary>
+        /// <summary>The local file for the release's icon (<see cref="IconAssetOf(GitHubRelease?)"/>), or null when there is none to show.</summary>
         public Task<string?> PathForAsync(GitHubRelease? release) => PathForAsync(IconAssetOf(release));
+
+        /// <summary>The local file for the icon of one file of the release (<see cref="IconAssetOf(GitHubRelease?, Asset?)"/>), or null.</summary>
+        public Task<string?> PathForAsync(GitHubRelease? release, Asset? asset) => PathForAsync(IconAssetOf(release, asset));
 
         /// <summary>
         /// The local file for an asset's icon, or null: no icon, a malformed field, a download that

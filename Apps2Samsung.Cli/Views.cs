@@ -283,7 +283,7 @@ internal static class Views
                 if (e.Downloads is { } n) meta.Add($"{n:N0} downloads");
                 if (e.Category.Length > 0) meta.Add(e.Category);
                 if (meta.Count > 0) body.Add(new Markup(Muted(string.Join($" {Dot(unicode)} ", meta))));
-                if (e.Description.Length > 0) body.Add(new Markup(Esc(e.Description)));
+                if (EntryDescription(e) is { } about) body.Add(new Markup(Esc(about)));
                 if (e.SelfUpdating) body.Add(new Markup(Muted(CatalogCommand.Entry.SelfUpdatingNote)));
                 body.AddRange(FileRows(e, unicode));
                 rows.Add(new Padder(new Rows(body), new Padding(2, 0, 0, 0)));
@@ -309,7 +309,7 @@ internal static class Views
         foreach (var e in apps)
         {
             var app = new List<IRenderable> { new Markup($"[bold]{Esc(e.Name)}[/]{Flags(e)}") };
-            if (e.Description.Length > 0) app.Add(new Markup(Muted(e.Description)));
+            if (EntryDescription(e) is { } about) app.Add(new Markup(Muted(about)));
             if (e.SelfUpdating) app.Add(new Markup(Muted(CatalogCommand.Entry.SelfUpdatingNote)));
             var meta = new List<string>();
             if (!categoryColumn && e.Category.Length > 0) meta.Add(e.Category);
@@ -348,6 +348,11 @@ internal static class Views
     private static string? TizenOf(CatalogCommand.Entry e) => e.Files.Count == 0 ? null : DefaultFile(e).Tizen;
 
     /// <summary>The files to choose from and the values an app asks for, as the plain listing has them, when there is a choice.</summary>
+    // An app whose variants are forks from several repositories has no description of its own:
+    // each file row carries its own (FileRows), instead of the first fork's standing for all.
+    private static string? EntryDescription(CatalogCommand.Entry e) =>
+        e.Description.Length == 0 || e.Files.Any(f => f.Description is not null) ? null : e.Description;
+
     private static IEnumerable<IRenderable> FileRows(CatalogCommand.Entry e, bool unicode)
     {
         if (e.Files.Count <= 1 && !e.Files.Any(f => f.Settings is not null))
@@ -359,7 +364,10 @@ internal static class Views
             if (f.Version is not null) line += $" [bold]v{Esc(f.Version)}[/]";
             if (f.Default) line += " " + Muted("(default)");
             if (f.Tizen is not null) line += "  " + Muted($"Tizen {f.Tizen}+");
+            if (f.Author is not null) line += "  " + Muted($"by {f.Author}");
             yield return new Markup(line);
+            if (f.Description is not null)
+                yield return new Padder(new Markup(Muted(f.Description)), new Padding(2, 0, 0, 0));
             if (f.Settings is null)
                 continue;
             var settings = new List<IRenderable>();

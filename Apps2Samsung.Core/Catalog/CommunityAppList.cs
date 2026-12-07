@@ -12,7 +12,8 @@ namespace Apps2Samsung.Catalog
     /// what the heads did inline: one entry per asset, named after the file. With the release's
     /// <c>catalog.json</c> every entry gets its display name and category, and files that share
     /// a group fold into one entry whose assets are offered as variants. The package's description
-    /// rides along for the app sheet (#835); a group takes the description of its first file.
+    /// rides along for the app sheet (#835); a group takes the description of its first file for
+    /// the list, and every file keeps its own for the sheet (<see cref="VariantDetails"/>).
     /// </summary>
     public static class CommunityAppList
     {
@@ -41,6 +42,10 @@ namespace Apps2Samsung.Catalog
                     asset.IsClosedSource = entry?.IsClosedSource == true;
                     asset.IsSelfUpdating = entry?.IsSelfUpdating == true;
                     asset.CatalogRepo = Clean(entry?.Repo);
+                    // The file's own description, screenshot and repository: a group can span repositories (VariantDetails).
+                    asset.Description = Clean(entry?.Description);
+                    asset.PreviewImage = CatalogPreviews.Https(entry?.PreviewImage);
+                    SourceRepo.Stamp(asset, entry?.Repo, entry?.Host);
                     asset.MovedTo = entry?.MovedTo is { Url.Length: > 0, Fingerprint.Length: > 0 } moved ? moved : null;
                     asset.Beta = BetaVersions.FromBundle(asset, entry?.Beta, r.BetaAssets);
 

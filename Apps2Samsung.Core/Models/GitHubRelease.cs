@@ -251,6 +251,22 @@ namespace Apps2Samsung.Models
         [JsonIgnore]
         public string? CatalogRepo { get; set; }
 
+        /// <summary>
+        /// What this file's own catalog entry says about it: the description, the screenshot
+        /// (<c>preview_image</c>, already checked to be HTTPS), the repository and its owner. Per file
+        /// because a group can fold apps from several repositories (forks); a sheet showing the
+        /// group's first description next to another fork's file describes the wrong app. Read through
+        /// <see cref="Catalog.VariantDetails"/>. Stamped by <c>CommunityAppList</c>, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public string? Description { get; set; }
+        [JsonIgnore]
+        public string? PreviewImage { get; set; }
+        [JsonIgnore]
+        public string? SourceUrl { get; set; }
+        [JsonIgnore]
+        public string? Author { get; set; }
+
         [JsonIgnore]
         public bool IsDefault => FileName.Equals("Jellyfin.wgt", StringComparison.OrdinalIgnoreCase);
 

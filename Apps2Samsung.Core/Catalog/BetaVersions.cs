@@ -185,6 +185,10 @@ namespace Apps2Samsung.Catalog
                 IsClosedSource = asset.IsClosedSource,
                 IsSelfUpdating = asset.IsSelfUpdating,
                 CatalogRepo = asset.CatalogRepo,
+                Description = asset.Description,
+                PreviewImage = asset.PreviewImage,
+                SourceUrl = asset.SourceUrl,
+                Author = asset.Author,
                 MovedTo = asset.MovedTo,
             };
         }

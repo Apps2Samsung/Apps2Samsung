@@ -20,7 +20,11 @@ namespace Apps2Samsung.ViewModels
     public partial class AppDetailViewModel : ObservableObject
     {
         private readonly HttpClient _http;
-        private readonly string? _previewUrl;
+        // The screenshot for the selected file: a grouped app can fold forks with their own (VariantDetails).
+        private readonly Func<Asset?, string?> _previewFor;
+        private string? _previewUrl;
+        // Set once the window is up: from then on a new selection reloads the icon and the preview.
+        private bool _loaded;
         private readonly CatalogIcons? _icons;
 
         /// <summary>The tile before the name: the letter on the category colour, or the app's icon from the catalog (#1000).</summary>
@@ -34,18 +38,21 @@ namespace Apps2Samsung.ViewModels
         public GitHubRelease Release { get; }
         public string Name => Release.Name;
         /// <summary>What the app is, from the catalog (#835); the paragraph is hidden when the catalog has none.</summary>
-        public string Description => Release.Description;
-        public bool HasDescription => !string.IsNullOrWhiteSpace(Release.Description);
+        /// <remarks>Of the selected file, like the developer, the source link, the icon and the preview: the files of a grouped app can be different forks.</remarks>
+        public string Description => VariantDetails.Description(Release, SelectedAsset);
+        public bool HasDescription => !string.IsNullOrWhiteSpace(Description);
         /// <summary>The list row's info line: the category, and the variant count for a grouped app.</summary>
         public string Subline { get; }
         /// <summary>"by owner" and the repository link under the description (#820); hidden without a repository.</summary>
-        public string AuthorText { get; }
+        public string AuthorText => HasAuthor ? string.Format(_localize("lblByAuthor"), Author) : string.Empty;
         /// <summary>"All apps by owner": the tooltip on the name; a click closes the sheet with <see cref="SearchAuthorRequested"/> set (#888).</summary>
-        public string AuthorTip { get; }
-        public bool HasAuthor => !string.IsNullOrEmpty(Release.Author);
+        public string AuthorTip => HasAuthor ? string.Format(_localize("lblAppsByAuthor"), Author) : string.Empty;
+        /// <summary>The developer of the selected file; the main window searches for this name.</summary>
+        public string? Author => VariantDetails.Author(Release, SelectedAsset);
+        public bool HasAuthor => !string.IsNullOrEmpty(Author);
         /// <summary>The user clicked the developer's name: the main window searches the catalog for them.</summary>
         public bool SearchAuthorRequested { get; set; }
-        public Uri? SourceUri { get; }
+        public Uri? SourceUri => Uri.TryCreate(VariantDetails.SourceUrl(Release, SelectedAsset), UriKind.Absolute, out var source) ? source : null;
         public bool HasSource => SourceUri is not null;
         public string SourceCodeText { get; }
         public bool RequiresPartner => Release.RequiresPartner;
@@ -190,7 +197,8 @@ namespace Apps2Samsung.ViewModels
         public string OwnPackageIdText { get; }
         public string OwnPackageIdHint { get; }
 
-        public AppDetailViewModel(GitHubRelease release, string? previewUrl, string subline,
+        /// <param name="previewFor">The preview image for the selected file of <paramref name="release"/>, or null.</param>
+        public AppDetailViewModel(GitHubRelease release, Func<Asset?, string?> previewFor, string subline,
             string? tvName, bool tvReady, HttpClient http, Func<string, string> localize,
             bool isFavorite = false, Action<string, bool>? setFavorite = null, bool canShowAllVersions = false,
             Version? tvVersion = null, Avalonia.Media.IBrush? tileBrush = null, CatalogIcons? icons = null,
@@ -208,9 +216,6 @@ namespace Apps2Samsung.ViewModels
             _icons = icons;
             Letter = Apps2Samsung.Design.AppTiles.Letter(release.Name);
             TileBrush = tileBrush ?? Avalonia.Media.Brushes.Transparent;
-            // An icon already on disk shows at once; a new one lands with the preview (LoadPreviewAsync).
-            var cachedIcon = icons?.PathForAsync(release);
-            Icon = cachedIcon is { IsCompletedSuccessfully: true } ? Helpers.CatalogIconBitmaps.For(cachedIcon.Result) : null;
             _tvLabel = tvName ?? string.Empty;
             CanShowAllVersions = canShowAllVersions;
             ShowAllVersions = Helpers.AppSettings.Default.ShowAllJellyfinVersions;
@@ -219,12 +224,9 @@ namespace Apps2Samsung.ViewModels
             _localize = localize;
             _setFavorite = setFavorite ?? ((_, _) => { });
             IsFavorite = isFavorite;
-            _previewUrl = previewUrl;
+            _previewFor = previewFor;
             _http = http;
             Subline = subline;
-            AuthorText = string.IsNullOrEmpty(release.Author) ? string.Empty : string.Format(localize("lblByAuthor"), release.Author);
-            AuthorTip = string.IsNullOrEmpty(release.Author) ? string.Empty : string.Format(localize("lblAppsByAuthor"), release.Author);
-            SourceUri = Uri.TryCreate(release.SourceUrl, UriKind.Absolute, out var source) ? source : null;
             SourceCodeText = localize("lblSourceCode");
             VersionsTitle = localize(release.HasVariants ? "lblVariant" : "lblVersion");
             Published = DateTime.TryParse(release.PublishedAt, out var date) ? date.ToShortDateString() : string.Empty;
@@ -249,6 +251,9 @@ namespace Apps2Samsung.ViewModels
             // The file an install link names (#1066) is the one selected, even where the TV may be too old for it: the sheet then says so.
             if (linkFile is not null && stable.FirstOrDefault(a => string.Equals(a.FileName, linkFile, StringComparison.OrdinalIgnoreCase)) is { } linked)
                 SelectedAsset = linked;
+            // An icon already on disk shows at once; a new one lands with the preview (LoadPreviewAsync).
+            var cachedIcon = icons?.PathForAsync(release, SelectedAsset);
+            Icon = cachedIcon is { IsCompletedSuccessfully: true } ? Helpers.CatalogIconBitmaps.For(cachedIcon.Result) : null;
             FromLink = fromLink;
             FromLinkText = localize("lblOpenedFromLink");
             CopyLinkText = localize("lblCopyInstallLink");
@@ -283,6 +288,16 @@ namespace Apps2Samsung.ViewModels
             OnPropertyChanged(nameof(HasTizenHint));
             OnPropertyChanged(nameof(VersionLinkUrl));
             OnPropertyChanged(nameof(CopyVersionLinkText));
+            OnPropertyChanged(nameof(Description));
+            OnPropertyChanged(nameof(HasDescription));
+            OnPropertyChanged(nameof(Author));
+            OnPropertyChanged(nameof(HasAuthor));
+            OnPropertyChanged(nameof(AuthorText));
+            OnPropertyChanged(nameof(AuthorTip));
+            OnPropertyChanged(nameof(SourceUri));
+            OnPropertyChanged(nameof(HasSource));
+            if (_loaded)
+                _ = LoadPreviewAsync();
         }
 
         // One or the other: a fresh id and the package's own id exclude each other.
@@ -290,21 +305,37 @@ namespace Apps2Samsung.ViewModels
         partial void OnOwnPackageIdChanged(bool value) { if (value) NewPackageId = false; }
 
         /// <summary>Loads the icon and the preview after the window is up, so the sheet opens at once.</summary>
+        /// <remarks>Runs again when another file is selected: both belong to the selected file. A slower earlier load never overwrites a later one.</remarks>
         public async Task LoadPreviewAsync()
         {
-            if (_icons is not null && Icon is null)
-                Icon = Helpers.CatalogIconBitmaps.For(await _icons.PathForAsync(Release));
-            if (string.IsNullOrWhiteSpace(_previewUrl))
+            _loaded = true;
+            var asset = SelectedAsset;
+            if (_icons is not null)
+            {
+                var icon = Helpers.CatalogIconBitmaps.For(await _icons.PathForAsync(Release, asset));
+                if (!ReferenceEquals(asset, SelectedAsset))
+                    return;
+                Icon = icon;
+            }
+
+            var url = _previewFor(asset);
+            if (string.Equals(url, _previewUrl, StringComparison.Ordinal))
+                return;
+            _previewUrl = url;
+            Preview = null;
+            if (string.IsNullOrWhiteSpace(url))
                 return;
             try
             {
-                var bytes = await _http.GetByteArrayAsync(_previewUrl);
+                var bytes = await _http.GetByteArrayAsync(url);
+                if (!string.Equals(url, _previewUrl, StringComparison.Ordinal))
+                    return;
                 await using var stream = new MemoryStream(bytes);
                 Preview = new Bitmap(stream);
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Trace.WriteLine($"Preview '{_previewUrl}' failed: {ex.Message}");
+                System.Diagnostics.Trace.WriteLine($"Preview '{url}' failed: {ex.Message}");
             }
         }
     }

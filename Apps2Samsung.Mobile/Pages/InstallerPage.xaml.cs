@@ -532,7 +532,10 @@ public partial class InstallerPage : ContentPage
 	/// The 44 px tile before an app's name: its letter on the category colour, replaced by the icon
 	/// from the catalog once that is on disk (#1000). A cached icon shows at once; none keeps the letter.
 	/// </summary>
-	internal static Border AppTile(GitHubRelease release, CatalogIcons? icons)
+	internal static Border AppTile(GitHubRelease release, CatalogIcons? icons) => AppTile(release, icons, CatalogIcons.IconAssetOf(release));
+
+	/// <param name="iconAsset">The file whose icon the tile shows; null leaves the letter.</param>
+	internal static Border AppTile(GitHubRelease release, CatalogIcons? icons, Asset? iconAsset)
 	{
 		var letter = new Label
 		{
@@ -547,8 +550,8 @@ public partial class InstallerPage : ContentPage
 			BackgroundColor = DesignTheme.TileColor(release.Category, release.Name),
 			Content = new Grid { Children = { letter, image } },
 		};
-		if (icons is not null && CatalogIcons.IconAssetOf(release) is { } asset)
-			_ = ShowIconAsync(icons, asset, image, letter);
+		if (icons is not null && iconAsset is not null)
+			_ = ShowIconAsync(icons, iconAsset, image, letter);
 		return tile;
 	}
 
@@ -637,7 +640,7 @@ public partial class InstallerPage : ContentPage
 		// The version the TV runs, when this sheet came from the On the TV tab (#888).
 		if (!string.IsNullOrWhiteSpace(installedVersion))
 			subline = string.Format(L10n.Get("lblInstalledVersionOnTv"), installedVersion) + " · " + subline;
-		var sheet = new AppSheetPage(versions, CatalogPreviews.For(_manifest, release), subline, tvName, tvReady,
+		var sheet = new AppSheetPage(versions, (version, asset) => CatalogPreviews.For(_manifest, version, asset), subline, tvName, tvReady,
 			_favorites.Contains(release.Name), SetFavorite, showAll, isUpdate,
 			// The developer's name tapped: the search box takes it, and the list shows their apps (#888).
 			searchAuthor: author => SearchEntry.Text = author,
