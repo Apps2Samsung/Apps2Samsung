@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T13:33:27.3400049+00:00",
+  "generatedAt": "2026-12-07T13:59:34.2943398+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,51 +3264,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-999",
+      "latestTag": "community-1002",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472105487",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472344976",
           "name": "Tizen Community",
-          "tag_name": "community-999",
-          "published_at": "2026-12-07T10:09:12Z",
+          "tag_name": "community-1002",
+          "published_at": "2026-12-07T13:33:20Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "ScummVM-no-games.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM-no-games.wgt",
-              "size": 29283811,
-              "digest": "sha256:928bd2b97fd1d730542fc5fcd2dc3163c361cac6cc5b4c3805808a7188be772b",
-              "package_version": "0.3.1",
-              "app_id": "ScummVMTzn.ScummVM",
-              "package_id": "ScummVMTzn",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6.png",
-              "icon_digest": "sha256:43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6"
+              "name": "DefinitiveTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1002/DefinitiveTV.wgt",
+              "size": 488500,
+              "digest": "sha256:631c7c712a13820aa75e322a692462ea08a52bf1fae8bda87f18f416137ced80",
+              "package_version": "1.1.5",
+              "app_id": "DefTVApp01.DefinitiveTV",
+              "package_id": "DefTVApp01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
+              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
             },
             {
-              "name": "ScummVM.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM.wgt",
-              "size": 174675480,
-              "digest": "sha256:e8ff53e2cf62a4f141f4b53a43dd6a363d7a8ec2c56d087453364de20871fae2",
-              "package_version": "0.3.1",
-              "app_id": "ScummVMTzn.ScummVM",
-              "package_id": "ScummVMTzn",
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1002/SalahLauncher.wgt",
+              "size": 27848908,
+              "digest": "sha256:88bbe4e2677a13e4220a3204e81d979179d12f28f47013371ecf7dc22cb2a2a1",
+              "package_version": "8.9.134",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
               "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6.png",
-              "icon_digest": "sha256:43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6"
-            },
-            {
-              "name": "Tizen5YouTube-tizen-5.0.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/Tizen5YouTube-tizen-5.0.wgt",
-              "size": 612436,
-              "digest": "sha256:6b1ff27d6788284e81992a86e632a72cc973ece0762b5b5aa7201f2f95db06a9",
-              "package_version": "1.0.0",
-              "app_id": "Tizen5Yt50.Tizen5YouTube",
-              "package_id": "Tizen5Yt50",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b.png",
-              "icon_digest": "sha256:e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b"
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3679,12 +3667,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
               "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
-            },
-            {
-              "name": "DefinitiveTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/DefinitiveTV.wgt",
-              "size": 7160680,
-              "digest": "sha256:21c89a59edbb92f2c71ff45e1ff33936560ff0ca2b84ac77ddd70ca80d1dbc6a"
             },
             {
               "name": "DevNull-TV.wgt",
@@ -4928,18 +4910,6 @@
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/SalahLauncher.wgt",
-              "size": 27844148,
-              "digest": "sha256:dc4d2ffe2c5830b67703ead765e0d6935d21987cf029b5abbc9bb9349b0e3f32",
-              "package_version": "8.9.133",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
               "name": "SamSUCKS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/SamSUCKS.wgt",
               "size": 606291,
@@ -4962,6 +4932,30 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
               "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+            },
+            {
+              "name": "ScummVM-no-games.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM-no-games.wgt",
+              "size": 29283811,
+              "digest": "sha256:928bd2b97fd1d730542fc5fcd2dc3163c361cac6cc5b4c3805808a7188be772b",
+              "package_version": "0.3.1",
+              "app_id": "ScummVMTzn.ScummVM",
+              "package_id": "ScummVMTzn",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6.png",
+              "icon_digest": "sha256:43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6"
+            },
+            {
+              "name": "ScummVM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM.wgt",
+              "size": 174675480,
+              "digest": "sha256:e8ff53e2cf62a4f141f4b53a43dd6a363d7a8ec2c56d087453364de20871fae2",
+              "package_version": "0.3.1",
+              "app_id": "ScummVMTzn.ScummVM",
+              "package_id": "ScummVMTzn",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6.png",
+              "icon_digest": "sha256:43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6"
             },
             {
               "name": "SeanimeTV.wgt",
@@ -5346,6 +5340,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/b8fe14d4c59770c2737a58bc3b639360924a6ba1b0629fd3b43f1a66c5a630df.png",
               "icon_digest": "sha256:b8fe14d4c59770c2737a58bc3b639360924a6ba1b0629fd3b43f1a66c5a630df"
+            },
+            {
+              "name": "Tizen5YouTube-tizen-5.0.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/Tizen5YouTube-tizen-5.0.wgt",
+              "size": 612436,
+              "digest": "sha256:6b1ff27d6788284e81992a86e632a72cc973ece0762b5b5aa7201f2f95db06a9",
+              "package_version": "1.0.0",
+              "app_id": "Tizen5Yt50.Tizen5YouTube",
+              "package_id": "Tizen5Yt50",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b.png",
+              "icon_digest": "sha256:e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b"
             },
             {
               "name": "TizenAmbilight.tpk",
@@ -5804,7 +5810,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1002/catalog.json"
         }
       ],
       "catalog": {
@@ -6362,7 +6368,8 @@
             "name": "Chiaki-Tizen",
             "description": "An open source PlayStation remote play project serving as the next-generation of Chiaki.",
             "category": "games",
-            "variant": "Chiaki-Tizen",
+            "group": "PS Remote Play",
+            "variant": "Trent407 \u00B7 Tizen 5.5 and up",
             "repo": "Trent407/chiaki-tizen",
             "host": "github",
             "version": "0.2.0",
@@ -6481,9 +6488,13 @@
             "variant": "DefinitiveTV",
             "repo": "lucjedi/DefinitiveTV",
             "host": "github",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/DefinitiveTV.wgt",
-            "size": 7160680,
-            "sha256": "21c89a59edbb92f2c71ff45e1ff33936560ff0ca2b84ac77ddd70ca80d1dbc6a"
+            "version": "1.1.5",
+            "app_id": "DefTVApp01.DefinitiveTV",
+            "package_id": "DefTVApp01",
+            "required_version": "2.3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1002/DefinitiveTV.wgt",
+            "size": 488500,
+            "sha256": "631c7c712a13820aa75e322a692462ea08a52bf1fae8bda87f18f416137ced80"
           },
           {
             "file": "DevNull-TV.wgt",
@@ -8395,13 +8406,13 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.133",
+            "version": "8.9.134",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/SalahLauncher.wgt",
-            "size": 27844148,
-            "sha256": "dc4d2ffe2c5830b67703ead765e0d6935d21987cf029b5abbc9bb9349b0e3f32"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1002/SalahLauncher.wgt",
+            "size": 27848908,
+            "sha256": "88bbe4e2677a13e4220a3204e81d979179d12f28f47013371ecf7dc22cb2a2a1"
           },
           {
             "file": "SamSUCKS.wgt",
