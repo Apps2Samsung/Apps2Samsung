@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T14:03:48.6951464+00:00",
+  "generatedAt": "2026-12-07T14:43:39.7048506+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,19 +3264,19 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1003",
+      "latestTag": "community-1004",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472382912",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472436369",
           "name": "Tizen Community",
-          "tag_name": "community-1003",
-          "published_at": "2026-12-07T14:03:09Z",
+          "tag_name": "community-1004",
+          "published_at": "2026-12-07T14:42:56Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/ChiakiForSamsungTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt",
               "size": 2403960,
               "digest": "sha256:a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
               "package_version": "0.3.0",
@@ -3288,39 +3288,15 @@
             },
             {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/KMTV.wgt",
               "size": 1463161,
-              "digest": "sha256:4f8117988da7bf0f39d4ec3ddfae07f6b84af2d93a08f77dc065f744c56cdb60",
-              "package_version": "1.0.146",
+              "digest": "sha256:9305d28313df4d0d5cfb74ff04fb7a2b11ab39cec0bd76d049c9bd2872529c83",
+              "package_version": "1.0.147",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/24d462be8f74932bb085b2296f4af777ba2ed8b58c85eb57671ee775daf7155c.png",
               "icon_digest": "sha256:24d462be8f74932bb085b2296f4af777ba2ed8b58c85eb57671ee775daf7155c"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/Tessel.wgt",
-              "size": 686743,
-              "digest": "sha256:83b926cf4a9716b8604ab35aaccdd3ea4da28f83290be654424cb14641b3435b",
-              "package_version": "1.43.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -5282,6 +5258,30 @@
               "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
             },
             {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/Tessel.wgt",
+              "size": 686743,
+              "digest": "sha256:83b926cf4a9716b8604ab35aaccdd3ea4da28f83290be654424cb14641b3435b",
+              "package_version": "1.43.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -5822,7 +5822,15 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/catalog.json"
+          "beta_assets": [
+            {
+              "name": "ChiakiForSamsungTV.wgt.beta",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt.beta",
+              "size": 2416425,
+              "digest": "sha256:0545afd7f07f606bbac4283ab842828dc314f30cc3460ac8e0e841647c0f7fb7"
+            }
+          ],
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/catalog.json"
         }
       ],
       "catalog": {
@@ -6397,17 +6405,26 @@
             "name": "Chiaki for Samsung TV",
             "description": "PlayStation Remote Play for Samsung TVs from 2016 on, with a new TV interface and your phone as a controller. Built on chiaki-ng, chiaki-tizen and chiaki-tv.",
             "category": "games",
-            "group": "PS Remote Play",
-            "variant": "wrongsounds \u00B7 2016 and newer",
+            "variant": "ChiakiForSamsungTV",
             "repo": "wrongsounds/chiaki-for-samsung-tv",
             "host": "github",
             "version": "0.3.0",
             "app_id": "ChIaKiTiZ1.ChiakiTizen",
             "package_id": "ChIaKiTiZ1",
             "required_version": "2.3",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/ChiakiForSamsungTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt",
             "size": 2403960,
             "sha256": "a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
+            "beta": {
+              "file": "ChiakiForSamsungTV.wgt.beta",
+              "sha256": "0545afd7f07f606bbac4283ab842828dc314f30cc3460ac8e0e841647c0f7fb7",
+              "version": "0.4.0",
+              "app_id": "ChIaKiTiZ1.ChiakiTizen",
+              "package_id": "ChIaKiTiZ1",
+              "required_version": "2.3",
+              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt.beta",
+              "size": 2416425
+            },
             "preview_image": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/main/docs/images/home.png"
           },
           {
@@ -7188,13 +7205,13 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.146",
+            "version": "1.0.147",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1003/KMTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/KMTV.wgt",
             "size": 1463161,
-            "sha256": "4f8117988da7bf0f39d4ec3ddfae07f6b84af2d93a08f77dc065f744c56cdb60",
+            "sha256": "9305d28313df4d0d5cfb74ff04fb7a2b11ab39cec0bd76d049c9bd2872529c83",
             "flags": [
               "closed-source",
               "self-updating"
