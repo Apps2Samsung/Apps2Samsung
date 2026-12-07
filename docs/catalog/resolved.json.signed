@@ -1,7 +1,7 @@
-YVblPs+fiNUWYBnjqu3TA5T8+EKbP2dQOxZGh1S1BSq1ukuL28XdhCCHhvdcWIIz/dZMxFhypk5UPlUBYl+qsf2ozp5rO4//GNfe9Vs5UdseIgfx3hTEs9UB14DDXofz96Tbnns2AoF1P/eW2yy3A3gQpoHfhyti/5jcRtmm8+ehRHk3V2GPQgPhOExWQ3oEkKdw25EbbFeRwHN0xxZ9hpptsFXVbxXvCDdRSFeeizWdML+nDq4sUOogWMv65nL5gqOU7ydbBIB6TY7rq9MEl8+xInQlhDGJ2GrZQUZGZkkI8jBf0TBf6LBCTfajgZzIr4jgLNl7UtrUxtasaC+dXzGHBxWbyhWlY/qK0ivwIarjqjsp56rrOXZ+BrWOvSpS4wJm4cTf+zwXFIunU/eEr+PqTnmsiRqp+cqa5WOSfESrPdZrVA+4FGeoRLii8VDp8WIHn/qsdpYVJfg7IPKtnQKHmZ4afyAoYnYsckP3xMkdEuHt55rVqOezXUDRVXjn
+ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSlxeljaCCUCbHiy941sMGA7YyorhSd9zgTt9M/ZSapXNf92W09Wr5APCUhlaeHbtAHSwxW+Xl/D9Gdd8iDtM5KOX/CKJegJJEYRwWFmiLJWdpiyEWUFZxAg5JdPDaKolatQYQQ+veg53X0gADGOGDi5lNhks89vM2eoPM29Bp9GUDFARrDfD2rgiMAPFm39l784XsHv/HGAjiqAGUYu3Am416cFTsexsbglC4CATnNWI6i2EFW1U/TUoFDWRtoLNNZuIot2HxHNVQo4AeezTd01HXfoC8Gj/NEKtWoEGjf3zwn/KxURMGUOMHu2S+19Jikzd4oA1kHUURXGGlXAa0Bq7XUzm5hPFQVuTZe71SYnME3nfbL4/Z0h4LFUSWHj2Eh7Xw8Ol4BMfnixyIXQNCm98beU+dlwk8vLeaDonretKGDLw2M
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T14:47:42.2912285+00:00",
+  "generatedAt": "2026-12-07T15:40:11.5560629+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,39 +3265,27 @@ YVblPs+fiNUWYBnjqu3TA5T8+EKbP2dQOxZGh1S1BSq1ukuL28XdhCCHhvdcWIIz/dZMxFhypk5UPlUB
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1005",
+      "latestTag": "community-1006",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472441635",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472516986",
           "name": "Tizen Community",
-          "tag_name": "community-1005",
-          "published_at": "2026-12-07T14:46:56Z",
+          "tag_name": "community-1006",
+          "published_at": "2026-12-07T15:39:35Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "UltimatiumTube-Tizen50.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1005/UltimatiumTube-Tizen50.wgt",
-              "size": 2156094,
-              "digest": "sha256:b0b442aeeca22ecc2ef69d7c0f7096e345f471e3ca114d38884a091bf31acd9f",
-              "package_version": "1.19.1",
-              "app_id": "U1tmTube55.UltimatiumTube",
-              "package_id": "U1tmTube55",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7.png",
-              "icon_digest": "sha256:6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7"
-            },
-            {
-              "name": "UltimatiumTube-Tizen55.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1005/UltimatiumTube-Tizen55.wgt",
-              "size": 2074316,
-              "digest": "sha256:4dcf4e4be3ba4c09878a53e5a46b439b3ca1d5f24d537705fe6ff77d5b32ff6e",
-              "package_version": "1.19.1",
-              "app_id": "U1tmTube55.UltimatiumTube",
-              "package_id": "U1tmTube55",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7.png",
-              "icon_digest": "sha256:6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7"
+              "name": "ChiakiForSamsungTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt",
+              "size": 2403960,
+              "digest": "sha256:a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
+              "package_version": "0.3.0",
+              "app_id": "ChIaKiTiZ1.ChiakiTizen",
+              "package_id": "ChIaKiTiZ1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
+              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3596,18 +3584,6 @@ YVblPs+fiNUWYBnjqu3TA5T8+EKbP2dQOxZGh1S1BSq1ukuL28XdhCCHhvdcWIIz/dZMxFhypk5UPlUB
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de.png",
               "icon_digest": "sha256:c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de"
-            },
-            {
-              "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt",
-              "size": 2403960,
-              "digest": "sha256:a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
-              "package_version": "0.3.0",
-              "app_id": "ChIaKiTiZ1.ChiakiTizen",
-              "package_id": "ChIaKiTiZ1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
-              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
               "name": "Chouette-TV.wgt",
@@ -5643,6 +5619,30 @@ YVblPs+fiNUWYBnjqu3TA5T8+EKbP2dQOxZGh1S1BSq1ukuL28XdhCCHhvdcWIIz/dZMxFhypk5UPlUB
               "icon_digest": "sha256:3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8"
             },
             {
+              "name": "UltimatiumTube-Tizen50.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1005/UltimatiumTube-Tizen50.wgt",
+              "size": 2156094,
+              "digest": "sha256:b0b442aeeca22ecc2ef69d7c0f7096e345f471e3ca114d38884a091bf31acd9f",
+              "package_version": "1.19.1",
+              "app_id": "U1tmTube55.UltimatiumTube",
+              "package_id": "U1tmTube55",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7.png",
+              "icon_digest": "sha256:6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7"
+            },
+            {
+              "name": "UltimatiumTube-Tizen55.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1005/UltimatiumTube-Tizen55.wgt",
+              "size": 2074316,
+              "digest": "sha256:4dcf4e4be3ba4c09878a53e5a46b439b3ca1d5f24d537705fe6ff77d5b32ff6e",
+              "package_version": "1.19.1",
+              "app_id": "U1tmTube55.UltimatiumTube",
+              "package_id": "U1tmTube55",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7.png",
+              "icon_digest": "sha256:6c0295930a8615c2e38eea54dd5f75696f55a6eb776ffde2ef0f6b3d6fb0b6c7"
+            },
+            {
               "name": "UniFi-Cameras.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/UniFi-Cameras.wgt",
               "size": 11879,
@@ -5826,12 +5826,12 @@ YVblPs+fiNUWYBnjqu3TA5T8+EKbP2dQOxZGh1S1BSq1ukuL28XdhCCHhvdcWIIz/dZMxFhypk5UPlUB
           "beta_assets": [
             {
               "name": "ChiakiForSamsungTV.wgt.beta",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt.beta",
-              "size": 2416425,
-              "digest": "sha256:0545afd7f07f606bbac4283ab842828dc314f30cc3460ac8e0e841647c0f7fb7"
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt.beta",
+              "size": 2416421,
+              "digest": "sha256:7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1005/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/catalog.json"
         }
       ],
       "catalog": {
@@ -6412,18 +6412,18 @@ YVblPs+fiNUWYBnjqu3TA5T8+EKbP2dQOxZGh1S1BSq1ukuL28XdhCCHhvdcWIIz/dZMxFhypk5UPlUB
             "app_id": "ChIaKiTiZ1.ChiakiTizen",
             "package_id": "ChIaKiTiZ1",
             "required_version": "2.3",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt",
             "size": 2403960,
             "sha256": "a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
             "beta": {
               "file": "ChiakiForSamsungTV.wgt.beta",
-              "sha256": "0545afd7f07f606bbac4283ab842828dc314f30cc3460ac8e0e841647c0f7fb7",
-              "version": "0.4.0",
+              "sha256": "7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe",
+              "version": "0.4.1",
               "app_id": "ChIaKiTiZ1.ChiakiTizen",
               "package_id": "ChIaKiTiZ1",
               "required_version": "2.3",
-              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1004/ChiakiForSamsungTV.wgt.beta",
-              "size": 2416425
+              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt.beta",
+              "size": 2416421
             },
             "preview_image": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/main/docs/images/home.png"
           },
