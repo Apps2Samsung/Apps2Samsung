@@ -1,7 +1,7 @@
-q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6buaKKtZIxRNfw+sp0hPo8IoX3sAzlVxfRhRzXQDboKgSYWzXyJtZb84ieyue2bbZtlGKc84rqXJ5Zt0J0zcOdFOoCw86UvhJZxpbiYcBNewPq8XfCYOXjLNNB+1Nm3kd6PfFKR/AI3pvq4H35nmhJeB+wy6iFE+w2ynGUqN0JpxkiW1Aca0rKIiTDs/tN0Ebu/ucYQ0PT3u4PpOPCvJJ3QrYgrQpP8CbkSqf9J/gJD04mpzk06/ACjD2l8iaFjMDcJWnwxrn7JpVgiOUPZ5uhpfp5dQdVM2KWnklyNKZanQpH/wvoJfuua/yga1XIHyTVFTeJWe4nB/pm3PEdFrcJ0VPdhnfRZneZkhMy/1P+OZYwmrlsNqwX5MCUScFRBwaEGY6H2SROXo7TaDOFJ+XpbsSSDrY2+MOUrkU6ENHAShjkJyN3G
+o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLiaZ5mz4MmHUY04cDu4bJ5IbexmLLYEW8XgF0Oa8VlTsr5A5LjjDuxXWBglt3p2aHq3efodXn3q52csCkPUXrll2tPL3F5P2a7yiH6KqJZS4z8caQfDLZ7qVqvk6N7Ps1PzKur+y4M7i2du2+auqAKiMaz7uIH0sCAPop1QOxbE47oPD8iId5ZymK2jI/AHauxyQI/xY3/HFJVAlD5mit4OkRSeSE6aJQiidWvEbvEmHz+udhV4NKErs44rc7ydqThd449e8lT5s9m+/oLGV/NcGk1wDtHI1vT9zrjsjfpmahPqsBdNI9nxxu71HfUcVsa4DJ2Vkh50Lflb8Ir8wv3hHdQZTmubVckUKPeHar6VCAn55oPB/NxHaJ6J1mpr/RuWg6E710tQbu716Bcrudh7x3QPnc4xfNryJsQlKjFWJrtWS5K
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T09:46:47.7355028+00:00",
+  "generatedAt": "2026-12-07T10:04:29.2747597+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,16 +3265,28 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-995",
+      "latestTag": "community-997",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472068754",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472098507",
           "name": "Tizen Community",
-          "tag_name": "community-995",
-          "published_at": "2026-12-07T09:41:10Z",
+          "tag_name": "community-997",
+          "published_at": "2026-12-07T10:03:33Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-997/CouchTV.wgt",
+              "size": 33474469,
+              "digest": "sha256:bc343ff6d7ef17355187582ee94353df4497e5ea2acc23677e3c025bbcc5dd97",
+              "package_version": "0.13.35",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AerialScreensaver.wgt",
@@ -3596,18 +3608,6 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
-            },
-            {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/CouchTV.wgt",
-              "size": 33474469,
-              "digest": "sha256:426889c3f4ab781386c1b9611cab8082e081c6b488eb7d651efb4a90124d0517",
-              "package_version": "0.13.34",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -5529,18 +5529,6 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
               "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
-              "name": "TVApp.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/TVApp.wgt",
-              "size": 979034,
-              "digest": "sha256:65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
-              "package_version": "1.0.0",
-              "app_id": "wAKjt4yhqx.TVapp",
-              "package_id": "wAKjt4yhqx",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438.png",
-              "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/TV_Hub.wgt",
               "size": 269064,
@@ -5551,6 +5539,18 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91.png",
               "icon_digest": "sha256:1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91"
+            },
+            {
+              "name": "TVApp.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/TVApp.wgt",
+              "size": 979034,
+              "digest": "sha256:65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
+              "package_version": "1.0.0",
+              "app_id": "wAKjt4yhqx.TVapp",
+              "package_id": "wAKjt4yhqx",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438.png",
+              "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
             },
             {
               "name": "Twitch-Old-Tizen.wgt",
@@ -5769,7 +5769,7 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-997/catalog.json"
         }
       ],
       "catalog": {
@@ -6378,13 +6378,13 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
             "variant": "CouchTV",
             "repo": "Seagey/couch-tv",
             "host": "github",
-            "version": "0.13.34",
+            "version": "0.13.35",
             "app_id": "CouchTVApp.Home",
             "package_id": "CouchTVApp",
             "required_version": "2.3",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/CouchTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-997/CouchTV.wgt",
             "size": 33474469,
-            "sha256": "426889c3f4ab781386c1b9611cab8082e081c6b488eb7d651efb4a90124d0517",
+            "sha256": "bc343ff6d7ef17355187582ee94353df4497e5ea2acc23677e3c025bbcc5dd97",
             "preview_image": "https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-night.jpg"
           },
           {
@@ -9549,7 +9549,7 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
           {
             "file": "velox.wgt",
             "name": "Velox",
-            "description": "Fast Plex client: opens in about a second, smooth scrolling, hardware playback. Tested on Tizen 6.0.",
+            "description": "Fast Plex client: opens in about a second, scrolls smoothly and plays most files directly on the TV, up to 4K. Make it yours: arrange the top bar and Home rows, pick a theme and how subtitles look. Built for Tizen 6.0\u002B, tested on Tizen 10.",
             "category": "media",
             "variant": "velox",
             "repo": "SuperDOS/velox",
@@ -9560,7 +9560,8 @@ q/pd3idpyakk6CUmn06tVWxCJlvir6RTyZj7PRFOc7Q+uTA8yjngBFdyyG5idzFRO6zWqdaSYK4tC6bu
             "required_version": "6.0",
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/velox.wgt",
             "size": 916580,
-            "sha256": "a30dab18df9a6a2c7b0e5c0b571c59dd6eaede93ddbff70ad507153950fbd9fc"
+            "sha256": "a30dab18df9a6a2c7b0e5c0b571c59dd6eaede93ddbff70ad507153950fbd9fc",
+            "preview_image": "https://raw.githubusercontent.com/SuperDOS/velox/main/docs/media/home.jpg"
           },
           {
             "file": "Velvet-TV.wgt",
