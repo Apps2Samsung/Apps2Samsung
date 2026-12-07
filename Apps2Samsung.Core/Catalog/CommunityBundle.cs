@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Apps2Samsung.Models;
 
@@ -63,6 +64,26 @@ namespace Apps2Samsung.Catalog
 
             return changed;
         }
+
+        /// <summary>
+        /// A listing of bundle releases with the one published last first. GitHub's own order is
+        /// not that: when the bundle number went from three digits to four, its listing had
+        /// <c>community-999</c> before <c>community-1001</c>, and every reader of "the first
+        /// release" kept serving the older bundle. A listing in which no published release
+        /// carries a <c>catalog.json</c> is not the bundle's and comes back as it is. Releases
+        /// without a readable date (drafts) go last, in the order they had.
+        /// </summary>
+        public static List<GitHubRelease> NewestFirst(List<GitHubRelease> releases)
+        {
+            if (releases is null || !releases.Any(r => !r.Draft && !string.IsNullOrWhiteSpace(r.CatalogUrl)))
+                return releases ?? new List<GitHubRelease>();
+            return releases.OrderByDescending(Published).ToList(); // a stable sort: ties keep GitHub's order
+        }
+
+        private static DateTimeOffset Published(GitHubRelease release) =>
+            DateTimeOffset.TryParse(release.PublishedAt, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at)
+                ? at
+                : DateTimeOffset.MinValue;
 
         private static bool IsPackage(string? fileName) =>
             !string.IsNullOrWhiteSpace(fileName) &&
