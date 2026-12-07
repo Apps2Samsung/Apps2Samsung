@@ -1,7 +1,7 @@
-o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLiaZ5mz4MmHUY04cDu4bJ5IbexmLLYEW8XgF0Oa8VlTsr5A5LjjDuxXWBglt3p2aHq3efodXn3q52csCkPUXrll2tPL3F5P2a7yiH6KqJZS4z8caQfDLZ7qVqvk6N7Ps1PzKur+y4M7i2du2+auqAKiMaz7uIH0sCAPop1QOxbE47oPD8iId5ZymK2jI/AHauxyQI/xY3/HFJVAlD5mit4OkRSeSE6aJQiidWvEbvEmHz+udhV4NKErs44rc7ydqThd449e8lT5s9m+/oLGV/NcGk1wDtHI1vT9zrjsjfpmahPqsBdNI9nxxu71HfUcVsa4DJ2Vkh50Lflb8Ir8wv3hHdQZTmubVckUKPeHar6VCAn55oPB/NxHaJ6J1mpr/RuWg6E710tQbu716Bcrudh7x3QPnc4xfNryJsQlKjFWJrtWS5K
+ORBnpCLfDU6tH1eL9VSG2mxeeOxvqGr4fY/R5cvuDRy6T43Jh0E2vx2JbI2GznY2RVrwHTeqjkyMjlSPL868J7wbe3aEYFTQUQNlrxHLCeduDa7N5xKRQerVEIYgZnFWAw3hhcY1KO18BCQ7nmlLG4Xdc9t8O0KpcP+NoZx+cZHhgn2jVtYReVuUtqrxW2JxscmAdF0Gti1pJwQb/frk9Shhmd5ZzGC0K3E+DbPM6jWNdZ0GGZfudlfAjZ6P9SFdsTL/x6wgrlDf1BFjA/NdgRjkZv3FRVoIQ+qdyyQrWhVmvSm0G3+vsmjSPXn4FcNuCXwtZKLUJxcoTJMmFQ0+E2G+QtRRbwN0D+PIFSPGH+Srup2JA90ZStDBt8dvO2a5jEp3wSqLwMy89DmRXg0a5JuZ0qZa/pNMJk3Dj+ZP8YOolT4y4qDAIWCntZZT+jAZ19J4zZ9qDp7dBxGqll1Eroa6EdSCcXFk1piTsjPbK9ys8fd22jre8cgJ/Y7tJN0D
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T10:04:29.2747597+00:00",
+  "generatedAt": "2026-12-07T10:09:56.2108445+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,27 +3265,51 @@ o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLi
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-997",
+      "latestTag": "community-999",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472098507",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472105487",
           "name": "Tizen Community",
-          "tag_name": "community-997",
-          "published_at": "2026-12-07T10:03:33Z",
+          "tag_name": "community-999",
+          "published_at": "2026-12-07T10:09:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-997/CouchTV.wgt",
-              "size": 33474469,
-              "digest": "sha256:bc343ff6d7ef17355187582ee94353df4497e5ea2acc23677e3c025bbcc5dd97",
-              "package_version": "0.13.35",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+              "name": "ScummVM-no-games.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM-no-games.wgt",
+              "size": 29283811,
+              "digest": "sha256:928bd2b97fd1d730542fc5fcd2dc3163c361cac6cc5b4c3805808a7188be772b",
+              "package_version": "0.3.1",
+              "app_id": "ScummVMTzn.ScummVM",
+              "package_id": "ScummVMTzn",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6.png",
+              "icon_digest": "sha256:43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6"
+            },
+            {
+              "name": "ScummVM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM.wgt",
+              "size": 174675480,
+              "digest": "sha256:e8ff53e2cf62a4f141f4b53a43dd6a363d7a8ec2c56d087453364de20871fae2",
+              "package_version": "0.3.1",
+              "app_id": "ScummVMTzn.ScummVM",
+              "package_id": "ScummVMTzn",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6.png",
+              "icon_digest": "sha256:43cb7ff55fdf3b5cdf5e230410126328c0c703ff9ad63a34f4cd0e5e3e7573a6"
+            },
+            {
+              "name": "Tizen5YouTube-tizen-5.0.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/Tizen5YouTube-tizen-5.0.wgt",
+              "size": 612436,
+              "digest": "sha256:6b1ff27d6788284e81992a86e632a72cc973ece0762b5b5aa7201f2f95db06a9",
+              "package_version": "1.0.0",
+              "app_id": "Tizen5Yt50.Tizen5YouTube",
+              "package_id": "Tizen5Yt50",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b.png",
+              "icon_digest": "sha256:e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3608,6 +3632,18 @@ o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLi
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-997/CouchTV.wgt",
+              "size": 33474469,
+              "digest": "sha256:bc343ff6d7ef17355187582ee94353df4497e5ea2acc23677e3c025bbcc5dd97",
+              "package_version": "0.13.35",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -5769,7 +5805,7 @@ o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLi
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-997/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/catalog.json"
         }
       ],
       "catalog": {
@@ -8402,6 +8438,40 @@ o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLi
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
+            "file": "ScummVM-no-games.wgt",
+            "name": "ScummVM (unofficial)",
+            "description": "Unofficial ScummVM port for classic point-and-click adventures, played with the TV remote. Copies your own games from a PC, phone or USB drive.",
+            "category": "games",
+            "group": "ScummVM (unofficial)",
+            "variant": "Without games",
+            "repo": "thalesv6/scummvm-tizen",
+            "host": "github",
+            "version": "0.3.1",
+            "app_id": "ScummVMTzn.ScummVM",
+            "package_id": "ScummVMTzn",
+            "required_version": "6.5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM-no-games.wgt",
+            "size": 29283811,
+            "sha256": "928bd2b97fd1d730542fc5fcd2dc3163c361cac6cc5b4c3805808a7188be772b"
+          },
+          {
+            "file": "ScummVM.wgt",
+            "name": "ScummVM (unofficial)",
+            "description": "Unofficial ScummVM port for classic point-and-click adventures, played with the TV remote. Copies your own games from a PC, phone or USB drive.",
+            "category": "games",
+            "group": "ScummVM (unofficial)",
+            "variant": "With 4 freeware games",
+            "repo": "thalesv6/scummvm-tizen",
+            "host": "github",
+            "version": "0.3.1",
+            "app_id": "ScummVMTzn.ScummVM",
+            "package_id": "ScummVMTzn",
+            "required_version": "6.5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/ScummVM.wgt",
+            "size": 174675480,
+            "sha256": "e8ff53e2cf62a4f141f4b53a43dd6a363d7a8ec2c56d087453364de20871fae2"
+          },
+          {
             "file": "SeanimeTV.wgt",
             "name": "SeanimeTV",
             "description": "Unofficial Seanime client for Samsung Tizen TVs with torrent streaming and AVPlay playback.",
@@ -9027,6 +9097,24 @@ o10CMI7K4jdeWneQoRPrdlkTx0+VkkqnxxcbfC3E+vMRv+jBYJqYZXgpNsE9f3MJQK/jBZETJEYOluLi
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Tizen24MediaPlayer.wgt",
             "size": 423117,
             "sha256": "f32156ca385e12da6bb841e2d15b4a7a99c287de4b601863fe41a5401401560e"
+          },
+          {
+            "file": "Tizen5YouTube-tizen-5.0.wgt",
+            "name": "Tizen5YouTube",
+            "description": "Tizen 5.0 fork of YouTube for Tizen with Polish and English UI localization, exit confirmation lifecycle fixes, and pre-filtered 1280x720 icons. Requires a Samsung partner certificate.",
+            "category": "streaming",
+            "group": "YouTube for Tizen",
+            "variant": "wwns \u00B7 Tizen 5.0 (PL/EN)",
+            "repo": "wwns/Tizen5YouTube",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "Tizen5Yt50.Tizen5YouTube",
+            "package_id": "Tizen5Yt50",
+            "required_version": "5.0",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-999/Tizen5YouTube-tizen-5.0.wgt",
+            "size": 612436,
+            "sha256": "6b1ff27d6788284e81992a86e632a72cc973ece0762b5b5aa7201f2f95db06a9",
+            "cert_level": "partner"
           },
           {
             "file": "TizenAmbilight.tpk",
