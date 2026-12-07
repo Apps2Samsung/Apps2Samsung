@@ -164,3 +164,19 @@ jobs:
           if [ -d "$ICONS" ]; then git add -A -- "$ICONS"; fi
           git commit -m "chore(catalog): refresh resolved catalog"
           git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" beta
+
+      - name: Fail when the community bundle has been stale for a day
+        # When the generator cannot fetch the community bundle it keeps serving the last one it
+        # resolved (staleSince on the provider, tools/CatalogSnapshot). That is published above
+        # either way; this only makes a generator that stays broken show up as a failed run.
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          while IFS=$'\t' read -r id since; do
+            age=$(( now - $(date -d "$since" +%s) ))
+            echo "$id: serving its previous bundle since $since ($((age / 3600)) h)."
+            if [ "$age" -gt 86400 ]; then
+              echo "::error::$id could not be fetched for more than a day; the catalog still lists the bundle from $since."
+              exit 1
+            fi
+          done < <(jq -r '.providers[] | select(.staleSince) | [.id, .staleSince] | @tsv' "$SNAPSHOT")
