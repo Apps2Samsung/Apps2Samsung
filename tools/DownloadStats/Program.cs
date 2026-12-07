@@ -11,10 +11,12 @@
 // release is deleted upstream its downloads would vanish from the sum, so the previous total is
 // kept instead. Exit code 1 when no provider could be read (the files are then left untouched).
 //
-// The community bundle counts per file, and only the files its latest release ships: an app that
-// was dropped or renamed is gone from the list, and so are its old counts. A file counts every
-// earlier release of the same name, version aside (Foo-v1.wgt and Foo-v2.wgt are one app). Any
-// other provider lists as one app, so its total is every asset of every release.
+// The community bundle counts per file, and only the files its latest bundle ships: an app that
+// was dropped or renamed is gone from the list, and so are its old counts. What the bundle ships
+// is what its catalog.json names, not what its release holds: in delta mode the release only
+// carries the files that changed (tizen-community-packages#362). A file counts every earlier
+// release of the same name, version aside (Foo-v1.wgt and Foo-v2.wgt are one app). Any other
+// provider lists as one app, so its total is every asset of every release.
 
 using System.Net;
 using System.Net.Http.Headers;
@@ -58,6 +60,9 @@ http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
 http.DefaultRequestHeaders.UserAgent.ParseAdd("Apps2Samsung-DownloadStats");
 if (!string.IsNullOrWhiteSpace(token))
     http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+// The bundle's catalog.json is a release download, not an API call: no token goes with it.
+using var downloads = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+downloads.DefaultRequestHeaders.UserAgent.ParseAdd("Apps2Samsung-DownloadStats");
 
 // A provider pinned to one tag (jellyfin-legacy) shares its repo with a provider that lists all of
 // them; that tag is counted for the pinned provider only.
@@ -80,6 +85,7 @@ var stale = new List<string>();
 foreach (var (provider, source) in providers)
 {
     List<Release> releases;
+    List<string> current = [];
     try
     {
         if (source.Tag is not null)
@@ -89,6 +95,11 @@ foreach (var (provider, source) in providers)
             if (!repoReleases.TryGetValue(source.Repo, out var all))
                 repoReleases[source.Repo] = all = await FetchAllReleasesAsync(source.Repo);
             releases = all.Where(r => !pinnedTags.Contains($"{source.Repo}@{r.Tag}")).ToList();
+        }
+        if (provider.ExpandAssets)
+        {
+            releases = releases.Where(r => CommunityNumber(r.Tag) >= FirstCountedCommunityRelease).ToList();
+            current = await BundleFilesAsync(releases.MaxBy(r => CommunityNumber(r.Tag)));
         }
     }
     catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
@@ -109,9 +120,6 @@ foreach (var (provider, source) in providers)
     var day = new HistoryProvider();
     if (provider.ExpandAssets)
     {
-        releases = releases.Where(r => CommunityNumber(r.Tag) >= FirstCountedCommunityRelease).ToList();
-        var latest = releases.MaxBy(r => CommunityNumber(r.Tag));
-        var current = latest?.Assets.Select(a => a.Name).Where(IsPackage).Distinct().ToList() ?? [];
         // Two files of today's bundle that differ only by version stay two files, matched exactly.
         var unique = current.GroupBy(VersionFree).Where(g => g.Count() == 1).ToDictionary(g => g.Key, g => g.Single());
         var counts = releases.SelectMany(r => r.Assets).Where(a => IsPackage(a.Name))
@@ -187,19 +195,37 @@ async Task<List<Release>> FetchAllReleasesAsync(string repo)
     }
 }
 
+// The package files of a bundle: the ones its catalog.json names, wherever they are. A bundle from
+// before the catalog existed lists by the assets of its own release. A catalog that cannot be read
+// throws, so the provider keeps yesterday's counts instead of losing most of its files.
+async Task<List<string>> BundleFilesAsync(Release? bundle)
+{
+    if (bundle is null)
+        return [];
+    var catalogUrl = bundle.Assets.FirstOrDefault(a => string.Equals(a.Name, AddLatestRelease.CatalogFileName, StringComparison.OrdinalIgnoreCase))?.BrowserDownloadUrl;
+    if (string.IsNullOrWhiteSpace(catalogUrl))
+        return bundle.Assets.Select(a => a.Name).Where(IsPackage).Distinct().ToList();
+    var catalog = JsonSerializer.Deserialize<CommunityCatalog>(await GetAsync(catalogUrl, downloads), JsonSerializerOptionsProvider.Default);
+    var files = catalog?.Apps.Where(a => a is not null).Select(a => a.File).Where(IsPackage).Distinct().ToList() ?? [];
+    if (files.Count == 0)
+        throw new JsonException($"{catalogUrl} names no package files");
+    Console.WriteLine($"{bundle.Tag}: {files.Count} file(s) in its catalog, {bundle.Assets.Count(a => IsPackage(a.Name))} in the release itself");
+    return files;
+}
+
 async Task<Release> FetchReleaseAsync(string url)
     => JsonSerializer.Deserialize<Release>(await GetAsync(url), JsonSerializerOptionsProvider.GitHub)
        ?? throw new JsonException($"{url} returned no release");
 
 // A timeout, a dropped connection or a 5xx is retried; a 4xx (not found, rate limit) is not.
-async Task<string> GetAsync(string url)
+async Task<string> GetAsync(string url, HttpClient? client = null)
 {
     const int Attempts = 4;
     for (var attempt = 1; ; attempt++)
     {
         try
         {
-            using var response = await http.GetAsync(url);
+            using var response = await (client ?? http).GetAsync(url);
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsStringAsync();
         }
@@ -251,6 +277,7 @@ internal sealed class Release
 internal sealed class ReleaseAsset
 {
     public string Name { get; set; } = "";
+    public string? BrowserDownloadUrl { get; set; }
     public long DownloadCount { get; set; }
 }
 

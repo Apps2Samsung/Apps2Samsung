@@ -198,6 +198,11 @@ namespace Apps2Samsung.Helpers.Core
                         .ToList() ?? new List<Asset>();
                 }
 
+                // The bundle that counts is the one published last, which is not always the first
+                // one GitHub lists (tizen-community-packages#362: community-999 came before
+                // community-1001). Everything below, and every caller, takes the first.
+                releases = CommunityBundle.NewestFirst(releases);
+
                 // The community bundle in delta mode (tizen-community-packages#362): its release only
                 // holds the files that changed, sometimes none at all, and catalog.json says where the
                 // other files are. Put those on the asset list before anything looks at it, so the

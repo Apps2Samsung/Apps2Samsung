@@ -175,6 +175,71 @@ public class CommunityBundleTests
     }
 
     [Fact]
+    public async Task LiveListing_TheBundlePublishedLastCountsNotTheFirstOneListed()
+    {
+        // GitHub's own order once the bundle number had four digits: community-999 first.
+        var listing = $$"""
+            [
+              { "tag_name": "community-999", "name": "Community Packages 999", "published_at": "2026-12-07T10:09:12Z", "assets": [
+                  { "name": "Stale.wgt", "browser_download_url": "{{Repo}}community-999/Stale.wgt", "size": 1 },
+                  { "name": "catalog.json", "browser_download_url": "{{Repo}}community-999/catalog.json", "size": 10 } ] },
+              { "tag_name": "community-12", "name": "Community Packages 12", "published_at": "2026-12-07T10:33:16Z", "assets": [
+                  { "name": "catalog.json", "browser_download_url": "{{Repo}}community-12/catalog.json", "size": 10 } ] },
+              { "tag_name": "community-11", "name": "Community Packages 11", "published_at": "2026-12-07T10:30:04Z", "assets": [
+                  { "name": "catalog.json", "browser_download_url": "{{Repo}}community-11/catalog.json", "size": 10 } ] }
+            ]
+            """;
+        var releases = new AddLatestRelease(Http(new() { [Api] = listing, [Repo + "community-12/catalog.json"] = CatalogJson }));
+
+        var (list, ok) = await releases.GetReleasesWithStatusAsync(Api, "", "Tizen Community", take: 1);
+
+        Assert.True(ok);
+        Assert.Equal("community-12", Assert.Single(list).TagName);
+        Assert.Equal(new[] { "New.wgt", "Old.wgt", "Older.tpk" }, list[0].Assets.Select(a => a.FileName));
+    }
+
+    [Fact]
+    public async Task LatestTag_IsTheBundlePublishedLast()
+    {
+        var listing = $$"""
+            [
+              { "tag_name": "community-999", "published_at": "2026-12-07T10:09:12Z", "assets": [
+                  { "name": "catalog.json", "browser_download_url": "{{Repo}}community-999/catalog.json", "size": 10 } ] },
+              { "tag_name": "community-1001", "published_at": "2026-12-07T10:33:16Z", "assets": [
+                  { "name": "catalog.json", "browser_download_url": "{{Repo}}community-1001/catalog.json", "size": 10 } ] }
+            ]
+            """;
+        var buildInfo = new BuildInfoService(Http(new() { [Api] = listing }));
+
+        Assert.Equal("community-1001", await buildInfo.FetchLatestReleaseTagAsync(Api));
+    }
+
+    [Fact]
+    public void NewestFirst_LeavesAListingThatIsNotTheBundleAsItIs()
+    {
+        var listing = new List<GitHubRelease>
+        {
+            new() { TagName = "v1.0", PublishedAt = "2026-01-01T00:00:00Z" },
+            new() { TagName = "v2.0-beta", PublishedAt = "2026-03-01T00:00:00Z" },
+        };
+
+        Assert.Equal(new[] { "v1.0", "v2.0-beta" }, CommunityBundle.NewestFirst(listing).Select(r => r.TagName));
+    }
+
+    [Fact]
+    public void NewestFirst_PutsReleasesWithoutADateLast()
+    {
+        var listing = new List<GitHubRelease>
+        {
+            new() { TagName = "community-13", Draft = true, CatalogUrl = Repo + "community-13/catalog.json" },
+            new() { TagName = "community-9", PublishedAt = "2026-12-07T10:00:00Z", CatalogUrl = Repo + "community-9/catalog.json" },
+            new() { TagName = "community-12", PublishedAt = "2026-12-07T12:00:00Z", CatalogUrl = Repo + "community-12/catalog.json" },
+        };
+
+        Assert.Equal(new[] { "community-12", "community-9", "community-13" }, CommunityBundle.NewestFirst(listing).Select(r => r.TagName));
+    }
+
+    [Fact]
     public async Task LiveListing_ABundleWhoseCatalogCannotBeReadIsAFailedFetch()
     {
         var listing = $$"""
