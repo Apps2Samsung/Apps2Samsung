@@ -1,7 +1,7 @@
-ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSlxeljaCCUCbHiy941sMGA7YyorhSd9zgTt9M/ZSapXNf92W09Wr5APCUhlaeHbtAHSwxW+Xl/D9Gdd8iDtM5KOX/CKJegJJEYRwWFmiLJWdpiyEWUFZxAg5JdPDaKolatQYQQ+veg53X0gADGOGDi5lNhks89vM2eoPM29Bp9GUDFARrDfD2rgiMAPFm39l784XsHv/HGAjiqAGUYu3Am416cFTsexsbglC4CATnNWI6i2EFW1U/TUoFDWRtoLNNZuIot2HxHNVQo4AeezTd01HXfoC8Gj/NEKtWoEGjf3zwn/KxURMGUOMHu2S+19Jikzd4oA1kHUURXGGlXAa0Bq7XUzm5hPFQVuTZe71SYnME3nfbL4/Z0h4LFUSWHj2Eh7Xw8Ol4BMfnixyIXQNCm98beU+dlwk8vLeaDonretKGDLw2M
+H9BxXBH4tlelR4tWmW4NDdl6fkZXQoNKsoBWRSe8Vmdx+nfOzDkCxnqt2QvOhzJ4C2/gd0xel5SlUaH4d+JruR1LPc4oPP+Dy+XORZkqLf+lJk9XCUgX7P8AAN/0vMciIiOuZkSMJ5AgJq9vUnZ6NYqLZ1m6A7dGjxMID4G6ftzwOUx3DLaHjmrnNOUHJd4UbOkQgyzN3qrcXfgcav/tKlsnVjWctZdbzHe+7hwtGJcw7D3mS/PuMwvZC95B6HStv1URHn+xtnIpcjI+JdmRPG6WI3guwderHkj2kK2DKVPvtIHeIpsdRHnM5PhYeTh5C81VL8d6v4seSW6IT3eseFDCFPuR7fo2GlOHD6KhSJAxjBY0XtuLh903W99HPzLujg87pUMDT+dM03BRv7L1rn5TYqoxfWz1golEcDs1q6S1onwBOuGqUKVkm+kTkp/bJ6/T2vB533Rv4eoSa3Fssz5E7pFFHNS04F6iFHQLnMoC2HCOoqZg+VIgeeg/Rt66
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T15:40:11.5560629+00:00",
+  "generatedAt": "2026-12-07T19:55:43.4927525+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,27 +3265,63 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1006",
+      "latestTag": "community-1007",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472516986",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/472809917",
           "name": "Tizen Community",
-          "tag_name": "community-1006",
-          "published_at": "2026-12-07T15:39:35Z",
+          "tag_name": "community-1007",
+          "published_at": "2026-12-07T19:54:50Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "AquaPlay-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/AquaPlay-IPTV.wgt",
+              "size": 2630185,
+              "digest": "sha256:f29e6f7fa61fe3e2f4ae6db7c2959b69d81069ce609f04ccf82d58213dd01a8f",
+              "package_version": "1.0.56",
+              "app_id": "AquaPlay02.AquaPlay",
+              "package_id": "AquaPlay02",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9.png",
+              "icon_digest": "sha256:0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9"
+            },
+            {
               "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt",
-              "size": 2403960,
-              "digest": "sha256:a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
-              "package_version": "0.3.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/ChiakiForSamsungTV.wgt",
+              "size": 2416421,
+              "digest": "sha256:7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe",
+              "package_version": "0.4.1",
               "app_id": "ChIaKiTiZ1.ChiakiTizen",
               "package_id": "ChIaKiTiZ1",
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
               "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
+            },
+            {
+              "name": "velox.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/velox.wgt",
+              "size": 972406,
+              "digest": "sha256:3592d313553da13518f0ed8dac4797a8558e74c9caf513b1a2607ce6fcd33151",
+              "package_version": "1.7.0",
+              "app_id": "VeloxApp01.velox",
+              "package_id": "VeloxApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
+              "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
+            },
+            {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/Vetro.wgt",
+              "size": 1118500,
+              "digest": "sha256:038975c48fbe04dc9424283a92bad8a11c310d860e980ea71b6da63019cd93e7",
+              "package_version": "0.7.5",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3430,18 +3466,6 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/b762cf293ec202c37c7bc9d95f3a8c7e2854e37d66a8c3f9c532d779ee49d278.png",
               "icon_digest": "sha256:b762cf293ec202c37c7bc9d95f3a8c7e2854e37d66a8c3f9c532d779ee49d278"
-            },
-            {
-              "name": "AquaPlay-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AquaPlay-IPTV.wgt",
-              "size": 2543604,
-              "digest": "sha256:dd6c9a79ae1f2b9bc06c7806b84296824f1ff1d1e3f10b7dd6a0102b012053c6",
-              "package_version": "1.0.55",
-              "app_id": "AquaPlay02.AquaPlay",
-              "package_id": "AquaPlay02",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9.png",
-              "icon_digest": "sha256:0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9"
             },
             {
               "name": "Arn0Launcher.wgt",
@@ -5667,18 +5691,6 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
               "icon_digest": "sha256:7fa661dd17d101d059b2320390844407f8162f0ed8af1dc98c52a33990f6a29e"
             },
             {
-              "name": "velox.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/velox.wgt",
-              "size": 916580,
-              "digest": "sha256:a30dab18df9a6a2c7b0e5c0b571c59dd6eaede93ddbff70ad507153950fbd9fc",
-              "package_version": "1.6.0",
-              "app_id": "VeloxApp01.velox",
-              "package_id": "VeloxApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
-              "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
-            },
-            {
               "name": "Velvet-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Velvet-TV.wgt",
               "size": 94286,
@@ -5701,18 +5713,6 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8.png",
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
-            },
-            {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Vetro.wgt",
-              "size": 1117968,
-              "digest": "sha256:e59dda2ad42a252cf3591a4ea0cc643f724d82f4eb322c6a9e19f732b0d209b0",
-              "package_version": "0.7.4",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
             },
             {
               "name": "VetroHome.wgt",
@@ -5826,12 +5826,12 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
           "beta_assets": [
             {
               "name": "ChiakiForSamsungTV.wgt.beta",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt.beta",
-              "size": 2416421,
-              "digest": "sha256:7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe"
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/ChiakiForSamsungTV.wgt.beta",
+              "size": 2433792,
+              "digest": "sha256:b962e7a6d8e6cb13ca5f8a7378ef3e22da6f56a3d901d104e86414a05cdee5d3"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/catalog.json"
         }
       ],
       "catalog": {
@@ -6164,13 +6164,13 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
             "variant": "AquaPlay-IPTV",
             "repo": "AquaPlayIPTV/aquaplay-samsung",
             "host": "github",
-            "version": "1.0.55",
+            "version": "1.0.56",
             "app_id": "AquaPlay02.AquaPlay",
             "package_id": "AquaPlay02",
             "required_version": "3.0",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AquaPlay-IPTV.wgt",
-            "size": 2543604,
-            "sha256": "dd6c9a79ae1f2b9bc06c7806b84296824f1ff1d1e3f10b7dd6a0102b012053c6",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/AquaPlay-IPTV.wgt",
+            "size": 2630185,
+            "sha256": "f29e6f7fa61fe3e2f4ae6db7c2959b69d81069ce609f04ccf82d58213dd01a8f",
             "flags": [
               "closed-source",
               "self-updating"
@@ -6408,22 +6408,22 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
             "variant": "ChiakiForSamsungTV",
             "repo": "wrongsounds/chiaki-for-samsung-tv",
             "host": "github",
-            "version": "0.3.0",
+            "version": "0.4.1",
             "app_id": "ChIaKiTiZ1.ChiakiTizen",
             "package_id": "ChIaKiTiZ1",
             "required_version": "2.3",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt",
-            "size": 2403960,
-            "sha256": "a05d7c013f6c1cfcc6b66d04a95c4fc3bdcc81ac4e302544e518c6708b5b3ef2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/ChiakiForSamsungTV.wgt",
+            "size": 2416421,
+            "sha256": "7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe",
             "beta": {
               "file": "ChiakiForSamsungTV.wgt.beta",
-              "sha256": "7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe",
-              "version": "0.4.1",
+              "sha256": "b962e7a6d8e6cb13ca5f8a7378ef3e22da6f56a3d901d104e86414a05cdee5d3",
+              "version": "0.5.0",
               "app_id": "ChIaKiTiZ1.ChiakiTizen",
               "package_id": "ChIaKiTiZ1",
               "required_version": "2.3",
-              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1006/ChiakiForSamsungTV.wgt.beta",
-              "size": 2416421
+              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/ChiakiForSamsungTV.wgt.beta",
+              "size": 2433792
             },
             "preview_image": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/main/docs/images/home.png"
           },
@@ -9699,13 +9699,13 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
             "variant": "velox",
             "repo": "SuperDOS/velox",
             "host": "github",
-            "version": "1.6.0",
+            "version": "1.7.0",
             "app_id": "VeloxApp01.velox",
             "package_id": "VeloxApp01",
             "required_version": "6.0",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/velox.wgt",
-            "size": 916580,
-            "sha256": "a30dab18df9a6a2c7b0e5c0b571c59dd6eaede93ddbff70ad507153950fbd9fc",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/velox.wgt",
+            "size": 972406,
+            "sha256": "3592d313553da13518f0ed8dac4797a8558e74c9caf513b1a2607ce6fcd33151",
             "preview_image": "https://raw.githubusercontent.com/SuperDOS/velox/main/docs/media/home.jpg"
           },
           {
@@ -9748,13 +9748,13 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
             "variant": "Vetro",
             "repo": "andrearicci93/vetro",
             "host": "github",
-            "version": "0.7.4",
+            "version": "0.7.5",
             "app_id": "vetrotvapp.app",
             "package_id": "vetrotvapp",
             "required_version": "3.0",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Vetro.wgt",
-            "size": 1117968,
-            "sha256": "e59dda2ad42a252cf3591a4ea0cc643f724d82f4eb322c6a9e19f732b0d209b0",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1007/Vetro.wgt",
+            "size": 1118500,
+            "sha256": "038975c48fbe04dc9424283a92bad8a11c310d860e980ea71b6da63019cd93e7",
             "user_settings": {
               "help_url": "https://github.com/andrearicci93/vetro/blob/main/app/docs/INSTALLATION.md",
               "file": "",
@@ -9865,7 +9865,7 @@ ob8jBocSM3YvfH7ljdfgQ7KZzRkoXCcDb0g495My0QOPwsY2KnXom1CZ122flwmz7o7qN/RhD1ImOlSl
           {
             "file": "VortixTV.wgt",
             "name": "VortixTV",
-            "description": "High-performance IPTV player supporting Stalker MAC portals, Xtream Codes, M3U playlists, and MPEG-DASH (ClearKey \u0026 PlayReady DRM) with 2D EPG and catch-up.",
+            "description": "All in one IPTV player supporting Stalker MAG portals, Xtream Codes, M3U/M3U8, and MPEG-DASH (Widevine, PlayReady \u0026 ClearKey DRM). Includes Phone/PC QR setup, multi-profiles, 2D EPG grid with XMLTV, catch-up, Picture-in-Picture / Multi-View Preview, live DVR recording, and translated to 43 languages with RTL support.",
             "category": "iptv",
             "variant": "VortixTV",
             "repo": "Rusty24h/VortixTV",
