@@ -36,6 +36,11 @@ public partial class AppSheetPage : ContentPage
 	private readonly string? _tvName;
 	// Another source's copy of this app tapped under "Also offered by" (#1018): the sheet closes, the caller opens that one.
 	private readonly Action<GitHubRelease>? _openOther;
+	// The screenshot and the icon belong to the selected file: a grouped app can fold forks with their own (VariantDetails).
+	private readonly Func<GitHubRelease, Asset?, string?> _previewFor;
+	private readonly CatalogIcons? _icons;
+	private string? _previewUrl;
+	private Asset? _tileAsset;
 	// Opened for an app the TV runs another version of: the button says Update (#888).
 	private readonly bool _isUpdate;
 	private bool _isFavorite;
@@ -52,7 +57,8 @@ public partial class AppSheetPage : ContentPage
 	/// <param name="searchAuthor">Called with the developer's name when the user taps it; null leaves the name plain.</param>
 	/// <param name="alsoOffered">The same app from the other sources in the catalog (#1018), one entry per source.</param>
 	/// <param name="openOther">Opens the sheet of one of <paramref name="alsoOffered"/>, once this one is closed.</param>
-	public AppSheetPage(IReadOnlyList<GitHubRelease> versions, string? previewUrl, string subline, string? tvName, bool tvReady,
+	/// <param name="previewFor">The preview image for a file of one of <paramref name="versions"/>, or null.</param>
+	public AppSheetPage(IReadOnlyList<GitHubRelease> versions, Func<GitHubRelease, Asset?, string?> previewFor, string subline, string? tvName, bool tvReady,
 		bool isFavorite = false, Action<string, bool>? setFavorite = null,
 		Func<bool, Task<IReadOnlyList<GitHubRelease>>>? showAllVersions = null, bool isUpdate = false,
 		Action<string>? searchAuthor = null, Version? tvVersion = null, Asset? openOn = null, CatalogIcons? icons = null,
@@ -62,9 +68,9 @@ public partial class AppSheetPage : ContentPage
 		FromLinkChip.IsVisible = fromLink;
 		_tvVersion = tvVersion;
 		_openOn = openOn;
+		_previewFor = previewFor;
+		_icons = icons;
 		var release = versions[0];
-		// The same tile as the list row: the letter, or the app's icon from the catalog (#1000).
-		TileSlot.Content = InstallerPage.AppTile(release, icons);
 		_name = release.Name;
 		_isFavorite = isFavorite;
 		_setFavorite = setFavorite;
@@ -76,11 +82,7 @@ public partial class AppSheetPage : ContentPage
 		_tvReady = tvReady;
 		ShowFavorite();
 		TitleLabel.Text = release.Name;
-		// What the app is, from the catalog (#835); the paragraph stays hidden when the catalog has none.
-		DescriptionLabel.Text = release.Description;
-		DescriptionLabel.IsVisible = !string.IsNullOrWhiteSpace(release.Description);
 		SublineLabel.Text = subline;
-		ShowSource(release);
 		PartnerNotice.IsVisible = release.RequiresPartner;
 		AdultBadge.IsVisible = release.IsAdult;
 		RootBadge.IsVisible = release.IsRoot;
@@ -94,12 +96,6 @@ public partial class AppSheetPage : ContentPage
 		OwnIdRow.IsVisible = versions.Any(v => v.Assets.Any(a =>
 			Apps2Samsung.Packaging.PackageIdRenameStore.IsRenamedAnywhere(MobileSettings.PackageIdRenamesJson, a.PackageId)));
 
-		if (!string.IsNullOrWhiteSpace(previewUrl))
-		{
-			PreviewImage.Source = ImageSource.FromUri(new Uri(previewUrl));
-			PreviewFrame.IsVisible = true;
-		}
-
 		// The switch takes the publish date's place in the header.
 		if (showAllVersions is not null)
 		{
@@ -109,23 +105,53 @@ public partial class AppSheetPage : ContentPage
 		}
 
 		ShowVersions(versions);
+		// Nothing to select (no file): the entry's own details.
+		if (_selected is null)
+			ShowDetails(release, null);
 		_ready = true;
 	}
 
 	private static Color DesignThemeColor(string token) => Apps2Samsung.Mobile.Resources.Styles.DesignTheme.ColorOf(token);
 
-	// "by owner · Source code", the link opening the app's repository; hidden without one.
-	private void ShowSource(GitHubRelease release)
+	// What the sheet says about the selected file: the tile, the description (#835, hidden when the
+	// catalog has none), the developer and the preview. The files of a grouped app can be different
+	// forks, so all of it follows the selection instead of the group's first file.
+	private void ShowDetails(GitHubRelease release, Asset? asset)
 	{
-		if (string.IsNullOrEmpty(release.SourceUrl))
+		// The same tile as the list row: the letter, or the app's icon from the catalog (#1000).
+		var tileAsset = CatalogIcons.IconAssetOf(release, asset);
+		if (TileSlot.Content is null || !ReferenceEquals(tileAsset, _tileAsset))
+		{
+			_tileAsset = tileAsset;
+			TileSlot.Content = InstallerPage.AppTile(release, _icons, tileAsset);
+		}
+
+		var description = VariantDetails.Description(release, asset);
+		DescriptionLabel.Text = description;
+		DescriptionLabel.IsVisible = !string.IsNullOrWhiteSpace(description);
+		ShowSource(VariantDetails.SourceUrl(release, asset), VariantDetails.Author(release, asset));
+
+		var previewUrl = _previewFor(release, asset);
+		if (string.Equals(previewUrl, _previewUrl, StringComparison.Ordinal))
 			return;
-		var url = release.SourceUrl;
+		_previewUrl = previewUrl;
+		PreviewImage.Source = string.IsNullOrWhiteSpace(previewUrl) ? null : ImageSource.FromUri(new Uri(previewUrl));
+		PreviewFrame.IsVisible = !string.IsNullOrWhiteSpace(previewUrl);
+	}
+
+	// "by owner · Source code", the link opening the app's repository; hidden without one.
+	private void ShowSource(string? url, string? author)
+	{
+		if (string.IsNullOrEmpty(url))
+		{
+			SourceLabel.IsVisible = false;
+			return;
+		}
 		var link = new Span { Text = L10n.Get("lblSourceCode"), TextColor = DesignThemeColor("Accent") };
 		link.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(async () => await LinkOpener.OpenAsync(url)) });
 		var text = new FormattedString();
-		if (!string.IsNullOrEmpty(release.Author))
+		if (!string.IsNullOrEmpty(author))
 		{
-			var author = release.Author;
 			var by = new Span { Text = string.Format(L10n.Get("lblByAuthor"), author) };
 			if (_searchAuthor is { } search)
 			{
@@ -318,6 +344,8 @@ public partial class AppSheetPage : ContentPage
 	private void Select(AppSheetChoice? choice)
 	{
 		_selected = choice;
+		if (choice is not null)
+			ShowDetails(choice.Release, choice.Asset);
 		foreach (var (release, asset, radio) in _rows)
 		{
 			var on = choice is not null && ReferenceEquals(release, choice.Release) && ReferenceEquals(asset, choice.Asset);

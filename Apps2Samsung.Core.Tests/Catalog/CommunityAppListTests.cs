@@ -211,4 +211,132 @@ public class CommunityAppListTests
         Assert.Equal(2, Named(list, "Mixed").Assets.Count);
         Assert.Same(mixed, Named(CommunityAppList.Visible(list, showAdult: false, showClosedSource: false).ToList(), "Mixed"));
     }
+
+    // Two forks folded into one app, as "PS Remote Play" was: different repositories, descriptions
+    // and Tizen floors, and only one of them with a screenshot.
+    private const string ForksJson = """
+        {
+          "schemaVersion": 1,
+          "apps": [
+            { "file": "Fork-A.wgt", "name": "Fork A", "group": "Remote Play", "variant": "alice", "category": "games", "repo": "alice/fork-a",
+              "description": "The original." },
+            { "file": "Fork-B.wgt", "name": "Fork B", "group": "Remote Play", "variant": "bob", "category": "games", "repo": "bob/fork-b",
+              "description": "A fork with a new interface.", "preview_image": "https://example.org/b.png" },
+            { "file": "Fork-B-Old.wgt", "name": "Fork B", "group": "Remote Play", "variant": "bob, older TVs", "category": "games", "repo": "bob/fork-b" },
+            { "file": "Solo.wgt", "name": "Solo", "category": "games", "repo": "carol/solo", "description": "On its own.", "preview_image": "https://example.org/solo.png" }
+          ]
+        }
+        """;
+
+    private static List<GitHubRelease> ExpandForks()
+    {
+        var catalog = JsonSerializer.Deserialize<CommunityCatalog>(ForksJson, JsonSerializerOptionsProvider.Default)!;
+        var bundle = new GitHubRelease
+        {
+            Name = "community",
+            TagName = "community-1",
+            Assets = catalog.Apps.Select(a => new Asset { FileName = a.File }).ToList(),
+        };
+        return CommunityAppList.Expand(new[] { bundle }, catalog, requiresPartner: false);
+    }
+
+    [Fact]
+    public void AGroupOfForks_DescribesTheSelectedFile_NotTheFirst()
+    {
+        var group = Named(ExpandForks(), "Remote Play");
+        var a = group.Assets.Single(x => x.FileName == "Fork-A.wgt");
+        var b = group.Assets.Single(x => x.FileName == "Fork-B.wgt");
+
+        Assert.Equal("The original.", VariantDetails.Description(group, a));
+        Assert.Equal("alice", VariantDetails.Author(group, a));
+        Assert.Equal("https://github.com/alice/fork-a", VariantDetails.SourceUrl(group, a));
+
+        Assert.Equal("A fork with a new interface.", VariantDetails.Description(group, b));
+        Assert.Equal("bob", VariantDetails.Author(group, b));
+        Assert.Equal("https://github.com/bob/fork-b", VariantDetails.SourceUrl(group, b));
+    }
+
+    [Fact]
+    public void AGroupOfForks_NeverShowsAnotherRepositorysScreenshot()
+    {
+        var group = Named(ExpandForks(), "Remote Play");
+        var a = group.Assets.Single(x => x.FileName == "Fork-A.wgt");
+        var b = group.Assets.Single(x => x.FileName == "Fork-B.wgt");
+
+        // The entry itself still has one for the list row; the sheet of fork A does not borrow it.
+        Assert.Equal("https://example.org/b.png", group.PreviewImage);
+        Assert.Null(VariantDetails.PreviewImage(group, a));
+        Assert.Null(CatalogPreviews.For(null, group, a));
+        Assert.Equal("https://example.org/b.png", VariantDetails.PreviewImage(group, b));
+        Assert.Equal("https://example.org/b.png", CatalogPreviews.For(null, group, b));
+    }
+
+    [Fact]
+    public void AFileWithoutItsOwnDetails_TakesThoseOfItsOwnRepository()
+    {
+        var group = Named(ExpandForks(), "Remote Play");
+        var old = group.Assets.Single(x => x.FileName == "Fork-B-Old.wgt");
+
+        Assert.Equal("A fork with a new interface.", VariantDetails.Description(group, old));
+        Assert.Equal("https://example.org/b.png", VariantDetails.PreviewImage(group, old));
+    }
+
+    [Fact]
+    public void WithoutASelection_OrForASingleFile_TheEntrySpeaks()
+    {
+        var list = ExpandForks();
+        var group = Named(list, "Remote Play");
+        var solo = Named(list, "Solo");
+
+        Assert.Equal(group.Description, VariantDetails.Description(group, null));
+        Assert.Equal(group.PreviewImage, VariantDetails.PreviewImage(group, null));
+        Assert.Equal(group.Author, VariantDetails.Author(group, null));
+
+        Assert.Equal("On its own.", VariantDetails.Description(solo, solo.Assets[0]));
+        Assert.Equal("https://example.org/solo.png", VariantDetails.PreviewImage(solo, solo.Assets[0]));
+        Assert.Equal("carol", VariantDetails.Author(solo, solo.Assets[0]));
+    }
+
+    [Fact]
+    public void ABetaOfAFork_KeepsThatForksDetails()
+    {
+        var group = Named(ExpandForks(), "Remote Play");
+        var b = group.Assets.Single(x => x.FileName == "Fork-B.wgt");
+        b.Beta = new Asset { FileName = "Fork-B.wgt", DownloadUrl = "https://example.org/b-beta.wgt", PackageVersion = "2.0.0" };
+
+        var beta = BetaVersions.Pick(b, beta: true);
+
+        Assert.True(beta.IsBeta);
+        Assert.Equal("A fork with a new interface.", VariantDetails.Description(group, beta));
+        Assert.Equal("bob", VariantDetails.Author(group, beta));
+        Assert.Equal("https://example.org/b.png", VariantDetails.PreviewImage(group, beta));
+    }
+
+    [Fact]
+    public void Search_FindsAGroupByTheAuthorOfOneOfItsForks()
+    {
+        var list = ExpandForks();
+
+        var hits = CatalogGroups.Build(list, "bob", new HashSet<string>(), key => key).Single().Rows;
+
+        Assert.Contains(hits, r => r.Name == "Remote Play");
+        Assert.DoesNotContain(hits, r => r.Name == "Solo");
+    }
+
+    [Fact]
+    public void TheIconOfAFork_IsItsOwn_OrNone()
+    {
+        var group = Named(ExpandForks(), "Remote Play");
+        var a = group.Assets.Single(x => x.FileName == "Fork-A.wgt");
+        var b = group.Assets.Single(x => x.FileName == "Fork-B.wgt");
+        var old = group.Assets.Single(x => x.FileName == "Fork-B-Old.wgt");
+        b.Icon = "https://apps2samsung.com/catalog/icons/" + new string('b', 64) + ".png";
+        b.IconDigest = "sha256:" + new string('b', 64);
+
+        Assert.Same(b, CatalogIcons.IconAssetOf(group));
+        Assert.Null(CatalogIcons.IconAssetOf(group, a));
+        Assert.Same(b, CatalogIcons.IconAssetOf(group, b));
+        Assert.Same(b, CatalogIcons.IconAssetOf(group, old));
+        Assert.Same(b, CatalogIcons.IconAssetOf(group, null));
+    }
 }

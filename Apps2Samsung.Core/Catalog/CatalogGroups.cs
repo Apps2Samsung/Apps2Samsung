@@ -56,9 +56,11 @@ namespace Apps2Samsung.Catalog
             var q = (query ?? string.Empty).Trim();
             if (q.Length > 0)
             {
-                // The app's name or who makes it (#888): "that app by XYZ" finds XYZ's apps.
+                // The app's name or who makes it (#888): "that app by XYZ" finds XYZ's apps, also
+                // where XYZ's is one fork among the variants of a grouped app.
                 var hits = all.Where(r => r.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
-                    || (r.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)).ToList();
+                    || (r.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
+                    || (r.HasVariants && r.Assets.Any(a => a.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false))).ToList();
                 return new[] { new CatalogGroup(SearchId, localize("lblResults"), hits.Count, hits, false, true) };
             }
 

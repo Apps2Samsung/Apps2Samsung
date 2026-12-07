@@ -17,9 +17,15 @@ namespace Apps2Samsung.Catalog
         private static IReadOnlyDictionary<string, string> _community =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        public static string? For(ProviderManifest? manifest, GitHubRelease release)
+        public static string? For(ProviderManifest? manifest, GitHubRelease release) => For(manifest, release, null);
+
+        /// <summary>
+        /// The same for one file of a grouped app: its own screenshot, never the one of another
+        /// repository in the group (<see cref="VariantDetails.PreviewImage"/>).
+        /// </summary>
+        public static string? For(ProviderManifest? manifest, GitHubRelease release, Asset? asset)
         {
-            if (Https(release.PreviewImage) is { } own)
+            if (Https(VariantDetails.PreviewImage(release, asset)) is { } own)
                 return own;
             if (manifest is null)
                 return null;

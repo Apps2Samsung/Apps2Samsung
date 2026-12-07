@@ -477,7 +477,7 @@ namespace Apps2Samsung.ViewModels
             var tvName = !hasTv ? null : string.IsNullOrWhiteSpace(device!.DeviceName) ? device.IpAddress : device.DeviceName;
             var sheet = new AppDetailViewModel(
                 row.Release,
-                CatalogPreviews.For(_manifest, row.Release),
+                asset => CatalogPreviews.For(_manifest, row.Release, asset),
                 row.Subline,
                 tvName,
                 IsSelectedDeviceReady,
@@ -518,8 +518,8 @@ namespace Apps2Samsung.ViewModels
             if (AppSettings.Default.ShowAllJellyfinVersions != showAllBefore)
                 await LoadReleasesAsync();
             // The developer's name clicked: the search box takes it, the list shows their apps (#888).
-            if (sheet.SearchAuthorRequested && !string.IsNullOrEmpty(row.Release.Author))
-                SearchText = row.Release.Author;
+            if (sheet.SearchAuthorRequested && !string.IsNullOrEmpty(sheet.Author))
+                SearchText = sheet.Author;
             // Another source of the same app picked in the sheet (#1018): its own sheet.
             if (sheet.SwitchTo is { } other)
                 await OpenAppAsync(RowFor(other));

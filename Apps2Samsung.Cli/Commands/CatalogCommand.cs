@@ -7,8 +7,13 @@ public static class CatalogCommand
 {
     /// <param name="Tizen">The Tizen version the file asks for ("6.0"), from the catalog; null when it does not say (TV-Store#47).</param>
     /// <param name="Beta">The file's beta version (#1191), listed with --beta; `install --beta` installs it.</param>
+    /// <param name="Description">With <paramref name="Author"/> and <paramref name="Source"/>: what this file's own catalog entry says, only
+    /// for an app whose variants come from more than one repository (forks). The entry's own description, author and source are those of one of them.</param>
     public sealed record FileInfo(string File, string? Variant, string? Version, long Size, bool Default, IReadOnlyList<SettingInfo>? Settings, string? Tizen = null,
-        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Beta = null);
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Beta = null,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Description = null,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Author = null,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Source = null);
     public sealed record SettingInfo(string Key, string Label, string Type, bool Required, string? Pattern, string? HelpUrl,
         string? Default, long? Min, long? Max, IReadOnlyList<long>? Disallow);
     /// <param name="OwnSource">True for an app from a source the user added (`sources`, --source), not the catalog.</param>
@@ -47,7 +52,9 @@ public static class CatalogCommand
         if (words.Count > 0)
             entries = entries.Where(e => words.All(w =>
                 e.Name.Contains(w, StringComparison.OrdinalIgnoreCase) ||
-                e.Description.Contains(w, StringComparison.OrdinalIgnoreCase)));
+                e.Description.Contains(w, StringComparison.OrdinalIgnoreCase) ||
+                // A fork among the variants is found by its own description too.
+                (e.HasVariants && e.Assets.Any(a => a.Description?.Contains(w, StringComparison.OrdinalIgnoreCase) == true))));
 
         if (s.Options.Popular)
             entries = entries.OrderByDescending(e => e.Downloads);
@@ -61,7 +68,8 @@ public static class CatalogCommand
                 + (e.SelfUpdating ? " (self-updating)" : "") + (e.ClosedSource ? " (closed source)" : "")
                 + (e.From == "Official" ? "" : $" ({e.From}{(e.Installable ? "" : ", not installable now")})");
             text.Add($"{e.Name}  [{e.Category}]{flags}{(e.Downloads is { } n ? $"  {n:N0} downloads" : "")}");
-            if (e.Description.Length > 0)
+            // Forks from several repositories: each file below says what it is, not the first for all.
+            if (e.Description.Length > 0 && !e.Files.Any(f => f.Description is not null))
                 text.Add($"    {e.Description}");
             if (e.SelfUpdating)
                 text.Add($"    {Entry.SelfUpdatingNote}");
@@ -72,7 +80,9 @@ public static class CatalogCommand
                     var label = f.Variant is not null ? $"{f.Variant}: {f.File}" : f.File;
                     var version = f.Version is not null ? $" v{f.Version}" : "";
                     var tizen = f.Tizen is not null ? $"  Tizen {f.Tizen}+" : "";
-                    text.Add($"    - {label}{version}{(f.Default ? " (default)" : "")}{tizen}");
+                    text.Add($"    - {label}{version}{(f.Default ? " (default)" : "")}{tizen}{(f.Author is not null ? $"  by {f.Author}" : "")}");
+                    if (f.Description is not null)
+                        text.Add($"        {f.Description}");
                     if (f.Settings is not null)
                         foreach (var st in f.Settings)
                             text.Add($"        --set {st.Key}=…  {st.Label}{(st.Required ? "" : st.Default is null ? " (optional)" : $" (optional, default {st.Default})")}{(st.HelpUrl is null ? "" : $"  see {st.HelpUrl}")}");
@@ -95,6 +105,9 @@ public static class CatalogCommand
 
     public static Entry ToEntry(GitHubRelease r, bool beta = false)
     {
+        // Forks folded into one app: every file then says whose it is and what it is (VariantDetails).
+        var forks = r.HasVariants && r.Assets.Select(a => a.CatalogRepo).Where(repo => !string.IsNullOrEmpty(repo))
+            .Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1;
         var files = r.Assets.Select(a => new FileInfo(
             a.FileName,
             string.IsNullOrWhiteSpace(a.Variant) ? null : a.Variant,
@@ -105,7 +118,10 @@ public static class CatalogCommand
                 new SettingInfo(f.Key, f.Label, f.Type, f.Required, f.Pattern, a.UserSettings.HelpUrl,
                     f.Default, f.Min, f.Max, f.Disallow)).ToList(),
             string.IsNullOrWhiteSpace(a.RequiredVersion) ? null : a.RequiredVersion,
-            beta ? BetaVersions.Label(a) : null)).ToList();
+            beta ? BetaVersions.Label(a) : null,
+            forks && VariantDetails.Description(r, a) is { Length: > 0 } description ? description : null,
+            forks ? VariantDetails.Author(r, a) : null,
+            forks ? VariantDetails.SourceUrl(r, a) : null)).ToList();
         var published = DateTime.TryParse(r.PublishedAt, out var date) ? date.ToString("yyyy-MM-dd") : null;
         return new Entry(r.Name, AppCategories.Normalize(r.Category), r.Description, r.RequiresPartner, r.HasVariants, r.IsAdult, r.IsRoot,
             string.IsNullOrWhiteSpace(r.TagName) ? null : r.TagName, published, r.Author, r.SourceUrl,
