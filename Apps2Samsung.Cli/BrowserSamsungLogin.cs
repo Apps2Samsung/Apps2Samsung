@@ -36,10 +36,9 @@ public sealed class BrowserSamsungLogin : ISamsungLoginService
 
     public async Task<SamsungAuth> LoginAsync(CancellationToken cancellationToken = default)
     {
-        // Dual-stack: a browser may resolve "localhost" to ::1, and an IPv4-only listener would
-        // never see the POST (the phone head found this the hard way).
-        var listener = new TcpListener(IPAddress.IPv6Any, SamsungOAuth.CallbackPort);
-        listener.Server.DualMode = true;
+        // Both loopback addresses and nothing else: a browser may resolve "localhost" to ::1, and an
+        // IPv4-only listener would never see the POST (the phone head found this the hard way).
+        using var listener = new LoopbackCallbackListener(SamsungOAuth.CallbackPort);
         try
         {
             listener.Start();
@@ -52,7 +51,8 @@ public sealed class BrowserSamsungLogin : ISamsungLoginService
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(_timeout);
-        var url = SamsungOAuth.BuildAuthorizeUrl(RedirectUri);
+        var expectedState = SamsungOAuth.NewState();
+        var url = SamsungOAuth.BuildAuthorizeUrl(RedirectUri, expectedState);
         try
         {
             _say("A Samsung account sign-in is needed to create the signing certificate.");
@@ -90,7 +90,7 @@ public sealed class BrowserSamsungLogin : ISamsungLoginService
                 }
 
                 var isCallback = method == "POST" && path.StartsWith(SamsungOAuth.CallbackPath, StringComparison.Ordinal);
-                var accepted = isCallback && SamsungOAuth.IsValidState(state) && !string.IsNullOrWhiteSpace(code);
+                var accepted = isCallback && SamsungOAuth.IsValidState(expectedState, state) && !string.IsNullOrWhiteSpace(code);
                 await RespondAsync(stream, accepted ? 200 : isCallback ? 400 : 404,
                     accepted ? "Signed in. You can close this tab and return to the terminal."
                     : isCallback ? "Invalid sign-in response." : "Not found", timeout.Token);
@@ -109,7 +109,7 @@ public sealed class BrowserSamsungLogin : ISamsungLoginService
         }
         finally
         {
-            try { listener.Stop(); } catch { /* already stopped */ }
+            listener.Stop();
         }
     }
 
