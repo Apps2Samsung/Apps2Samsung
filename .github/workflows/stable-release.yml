@@ -298,7 +298,7 @@ jobs:
 
       # ---------------- CREATE/UPDATE STABLE RELEASE ----------------
       - name: Create/Update GitHub Release (stable)
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ env.VERSION_TAG }}
           target_commitish: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.event.pull_request.merge_commit_sha }}
@@ -424,7 +424,7 @@ jobs:
           done
           ls -l dist
 
-      - uses: softprops/action-gh-release@v3.0.4
+      - uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ needs.stable-release.outputs.VERSION_TAG }}
           name: ${{ needs.stable-release.outputs.VERSION_TAG }}
@@ -583,7 +583,7 @@ jobs:
 
       # ---------------- UPLOAD MACOS ASSETS TO SAME STABLE RELEASE ----------------
       - name: Upload macOS assets to GitHub Release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ needs.stable-release.outputs.VERSION_TAG }}
           name: ${{ needs.stable-release.outputs.VERSION_TAG }}
@@ -694,7 +694,7 @@ jobs:
           .github/scripts/android-version-code.sh verify \
             "dist/${PRODUCT_NAME}-${{ needs.stable-release.outputs.VERSION_TAG }}-android.apk"
 
-      - uses: softprops/action-gh-release@v3.0.4
+      - uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ needs.stable-release.outputs.VERSION_TAG }}
           name: ${{ needs.stable-release.outputs.VERSION_TAG }}
@@ -729,7 +729,7 @@ jobs:
           build-number: ${{ needs.android-apk.outputs.VERSION_CODE }}
           output: dist/${{ env.PRODUCT_NAME }}-${{ needs.stable-release.outputs.VERSION_TAG }}-ios-unsigned.ipa
 
-      - uses: softprops/action-gh-release@v3.0.4
+      - uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ needs.stable-release.outputs.VERSION_TAG }}
           name: ${{ needs.stable-release.outputs.VERSION_TAG }}
