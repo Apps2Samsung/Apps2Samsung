@@ -31,6 +31,8 @@ public sealed class CliOptions
     public bool Beta { get; set; }
     /// <summary>Most downloaded first, as the apps' "Most downloaded" group, instead of A-Z.</summary>
     public bool Popular { get; set; }
+    /// <summary>`catalog --sort added|downloads` (#1226); --popular is the older word for downloads.</summary>
+    public string? Sort { get; set; }
     public string GitHubToken { get; set; } = Environment.GetEnvironmentVariable("GITHUB_TOKEN") ?? string.Empty;
     /// <summary>Sources for this run only (a repository, release or .wgt/.tpk link), on top of the stored ones.</summary>
     public List<string> Sources { get; } = new();
@@ -158,6 +160,7 @@ public sealed class CliOptions
                 case "--adult": o.Adult = true; break;
                 case "--beta": o.Beta = true; break;
                 case "--popular": o.Popular = true; break;
+                case "--sort": o.Sort = Next(arg); if (o.Sort is null) return (o, "--sort needs an order: added or downloads"); break;
                 case "--github-token": { var t = Next(arg); if (t is null) return (o, "--github-token needs a token"); o.GitHubToken = t; break; }
                 case "--source":
                 {

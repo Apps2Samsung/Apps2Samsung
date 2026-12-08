@@ -382,7 +382,8 @@ namespace Apps2Samsung.ViewModels
                 Apps2Samsung.Catalog.CatalogSourceLabels.Line(release.Source, L))
             {
                 Tags = Apps2Samsung.Design.CatalogTags.For(release, SelectedTvVersion, L, AppSettings.Default.ShowBetaVersions),
-                IsNew = _catalogNews.IsNew(release),
+                // New: brought by a catalog while the app was open (#1157), or added in the last 14 days (#1226).
+                IsNew = _catalogNews.IsNew(release) || CatalogAdded.IsRecent(release, CatalogAdded.Today),
             };
             // The icon arrives when it is on disk (a cached one at once); the letter tile holds the place.
             _ = LoadRowIconAsync(row);

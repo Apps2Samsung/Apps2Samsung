@@ -43,6 +43,7 @@ namespace Apps2Samsung.Catalog
                     asset.IsSelfUpdating = entry?.IsSelfUpdating == true;
                     asset.IsPaid = entry?.IsPaid == true;
                     asset.IsFreemium = entry?.IsFreemium == true;
+                    asset.Added = entry?.AddedOn;
                     asset.CatalogRepo = Clean(entry?.Repo);
                     // The file's own description, screenshot and repository: a group can span repositories (VariantDetails).
                     asset.Description = Clean(entry?.Description);
@@ -84,6 +85,8 @@ namespace Apps2Samsung.Catalog
                         group.IsSelfUpdating |= entry.IsSelfUpdating;
                         // Pricing per file (#1223): the group shows "paid" when any file is, else "freemium".
                         group.StampPricingFromAssets();
+                        // Added (#1226): the earliest of its files, so a new variant does not make an old app new.
+                        group.Added = CatalogAdded.OfGroup(group.Assets);
                         group.RequiresPartner |= entry.RequiresPartner;
                         group.PreviewImage ??= CatalogPreviews.Https(entry.PreviewImage);
                         continue;
@@ -107,6 +110,7 @@ namespace Apps2Samsung.Catalog
                         IsSelfUpdating = entry?.IsSelfUpdating == true,
                         IsPaid = entry?.IsPaid == true,
                         IsFreemium = entry?.IsFreemium == true,
+                        Added = entry?.AddedOn,
                         PreviewImage = CatalogPreviews.Https(entry?.PreviewImage),
                     };
                     if (entry != null)

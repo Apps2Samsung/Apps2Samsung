@@ -40,12 +40,16 @@ namespace Apps2Samsung.Catalog
         public const string FavoritesId = "favorites";
         /// <summary>The category id of the most-downloaded group.</summary>
         public const string PopularId = "popular";
+        /// <summary>The category id of the recently-added group.</summary>
+        public const string RecentId = "recent";
 
         /// <param name="favorites">App names the user starred: they lead the list as a group of
         /// their own, never truncated, while the categories keep them too.</param>
         /// <remarks>After the favorites comes "Most downloaded": every app with a download count,
         /// highest first, truncated like a category, so "Show all" is the whole catalog by
-        /// downloads. Left out when no counts were loaded.</remarks>
+        /// downloads. Left out when no counts were loaded. Then "Recently added" (#1226): every
+        /// app the catalog has an added date for, newest first, truncated the same way. Left out
+        /// when no app has a date.</remarks>
         public static IReadOnlyList<CatalogGroup> Build(
             IReadOnlyCollection<GitHubRelease> all,
             string? query,
@@ -80,6 +84,13 @@ namespace Apps2Samsung.Catalog
                 .ToList();
             if (popular.Count > 0)
                 groups.Add(Truncatable(PopularId, localize("lblMostDownloaded"), popular.Count, popular, expanded));
+            // The same once-per-app rule: the releases of a version history share one date.
+            var recent = CatalogAdded.Newest(all.Where(r => r.Added is not null))
+                .GroupBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(g => g.First())
+                .ToList();
+            if (recent.Count > 0)
+                groups.Add(Truncatable(RecentId, localize("lblRecentlyAdded"), recent.Count, recent, expanded));
             foreach (var (id, count) in CommunityAppList.Counts(all))
             {
                 if (id == AppCategories.All)

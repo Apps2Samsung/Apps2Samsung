@@ -112,6 +112,19 @@ namespace Apps2Samsung.Models
         public string? RequiredVersion { get; set; }
 
         /// <summary>
+        /// The day the app was added to the catalog (<c>added</c>, a UTC date <c>yyyy-MM-dd</c>, #1226):
+        /// the day its manifest was merged in tizen-community-packages. Kept as the catalog wrote it
+        /// and written only when present, so the snapshot round-trips it as-is and TV-Store reads it
+        /// from resolved.json. Null in a bundle built before it was recorded.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Added { get; set; }
+
+        /// <summary><see cref="Added"/> as a date; null when it is missing or not a date, which counts as old.</summary>
+        [JsonIgnore]
+        public System.DateOnly? AddedOn => Apps2Samsung.Catalog.CatalogAdded.Parse(Added);
+
+        /// <summary>
         /// Where the file is (tizen-community-packages docs/catalog.md, "Where the files are"): a
         /// release asset of the community repository, with its size in bytes and its SHA-256 (hex).
         /// Not always an asset of the release this catalog came with: a bundle in delta mode only

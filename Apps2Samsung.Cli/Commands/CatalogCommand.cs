@@ -21,7 +21,8 @@ public static class CatalogCommand
         string? Tag, string? Published, string? Author, string? Source, long? Downloads, IReadOnlyList<FileInfo> Files, bool OwnSource = false,
         bool ClosedSource = false, bool SelfUpdating = false,
         string From = "Official", bool Installable = true,
-        bool Paid = false, bool Freemium = false)
+        bool Paid = false, bool Freemium = false,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Added = null)
     {
         /// <summary>The line under a self-updating app (#1016), as the apps show it on the app sheet.</summary>
         public const string SelfUpdatingNote =
@@ -57,8 +58,14 @@ public static class CatalogCommand
                 // A fork among the variants is found by its own description too.
                 (e.HasVariants && e.Assets.Any(a => a.Description?.Contains(w, StringComparison.OrdinalIgnoreCase) == true))));
 
-        if (s.Options.Popular)
+        // --sort added (#1226): newest in the catalog first, apps without a date last. --popular is --sort downloads.
+        var sort = s.Options.Sort?.Trim().ToLowerInvariant() ?? (s.Options.Popular ? "downloads" : null);
+        if (sort is not (null or "added" or "downloads"))
+            return s.Out.Fail($"unknown order '{s.Options.Sort}'. The orders: added, downloads", Output.Usage);
+        if (sort == "downloads")
             entries = entries.OrderByDescending(e => e.Downloads);
+        else if (sort == "added")
+            entries = CatalogAdded.Newest(entries);
         var list = entries.Select(e => ToEntry(e, s.Options.Beta)).ToList();
         var text = new List<string>();
         if (list.Count == 0)
@@ -69,7 +76,7 @@ public static class CatalogCommand
                 + (e.SelfUpdating ? " (self-updating)" : "") + (e.ClosedSource ? " (closed source)" : "")
                 + (e.Paid ? " (paid)" : e.Freemium ? " (freemium)" : "")
                 + (e.From == "Official" ? "" : $" ({e.From}{(e.Installable ? "" : ", not installable now")})");
-            text.Add($"{e.Name}  [{e.Category}]{flags}{(e.Downloads is { } n ? $"  {n:N0} downloads" : "")}");
+            text.Add($"{e.Name}  [{e.Category}]{flags}{(e.Downloads is { } n ? $"  {n:N0} downloads" : "")}{(sort == "added" && e.Added is not null ? $"  added {e.Added}" : "")}");
             // Forks from several repositories: each file below says what it is, not the first for all.
             if (e.Description.Length > 0 && !e.Files.Any(f => f.Description is not null))
                 text.Add($"    {e.Description}");
@@ -102,7 +109,7 @@ public static class CatalogCommand
         }
         if (list.Count > 0)
             text.Add($"{list.Count} app(s). Install one with: apps2samsung-cli install \"<name>\" --tv <ip>");
-        return s.Out.Result(new { ok = true, count = list.Count, apps = list }, text, rich: Views.Catalog(list, s.Out.Width, s.Out.Unicode));
+        return s.Out.Result(new { ok = true, count = list.Count, apps = list }, text, rich: Views.Catalog(list, s.Out.Width, s.Out.Unicode, added: sort == "added"));
     }
 
     public static Entry ToEntry(GitHubRelease r, bool beta = false)
@@ -128,6 +135,6 @@ public static class CatalogCommand
         return new Entry(r.Name, AppCategories.Normalize(r.Category), r.Description, r.RequiresPartner, r.HasVariants, r.IsAdult, r.IsRoot,
             string.IsNullOrWhiteSpace(r.TagName) ? null : r.TagName, published, r.Author, r.SourceUrl,
             r.Downloads > 0 ? r.Downloads : null, files, r.IsUserSource, r.IsClosedSource, r.IsSelfUpdating,
-            SourcesCommand.Label(r.Source), r.Source.CanInstall, r.IsPaid, r.IsFreemium);
+            SourcesCommand.Label(r.Source), r.Source.CanInstall, r.IsPaid, r.IsFreemium, CatalogAdded.Text(r.Added));
     }
 }
