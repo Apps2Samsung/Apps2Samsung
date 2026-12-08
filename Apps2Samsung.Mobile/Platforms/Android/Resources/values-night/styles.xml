@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme of values/styles.xml: the app's colours, the design tokens' dark values. -->
+<resources>
+    <style name="AppColors">
+        <item name="a2sColorPrimary">#2DD4BF</item>
+        <item name="a2sColorOnPrimary">#042F2E</item>
+        <item name="a2sColorPrimaryContainer">#115E59</item>
+        <item name="a2sColorOnPrimaryContainer">#CCFBF1</item>
+        <item name="a2sColorSecondary">#5EEAD4</item>
+        <item name="a2sColorOnSecondary">#042F2E</item>
+        <item name="a2sColorSecondaryContainer">#1F3D3B</item>
+        <item name="a2sColorOnSecondaryContainer">#F2F2F7</item>
+        <item name="a2sColorTertiary">#5EEAD4</item>
+        <item name="a2sColorOnTertiary">#042F2E</item>
+        <item name="a2sColorError">#FF5C50</item>
+        <item name="a2sColorOnError">#000000</item>
+        <item name="a2sColorBackground">#000000</item>
+        <item name="a2sColorOnBackground">#F2F2F7</item>
+        <item name="a2sColorSurface">#1C1C1E</item>
+        <item name="a2sColorOnSurface">#F2F2F7</item>
+        <item name="a2sColorSurfaceVariant">#3A3A3C</item>
+        <item name="a2sColorOnSurfaceVariant">#98989F</item>
+        <item name="a2sColorSurfaceContainerLowest">#000000</item>
+        <item name="a2sColorSurfaceContainerLow">#1C1C1E</item>
+        <item name="a2sColorSurfaceContainer">#1C1C1E</item>
+        <item name="a2sColorSurfaceContainerHigh">#2C2C2E</item>
+        <item name="a2sColorSurfaceContainerHighest">#3A3A3C</item>
+        <item name="a2sColorOutline">#98989F</item>
+        <item name="a2sColorOutlineVariant">#38383A</item>
+    </style>
+</resources>

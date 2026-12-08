@@ -66,6 +66,13 @@
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<!-- Native Material 3 controls on Android (MAUI 10's opt-in): switches, text fields, pickers
+		     and progress bars draw as in other Android apps, in the app's own colours
+		     (Resources/values/styles.xml, Platforms/Android/NativeControls.cs). -->
+		<UseMaterial3>true</UseMaterial3>
+	</PropertyGroup>
+
 	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
 		<!-- Keychain access group for SecureStorage (MobileSettings' secrets); see the file. -->
 		<CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's colours as a Material 3 colour scheme, for the native controls (UseMaterial3).
+     It replaces MAUI's own Material 3 base theme (same name; the app's resources win), so every
+     context MAUI makes, dialogs included, gets it. Without it the controls and dialogs fall back to
+     Material's default purple. MAUI lays that base theme over its controls' and dialogs' own
+     contexts again, so its colour roles point at the app's attributes (attrs.xml) and MainActivity
+     fills those with AppColors, or with "Use system theme" on, SystemColors (values-v31).
+     Values follow the design tokens in Apps2Samsung.Core/Design/DesignTokens.cs (light theme;
+     values-night/styles.xml has the dark one). Containers with alpha in the tokens are flattened
+     onto the surface, since Material expects opaque colours. Keep in step by hand. -->
+<resources>
+    <style name="Maui.Material3.Theme.Base" parent="Theme.Material3.DayNight">
+        <!-- MAUI's own items for this style (Microsoft.Maui.Core, styles-material3.xml) -->
+        <item name="maui_edgetoedge_optout">true</item>
+        <item name="maui_splash">false</item>
+        <item name="bottomNavigationViewStyle">@style/Widget.Material3.BottomNavigationView</item>
+        <item name="materialButtonStyle">@style/MauiMaterialButton</item>
+        <item name="colorPrimary">?attr/a2sColorPrimary</item>
+        <item name="colorOnPrimary">?attr/a2sColorOnPrimary</item>
+        <item name="colorPrimaryContainer">?attr/a2sColorPrimaryContainer</item>
+        <item name="colorOnPrimaryContainer">?attr/a2sColorOnPrimaryContainer</item>
+        <item name="colorSecondary">?attr/a2sColorSecondary</item>
+        <item name="colorOnSecondary">?attr/a2sColorOnSecondary</item>
+        <item name="colorSecondaryContainer">?attr/a2sColorSecondaryContainer</item>
+        <item name="colorOnSecondaryContainer">?attr/a2sColorOnSecondaryContainer</item>
+        <item name="colorTertiary">?attr/a2sColorTertiary</item>
+        <item name="colorOnTertiary">?attr/a2sColorOnTertiary</item>
+        <item name="colorError">?attr/a2sColorError</item>
+        <item name="colorOnError">?attr/a2sColorOnError</item>
+        <item name="android:colorBackground">?attr/a2sColorBackground</item>
+        <item name="colorOnBackground">?attr/a2sColorOnBackground</item>
+        <item name="colorSurface">?attr/a2sColorSurface</item>
+        <item name="colorOnSurface">?attr/a2sColorOnSurface</item>
+        <item name="colorSurfaceVariant">?attr/a2sColorSurfaceVariant</item>
+        <item name="colorOnSurfaceVariant">?attr/a2sColorOnSurfaceVariant</item>
+        <item name="colorSurfaceContainerLowest">?attr/a2sColorSurfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">?attr/a2sColorSurfaceContainerLow</item>
+        <item name="colorSurfaceContainer">?attr/a2sColorSurfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">?attr/a2sColorSurfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">?attr/a2sColorSurfaceContainerHighest</item>
+        <item name="colorOutline">?attr/a2sColorOutline</item>
+        <item name="colorOutlineVariant">?attr/a2sColorOutlineVariant</item>
+        <!-- Keep today's status bar (values/colors.xml); Material 3 would paint it differently. -->
+        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+    </style>
+
+    <!-- The app's colours (the default). -->
+    <style name="AppColors">
+        <!-- Accent / OnAccent -->
+        <item name="a2sColorPrimary">#10B981</item>
+        <item name="a2sColorOnPrimary">#FFFFFF</item>
+        <item name="a2sColorPrimaryContainer">#D1FAE5</item>
+        <item name="a2sColorOnPrimaryContainer">#064E3B</item>
+        <!-- AccentHover; AccentSoft on Surface -->
+        <item name="a2sColorSecondary">#059669</item>
+        <item name="a2sColorOnSecondary">#FFFFFF</item>
+        <item name="a2sColorSecondaryContainer">#E2F7F0</item>
+        <item name="a2sColorOnSecondaryContainer">#1C1C1E</item>
+        <item name="a2sColorTertiary">#059669</item>
+        <item name="a2sColorOnTertiary">#FFFFFF</item>
+        <!-- Bad -->
+        <item name="a2sColorError">#D93025</item>
+        <item name="a2sColorOnError">#FFFFFF</item>
+        <!-- Bg, Surface, Surface2, Ink, Muted, Hair -->
+        <item name="a2sColorBackground">#F2F2F7</item>
+        <item name="a2sColorOnBackground">#1C1C1E</item>
+        <item name="a2sColorSurface">#FFFFFF</item>
+        <item name="a2sColorOnSurface">#1C1C1E</item>
+        <item name="a2sColorSurfaceVariant">#E5E5EA</item>
+        <item name="a2sColorOnSurfaceVariant">#6C6C70</item>
+        <item name="a2sColorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="a2sColorSurfaceContainerLow">#F7F7FA</item>
+        <item name="a2sColorSurfaceContainer">#F2F2F7</item>
+        <item name="a2sColorSurfaceContainerHigh">#EBEBF0</item>
+        <item name="a2sColorSurfaceContainerHighest">#E5E5EA</item>
+        <item name="a2sColorOutline">#6C6C70</item>
+        <item name="a2sColorOutlineVariant">#C6C6C8</item>
+    </style>
+
+    <!-- "Use system theme": Android 11 and older have no system palette and keep the app's
+         colours; values-v31 has the Material You ones. -->
+    <style name="SystemColors" parent="AppColors" />
+</resources>

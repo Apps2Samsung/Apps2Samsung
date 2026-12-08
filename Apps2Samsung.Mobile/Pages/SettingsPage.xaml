@@ -105,6 +105,18 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <!-- Android: the app in the phone's own look (#1210); iOS has nothing to choose -->
+                <Border Style="{StaticResource Card}" IsVisible="{OnPlatform Default=False, Android=True}">
+                    <Grid Style="{StaticResource SettingRow}">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{l:Localize lblUseSystemTheme}" FontSize="16" />
+                            <Label Style="{StaticResource RowHint}" Text="{l:Localize hintUseSystemTheme}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" x:Name="SystemThemeSwitch" OnColor="{DynamicResource AccentColor}"
+                                VerticalOptions="Center" Toggled="OnSystemThemeToggled" />
+                    </Grid>
+                </Border>
+
                 <!-- what the app does -->
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout>

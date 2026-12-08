@@ -78,7 +78,7 @@ public partial class LogViewerPage : ContentPage
 		FilterErrors.BackgroundColor = Segment(_minimum == LogEntryLevel.Error);
 	}
 
-	private static Color Segment(bool on) => on ? DesignTheme.ColorOf("Surface") : Colors.Transparent;
+	private static Color Segment(bool on) => DesignTheme.SegmentFill(on);
 
 	private void OnFilterClicked(object? sender, EventArgs e)
 	{

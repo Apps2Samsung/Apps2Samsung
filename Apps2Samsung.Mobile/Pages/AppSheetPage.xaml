@@ -41,8 +41,8 @@
                     </Border>
                     <!-- the source is not in the linked repository (#1016): informational, quiet colours -->
                     <Border x:Name="ClosedSourceBadge" IsVisible="False" StrokeThickness="1" StrokeShape="RoundRectangle 7" Margin="0,6,6,0"
-                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource FillColor}" Padding="7,2" VerticalOptions="Center">
-                        <Label Text="{l:Localize lblClosedSourceBadge}" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource MutedColor}" />
+                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource IconButtonFillColor}" Padding="7,2" VerticalOptions="Center">
+                        <Label Text="{l:Localize lblClosedSourceBadge}" FontSize="12" FontAttributes="{DynamicResource BadgeFontAttributes}" TextColor="{DynamicResource MutedColor}" />
                     </Border>
                     <!-- pricing (#1223): one of the two at most, informational; a free app gets none -->
                     <Border x:Name="PaidBadge" IsVisible="False" StrokeThickness="1" StrokeShape="RoundRectangle 7" Margin="0,6,6,0"
@@ -55,17 +55,17 @@
                     </Border>
                     <!-- the Tizen the selected build asks for (TV-Store#47); warning colours when this TV is too old for it -->
                     <Border x:Name="TizenBadge" IsVisible="False" StrokeThickness="1" StrokeShape="RoundRectangle 7" Margin="0,6,6,0"
-                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource FillColor}" Padding="7,2" VerticalOptions="Center">
-                        <Label x:Name="TizenBadgeLabel" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource MutedColor}" />
+                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource IconButtonFillColor}" Padding="7,2" VerticalOptions="Center">
+                        <Label x:Name="TizenBadgeLabel" FontSize="12" FontAttributes="{DynamicResource BadgeFontAttributes}" TextColor="{DynamicResource MutedColor}" />
                     </Border>
                 </FlexLayout>
                 <!-- the star: a favorite leads the Install tab's list -->
                 <Button Grid.Column="2" x:Name="FavoriteBtn" Text="☆" FontSize="18" WidthRequest="44" HeightRequest="44" CornerRadius="22" Padding="0"
                         MinimumWidthRequest="44" MinimumHeightRequest="44"
-                        BackgroundColor="{DynamicResource FillColor}" TextColor="{DynamicResource InkColor}" Clicked="OnFavoriteClicked" />
+                        BackgroundColor="{DynamicResource IconButtonFillColor}" TextColor="{DynamicResource InkColor}" Clicked="OnFavoriteClicked" />
                 <Button Grid.Column="3" Text="✕" FontSize="13" SemanticProperties.Description="{l:Localize btn_Close}" WidthRequest="44" HeightRequest="44" CornerRadius="22" Padding="0"
                         MinimumWidthRequest="44" MinimumHeightRequest="44"
-                        BackgroundColor="{DynamicResource FillColor}" TextColor="{DynamicResource InkColor}" Clicked="OnCloseClicked" />
+                        BackgroundColor="{DynamicResource IconButtonFillColor}" TextColor="{DynamicResource InkColor}" Clicked="OnCloseClicked" />
             </Grid>
             <!-- where the app comes from (#1018): a signed repository, an unverified source, or one that
                  could not be checked; nothing for the official catalog. Filled in from code. -->
@@ -94,19 +94,19 @@
             </Border>
 
             <!-- another package id on this TV (#839), for a set that has this app's own id blocked -->
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="4,4,4,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="{DynamicResource OptionRowMargin}">
                 <VerticalStackLayout Spacing="2">
-                    <Label Text="{l:Localize lblNewPackageId}" FontSize="13" />
-                    <Label Text="{l:Localize lblNewPackageIdHint}" FontSize="12" TextColor="{DynamicResource MutedColor}" LineBreakMode="WordWrap" />
+                    <Label Text="{l:Localize lblNewPackageId}" FontSize="{DynamicResource OptionTitleFontSize}" />
+                    <Label Text="{l:Localize lblNewPackageIdHint}" FontSize="{DynamicResource RowHintFontSize}" TextColor="{DynamicResource MutedColor}" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
                 <Switch Grid.Column="1" x:Name="NewIdSwitch" OnColor="{DynamicResource AccentColor}" VerticalOptions="Center" Toggled="OnNewIdToggled" />
             </Grid>
 
             <!-- back to the package's own id (#839): only for an app that was renamed on a TV before -->
-            <Grid x:Name="OwnIdRow" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="4,4,4,0" IsVisible="False">
+            <Grid x:Name="OwnIdRow" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="{DynamicResource OptionRowMargin}" IsVisible="False">
                 <VerticalStackLayout Spacing="2">
-                    <Label Text="{l:Localize lblOwnPackageId}" FontSize="13" />
-                    <Label Text="{l:Localize lblOwnPackageIdHint}" FontSize="12" TextColor="{DynamicResource MutedColor}" LineBreakMode="WordWrap" />
+                    <Label Text="{l:Localize lblOwnPackageId}" FontSize="{DynamicResource OptionTitleFontSize}" />
+                    <Label Text="{l:Localize lblOwnPackageIdHint}" FontSize="{DynamicResource RowHintFontSize}" TextColor="{DynamicResource MutedColor}" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
                 <Switch Grid.Column="1" x:Name="OwnIdSwitch" OnColor="{DynamicResource AccentColor}" VerticalOptions="Center" Toggled="OnOwnIdToggled" />
             </Grid>
@@ -114,7 +114,7 @@
             <!-- the Version header; "Show all versions" on the right for an app that has older
                  releases to offer (it reloads the catalog, so it is remembered as a setting) -->
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="4,10,4,0">
-                <Label x:Name="VersionsTitle" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource MutedColor}"
+                <Label x:Name="VersionsTitle" FontSize="{DynamicResource GroupTitleFontSize}" FontAttributes="Bold" TextColor="{DynamicResource GroupTitleColor}"
                        VerticalOptions="Center" />
                 <Label Grid.Column="1" x:Name="PublishedLabel" FontSize="15" TextColor="{DynamicResource MutedColor}"
                        VerticalOptions="Center" />
@@ -132,7 +132,7 @@
 
             <!-- the same app from other sources (#1018): a row opens that copy's sheet instead -->
             <VerticalStackLayout x:Name="AlsoOfferedSection" IsVisible="False" Spacing="8">
-                <Label Text="{l:Localize lblAlsoOfferedBy}" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource MutedColor}" Margin="4,10,4,0" />
+                <Label Text="{l:Localize lblAlsoOfferedBy}" FontSize="{DynamicResource GroupTitleFontSize}" FontAttributes="Bold" TextColor="{DynamicResource GroupTitleColor}" Margin="4,10,4,0" />
                 <Border StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceColor}">
                     <VerticalStackLayout x:Name="AlsoOfferedRows" />
                 </Border>
@@ -149,7 +149,7 @@
                     BackgroundColor="{DynamicResource WarnSoftColor}" Padding="12,8">
                 <Label x:Name="TizenHint" FontSize="13" LineBreakMode="WordWrap" TextColor="{DynamicResource WarnColor}" />
             </Border>
-            <Button x:Name="InstallBtn" Clicked="OnInstallClicked" CornerRadius="12" HeightRequest="50" Margin="0,6,0,0" />
+            <Button x:Name="InstallBtn" Clicked="OnInstallClicked" CornerRadius="{DynamicResource LargeButtonCornerRadius}" HeightRequest="50" Margin="0,6,0,0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

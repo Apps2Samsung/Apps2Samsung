@@ -64,15 +64,12 @@
                     <Border Style="{StaticResource Field}">
                         <Entry x:Name="UsernameEntry" Keyboard="Plain" Placeholder="{l:Localize lblJellyfinUsername}" BackgroundColor="Transparent" />
                     </Border>
-                    <Grid ColumnDefinitions="*,44" ColumnSpacing="8">
+                    <Grid Style="{StaticResource PasswordRow}">
                         <Border Grid.Column="0" Style="{StaticResource Field}">
                             <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="{l:Localize lblJellyfinPassword}" BackgroundColor="Transparent" />
                         </Border>
-                        <Button Grid.Column="1" x:Name="PwEyeBtn" Text="👁" SemanticProperties.Description="{l:Localize lblShowHidePassword}" FontSize="16"
-                                BackgroundColor="Transparent" BorderWidth="1"
-                                BorderColor="{DynamicResource HairColor}"
-                                TextColor="{DynamicResource InkColor}"
-                                Padding="0" WidthRequest="44" HeightRequest="44" CornerRadius="6"
+                        <Button Grid.Column="1" x:Name="PwEyeBtn" Text="👁" SemanticProperties.Description="{l:Localize lblShowHidePassword}"
+                                Style="{StaticResource PasswordRevealButton}"
                                 Clicked="OnTogglePasswordVisibility" />
                     </Grid>
                     <Button x:Name="SignInBtn" Text="{l:Localize lblConnectAndSignIn}" Clicked="OnSignInClicked"

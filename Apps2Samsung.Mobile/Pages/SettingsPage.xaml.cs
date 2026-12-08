@@ -31,6 +31,7 @@ public partial class SettingsPage : ContentPage
 		// Load current values without firing the change handlers; a sub-page may have changed them.
 		_loaded = false;
 		BetaUpdatesSwitch.IsToggled = MobileSettings.IncludeBetaUpdates;
+		SystemThemeSwitch.IsToggled = MobileSettings.UseSystemTheme;
 		InstallingSummary.Text = CertificateName(MobileSettings.CertificatePreference);
 		LanguageSummary.Text = L10n.GetDisplayName(L10n.CurrentLanguage);
 		ShowUpdateState();
@@ -91,6 +92,13 @@ public partial class SettingsPage : ContentPage
 	{
 		if (_loaded)
 			MobileSettings.IncludeBetaUpdates = e.Value;
+	}
+
+	// Rebuilds the app in the chosen look (DesignTheme recreates the window).
+	private void OnSystemThemeToggled(object? sender, ToggledEventArgs e)
+	{
+		if (_loaded)
+			DesignTheme.SetSystemLook(e.Value);
 	}
 
 	private async void OnInstallingTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsInstallPage());

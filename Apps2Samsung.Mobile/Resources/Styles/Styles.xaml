@@ -43,7 +43,8 @@
         <Setter Property="FontFamily" Value="OpenSansSemibold"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="6"/>
+        <!-- a Material 3 pill in the system look (DesignTheme) -->
+        <Setter Property="CornerRadius" Value="{DynamicResource ButtonCornerRadius}"/>
         <Setter Property="Padding" Value="24,12"/>
         <Setter Property="MinimumHeightRequest" Value="44"/>
         <Setter Property="MinimumWidthRequest" Value="44"/>
@@ -129,7 +130,7 @@
 
     <!-- A round icon button: the page's own action in the top bar (reload, share). -->
     <Style TargetType="Button" x:Key="IconButton">
-        <Setter Property="BackgroundColor" Value="{DynamicResource FillColor}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource IconButtonFillColor}" />
         <Setter Property="TextColor" Value="{DynamicResource InkColor}" />
         <Setter Property="BorderWidth" Value="0" />
         <Setter Property="CornerRadius" Value="18" />
@@ -140,6 +141,26 @@
         <Setter Property="MinimumHeightRequest" Value="36" />
         <Setter Property="FontSize" Value="16" />
         <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- A secret field with a show/hide button after it (GitHub token, Jellyfin and ImmiTV passwords). On
+         Android the native field has its own show/hide icon, so the button and its gap go. -->
+    <Style TargetType="Grid" x:Key="PasswordRow">
+        <Setter Property="ColumnDefinitions" Value="*,Auto" />
+        <Setter Property="ColumnSpacing" Value="{OnPlatform Default=8, Android=0}" />
+    </Style>
+
+    <Style TargetType="Button" x:Key="PasswordRevealButton">
+        <Setter Property="IsVisible" Value="{OnPlatform Default=True, Android=False}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="BorderColor" Value="{DynamicResource HairColor}" />
+        <Setter Property="TextColor" Value="{DynamicResource InkColor}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="WidthRequest" Value="44" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="CornerRadius" Value="6" />
     </Style>
 
     <!-- The compact action at the end of a list row (#755: a soft pill): "Launch", "Send". -->
@@ -159,9 +180,9 @@
 
     <!-- A group title over a grouped list, and the footnote under one. -->
     <Style TargetType="Label" x:Key="GroupTitle">
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="{DynamicResource GroupTitleFontSize}" />
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
-        <Setter Property="TextColor" Value="{DynamicResource MutedColor}" />
+        <Setter Property="TextColor" Value="{DynamicResource GroupTitleColor}" />
         <Setter Property="Margin" Value="4,10,4,0" />
     </Style>
     <Style TargetType="Label" x:Key="Footnote">
@@ -178,7 +199,7 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
     </Style>
     <Style TargetType="Label" x:Key="RowHint">
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{DynamicResource RowHintFontSize}" />
         <Setter Property="TextColor" Value="{DynamicResource MutedColor}" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
     </Style>
@@ -186,6 +207,28 @@
         <Setter Property="HeightRequest" Value="1" />
         <Setter Property="Margin" Value="16,0,0,0" />
         <Setter Property="Color" Value="{DynamicResource HairColor}" />
+    </Style>
+    <!-- The track of a segmented control (Navigation / Media, Automatic / Public / Partner): a filled
+         track with the chosen segment raised on it, or in the system look a Material 3 outlined pill.
+         Pages use {DynamicResource SegmentBar}; DesignTheme points it at one of these two. -->
+    <Style TargetType="Border" x:Key="SegmentBarApp">
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 9" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource FillColor}" />
+    </Style>
+    <Style TargetType="Border" x:Key="SegmentBarSystem">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Stroke" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+    </Style>
+    <!-- One segment of a segmented control (the pages' Segment styles are based on it). -->
+    <Style TargetType="Button" x:Key="SegmentButton">
+        <Setter Property="HeightRequest" Value="{DynamicResource SegmentHeight}" />
+        <Setter Property="MinimumHeightRequest" Value="{DynamicResource SegmentHeight}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource SegmentCornerRadius}" />
     </Style>
     <Style TargetType="Grid" x:Key="SettingRow">
         <Setter Property="ColumnDefinitions" Value="*,Auto" />
@@ -472,10 +515,10 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceColor}" />
     </Style>
 
-    <!-- Toggle: ok-green when on (#755), white knob. -->
+    <!-- Toggle: ok-green when on (#755), white knob; Material 3 colours in the system look (DesignTheme). -->
     <Style TargetType="Switch">
-        <Setter Property="OnColor" Value="{DynamicResource OkColor}" />
-        <Setter Property="ThumbColor" Value="White" />
+        <Setter Property="OnColor" Value="{DynamicResource SwitchOnColor}" />
+        <Setter Property="ThumbColor" Value="{DynamicResource SwitchThumbOffColor}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
@@ -488,13 +531,13 @@
                     </VisualState>
                     <VisualState x:Name="On">
                         <VisualState.Setters>
-                            <Setter Property="OnColor" Value="{DynamicResource OkColor}" />
-                            <Setter Property="ThumbColor" Value="White" />
+                            <Setter Property="OnColor" Value="{DynamicResource SwitchOnColor}" />
+                            <Setter Property="ThumbColor" Value="{DynamicResource SwitchThumbOnColor}" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Off">
                         <VisualState.Setters>
-                            <Setter Property="ThumbColor" Value="White" />
+                            <Setter Property="ThumbColor" Value="{DynamicResource SwitchThumbOffColor}" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>

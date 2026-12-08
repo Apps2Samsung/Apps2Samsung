@@ -41,6 +41,8 @@ public partial class TopBarView : ContentView
 	public TopBarView()
 	{
 		InitializeComponent();
+		if (DesignTheme.SystemLook)
+			UseMaterialTopBar();
 		Render();
 	}
 
@@ -84,6 +86,28 @@ public partial class TopBarView : ContentView
 			TvLed.Busy => TopBarStatus.Busy,
 			_ => TopBarStatus.None,
 		};
+	}
+
+	// System look ("Use system theme" on Android): a Material 3 top app bar, the back arrow without a label and the page title on the
+	// left, instead of the iOS "‹ Settings" with a centred title. The TV pill stays centred.
+	private void UseMaterialTopBar()
+	{
+		BackGlyph.Data = (Microsoft.Maui.Controls.Shapes.Geometry)new Microsoft.Maui.Controls.Shapes.PathGeometryConverter()
+			.ConvertFromInvariantString("M20,12 L4,12 M11,5 L4,12 L11,19")!;
+		BackGlyph.WidthRequest = BackGlyph.HeightRequest = 24;
+		BackGlyph.Aspect = Stretch.Uniform;
+		BackGlyph.StrokeThickness = 2;
+		BackGlyph.SetDynamicResource(Microsoft.Maui.Controls.Shapes.Shape.StrokeProperty, "InkBrush");
+		BackLabel.IsVisible = false;
+		BackButton.Padding = new Thickness(8, 12, 12, 12);
+		TitleLabel.HorizontalTextAlignment = TextAlignment.Start;
+		TitleLabel.HorizontalOptions = LayoutOptions.Start;
+		// The column holding the title is centred too; let it fill, the TV pill centres itself.
+		if (TitleLabel.Parent is View titleColumn)
+			titleColumn.HorizontalOptions = LayoutOptions.Fill;
+		TitleLabel.Margin = new Thickness(8, 0, 0, 0);
+		TitleLabel.FontSize = 22;
+		TitleLabel.FontAttributes = FontAttributes.None;
 	}
 
 	private static void Rerender(BindableObject bindable, object oldValue, object newValue) => ((TopBarView)bindable).Render();

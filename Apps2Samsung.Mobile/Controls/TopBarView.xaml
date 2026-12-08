@@ -22,7 +22,7 @@
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnBackTapped" />
             </Grid.GestureRecognizers>
-            <shapes:Path Grid.Column="0" Data="M10,2 L2,10 L10,18" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.4"
+            <shapes:Path x:Name="BackGlyph" Grid.Column="0" Data="M10,2 L2,10 L10,18" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.4"
                          StrokeLineCap="Round" StrokeLineJoin="Round" WidthRequest="12" HeightRequest="20" VerticalOptions="Center" />
             <Label x:Name="BackLabel" Grid.Column="1" FontSize="16" TextColor="{DynamicResource AccentColor}"
                    VerticalOptions="Center" LineBreakMode="TailTruncation" MaximumWidthRequest="120" />

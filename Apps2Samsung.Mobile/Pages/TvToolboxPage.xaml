@@ -73,10 +73,7 @@
             <Setter Property="BackgroundColor" Value="{DynamicResource FillColor}" />
         </Style>
         <!-- one half of Open an app's list switch -->
-        <Style x:Key="Segment" TargetType="Button">
-            <Setter Property="HeightRequest" Value="36" />
-            <Setter Property="MinimumHeightRequest" Value="36" />
-            <Setter Property="CornerRadius" Value="7" />
+        <Style x:Key="Segment" TargetType="Button" BasedOn="{StaticResource SegmentButton}">
             <Setter Property="Padding" Value="0" />
             <Setter Property="BorderWidth" Value="0" />
             <Setter Property="FontFamily" Value="OpenSansSemibold" />
@@ -136,9 +133,8 @@
                                Text="{l:Localize lblToolboxAppsOffline}" />
 
                         <!-- With the agent attached, the TV's own list sits next to the known one -->
-                        <Border x:Name="AppListSwitch" Padding="2" StrokeThickness="0" StrokeShape="RoundRectangle 9"
-                                BackgroundColor="{DynamicResource FillColor}" IsVisible="False">
-                            <Grid ColumnDefinitions="*,*" ColumnSpacing="2">
+                        <Border x:Name="AppListSwitch" Style="{DynamicResource SegmentBar}" IsVisible="False">
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="{DynamicResource SegmentSpacing}">
                                 <Button x:Name="KnownAppsSegment" Grid.Column="0" Style="{StaticResource Segment}"
                                         Text="{l:Localize lblToolboxAppsKnown}" Clicked="OnAppListSwitchClicked" />
                                 <Button x:Name="AgentAppsSegment" Grid.Column="1" Style="{StaticResource Segment}"
