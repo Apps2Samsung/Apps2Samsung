@@ -80,7 +80,7 @@ namespace Apps2Samsung.Catalog.Repositories
         [JsonPropertyName("adult")]
         public bool Adult { get; set; }
 
-        /// <summary><c>root</c>, <c>closed-source</c>, <c>self-updating</c>: as in the official catalog.</summary>
+        /// <summary><c>root</c>, <c>closed-source</c>, <c>self-updating</c>, <c>paid</c>, <c>freemium</c>: as in the official catalog. A value this version does not know is ignored (#1223).</summary>
         [JsonPropertyName("flags")]
         public List<string> Flags { get; set; } = new();
 

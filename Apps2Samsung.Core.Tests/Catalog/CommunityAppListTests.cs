@@ -141,6 +141,57 @@ public class CommunityAppListTests
         return CommunityAppList.Expand(new[] { bundle }, catalog, requiresPartner: false);
     }
 
+    // #1223: the pricing labels, alone, in a group, and with a value no version knows yet.
+    private const string PricingCatalogJson = """
+        {
+          "schemaVersion": 1,
+          "apps": [
+            { "file": "Air-Player.wgt", "name": "Air Player", "category": "streaming", "repo": "a/air", "flags": ["Paid"] },
+            { "file": "KM-TV.wgt", "name": "KM TV", "category": "iptv", "repo": "a/km", "flags": ["closed-source", "freemium", "something-new"] },
+            { "file": "Free.wgt", "name": "Free", "category": "other", "repo": "a/free" },
+            { "file": "Tiers-Lite.wgt", "name": "Tiers", "group": "Tiers", "variant": "Lite", "category": "other", "repo": "a/tiers", "flags": ["freemium"] },
+            { "file": "Tiers-Pro.wgt", "name": "Tiers", "group": "Tiers", "variant": "Pro", "category": "other", "repo": "a/tiers", "flags": ["paid", "closed-source"] },
+            { "file": "Extras-A.wgt", "name": "Extras", "group": "Extras", "variant": "A", "category": "other", "repo": "a/extras" },
+            { "file": "Extras-B.wgt", "name": "Extras", "group": "Extras", "variant": "B", "category": "other", "repo": "a/extras", "flags": ["freemium"] }
+          ]
+        }
+        """;
+
+    [Fact]
+    public void PaidAndFreemium_AreParsed_AndAGroupWithAPaidFileIsPaid()
+    {
+        var catalog = JsonSerializer.Deserialize<CommunityCatalog>(PricingCatalogJson, JsonSerializerOptionsProvider.Default)!;
+        var bundle = new GitHubRelease { Name = "community", TagName = "community-1", Assets = catalog.Apps.Select(a => new Asset { FileName = a.File }).ToList() };
+        var list = CommunityAppList.Expand(new[] { bundle }, catalog, requiresPartner: false);
+
+        var air = Named(list, "Air Player");
+        Assert.True(air.IsPaid);
+        Assert.False(air.IsFreemium);
+        Assert.True(air.Assets[0].IsPaid);
+
+        var km = Named(list, "KM TV");
+        Assert.True(km.IsFreemium);
+        Assert.False(km.IsPaid);
+        Assert.True(km.IsClosedSource);
+
+        var free = Named(list, "Free");
+        Assert.False(free.IsPaid || free.IsFreemium);
+
+        var tiers = Named(list, "Tiers");
+        Assert.True(tiers.IsPaid);
+        Assert.False(tiers.IsFreemium);
+        Assert.True(tiers.Assets.Single(a => a.Variant == "Lite").IsFreemium);
+        Assert.True(tiers.Assets.Single(a => a.Variant == "Pro").IsPaid);
+        // With the closed-source (paid) file hidden, what is left is freemium.
+        var open = tiers.WithoutClosedSourceVariants()!;
+        Assert.False(open.IsPaid);
+        Assert.True(open.IsFreemium);
+
+        var extras = Named(list, "Extras");
+        Assert.True(extras.IsFreemium);
+        Assert.False(extras.IsPaid);
+    }
+
     [Fact]
     public void ClosedSourceAndSelfUpdating_AreParsed_CaseInsensitively()
     {

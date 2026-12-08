@@ -89,6 +89,9 @@ public partial class AppSheetPage : ContentPage
 		// #1016: several flags can apply at once; each shows its own badge.
 		SelfUpdatingBadge.IsVisible = SelfUpdatingLabel.IsVisible = release.IsSelfUpdating;
 		ClosedSourceBadge.IsVisible = release.IsClosedSource;
+		// Pricing (#1223): one of the two at most.
+		PaidBadge.IsVisible = release.IsPaid;
+		FreemiumBadge.IsVisible = release.IsFreemium;
 		ShowSourceLine(release);
 		ShowAlsoOffered(alsoOffered);
 		VersionsTitle.Text = L10n.Get(release.HasVariants ? "lblVariant" : "lblVersion");

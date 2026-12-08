@@ -184,6 +184,8 @@ namespace Apps2Samsung.Catalog
                 UserSettings = asset.UserSettings,
                 IsClosedSource = asset.IsClosedSource,
                 IsSelfUpdating = asset.IsSelfUpdating,
+                IsPaid = asset.IsPaid,
+                IsFreemium = asset.IsFreemium,
                 CatalogRepo = asset.CatalogRepo,
                 Description = asset.Description,
                 PreviewImage = asset.PreviewImage,

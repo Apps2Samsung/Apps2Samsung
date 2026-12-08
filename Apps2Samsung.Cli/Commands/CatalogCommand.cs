@@ -20,7 +20,8 @@ public static class CatalogCommand
     public sealed record Entry(string Name, string Category, string Description, bool RequiresPartner, bool HasVariants, bool Adult, bool Root,
         string? Tag, string? Published, string? Author, string? Source, long? Downloads, IReadOnlyList<FileInfo> Files, bool OwnSource = false,
         bool ClosedSource = false, bool SelfUpdating = false,
-        string From = "Official", bool Installable = true)
+        string From = "Official", bool Installable = true,
+        bool Paid = false, bool Freemium = false)
     {
         /// <summary>The line under a self-updating app (#1016), as the apps show it on the app sheet.</summary>
         public const string SelfUpdatingNote =
@@ -66,6 +67,7 @@ public static class CatalogCommand
         {
             var flags = (e.RequiresPartner ? " (partner certificate)" : "") + (e.Adult ? " (18+)" : "") + (e.Root ? " (root)" : "")
                 + (e.SelfUpdating ? " (self-updating)" : "") + (e.ClosedSource ? " (closed source)" : "")
+                + (e.Paid ? " (paid)" : e.Freemium ? " (freemium)" : "")
                 + (e.From == "Official" ? "" : $" ({e.From}{(e.Installable ? "" : ", not installable now")})");
             text.Add($"{e.Name}  [{e.Category}]{flags}{(e.Downloads is { } n ? $"  {n:N0} downloads" : "")}");
             // Forks from several repositories: each file below says what it is, not the first for all.
@@ -126,6 +128,6 @@ public static class CatalogCommand
         return new Entry(r.Name, AppCategories.Normalize(r.Category), r.Description, r.RequiresPartner, r.HasVariants, r.IsAdult, r.IsRoot,
             string.IsNullOrWhiteSpace(r.TagName) ? null : r.TagName, published, r.Author, r.SourceUrl,
             r.Downloads > 0 ? r.Downloads : null, files, r.IsUserSource, r.IsClosedSource, r.IsSelfUpdating,
-            SourcesCommand.Label(r.Source), r.Source.CanInstall);
+            SourcesCommand.Label(r.Source), r.Source.CanInstall, r.IsPaid, r.IsFreemium);
     }
 }
