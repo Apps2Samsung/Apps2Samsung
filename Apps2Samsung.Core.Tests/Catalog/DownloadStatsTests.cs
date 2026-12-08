@@ -116,6 +116,39 @@ public class DownloadStatsTests
         Assert.Equal(new[] { "Jellyfin", "B", "C", "A" }, expanded[0].Rows.Select(r => r.Name));
     }
 
+    // #1226: "Recently added" follows "Most downloaded": dated apps only, newest first, the name on a tie.
+    [Fact]
+    public void RecentlyAdded_FollowsMostDownloaded_NewestFirst_AndIsLeftOutWithoutDates()
+    {
+        var apps = new List<GitHubRelease>
+        {
+            new() { Name = "Old", Category = "media", Downloads = 10, Added = new DateOnly(2026, 1, 5) },
+            new() { Name = "Zed", Category = "media", Added = new DateOnly(2026, 12, 1) },
+            new() { Name = "Alpha", Category = "games", Added = new DateOnly(2026, 12, 1) },
+            new() { Name = "Mid", Category = "tools", Added = new DateOnly(2026, 6, 1) },
+            new() { Name = "Jellyfin", Category = "media", Added = new DateOnly(2026, 11, 1) },
+            new() { Name = "Jellyfin", Category = "media", Added = new DateOnly(2026, 11, 1) },
+            new() { Name = "Undated", Category = "tools" },
+        };
+
+        var groups = CatalogGroups.Build(apps, null, new HashSet<string>(), Localize);
+
+        Assert.Equal(CatalogGroups.PopularId, groups[0].CategoryId);
+        var recent = groups[1];
+        Assert.Equal(CatalogGroups.RecentId, recent.CategoryId);
+        Assert.Equal(5, recent.Count);
+        Assert.Equal(new[] { "Alpha", "Zed", "Jellyfin" }, recent.Rows.Select(r => r.Name));
+        Assert.True(recent.IsTruncated);
+
+        var expanded = CatalogGroups.Build(apps, null, new HashSet<string> { CatalogGroups.RecentId }, Localize);
+        Assert.Equal(new[] { "Alpha", "Zed", "Jellyfin", "Mid", "Old" }, expanded.Single(g => g.CategoryId == CatalogGroups.RecentId).Rows.Select(r => r.Name));
+
+        Assert.DoesNotContain(CatalogGroups.Build(new List<GitHubRelease> { new() { Name = "A" } }, null, new HashSet<string>(), Localize),
+            g => g.CategoryId == CatalogGroups.RecentId);
+        Assert.DoesNotContain(CatalogGroups.Build(apps, "Zed", new HashSet<string>(), Localize),
+            g => g.CategoryId == CatalogGroups.RecentId);
+    }
+
     [Fact]
     public void MostDownloaded_IsLeftOut_WithoutCounts_AndWhileSearching()
     {

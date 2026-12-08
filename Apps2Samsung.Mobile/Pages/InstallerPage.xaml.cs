@@ -498,11 +498,12 @@ public partial class InstallerPage : ContentPage
 		return grid;
 	}
 
-	// The app's name, with "New" behind it on an app a catalog brought while the app was open (#1157).
+	// The app's name, with "New" behind it on an app a catalog brought while the app was open (#1157)
+	// or that was added to the catalog in the last 14 days (#1226).
 	private View NameLine(GitHubRelease release)
 	{
 		var name = new Label { Text = release.Name, FontAttributes = FontAttributes.Bold, LineBreakMode = LineBreakMode.TailTruncation };
-		if (!_catalogNews.IsNew(release))
+		if (!_catalogNews.IsNew(release) && !CatalogAdded.IsRecent(release, CatalogAdded.Today))
 			return name;
 
 		var pill = new Border

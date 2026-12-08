@@ -141,6 +141,58 @@ public class CommunityAppListTests
         return CommunityAppList.Expand(new[] { bundle }, catalog, requiresPartner: false);
     }
 
+    // #1226: the day an app was added. A group takes its earliest file; a missing or broken date counts as old.
+    private const string AddedCatalogJson = """
+        {
+          "schemaVersion": 1,
+          "apps": [
+            { "file": "Fresh.wgt", "name": "Fresh", "category": "tools", "repo": "a/fresh", "added": "2026-12-01" },
+            { "file": "Broken.wgt", "name": "Broken", "category": "tools", "repo": "a/broken", "added": "last week" },
+            { "file": "Undated.wgt", "name": "Undated", "category": "tools", "repo": "a/undated" },
+            { "file": "Forks-A.wgt", "name": "Forks", "group": "Forks", "variant": "A", "category": "other", "repo": "a/forks", "added": "2026-03-10" },
+            { "file": "Forks-B.wgt", "name": "Forks", "group": "Forks", "variant": "B", "category": "other", "repo": "b/forks", "added": "2026-11-30" },
+            { "file": "Mixed-A.wgt", "name": "Mixed", "group": "Mixed", "variant": "A", "category": "other", "repo": "a/mixed" },
+            { "file": "Mixed-B.wgt", "name": "Mixed", "group": "Mixed", "variant": "B", "category": "other", "repo": "a/mixed", "added": "2026-12-02" }
+          ]
+        }
+        """;
+
+    [Fact]
+    public void Added_IsRead_AGroupTakesItsEarliestFile_AndItRoundTripsThroughTheSnapshot()
+    {
+        var catalog = JsonSerializer.Deserialize<CommunityCatalog>(AddedCatalogJson, JsonSerializerOptionsProvider.Default)!;
+        var bundle = new GitHubRelease { Name = "community", TagName = "community-1", Assets = catalog.Apps.Select(a => new Asset { FileName = a.File }).ToList() };
+        var list = CommunityAppList.Expand(new[] { bundle }, catalog, requiresPartner: false);
+
+        Assert.Equal(new DateOnly(2026, 12, 1), Named(list, "Fresh").Added);
+        Assert.Null(Named(list, "Broken").Added);
+        Assert.Null(Named(list, "Undated").Added);
+        // A new variant does not make an old app new...
+        Assert.Equal(new DateOnly(2026, 3, 10), Named(list, "Forks").Added);
+        Assert.Equal(new DateOnly(2026, 11, 30), Named(list, "Forks").Assets.Single(a => a.Variant == "B").Added);
+        // ...and neither does a dated variant of an app that was there before the dates were.
+        Assert.Null(Named(list, "Mixed").Added);
+
+        Assert.Equal(new[] { "Fresh", "Forks", "Broken", "Mixed", "Undated" }, CatalogAdded.Newest(list).Select(r => r.Name));
+
+        var today = new DateOnly(2026, 12, 8);
+        Assert.True(CatalogAdded.IsRecent(Named(list, "Fresh"), today));
+        Assert.True(CatalogAdded.IsRecent(Named(list, "Fresh"), new DateOnly(2026, 12, 15)));
+        Assert.False(CatalogAdded.IsRecent(Named(list, "Fresh"), new DateOnly(2026, 12, 16)));
+        Assert.True(CatalogAdded.IsRecent(Named(list, "Fresh"), new DateOnly(2026, 11, 30)));
+        Assert.False(CatalogAdded.IsRecent(Named(list, "Fresh"), new DateOnly(2026, 11, 29)));
+        Assert.False(CatalogAdded.IsRecent(Named(list, "Forks"), today));
+        Assert.False(CatalogAdded.IsRecent(Named(list, "Undated"), today));
+
+        // The signed snapshot is this model written back out: the value passes through as written, and only when present.
+        var json = JsonSerializer.Serialize(catalog, JsonSerializerOptionsProvider.Default);
+        var back = JsonSerializer.Deserialize<CommunityCatalog>(json, JsonSerializerOptionsProvider.Default)!;
+        Assert.Equal("2026-12-01", back.Apps[0].Added);
+        Assert.Equal("last week", back.Apps[1].Added);
+        Assert.Null(back.Apps[2].Added);
+        Assert.Equal(5, System.Text.RegularExpressions.Regex.Matches(json, "\"[aA]dded\"").Count);
+    }
+
     // #1223: the pricing labels, alone, in a group, and with a value no version knows yet.
     private const string PricingCatalogJson = """
         {

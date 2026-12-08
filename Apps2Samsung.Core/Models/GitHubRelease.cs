@@ -127,6 +127,15 @@ namespace Apps2Samsung.Models
         [JsonIgnore]
         public bool IsFreemium { get; set; }
 
+        /// <summary>
+        /// The day the app was added to the community catalog (#1226): the "Recently added" group's
+        /// order and the "New" label. A grouped app takes the earliest of its files. Null for an app
+        /// without a date (an older bundle, a repository, a user source), which counts as old.
+        /// Stamped from the catalog, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public DateOnly? Added { get; set; }
+
         /// <summary>Stamps the pricing labels of a grouped app from its files (#1223): paid wins over freemium.</summary>
         public void StampPricingFromAssets()
         {
@@ -373,6 +382,9 @@ namespace Apps2Samsung.Models
         public bool IsPaid { get; set; }
         [JsonIgnore]
         public bool IsFreemium { get; set; }
+        /// <summary>The day this file was added to the community catalog (#1226); null when the catalog has no date for it.</summary>
+        [JsonIgnore]
+        public DateOnly? Added { get; set; }
 
         /// <summary>The variant label, or the bare file name when the file is not part of a group.</summary>
         [JsonIgnore]

@@ -264,7 +264,8 @@ internal static class Views
 
     // ---- catalog ----
 
-    public static IRenderable Catalog(IReadOnlyList<CatalogCommand.Entry> apps, int width, bool unicode)
+    /// <param name="added">Show the day each app was added to the catalog (`catalog --sort added`, #1226).</param>
+    public static IRenderable Catalog(IReadOnlyList<CatalogCommand.Entry> apps, int width, bool unicode, bool added = false)
     {
         if (apps.Count == 0)
             return new Markup($"[{WarnHex}]No app matches.[/]");
@@ -281,6 +282,7 @@ internal static class Views
                 if (Newest(e) is { } v) meta.Add(v);
                 if (TizenOf(e) is { } t) meta.Add($"Tizen {t}+");
                 if (e.Downloads is { } n) meta.Add($"{n:N0} downloads");
+                if (added && e.Added is not null) meta.Add($"added {e.Added}");
                 if (e.Category.Length > 0) meta.Add(e.Category);
                 if (meta.Count > 0) body.Add(new Markup(Muted(string.Join($" {Dot(unicode)} ", meta))));
                 if (EntryDescription(e) is { } about) body.Add(new Markup(Esc(about)));
@@ -314,6 +316,7 @@ internal static class Views
             var meta = new List<string>();
             if (!categoryColumn && e.Category.Length > 0) meta.Add(e.Category);
             if (TizenOf(e) is { } t) meta.Add($"Tizen {t}+");
+            if (added && e.Added is not null) meta.Add($"added {e.Added}");
             if (meta.Count > 0) app.Add(new Markup(Muted(string.Join($" {Dot(unicode)} ", meta))));
             app.AddRange(FileRows(e, unicode));
             var cells = new List<IRenderable> { new Markup(Tile(e)), new Rows(app) };

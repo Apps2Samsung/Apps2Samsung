@@ -60,7 +60,7 @@ public static class Help
         """;
 
     private const string Catalog = """
-        usage: apps2samsung-cli catalog [words...] [--category <id>] [--all-versions] [--adult] [--beta] [--popular] [--source <link>] [--json]
+        usage: apps2samsung-cli catalog [words...] [--category <id>] [--all-versions] [--adult] [--beta] [--popular] [--sort <order>] [--source <link>] [--json]
 
         Lists the apps Apps2Samsung can install: name, category, description, the files or variants to
         choose from (with the version each would install) and where the source lives. Words narrow the
@@ -70,7 +70,9 @@ public static class Help
         history (Jellyfin) instead of only the newest. Apps the catalog marks adult-only are left out
         unless --adult is given; they are listed with (18+) then. Apps that gain root on the TV are
         listed with (root); `install` needs --allow-root for them. Each app shows its all-time downloads
-        when apps2samsung.com has the counts; --popular lists the most downloaded first. --beta adds
+        when apps2samsung.com has the counts; --popular lists the most downloaded first. --sort added lists the
+        apps newest in the catalog first, with the day each was added; apps the catalog has no date for
+        come last (--sort downloads is --popular). --beta adds
         the beta version of the apps that have one; `install <app> --beta` installs it.
 
         An app that needs values from you before it installs (an API key, a server address) lists them
