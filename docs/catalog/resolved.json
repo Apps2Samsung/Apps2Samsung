@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T05:23:43.3604318+00:00",
+  "generatedAt": "2026-12-08T05:39:28.2736392+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,27 +3264,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1010",
+      "latestTag": "community-1011",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473272886",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473284112",
           "name": "Tizen Community",
-          "tag_name": "community-1010",
-          "published_at": "2026-12-08T05:23:07Z",
+          "tag_name": "community-1011",
+          "published_at": "2026-12-08T05:38:52Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "RainbowMusicLed.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1010/RainbowMusicLed.wgt",
-              "size": 531508,
-              "digest": "sha256:d55963599f028e00fc0e4c22767aa36e61a5b2fc69e2ec6c1fd43c31cdc76707",
-              "package_version": "0.1.0",
-              "app_id": "RmlTizen01.ui",
-              "package_id": "RmlTizen01",
+              "name": "airplayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1011/airplayer.wgt",
+              "size": 2881182,
+              "digest": "sha256:ec866fe9e4dd8f7e24cc35e502d41c4cfa1f31d5d01f7b03e69b56a815e5e38e",
+              "package_version": "1.3.5",
+              "app_id": "pug4Eh1MR8.AIRPLAYER",
+              "package_id": "pug4Eh1MR8",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44.png",
-              "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
+              "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
+              "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4694,6 +4694,18 @@
               "icon_digest": "sha256:ef73eee6c4a64725832bf5b662545403b65cd10e898216fdc5ed39482dea76ce"
             },
             {
+              "name": "RainbowMusicLed.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1010/RainbowMusicLed.wgt",
+              "size": 531508,
+              "digest": "sha256:d55963599f028e00fc0e4c22767aa36e61a5b2fc69e2ec6c1fd43c31cdc76707",
+              "package_version": "0.1.0",
+              "app_id": "RmlTizen01.ui",
+              "package_id": "RmlTizen01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44.png",
+              "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
+            },
+            {
               "name": "ReCaption.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/ReCaption.wgt",
               "size": 252147,
@@ -5842,7 +5854,7 @@
               "digest": "sha256:69ca34250b7bbb03ede688c871256614c1e15844e1808b6c79665860635de4de"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1010/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1011/catalog.json"
         }
       ],
       "catalog": {
@@ -5917,6 +5929,25 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AIOStreams-tizen6.wgt",
             "size": 2054925,
             "sha256": "ed9ff91f1c820a9d0443eb5f682d8609373cee34dbba2c03230566fe352bbbb8"
+          },
+          {
+            "file": "airplayer.wgt",
+            "name": "Air Player",
+            "description": "IPTV player for Samsung Tizen TVs: live TV, movies and series from the user\u0027s own M3U or Xtream playlist. Free trial, then a paid license.",
+            "category": "iptv",
+            "variant": "airplayer",
+            "repo": "digiplayer001/airplayer.net",
+            "host": "github",
+            "version": "1.3.5",
+            "app_id": "pug4Eh1MR8.AIRPLAYER",
+            "package_id": "pug4Eh1MR8",
+            "required_version": "2.3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1011/airplayer.wgt",
+            "size": 2881182,
+            "sha256": "ec866fe9e4dd8f7e24cc35e502d41c4cfa1f31d5d01f7b03e69b56a815e5e38e",
+            "flags": [
+              "closed-source"
+            ]
           },
           {
             "file": "AirTizen.wgt",
