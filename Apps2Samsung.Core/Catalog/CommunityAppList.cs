@@ -41,6 +41,8 @@ namespace Apps2Samsung.Catalog
                     asset.RequiredVersion = Clean(entry?.RequiredVersion) ?? asset.RequiredVersion;
                     asset.IsClosedSource = entry?.IsClosedSource == true;
                     asset.IsSelfUpdating = entry?.IsSelfUpdating == true;
+                    asset.IsPaid = entry?.IsPaid == true;
+                    asset.IsFreemium = entry?.IsFreemium == true;
                     asset.CatalogRepo = Clean(entry?.Repo);
                     // The file's own description, screenshot and repository: a group can span repositories (VariantDetails).
                     asset.Description = Clean(entry?.Description);
@@ -80,6 +82,8 @@ namespace Apps2Samsung.Catalog
                         // Closed source per file (#1016): Visible hides only those files, not the group.
                         group.IsClosedSource |= entry.IsClosedSource;
                         group.IsSelfUpdating |= entry.IsSelfUpdating;
+                        // Pricing per file (#1223): the group shows "paid" when any file is, else "freemium".
+                        group.StampPricingFromAssets();
                         group.RequiresPartner |= entry.RequiresPartner;
                         group.PreviewImage ??= CatalogPreviews.Https(entry.PreviewImage);
                         continue;
@@ -101,6 +105,8 @@ namespace Apps2Samsung.Catalog
                         IsRoot = entry?.IsRoot == true,
                         IsClosedSource = entry?.IsClosedSource == true,
                         IsSelfUpdating = entry?.IsSelfUpdating == true,
+                        IsPaid = entry?.IsPaid == true,
+                        IsFreemium = entry?.IsFreemium == true,
                         PreviewImage = CatalogPreviews.Https(entry?.PreviewImage),
                     };
                     if (entry != null)

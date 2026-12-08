@@ -26,7 +26,6 @@ namespace Apps2Samsung.Catalog.Repositories
         // Any id with the catalog contract's shape (#1054): the official catalog's categories decide
         // which exist, and an id it does not list is shown under "other" rather than refused.
         private static readonly Regex CategoryId = new("^[a-z0-9][a-z0-9_-]{0,31}$", RegexOptions.Compiled);
-        private static readonly string[] Flags = { "root", "closed-source", "self-updating" };
         private static readonly string[] CertLevels = { "public", "partner" };
 
         private sealed class Invalid : Exception
@@ -87,7 +86,9 @@ namespace Apps2Samsung.Catalog.Repositories
             if (p["flags"] is { } flags)
             {
                 var list = Arr(flags, $"{at}/flags");
-                var seen = list.Select((f, i) => { Enum(f, $"{at}/flags/{i}", Flags); return f!.GetValue<string>(); }).ToList();
+                // Any string (#1223): a label this version does not know is ignored, as in the official
+                // catalog, so a new one (paid, freemium, the next) never needs an app release first.
+                var seen = list.Select((f, i) => Str(f, $"{at}/flags/{i}", Line, min: 1, max: 64)).ToList();
                 if (seen.Distinct(StringComparer.Ordinal).Count() != seen.Count)
                     throw new Invalid($"{at}/flags: has a value twice");
             }

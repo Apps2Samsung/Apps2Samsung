@@ -199,10 +199,15 @@ namespace Apps2Samsung.Catalog.Repositories
                     // #1016's labels: per file too, so "Show closed-source apps" off drops them like the catalog's own.
                     release.IsClosedSource = HasFlag(p, "closed-source");
                     release.IsSelfUpdating = HasFlag(p, "self-updating");
+                    // The pricing labels (#1223): paid wins if a repository carries both.
+                    release.IsPaid = HasFlag(p, "paid");
+                    release.IsFreemium = !release.IsPaid && HasFlag(p, "freemium");
                     foreach (var asset in release.Assets)
                     {
                         asset.IsClosedSource = release.IsClosedSource;
                         asset.IsSelfUpdating = release.IsSelfUpdating;
+                        asset.IsPaid = release.IsPaid;
+                        asset.IsFreemium = release.IsFreemium;
                     }
                 }
                 providers.Add(new ProviderEntry

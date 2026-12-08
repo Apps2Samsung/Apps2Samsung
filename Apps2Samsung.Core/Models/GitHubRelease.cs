@@ -112,6 +112,29 @@ namespace Apps2Samsung.Models
         public bool IsSelfUpdating { get; set; }
 
         /// <summary>
+        /// True when the catalog flags this app <c>paid</c> (#1223): it stops working, or loses its
+        /// main features, without payment. A grouped app is paid when any of its files is
+        /// (<see cref="Asset.IsPaid"/> says which). Stamped from the catalog, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsPaid { get; set; }
+
+        /// <summary>
+        /// True when the catalog flags this app <c>freemium</c> (#1223): its main job stays free and
+        /// paying unlocks extras. Never together with <see cref="IsPaid"/>: a grouped app with a paid
+        /// file is shown as paid. Stamped from the catalog, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsFreemium { get; set; }
+
+        /// <summary>Stamps the pricing labels of a grouped app from its files (#1223): paid wins over freemium.</summary>
+        public void StampPricingFromAssets()
+        {
+            IsPaid = Assets.Exists(a => a.IsPaid);
+            IsFreemium = !IsPaid && Assets.Exists(a => a.IsFreemium);
+        }
+
+        /// <summary>
         /// The screenshot the community catalog gives this app (<c>preview_image</c>), already checked
         /// to be an absolute HTTPS URL. A grouped app takes the first of its files that has one.
         /// Stamped from the catalog, never serialized; <see cref="Catalog.CatalogPreviews.For"/> prefers it.
@@ -143,6 +166,7 @@ namespace Apps2Samsung.Models
                 copy.HasVariants = HasVariants && open.Count > 1;
                 copy.IsClosedSource = false;
                 copy.IsSelfUpdating = open.Exists(a => a.IsSelfUpdating);
+                copy.StampPricingFromAssets();
                 _openVariants = copy;
             }
             return _openVariants;
@@ -344,6 +368,11 @@ namespace Apps2Samsung.Models
         public bool IsClosedSource { get; set; }
         [JsonIgnore]
         public bool IsSelfUpdating { get; set; }
+        /// <summary>This file's pricing labels from the catalog (#1223): <c>paid</c> or <c>freemium</c>, never both; neither means free.</summary>
+        [JsonIgnore]
+        public bool IsPaid { get; set; }
+        [JsonIgnore]
+        public bool IsFreemium { get; set; }
 
         /// <summary>The variant label, or the bare file name when the file is not part of a group.</summary>
         [JsonIgnore]

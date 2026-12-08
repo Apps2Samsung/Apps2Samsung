@@ -75,6 +75,48 @@ public class SignedRepositoriesTests : IDisposable
         });
     }
 
+    // #1223: the pricing labels are stamped like the others; paid wins if a repository carries both.
+    [Theory]
+    [InlineData("paid", true, false)]
+    [InlineData("Freemium", false, true)]
+    [InlineData("paid,freemium", true, false)]
+    [InlineData("something-new", false, false)]
+    public void A_repository_apps_pricing_reaches_its_releases_and_files(string flags, bool paid, bool freemium)
+    {
+        var provider = new RepositoryProvider
+        {
+            Id = "app", Category = "tools", Url = "https://api.github.com/repos/example/app/releases",
+            Releases = { new GitHubRelease { TagName = "v1", Assets = { new Asset { FileName = "App.wgt" } } } },
+        };
+        provider.Flags.AddRange(flags.Split(','));
+        var manifest = new RepositoryManifest { Repository = new RepositoryInfo { Id = "org.example.tizen", Name = "Example" }, Providers = { provider } };
+
+        var release = SignedRepositories.ToProviders(new UserSource { Url = Url }, manifest, null).Single().Releases!.Single();
+
+        Assert.Equal(paid, release.IsPaid);
+        Assert.Equal(freemium, release.IsFreemium);
+        Assert.Equal(paid, release.Assets.Single().IsPaid);
+        Assert.Equal(freemium, release.Assets.Single().IsFreemium);
+    }
+
+    // #1223: a flag value this version does not know no longer refuses the whole repository.
+    [Theory]
+    [InlineData("[\"paid\"]", true)]
+    [InlineData("[\"freemium\", \"root\"]", true)]
+    [InlineData("[\"a-label-from-the-future\"]", true)]
+    [InlineData("[\"paid\", \"paid\"]", false)]
+    [InlineData("[7]", false)]
+    [InlineData("[\"\"]", false)]
+    [InlineData("\"paid\"", false)]
+    public void The_schema_accepts_any_flag_text_and_still_refuses_what_is_not_a_list_of_distinct_strings(string flagsJson, bool accepted)
+    {
+        var text = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Catalog", "Repositories", "Fixtures", "valid.signed"));
+        var payload = (System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(text[(text.IndexOf('\n') + 1)..])!;
+        payload["providers"]![0]!["flags"] = System.Text.Json.Nodes.JsonNode.Parse(flagsJson);
+
+        Assert.Equal(accepted, RepositorySchema.Check(payload) is null);
+    }
+
     [Fact]
     public void A_repository_apps_flags_reach_its_releases_and_files()
     {

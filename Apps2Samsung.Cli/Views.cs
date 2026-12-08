@@ -339,6 +339,8 @@ internal static class Views
         if (e.Root) flags.Add("root");
         if (e.SelfUpdating) flags.Add("self-updating");
         if (e.ClosedSource) flags.Add("closed source");
+        if (e.Paid) flags.Add("paid");
+        else if (e.Freemium) flags.Add("freemium");
         if (e.From != "Official") flags.Add(e.Installable ? e.From : $"{e.From}, not installable now");
         return flags.Count == 0 ? "" : " " + Muted($"({string.Join(", ", flags)})");
     }

@@ -143,8 +143,9 @@ namespace Apps2Samsung.Models
 
         /// <summary>
         /// What the heads tell the user about the package (<c>flags</c> in the manifest): <c>root</c>
-        /// (confirmed before install), <c>self-updating</c> (a badge and a line on the app sheet) and
-        /// <c>closed-source</c> (a neutral badge; hidden while "Show closed-source apps" is off).
+        /// (confirmed before install), <c>self-updating</c> (a badge and a line on the app sheet),
+        /// <c>closed-source</c> (a neutral badge; hidden while "Show closed-source apps" is off) and
+        /// the pricing labels <c>paid</c> and <c>freemium</c> (a neutral badge each, #1223).
         /// Unknown values are ignored. Null for the usual package; written only when present, so the
         /// snapshot round-trips it as-is.
         /// </summary>
@@ -212,6 +213,21 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonIgnore]
         public bool IsSelfUpdating => HasFlag("self-updating");
+
+        /// <summary>
+        /// The app stops working, or loses its main features, without payment; a free trial may come
+        /// first (<c>flags: ["paid"]</c>, #1223). A neutral badge.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsPaid => HasFlag("paid");
+
+        /// <summary>
+        /// The app keeps doing its main job for free; paying unlocks extras or raises limits
+        /// (<c>flags: ["freemium"]</c>, #1223). A neutral badge. Never together with <c>paid</c>;
+        /// an entry with neither is free and gets no badge.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsFreemium => HasFlag("freemium") && !IsPaid;
 
         private bool HasFlag(string flag) =>
             Flags?.Exists(f => string.Equals(f, flag, System.StringComparison.OrdinalIgnoreCase)) == true;

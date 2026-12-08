@@ -66,6 +66,9 @@ namespace Apps2Samsung.ViewModels
         public bool IsClosedSource => Release.IsClosedSource;
         /// <summary>The "self-updating" badge by the title, and the line under the description that says only the catalogue's version is scanned (#1016).</summary>
         public bool IsSelfUpdating => Release.IsSelfUpdating;
+        /// <summary>The neutral pricing badge by the title (#1223): "paid" or "freemium", never both; none for a free app.</summary>
+        public bool IsPaid => Release.IsPaid;
+        public bool IsFreemium => Release.IsFreemium;
         public string VersionsTitle { get; }
         public string Published { get; }
         public ObservableCollection<Asset> Assets { get; }

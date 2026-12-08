@@ -672,6 +672,8 @@ internal sealed class Menu
             if (e.Root) parts.Add("root");
             if (e.SelfUpdating) parts.Add("self-updating");
             if (e.ClosedSource) parts.Add("closed source");
+            if (e.Paid) parts.Add("paid");
+            else if (e.Freemium) parts.Add("freemium");
             return new Item(E(string.Join("  ", parts)), r);
         }));
         choices.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
