@@ -243,7 +243,9 @@
 								<ItemsControl ItemsSource="{Binding CatalogGroupsView}">
 									<ItemsControl.ItemsPanel>
 										<ItemsPanelTemplate>
-											<UniformGrid Columns="{Binding $parent[ItemsControl].((viewModels:MainWindowViewModel)DataContext).CatalogColumns}"/>
+											<!-- not a UniformGrid: that makes every cell as tall as the tallest group, so one
+											     expanded category pushed all the others far apart (#1222) -->
+											<controls:RowGridPanel Columns="{Binding $parent[ItemsControl].((viewModels:MainWindowViewModel)DataContext).CatalogColumns}"/>
 										</ItemsPanelTemplate>
 									</ItemsControl.ItemsPanel>
 									<ItemsControl.ItemTemplate>
