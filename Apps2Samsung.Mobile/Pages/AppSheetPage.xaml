@@ -46,12 +46,12 @@
                     </Border>
                     <!-- pricing (#1223): one of the two at most, informational; a free app gets none -->
                     <Border x:Name="PaidBadge" IsVisible="False" StrokeThickness="1" StrokeShape="RoundRectangle 7" Margin="0,6,6,0"
-                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource FillColor}" Padding="7,2" VerticalOptions="Center">
-                        <Label Text="{l:Localize lblPaidBadge}" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource MutedColor}" />
+                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource IconButtonFillColor}" Padding="7,2" VerticalOptions="Center">
+                        <Label Text="{l:Localize lblPaidBadge}" FontSize="12" FontAttributes="{DynamicResource BadgeFontAttributes}" TextColor="{DynamicResource MutedColor}" />
                     </Border>
                     <Border x:Name="FreemiumBadge" IsVisible="False" StrokeThickness="1" StrokeShape="RoundRectangle 7" Margin="0,6,6,0"
-                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource FillColor}" Padding="7,2" VerticalOptions="Center">
-                        <Label Text="{l:Localize lblFreemiumBadge}" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource MutedColor}" />
+                            Stroke="{DynamicResource HairBrush}" BackgroundColor="{DynamicResource IconButtonFillColor}" Padding="7,2" VerticalOptions="Center">
+                        <Label Text="{l:Localize lblFreemiumBadge}" FontSize="12" FontAttributes="{DynamicResource BadgeFontAttributes}" TextColor="{DynamicResource MutedColor}" />
                     </Border>
                     <!-- the Tizen the selected build asks for (TV-Store#47); warning colours when this TV is too old for it -->
                     <Border x:Name="TizenBadge" IsVisible="False" StrokeThickness="1" StrokeShape="RoundRectangle 7" Margin="0,6,6,0"
