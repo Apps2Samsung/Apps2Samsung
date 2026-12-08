@@ -120,8 +120,8 @@ public partial class RemotePage : ContentPage
 	{
 		NavPanel.IsVisible = !media;
 		MediaPanel.IsVisible = media;
-		NavTab.BackgroundColor = media ? Colors.Transparent : DesignTheme.ColorOf("Surface");
-		MediaTab.BackgroundColor = media ? DesignTheme.ColorOf("Surface") : Colors.Transparent;
+		NavTab.BackgroundColor = DesignTheme.SegmentFill(!media);
+		MediaTab.BackgroundColor = DesignTheme.SegmentFill(media);
 	}
 
 	private void OnKeyboardClicked(object? sender, EventArgs e)

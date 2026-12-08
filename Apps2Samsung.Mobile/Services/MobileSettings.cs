@@ -132,6 +132,14 @@ public static class MobileSettings
 		set => Preferences.Set("include_beta_updates", value);
 	}
 
+	/// <summary>Android: draw the app in the phone's own look (Material You colours, system font,
+	/// Material 3 lists and top bars) instead of the app's design (#1210); off by default.</summary>
+	public static bool UseSystemTheme
+	{
+		get => Preferences.Get("use_system_theme", false);
+		set => Preferences.Set("use_system_theme", value);
+	}
+
 	/// <summary>Force a fresh Samsung login + certificate even when a reusable one exists (desktop:
 	/// "Force Samsung login"). Off by default.</summary>
 	public static bool ForceSamsungLogin

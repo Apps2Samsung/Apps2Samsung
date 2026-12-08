@@ -69,8 +69,8 @@
         </VerticalStackLayout>
         </ScrollView>
 
-        <Border Grid.Row="2" StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource SurfaceColor}"
-                VerticalOptions="Start" Margin="16,4,16,0">
+        <Border Grid.Row="2" StrokeThickness="0" StrokeShape="RoundRectangle 12" BackgroundColor="{DynamicResource ListCardColor}"
+                VerticalOptions="Start" Margin="{DynamicResource ListCardMargin}">
             <RefreshView x:Name="Refresher" Refreshing="OnPulledToRefresh" RefreshColor="{DynamicResource AccentColor}">
             <CollectionView x:Name="AppsList" SelectionMode="None" VerticalScrollBarVisibility="Never">
                 <CollectionView.EmptyView>
