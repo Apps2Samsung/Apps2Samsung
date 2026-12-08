@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T05:39:28.2736392+00:00",
+  "generatedAt": "2026-12-08T06:46:11.8676518+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,28 +3264,16 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1011",
+      "latestTag": "community-1012",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473284112",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473335664",
           "name": "Tizen Community",
-          "tag_name": "community-1011",
-          "published_at": "2026-12-08T05:38:52Z",
+          "tag_name": "community-1012",
+          "published_at": "2026-12-08T06:45:27Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "airplayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1011/airplayer.wgt",
-              "size": 2881182,
-              "digest": "sha256:ec866fe9e4dd8f7e24cc35e502d41c4cfa1f31d5d01f7b03e69b56a815e5e38e",
-              "package_version": "1.3.5",
-              "app_id": "pug4Eh1MR8.AIRPLAYER",
-              "package_id": "pug4Eh1MR8",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
-              "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
-            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AerialScreensaver.wgt",
@@ -3321,6 +3309,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
               "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+            },
+            {
+              "name": "airplayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1011/airplayer.wgt",
+              "size": 2881182,
+              "digest": "sha256:ec866fe9e4dd8f7e24cc35e502d41c4cfa1f31d5d01f7b03e69b56a815e5e38e",
+              "package_version": "1.3.5",
+              "app_id": "pug4Eh1MR8.AIRPLAYER",
+              "package_id": "pug4Eh1MR8",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
+              "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
             },
             {
               "name": "AirTizen.wgt",
@@ -5854,7 +5854,7 @@
               "digest": "sha256:69ca34250b7bbb03ede688c871256614c1e15844e1808b6c79665860635de4de"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1011/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1012/catalog.json"
         }
       ],
       "catalog": {
@@ -5946,7 +5946,8 @@
             "size": 2881182,
             "sha256": "ec866fe9e4dd8f7e24cc35e502d41c4cfa1f31d5d01f7b03e69b56a815e5e38e",
             "flags": [
-              "closed-source"
+              "closed-source",
+              "paid"
             ]
           },
           {
@@ -7256,7 +7257,8 @@
             "sha256": "b75d2ad229dd81d84d132c096bbb0c0c6e1ff6d39d7c8cdd13252f4cd0cdbdc7",
             "flags": [
               "closed-source",
-              "self-updating"
+              "self-updating",
+              "freemium"
             ],
             "preview_image": "https://km-tv.pages.dev/screens/home.webp"
           },
