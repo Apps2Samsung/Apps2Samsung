@@ -28,6 +28,9 @@ internal sealed class SystemFontManager : IFontManager
 
     public Typeface? GetTypeface(Font font)
     {
+        if (!DesignTheme.SystemLook)
+            return _inner.GetTypeface(font);
+
         var family = font.Family switch
         {
             "OpenSansRegular" or "OpenSans" => "sans-serif",
