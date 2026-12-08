@@ -1,7 +1,7 @@
-gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62oS/fMEEDjrp6XnHpklg+OV9tdvlXzF9urBIm01AOEnnqGT1pTyfoVfR3zmA2miwLK9jJkweChy4bvLf+twavrPfglAgrC80y4+RzLjw+Qg3PDJVk1yA/8c0sTcuAe61whrBjtDECkwKdx3bpbvyCFGsp+JOMdU8/ySu6uX5EUzgFQKtxnrIpTI0KSCrxQB4YyIADGqWkZVW4QX+1HIV8XPPq5/+kDwK9YV3ZtoDOSiDvY1kKaeFY30Tu4/TIHlmcYdQZXLXvmzASxHpAcMBgXZpNl595xwap5LHkp0tbjqM7OIDVCoin89bvrPFjtGoZU+VhF8pimeShrVfJAqKZFFUaKwLL+LkIjXuTfr+OlAnqds4jSf9hzCCjSXSq+hASsuxkEq6mChyjv6s/xSpHSTGNTPsEvU5Me27Mx6NSIQTIKOTd
+BVvn1VS/mqKc8y9v6+jCTspfeV2oUktD9nUBKzCcfT4KKlxj4pFV54yrbvd4pHAe9p+nqr7W+RoMBfVxY/F4rFCJwmFzYL2ClDMXkyOX3LuGSZwlL2sdaHVe8rxEO2+Uy555+Gai3lK1vcwiPeYBmrRHNm0NdfWLR3bBdzcXThR1OI5IcP6vFPl2vtsDK1qG4OS8sPVx1/MWIGahNAGIcx33fQ5WBNl/XfVfeXFbtAF2e19/xIsu4uNKbd3UJ1tuILPaS1pbv77F2Eqvjw+ZbNwW4szgVC3p+KwWX+gPlh4ltITLdZbhQE3IxAStMZmUqPGGMXcDG8pJ0xVfb6N+5GpCahIwdxZ1dHrvBnSFFGcyb1wmRYmNCpwdDbuZVj1OppztfjRUusj7difxnFBtNcvuBovdavinUMOOMq8gAsWTdK7iYVZ3dFTkkncjqgduBaYn2gM5mg9RcMd6I5ohBZGWX2f652dzlcPprLO/mp4R9aoIdVNxJmehfm6M3pU6
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:45:51.6451456+00:00",
+  "generatedAt": "2026-12-08T19:02:50.411884+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,27 +3265,39 @@ gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1016",
+      "latestTag": "community-1017",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/474179136",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/474199129",
           "name": "Tizen Community",
-          "tag_name": "community-1016",
-          "published_at": "2026-12-08T18:45:22Z",
+          "tag_name": "community-1017",
+          "published_at": "2026-12-08T19:02:14Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1016/TV-Store.wgt",
-              "size": 317043,
-              "digest": "sha256:678e9df7bc7b55d90350361d50bc87612bb37e7319266a58501715cfa70c1496",
-              "package_version": "0.3.51",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1017/Reelo.wgt",
+              "size": 13466118,
+              "digest": "sha256:000606e4af2940f812855a484e19a65c64edd898de6ea048085ab6b99e3334d5",
+              "package_version": "0.17.40",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558.png",
+              "icon_digest": "sha256:1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558"
+            },
+            {
+              "name": "Vibelight.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1017/Vibelight.tpk",
+              "size": 818202,
+              "digest": "sha256:5568f2bbe86a89d05c0a34d21d5c6e428d401fa1af9e6b4b715d1078278fdc0d",
+              "package_version": "1.1.0",
+              "app_id": "org.openstreamco.moonlighttpk",
+              "package_id": "org.openstreamco.moonlighttpk",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2.png",
+              "icon_digest": "sha256:cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4743,18 +4755,6 @@ gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
             },
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Reelo.wgt",
-              "size": 13349582,
-              "digest": "sha256:7984061dd4451f5f90979efa1bc6404b4b1a884b89991b7c2ab1f057d19d2649",
-              "package_version": "0.17.39",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558.png",
-              "icon_digest": "sha256:1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558"
-            },
-            {
               "name": "Reiverr.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Reiverr.wgt",
               "size": 3827364,
@@ -5619,6 +5619,18 @@ gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62
               "icon_digest": "sha256:876c087ba79c1e8ef51a9d75bfb410fea69a1e86990eddd7037be84a1fd196c4"
             },
             {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1016/TV-Store.wgt",
+              "size": 317043,
+              "digest": "sha256:678e9df7bc7b55d90350361d50bc87612bb37e7319266a58501715cfa70c1496",
+              "package_version": "0.3.51",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+            },
+            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TV_Hub.wgt",
               "size": 269064,
@@ -5879,7 +5891,7 @@ gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62
               "digest": "sha256:69ca34250b7bbb03ede688c871256614c1e15844e1808b6c79665860635de4de"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1016/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1017/catalog.json"
         }
       ],
       "catalog": {
@@ -8352,14 +8364,14 @@ gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.39",
+            "version": "0.17.40",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Reelo.wgt",
-            "size": 13349582,
-            "sha256": "7984061dd4451f5f90979efa1bc6404b4b1a884b89991b7c2ab1f057d19d2649",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1017/Reelo.wgt",
+            "size": 13466118,
+            "sha256": "000606e4af2940f812855a484e19a65c64edd898de6ea048085ab6b99e3334d5",
             "flags": [
               "closed-source"
             ]
@@ -10163,6 +10175,23 @@ gNW2rhH20QvWhRgnl1+rDknNv+8NiEXWabdsO7qk2Tt8PJL/i0QKhYh5hqsj4Qcx4IZwMOU7BiAPje62
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VexonTV.wgt",
             "size": 5814163,
             "sha256": "08658985cf75aa18c20eec40919f2a60ab36b887e906ff285deaf47c9d5ef83b"
+          },
+          {
+            "file": "Vibelight.tpk",
+            "name": "Vibelight",
+            "description": "Native Moonlight client for Samsung TVs with Tizen 7 or newer, written from scratch in C# for low latency: H.264, HEVC and AV1 up to 4K60, HDR10, gamepads, keyboard and mouse. Streams from Sunshine, Apollo or Vibepollo on the PC.",
+            "category": "games",
+            "variant": "Vibelight",
+            "repo": "OpenstreamCo/Vibelight-for-Tizen",
+            "host": "github",
+            "version": "1.1.0",
+            "app_id": "org.openstreamco.moonlighttpk",
+            "package_id": "org.openstreamco.moonlighttpk",
+            "required_version": "6.0",
+            "added": "2026-12-08",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1017/Vibelight.tpk",
+            "size": 818202,
+            "sha256": "5568f2bbe86a89d05c0a34d21d5c6e428d401fa1af9e6b4b715d1078278fdc0d"
           },
           {
             "file": "VideoPlayer.wgt",
