@@ -1,7 +1,7 @@
-ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j8yer0z6wOR9MoW/iOo2Jkh20I0p2U0WiQpY5lN4w92Y9V0ftTTyLohu9B5wHWfwrcNfFjmatMmzEjfSKTLcxkTRvwcBMY9lBcmiSEckrD2GfqAq3BvC4AvKKZeLXDWIy+CHomfUqPK/n78LsYT8T5M2zjtX+HLkiw3x6GmqpHjcN0/8wCb9yfNtT8PaawY50LGTZ3x5sDAxDFo4INyEWf3u0eQvrQlcAB7GZU++q1jl7DTX8airBn4HHDnuYkFYEG0LVojOqubAhayseFhvKmQvp7ZkBYQ/9qIZazE7P0McaMHn0GgnFUl0HaoQnQdv92k3dc9TdmyatjQX41znMf2He5LESFNDsVH5tAHwn3oybl8mchYsjv3/ykI8Rtwtje0CVFnBXNwwmPUURUZzZLOwrwp7LfQY8Q7P6cQnkvdgZ/LFz
+taqLfB+nme+LTcpM48RNvIHrS9Tff+4Wcxec3iDAqvOqew3/X3VF1V8DnG/I6a439q6fNHdQZylcn7FK6VSdHFe86qlxzV0uZKPvyjt9meHiSqbpX9uoHsqJS2M53FOiXBMP0BRZXfIZnI0UBYKnS6JprThrsGms5neQqQQNMEat/0D28w2eB2vgCtjvzDst9PW4c4rvGtqIV5LyhJ8cV72G/gVzYMgJyjdiH711MAYK8LwyDYEFC8ej3Oqh3b/Vbmmt4QJrdzjaRVrkcTCVxqJDjYbcTtbnBXpZI7/Xfwwne4JglayjXi0Rd5tUqvKhvOs78fVZ3PznELtAdkYWDOUd5+VDCajNvKW/E2ywvl38NgxW0JH51nMXYkMMImk16UxlachvfdISHagMCw2YcRFTYOmOOwSys6tnQP2bATLJrmXzWaeQEPi1YLEFnvY1AFeZCL/0iGRZSOH4P1xmlmtr3wuYaweRGykqRuwUduwwltiVpu84aD2wK7xFqpI4
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T05:12:49.578296+00:00",
+  "generatedAt": "2026-12-08T05:19:30.9288742+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,112 +3265,16 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1008",
+      "latestTag": "community-1009",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473265367",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473269966",
           "name": "Tizen Community",
-          "tag_name": "community-1008",
-          "published_at": "2026-12-08T05:12:15Z",
+          "tag_name": "community-1009",
+          "published_at": "2026-12-08T05:18:58Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/ChiakiForSamsungTV.wgt",
-              "size": 2416421,
-              "digest": "sha256:7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe",
-              "package_version": "0.4.1",
-              "app_id": "ChIaKiTiZ1.ChiakiTizen",
-              "package_id": "ChIaKiTiZ1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
-              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
-            },
-            {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/CouchTV.wgt",
-              "size": 33474469,
-              "digest": "sha256:e3556bad1a86c3da3e679fe643a73afecb9f8db9ab6c5f309415ddc641437ffb",
-              "package_version": "0.13.36",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
-            },
-            {
-              "name": "DefinitiveTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/DefinitiveTV.wgt",
-              "size": 488647,
-              "digest": "sha256:0b48eac87aca42cd9189fb2ee4c53913ad76f6c5b2e1e4fabaf7f1096489e361",
-              "package_version": "1.1.6",
-              "app_id": "DefTVApp01.DefinitiveTV",
-              "package_id": "DefTVApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
-              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
-            },
-            {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/EasyPlay-Tizen.wgt",
-              "size": 1005681,
-              "digest": "sha256:400c41cf900a26fa597c811c5e4374f855955be3f3145929e9dcdd0dc27472ca",
-              "package_version": "3.2.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
-              "name": "Haven.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/Haven.wgt",
-              "size": 1273394,
-              "digest": "sha256:e25f45191a221001f1382d4f9b6c8b7b517ed76e227559cfaf10b152d9f2f1e0",
-              "package_version": "1.0.0",
-              "app_id": "HavenHome1.Haven",
-              "package_id": "HavenHome1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
-              "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/KMTV.wgt",
-              "size": 1598154,
-              "digest": "sha256:b75d2ad229dd81d84d132c096bbb0c0c6e1ff6d39d7c8cdd13252f4cd0cdbdc7",
-              "package_version": "1.0.148",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/24d462be8f74932bb085b2296f4af777ba2ed8b58c85eb57671ee775daf7155c.png",
-              "icon_digest": "sha256:24d462be8f74932bb085b2296f4af777ba2ed8b58c85eb57671ee775daf7155c"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/StremioK.wgt",
-              "size": 3356183,
-              "digest": "sha256:630a45238c3fe2893aae5950661da00f6b4e0da8a29baf2929ff7af79eeb3c73",
-              "package_version": "2.4.23",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
-              "name": "VortixTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/VortixTV.wgt",
-              "size": 1708715,
-              "digest": "sha256:6e209898bc7052f150e47ebe9efb65f7a0e00ba066c349628db4084875140571",
-              "package_version": "2.2.6",
-              "app_id": "vortixtvv2.VortixTV",
-              "package_id": "vortixtvv2",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
-              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
-            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AerialScreensaver.wgt",
@@ -3670,6 +3574,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "icon_digest": "sha256:c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de"
             },
             {
+              "name": "ChiakiForSamsungTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/ChiakiForSamsungTV.wgt",
+              "size": 2416421,
+              "digest": "sha256:7a1fc35acb1c12f37f7b40419af8505c148c368cdbe3e1128109ecd2bda41abe",
+              "package_version": "0.4.1",
+              "app_id": "ChIaKiTiZ1.ChiakiTizen",
+              "package_id": "ChIaKiTiZ1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
+              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
+            },
+            {
               "name": "Chouette-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Chouette-TV.wgt",
               "size": 544609,
@@ -3692,6 +3608,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/CouchTV.wgt",
+              "size": 33474469,
+              "digest": "sha256:e3556bad1a86c3da3e679fe643a73afecb9f8db9ab6c5f309415ddc641437ffb",
+              "package_version": "0.13.36",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -3728,6 +3656,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
               "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
+            },
+            {
+              "name": "DefinitiveTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/DefinitiveTV.wgt",
+              "size": 488647,
+              "digest": "sha256:0b48eac87aca42cd9189fb2ee4c53913ad76f6c5b2e1e4fabaf7f1096489e361",
+              "package_version": "1.1.6",
+              "app_id": "DefTVApp01.DefinitiveTV",
+              "package_id": "DefTVApp01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
+              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
             },
             {
               "name": "DevNull-TV.wgt",
@@ -3800,6 +3740,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
+            },
+            {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/EasyPlay-Tizen.wgt",
+              "size": 1005681,
+              "digest": "sha256:400c41cf900a26fa597c811c5e4374f855955be3f3145929e9dcdd0dc27472ca",
+              "package_version": "3.2.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -3980,6 +3932,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "icon_digest": "sha256:bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9"
             },
             {
+              "name": "Haven.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/Haven.wgt",
+              "size": 1273394,
+              "digest": "sha256:e25f45191a221001f1382d4f9b6c8b7b517ed76e227559cfaf10b152d9f2f1e0",
+              "package_version": "1.0.0",
+              "app_id": "HavenHome1.Haven",
+              "package_id": "HavenHome1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
+              "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+            },
+            {
               "name": "HyperTizen.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/HyperTizen.tpk",
               "size": 6216432,
@@ -4123,6 +4087,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/KMTV.wgt",
+              "size": 1598154,
+              "digest": "sha256:b75d2ad229dd81d84d132c096bbb0c0c6e1ff6d39d7c8cdd13252f4cd0cdbdc7",
+              "package_version": "1.0.148",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/24d462be8f74932bb085b2296f4af777ba2ed8b58c85eb57671ee775daf7155c.png",
+              "icon_digest": "sha256:24d462be8f74932bb085b2296f4af777ba2ed8b58c85eb57671ee775daf7155c"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -5223,6 +5199,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/StremioK.wgt",
+              "size": 3356183,
+              "digest": "sha256:630a45238c3fe2893aae5950661da00f6b4e0da8a29baf2929ff7af79eeb3c73",
+              "package_version": "2.4.23",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/SubTizen.wgt",
               "size": 73613,
@@ -5763,6 +5751,18 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "VortixTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/VortixTV.wgt",
+              "size": 1708715,
+              "digest": "sha256:6e209898bc7052f150e47ebe9efb65f7a0e00ba066c349628db4084875140571",
+              "package_version": "2.2.6",
+              "app_id": "vortixtvv2.VortixTV",
+              "package_id": "vortixtvv2",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
+              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
+            },
+            {
               "name": "Wall.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Wall.wgt",
               "size": 9543,
@@ -5831,7 +5831,7 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
               "digest": "sha256:69ca34250b7bbb03ede688c871256614c1e15844e1808b6c79665860635de4de"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1008/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1009/catalog.json"
         }
       ],
       "catalog": {
@@ -6650,8 +6650,8 @@ ebI2NhE1FSz3GE3SewMB7y5ElruOyQBXAp0SubH2rzpOvrsTLlA0Ps8q3rY/eN9xixQJt9N021q0p55j
           },
           {
             "file": "EasyPlay-Tizen.wgt",
-            "name": "EasyPlay Tizen",
-            "description": "Bring-your-own-sources media and IPTV player for Samsung Tizen 5.0\u002B TVs: direct HLS/DASH/MP4 streams, M3U playlists, Stremio-compatible addons, QR/6-digit Quick-Pair to your own self-hosted Easy Play LAN server, cross-device sync, remote channel zapping and gamepad support. Hosts no media.",
+            "name": "easyPLAY Tizen",
+            "description": "Bring-your-own-sources cinema, Stremio/Nuvio addon, AIOMetadata, and IPTV player for Samsung Tizen 5.0\u002B TVs: direct HLS/DASH/MP4 playback, 24h EPG timeline, 2x2 Multi-View, 0-9 numpad zapping, 5% overscan mode, 6-digit QR Quick-Pair to your own self-hosted easyPLAY LAN server, and gamepad support. Hosts no media.",
             "category": "media",
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
