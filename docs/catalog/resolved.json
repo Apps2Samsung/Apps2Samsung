@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T05:19:30.9288742+00:00",
+  "generatedAt": "2026-12-08T05:23:43.3604318+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,16 +3264,28 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1009",
+      "latestTag": "community-1010",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473269966",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/473272886",
           "name": "Tizen Community",
-          "tag_name": "community-1009",
-          "published_at": "2026-12-08T05:18:58Z",
+          "tag_name": "community-1010",
+          "published_at": "2026-12-08T05:23:07Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "RainbowMusicLed.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1010/RainbowMusicLed.wgt",
+              "size": 531508,
+              "digest": "sha256:d55963599f028e00fc0e4c22767aa36e61a5b2fc69e2ec6c1fd43c31cdc76707",
+              "package_version": "0.1.0",
+              "app_id": "RmlTizen01.ui",
+              "package_id": "RmlTizen01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44.png",
+              "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
+            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/AerialScreensaver.wgt",
@@ -5830,7 +5842,7 @@
               "digest": "sha256:69ca34250b7bbb03ede688c871256614c1e15844e1808b6c79665860635de4de"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1009/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1010/catalog.json"
         }
       ],
       "catalog": {
@@ -8098,6 +8110,26 @@
             "size": 88226,
             "sha256": "f8854adf681b7d656b0fbc71e95b2ac04a275f8376a786c3cfb3a78e2f67753f",
             "preview_image": "https://raw.githubusercontent.com/zabique/RadioActive2Samsung/main/docs/screenshots/main.png"
+          },
+          {
+            "file": "RainbowMusicLed.wgt",
+            "name": "Rainbow Music Led",
+            "description": "Ambient light for Samsung TVs (2020\u002B) with Skydimond-WiFi controllers: reads the TV picture (video plane, PPI under DRM) and drives the strip; effects, several controllers, remote-friendly launcher.",
+            "category": "tools",
+            "variant": "RainbowMusicLed",
+            "repo": "zippo-2024/rml-tizen-release",
+            "host": "github",
+            "version": "0.1.0",
+            "app_id": "RmlTizen01.ui",
+            "package_id": "RmlTizen01",
+            "required_version": "2.3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1010/RainbowMusicLed.wgt",
+            "size": 531508,
+            "sha256": "d55963599f028e00fc0e4c22767aa36e61a5b2fc69e2ec6c1fd43c31cdc76707",
+            "flags": [
+              "closed-source"
+            ],
+            "cert_level": "partner"
           },
           {
             "file": "ReCaption.wgt",
