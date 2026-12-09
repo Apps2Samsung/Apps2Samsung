@@ -612,11 +612,10 @@ public partial class TvToolboxPage : ContentPage
 			var needsPartner = WgtPrivileges.RequiresPartner(input);
 			SetPackageStatus(L10n.Get("lblToolboxTvStoreCertificate"));
 			var profile = await _signingProfile(needsPartner, message => MainThread.BeginInvokeOnMainThread(() => SetPackageStatus(message)));
+			// Null means the TV's DUID could not be read and Settings lists none: the hook has said
+			// so already, and "no certificate" over it hid the developer connection as the cause.
 			if (profile is null)
-			{
-				SetPackageStatus(L10n.Get("lblToolboxTvStoreNoCertificate"));
 				return;
-			}
 
 			var output = Path.Combine(FileSystem.CacheDirectory, "signed", PackageSigner.SuggestedOutputName(input));
 			SetPackageStatus(string.Format(L10n.Get("lblToolboxPackageSigning"), Path.GetFileName(input)));
