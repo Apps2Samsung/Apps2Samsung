@@ -598,12 +598,11 @@ namespace Apps2Samsung.ViewModels
                 // Partner when the package needs it, as an install would; the status says so.
                 var needsPartner = Apps2Samsung.Packaging.WgtPrivileges.RequiresPartner(input);
                 PackageStatus = "lblToolboxTvStoreCertificate".Localized();
+                // Null comes with the reason already in the status (the DUID that could not be read,
+                // or no certificate): "no certificate" over it hid the developer connection as the cause.
                 var profile = await _signingProfile(needsPartner, message => PackageStatus = message);
                 if (profile is null)
-                {
-                    PackageStatus = "lblToolboxTvStoreNoCertificate".Localized();
                     return;
-                }
 
                 PackageStatus = string.Format("lblToolboxPackageSigning".Localized(), System.IO.Path.GetFileName(input));
                 var signed = await PackageSigner.SignCopyAsync(_sdb, input, output, profile,

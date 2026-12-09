@@ -183,12 +183,16 @@ namespace Apps2Samsung.ViewModels
                 }
 
                 TvStoreStatus = "lblToolboxTvStoreCertificate".Localized();
-                var profile = _signingProfile is null ? null : await _signingProfile(false, message => TvStoreStatus = message);
-                if (profile is null)
+                if (_signingProfile is null)
                 {
                     TvStoreStatus = "lblToolboxTvStoreNoCertificate".Localized();
                     return;
                 }
+                // Null comes with the reason already in the status (the DUID that could not be read,
+                // or no certificate): "no certificate" over it hid the developer connection as the cause.
+                var profile = await _signingProfile(false, message => TvStoreStatus = message);
+                if (profile is null)
+                    return;
                 // Every profile on this PC goes along, the covering one first (#44): the level
                 // profiles and imports under the certificate store, and the bundled one older sets
                 // get, so TV-Store can update an app whichever of them installed it.

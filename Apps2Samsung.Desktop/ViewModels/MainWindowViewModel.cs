@@ -1839,15 +1839,22 @@ namespace Apps2Samsung.ViewModels
         // Sign a package… (#979) asks the same, Partner when the package needs it, and falls
         // back to the first manual DUID from Settings when the TV cannot be read over SDB (a
         // Host PC IP that points elsewhere), as the CLI's --duids does.
+        // Null comes with its reason reported: the DUID that could not be read, or no certificate.
+        // The callers leave that message standing; they used to write "no certificate" over both.
         private Func<bool, Action<string>, Task<Apps2Samsung.Install.SigningProfile?>> SigningProfileFor(string tvIp) => async (requirePartner, report) =>
         {
+            Apps2Samsung.Install.SigningProfile? NoCertificate()
+            {
+                report(L("lblToolboxTvStoreNoCertificate"));
+                return null;
+            }
             // A Tizen certificate (#988) names no TV: no DUID to read, the profile is the
             // one on disk (made now when missing). Unless its sheet switched to Samsung.
             if (Apps2Samsung.Certificate.CertificateKind.IsTizen(AppSettings.Default.CertificateKind))
             {
                 using var tizenTimeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
                 if (await _tizenInstaller.PrepareCertificateAsync(tvIp, tizenTimeout.Token, requirePartner) == CertificatePreparation.Failed)
-                    return null;
+                    return NoCertificate();
                 if (Apps2Samsung.Certificate.CertificateKind.IsTizen(AppSettings.Default.CertificateKind))
                 {
                     var tizen = await Apps2Samsung.Certificate.TizenProfileStore.EnsureAsync(AppSettings.CertificatePath,
@@ -1875,12 +1882,12 @@ namespace Apps2Samsung.ViewModels
                     report(L("lblToolboxPackageNoDuid"));
                     return null;
                 }
-                return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, manual, preferred);
+                return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, manual, preferred) ?? NoCertificate();
             }
             using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
             if (await _tizenInstaller.PrepareCertificateAsync(tvIp, timeout.Token, requirePartner) == CertificatePreparation.Failed)
-                return null;
-            return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, duid, preferred);
+                return NoCertificate();
+            return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, duid, preferred) ?? NoCertificate();
         };
 
         // The package pickers (the main window's storage provider) and the install's customization
