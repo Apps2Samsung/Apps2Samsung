@@ -240,11 +240,10 @@ public partial class TvStorePage : ContentPage
 			SetArmStatus(L10n.Get("lblToolboxTvStoreCertificate"));
 			var signingProfile = TvToolHooks.SigningProfileFor(_certFlow, _sdb, Navigation, tvIp, _tvLabel);
 			var profile = await signingProfile(false, message => MainThread.BeginInvokeOnMainThread(() => SetArmStatus(message)));
+			// Null means the TV's DUID could not be read and Settings lists none: the hook has said
+			// so already, and "no certificate" over it hid the developer connection as the cause.
 			if (profile is null)
-			{
-				SetArmStatus(L10n.Get("lblToolboxTvStoreNoCertificate"));
 				return;
-			}
 			// Every profile on this phone goes along, the covering one first (#44), so TV-Store can
 			// update an app whichever of them installed it. The store is the profile's parent folder.
 			var pems = SigningCertificatePem.OpenAll(profile, SigningCertificatePem.ProfilesIn(System.IO.Path.GetDirectoryName(profile.ProfileDir)));
