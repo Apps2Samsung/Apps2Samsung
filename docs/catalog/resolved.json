@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T07:11:16.854479+00:00",
+  "generatedAt": "2026-12-09T07:15:56.725047+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,39 +3264,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1019",
+      "latestTag": "community-1020",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/474802603",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/474806756",
           "name": "Tizen Community",
-          "tag_name": "community-1019",
-          "published_at": "2026-12-09T07:10:42Z",
+          "tag_name": "community-1020",
+          "published_at": "2026-12-09T07:15:25Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1019/CouchTV.wgt",
-              "size": 33572051,
-              "digest": "sha256:e3a4c02f736940f48ad894cbdcb42f3c347ff4045fa95c11ab36acb53755189f",
-              "package_version": "0.13.38",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1019/Pley.wgt",
-              "size": 478926,
-              "digest": "sha256:a76512fcad857b60149b128f76b9c0efc801683e34dbdaf77ea5f0778b624e09",
-              "package_version": "0.1.21",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1020/SamsungTizenLocalAgent.wgt",
+              "size": 1206367,
+              "digest": "sha256:c58ca0872f95758620b450f00f070372ae4c7df8521028de4bc45ad31bfa16f1",
+              "package_version": "0.2.3",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3643,6 +3631,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1019/CouchTV.wgt",
+              "size": 33572051,
+              "digest": "sha256:e3a4c02f736940f48ad894cbdcb42f3c347ff4045fa95c11ab36acb53755189f",
+              "package_version": "0.13.38",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -4668,6 +4668,18 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1019/Pley.wgt",
+              "size": 478926,
+              "digest": "sha256:a76512fcad857b60149b128f76b9c0efc801683e34dbdaf77ea5f0778b624e09",
+              "package_version": "0.1.21",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -5890,7 +5902,7 @@
               "digest": "sha256:69ca34250b7bbb03ede688c871256614c1e15844e1808b6c79665860635de4de"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1019/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1020/catalog.json"
         }
       ],
       "catalog": {
@@ -8717,6 +8729,25 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SamSUCKS.wgt",
             "size": 606291,
             "sha256": "0e1299ae712f61427be416a6b331055b13b442973117cdffe8667b2ab1615836"
+          },
+          {
+            "file": "SamsungTizenLocalAgent.wgt",
+            "name": "Samsung Tizen Local Agent",
+            "description": "100% local companion background service for Home Assistant providing instant foreground app telemetry, app launch/kill RPC, and 60s on-TV Pair Mode.",
+            "category": "tools",
+            "variant": "SamsungTizenLocalAgent",
+            "repo": "molhamalnasr/samsung-tizen-local",
+            "host": "github",
+            "version": "0.2.3",
+            "app_id": "stlAgent01.SamsungTizenLocalAgent",
+            "package_id": "stlAgent01",
+            "required_version": "5.0",
+            "added": "2026-12-09",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1020/SamsungTizenLocalAgent.wgt",
+            "size": 1206367,
+            "sha256": "c58ca0872f95758620b450f00f070372ae4c7df8521028de4bc45ad31bfa16f1",
+            "preview_image": "https://raw.githubusercontent.com/molhamalnasr/samsung-tizen-local/main/docs/images/tv-pair-mode.png",
+            "cert_level": "partner"
           },
           {
             "file": "sard-samsung.wgt",
