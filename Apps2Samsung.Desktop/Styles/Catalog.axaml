@@ -1,4 +1,5 @@
 <Styles xmlns="https://github.com/avaloniaui"
+        xmlns:controls="using:Apps2Samsung.Views.Controls"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia">
 	<!-- The catalog (#755): the search field, the category chips, the grouped list rows and the
@@ -122,8 +123,14 @@
 	<Style Selector="Border.skeleton">
 		<Setter Property="Height" Value="66"/>
 		<Setter Property="Background" Value="{DynamicResource Surface2Brush}"/>
+	</Style>
+	<!-- The shimmer is its own class, set only while the skeleton shows: an endless animation on a
+	     hidden control still makes the window redraw every frame (#1228). -->
+	<Style Selector="Border.skeleton.shimmer">
 		<Style.Animations>
-			<Animation Duration="0:0:1.4" IterationCount="Infinite" Easing="SineEaseInOut">
+			<Animation Duration="0:0:1.4" IterationCount="Infinite">
+				<!-- in jumps, not every frame: see SteppedSineEasing (#1228) -->
+				<Animation.Easing><controls:SteppedSineEasing Steps="12"/></Animation.Easing>
 				<KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame>
 				<KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.45"/></KeyFrame>
 				<KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame>

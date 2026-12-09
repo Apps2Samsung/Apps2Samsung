@@ -226,14 +226,14 @@
 
 						<!-- The catalog (#755): the grouped list; a row opens the app sheet. -->
 						<StackPanel Spacing="10">
-								<!-- skeleton while the catalog loads -->
+								<!-- skeleton while the catalog loads; it shimmers only while it shows, a hidden animation keeps the window redrawing (#1228) -->
 								<Border CornerRadius="12" ClipToBounds="True" Background="{DynamicResource SurfaceBrush}" IsVisible="{Binding IsLoading}">
 									<StackPanel>
-										<Border Classes="skeleton"/>
+										<Border Classes="skeleton" Classes.shimmer="{Binding IsLoading}"/>
 										<Border Classes="hairline"/>
-										<Border Classes="skeleton"/>
+										<Border Classes="skeleton" Classes.shimmer="{Binding IsLoading}"/>
 										<Border Classes="hairline"/>
-										<Border Classes="skeleton"/>
+										<Border Classes="skeleton" Classes.shimmer="{Binding IsLoading}"/>
 									</StackPanel>
 								</Border>
 								<Border CornerRadius="12" Background="{DynamicResource SurfaceBrush}" Padding="16,14" IsVisible="{Binding IsCatalogEmpty}">
