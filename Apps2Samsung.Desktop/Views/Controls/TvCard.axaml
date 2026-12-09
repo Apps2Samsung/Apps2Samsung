@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:controls="using:Apps2Samsung.Views.Controls"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Apps2Samsung.Views.Controls.TvCard">
 	<!-- The TV drawn as a device (#755, "the hero"): a bezel around a dark glass screen with a
@@ -43,7 +44,9 @@
 		<Style Selector="Border.led.busy">
 			<Setter Property="Background" Value="{DynamicResource LedBusyBrush}"/>
 			<Style.Animations>
-				<Animation Duration="0:0:1.2" IterationCount="Infinite" Easing="SineEaseInOut">
+				<Animation Duration="0:0:1.2" IterationCount="Infinite">
+					<!-- in jumps, not every frame: see SteppedSineEasing (#1228) -->
+					<Animation.Easing><controls:SteppedSineEasing Steps="12"/></Animation.Easing>
 					<KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame>
 					<KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.35"/></KeyFrame>
 					<KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame>
