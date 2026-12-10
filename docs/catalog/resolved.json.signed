@@ -1,7 +1,7 @@
-MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14i7q88QLW5lcG1kZPo9D6MuTwyEDq0bpdk7KidUrQrJRJ+FofpBdP9DkKRwBwpy0kv9LIHKFeYDhC9/Ldqs+tQv/OUUkNKE191bxbN5l4cI7hLsPfbG3DI2KPTiMqNYb+vLtNJ+OpeoHeXdF2h0NIZrUxICG7lAxj2K+uKm23Sn45KsWIoVuLIIm3DI8iaemWz98LsDqP0uuY62gmL7yJDpOqbCm3neGZTMCIE3yXh4MA3qZw92ZfpDFH8ds5OTdYbV6c7tWRP2A5U1FTO6nr00LOo5wKGmeF9JgbtvOowPY+CmI15/3TG4RKEyprOzcGoJN1vN+DkWL4Zk26eV5nmcIkMf5JFLk1VhL+h6ArWu618ZeDgpv6rwGh/Gjl6nvJG7wvE8yB9jEOS1e2Tx/pXjt6/spaVX4ZSA3fRjcgJdGM5+Mk
+RXBKBIqFFB4Wwk7HLKu5+lntC169GD13t518vZh5Ournh/X4a6176Pdbk9soONq+JtoVQiAiwLvHgdDxi7BoP6pQtB6sWEl5V/NygkiDJSaqUDvBB40nXnshSELUmTuxWClKjs0qY9STXqGB/2TtG/1A1wRbulgZf4OTyfQ5QIgn6BZmy7p4Bhmn+lfQcF5Hc3qUnsu2XRjsr3DL7FXz6oXQRTy/1bW89kmrgZzE7TqpeVhwabi3EmMgdLKN4JG8iPKfpag8cf6QGkLFQxBsWtWtjhDTFTQEdZtlQzcFpUwziKSYi7XLpaW/Mrm4eEHeu6MFGqE+FmcFYmhc4M+RdGK2U4NOe2EAWnNt28Yppfy4PTMI2F4lRvSHu8bGTy3un80Npm8qEN5e3F5DUYLjctPvDAfefghZPdJKRTcexm89g0owgj/+2Naz4XmiD3Le8Xv8CMz30U/Nv215sWt1dhQesC0N7HLtIfI+PtO1AAKcItr85wsgrPk3Tanh8N7w
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T10:34:49.4853546+00:00",
+  "generatedAt": "2026-12-10T11:34:50.706242+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -2720,22 +2720,22 @@ MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14
       "id": "litefin",
       "url": "https://api.github.com/repos/MoazSalem/litefin/releases",
       "ok": true,
-      "latestTag": "v2.10.0",
+      "latestTag": "v2.12.0",
       "releases": [
         {
-          "url": "https://api.github.com/repos/MoazSalem/litefin/releases/452637293",
+          "url": "https://api.github.com/repos/MoazSalem/litefin/releases/476564743",
           "name": "Litefin",
-          "tag_name": "v2.10.0",
-          "published_at": "2026-11-20T11:57:28Z",
+          "tag_name": "v2.12.0",
+          "published_at": "2026-12-10T11:25:39Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Litefin-2.10.0-Tizen-Legacy.wgt",
-              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.10.0/Litefin-2.10.0-Tizen-Legacy.wgt",
-              "size": 4047061,
-              "digest": "sha256:3327d893e744148770e4923e8ad4b5266fc0ad3b66e2ef847258579d39a43552",
-              "package_version": "2.10.0",
+              "name": "Litefin-2.12.0-Tizen-Legacy.wgt",
+              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.12.0/Litefin-2.12.0-Tizen-Legacy.wgt",
+              "size": 4168277,
+              "digest": "sha256:4abac7c59e6aec303cc0fc296ab034f4cdc9d031c5ee0f75820876ec57a361f6",
+              "package_version": "2.12.0",
               "app_id": "LitefinApp.Litefin",
               "package_id": "LitefinApp",
               "required_version": "2.3",
@@ -2743,11 +2743,11 @@ MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14
               "icon_digest": "sha256:70fb0270f8f389624e534c9d853279bcb6734b16d473bd3fc31692b5e62d3081"
             },
             {
-              "name": "Litefin-2.10.0-Tizen-Modern.wgt",
-              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.10.0/Litefin-2.10.0-Tizen-Modern.wgt",
-              "size": 3706580,
-              "digest": "sha256:73d046305262b0e6e019eb41e99571eca99a651af0d4481af2a20ec608814b54",
-              "package_version": "2.10.0",
+              "name": "Litefin-2.12.0-Tizen-Modern.wgt",
+              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.12.0/Litefin-2.12.0-Tizen-Modern.wgt",
+              "size": 3812924,
+              "digest": "sha256:448a2aeb546825a914cd09508483149a9d02a115f0ca41a6d047d5f0d3a05c34",
+              "package_version": "2.12.0",
               "app_id": "LitefinApp.Litefin",
               "package_id": "LitefinApp",
               "required_version": "2.3",
@@ -2755,11 +2755,11 @@ MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14
               "icon_digest": "sha256:70fb0270f8f389624e534c9d853279bcb6734b16d473bd3fc31692b5e62d3081"
             },
             {
-              "name": "Litefin-2.10.0-Tizen-Normal-Oblong.wgt",
-              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.10.0/Litefin-2.10.0-Tizen-Normal-Oblong.wgt",
-              "size": 3786763,
-              "digest": "sha256:25098aad9dc2c6d3d3d9a5b528fbc8459633ed515ee7cc9703d706b8ca636244",
-              "package_version": "2.10.0",
+              "name": "Litefin-2.12.0-Tizen-Normal-Oblong.wgt",
+              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.12.0/Litefin-2.12.0-Tizen-Normal-Oblong.wgt",
+              "size": 3894872,
+              "digest": "sha256:cf1b2bc70f1c54f3165c93c20d5ef5f460392344f6a5a88a8e101c48a631265d",
+              "package_version": "2.12.0",
               "app_id": "LitefinApp.Litefin",
               "package_id": "LitefinApp",
               "required_version": "2.3",
@@ -2767,11 +2767,11 @@ MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14
               "icon_digest": "sha256:0dc0986f0def9c05b61281e5aeaf2a7dc2c1ed26709ebf5167ae76fb0327bfba"
             },
             {
-              "name": "Litefin-2.10.0-Tizen-Normal.wgt",
-              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.10.0/Litefin-2.10.0-Tizen-Normal.wgt",
-              "size": 3761100,
-              "digest": "sha256:227f94cbe1ad632591f07ca3e2a9b141357fd2c8462aadde762b4edb0e8ae59d",
-              "package_version": "2.10.0",
+              "name": "Litefin-2.12.0-Tizen-Normal.wgt",
+              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.12.0/Litefin-2.12.0-Tizen-Normal.wgt",
+              "size": 3869209,
+              "digest": "sha256:dfa6be681879f246cefed3420e2c4842d34c504e4abeb9291c68c4f80517cbdd",
+              "package_version": "2.12.0",
               "app_id": "LitefinApp.Litefin",
               "package_id": "LitefinApp",
               "required_version": "2.3",
@@ -2779,11 +2779,11 @@ MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14
               "icon_digest": "sha256:70fb0270f8f389624e534c9d853279bcb6734b16d473bd3fc31692b5e62d3081"
             },
             {
-              "name": "Litefin-2.10.0-Tizen-Ultra-Legacy-NoService.wgt",
-              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.10.0/Litefin-2.10.0-Tizen-Ultra-Legacy-NoService.wgt",
-              "size": 2808719,
-              "digest": "sha256:d45aa0b2ab42d85a853310de8586421d49befc984b97a3b1c6e0aa43cb8ae367",
-              "package_version": "2.10.0",
+              "name": "Litefin-2.12.0-Tizen-Ultra-Legacy-NoService.wgt",
+              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.12.0/Litefin-2.12.0-Tizen-Ultra-Legacy-NoService.wgt",
+              "size": 2930035,
+              "digest": "sha256:8dd9566fa873c3c53b0bfc4a4c48f6894a5fec0e4a602487f24e7c68ccdc7ee5",
+              "package_version": "2.12.0",
               "app_id": "LitefinApp.litefin",
               "package_id": "LitefinApp",
               "required_version": "2.3",
@@ -2791,11 +2791,11 @@ MIUE+UYBll8rSNvrSbUEJjtjABTnpmXkdGxEFnODZUjWLEs5A+wDAZF7/8VwaprOgAyvkmJjMQuKoX14
               "icon_digest": "sha256:70fb0270f8f389624e534c9d853279bcb6734b16d473bd3fc31692b5e62d3081"
             },
             {
-              "name": "Litefin-2.10.0-Tizen-Ultra-Legacy.wgt",
-              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.10.0/Litefin-2.10.0-Tizen-Ultra-Legacy.wgt",
-              "size": 2821781,
-              "digest": "sha256:81bc109a5a95f0fdee379a2660d08440d7d96e0b4ac8212e26323f526c88bac8",
-              "package_version": "2.10.0",
+              "name": "Litefin-2.12.0-Tizen-Ultra-Legacy.wgt",
+              "browser_download_url": "https://github.com/MoazSalem/litefin/releases/download/v2.12.0/Litefin-2.12.0-Tizen-Ultra-Legacy.wgt",
+              "size": 2943157,
+              "digest": "sha256:92772ce7e81e7ed3cea3aed2898e6afb7e257bf96155b1cf2f498e00c4c5b351",
+              "package_version": "2.12.0",
               "app_id": "LitefinApp.Litefin",
               "package_id": "LitefinApp",
               "required_version": "2.3",
