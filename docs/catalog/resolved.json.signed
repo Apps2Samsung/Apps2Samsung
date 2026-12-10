@@ -1,7 +1,7 @@
-iG/sCEKLvSayopvicSZUzdl70b2FZW3ppkvE7Bui+akrwoWvtsJD4ECImqUfwsiK+ZYn7pDZPcBBFzPj9SR8B8ivzoqukd9Pt2IcLbbQIxCJQKMP0o82myynxYqCRMLstV19Pj9mFho9R54lBTfFMXr7FvKQfhLl0h/J+d52FngUpdCuIy6kDmg3DkZmxxM7KKuJdaSGkyKnCALGLxHSD5MSHss/4wcvQ3rmpEZlu2CcWmJzCljKQucRFDy/YQQ7aoUp5NlYb0D3CN+ihBC8liDP+ejXl+T86fpWrUPPEA2DTvuH4uk/axwXbnG9Ly/RAY7eD9KPADmDyMwm/HY2ZNJ7AmzVD92Hrv0CRypQPQ7GyAWLK11i81FMKVFAzyvYz8YmjVM0dyLorAyvxNUFXehJYGb47NN1haiQTP7BevM3VdI4hf8TJiREKn6fJjjsK08bcveaL5Ore/3WoCegZoxcVD04qWZdQhD0AJKRdJV+FVVB6KfuGKXl4TLDBQYa
+Loez7KkxL/Kp14WNB7yu1Gyfm0TiSUrcDTZmsVcPra3haXSy0NaSaMLC4J+t4KCFRVRWDwSPY++3D14gDpE4kgRrCclcSjZUKFjRGZKFGEQKUpUHXMjKFlEE12HLGC2rlVhh+a9dJPAVosimmHdFt0kL1Dhg500jh/d0Xs/e8QL/zkKg2BLql3nfHWtW2R+dEDEB8ZHemD1kG6Pcn5wPe0J2gcbuBT6SSK6zACeFkvVmKx1KwcWyBTyHOY1kowotSLSz4g3Gbp4hHsU+lvYRZgHMicdaJmZNizZf5HIXMbsuxMKeR+iAx+xHnjyL9iJngEQa/VPvipbuspqXyzUTCdVcjFRqQ/KfZaJUFQu3IN7xiT/C9GCUQ7zhuBqI8jlUqqFcYb6j40dexO4VYuwWHItxUQ3UWhbij4zTOMRnFBjQl5c5dcduQYl/HeyQzfieV0WbkwC9b30Re0+HXPk+Q8JRK8w5zd3xZ0/9jp2wsA6xkSCNEKshQIidMQPpsgBS
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T08:29:10.6152977+00:00",
+  "generatedAt": "2026-12-10T08:33:29.3959918+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3265,27 +3265,37 @@ iG/sCEKLvSayopvicSZUzdl70b2FZW3ppkvE7Bui+akrwoWvtsJD4ECImqUfwsiK+ZYn7pDZPcBBFzPj
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1025",
+      "latestTag": "community-1026",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/476364835",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/476369601",
           "name": "Tizen Community",
-          "tag_name": "community-1025",
-          "published_at": "2026-12-10T08:28:33Z",
+          "tag_name": "community-1026",
+          "published_at": "2026-12-10T08:32:50Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Lumen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1025/Lumen.wgt",
-              "size": 71559,
-              "digest": "sha256:16171564462c9b02facf996455edd537ea6b26a9565ec11aabd8fa8ee2256c44",
-              "package_version": "0.7.0",
-              "app_id": "LumenTV001.Lumen",
-              "package_id": "LumenTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a.png",
-              "icon_digest": "sha256:5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a"
+              "name": "Moonlight-Tizen50-Host.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50-Host.tpk",
+              "size": 720564,
+              "digest": "sha256:13793590aa00191f370d6e9e8008ea6f69aa6ebd5dbed38029d40f30d53641f2",
+              "package_version": "1.0.0",
+              "app_id": "org.moonlight.host.app",
+              "package_id": "org.moonlight.host",
+              "required_version": "4"
+            },
+            {
+              "name": "Moonlight-Tizen50.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50.wgt",
+              "size": 1399435,
+              "digest": "sha256:8163465938cf781ebb914fdc1d697d172b22c76a975fdc7c625a84526c216ff3",
+              "package_version": "1.0.0",
+              "app_id": "Moonlight5.ui",
+              "package_id": "Moonlight5",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5.png",
+              "icon_digest": "sha256:d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4207,6 +4217,18 @@ iG/sCEKLvSayopvicSZUzdl70b2FZW3ppkvE7Bui+akrwoWvtsJD4ECImqUfwsiK+ZYn7pDZPcBBFzPj
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
               "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
+            },
+            {
+              "name": "Lumen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1025/Lumen.wgt",
+              "size": 71559,
+              "digest": "sha256:16171564462c9b02facf996455edd537ea6b26a9565ec11aabd8fa8ee2256c44",
+              "package_version": "0.7.0",
+              "app_id": "LumenTV001.Lumen",
+              "package_id": "LumenTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a.png",
+              "icon_digest": "sha256:5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a"
             },
             {
               "name": "LumenTV.wgt",
@@ -5921,7 +5943,7 @@ iG/sCEKLvSayopvicSZUzdl70b2FZW3ppkvE7Bui+akrwoWvtsJD4ECImqUfwsiK+ZYn7pDZPcBBFzPj
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1025/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/catalog.json"
         }
       ],
       "catalog": {
@@ -7833,6 +7855,42 @@ iG/sCEKLvSayopvicSZUzdl70b2FZW3ppkvE7Bui+akrwoWvtsJD4ECImqUfwsiK+ZYn7pDZPcBBFzPj
             "size": 2382796,
             "sha256": "1792975033be111c5f958b06dd659fc3f5a212d821df457a34a67ae2cb4febc4",
             "preview_image": "https://iili.io/fsvn6mJ.png"
+          },
+          {
+            "file": "Moonlight-Tizen50-Host.tpk",
+            "name": "Moonlight (Tizen 5.0)",
+            "description": "Native Moonlight client for NVIDIA GameStream, Sunshine and Wolf on Tizen 5.0 TVs, where the other Moonlight builds do not run: hardware H.264 and HEVC up to 4K, no root. Install both files: the host first, then the app. Tested on one TV model so far.",
+            "category": "games",
+            "group": "Moonlight (Tizen 5.0)",
+            "variant": "1. Host (install first)",
+            "repo": "WMP/moonlight-tizen50",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.moonlight.host.app",
+            "package_id": "org.moonlight.host",
+            "required_version": "4",
+            "added": "2026-12-10",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50-Host.tpk",
+            "size": 720564,
+            "sha256": "13793590aa00191f370d6e9e8008ea6f69aa6ebd5dbed38029d40f30d53641f2"
+          },
+          {
+            "file": "Moonlight-Tizen50.wgt",
+            "name": "Moonlight (Tizen 5.0)",
+            "description": "Native Moonlight client for NVIDIA GameStream, Sunshine and Wolf on Tizen 5.0 TVs, where the other Moonlight builds do not run: hardware H.264 and HEVC up to 4K, no root. Install both files: the host first, then the app. Tested on one TV model so far.",
+            "category": "games",
+            "group": "Moonlight (Tizen 5.0)",
+            "variant": "2. App",
+            "repo": "WMP/moonlight-tizen50",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "Moonlight5.ui",
+            "package_id": "Moonlight5",
+            "required_version": "5.0",
+            "added": "2026-12-10",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50.wgt",
+            "size": 1399435,
+            "sha256": "8163465938cf781ebb914fdc1d697d172b22c76a975fdc7c625a84526c216ff3"
           },
           {
             "file": "MoonlightWebRTC-NoGameMode.wgt",
