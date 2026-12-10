@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T08:33:29.3959918+00:00",
+  "generatedAt": "2026-12-10T10:34:49.4853546+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3264,37 +3264,87 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1026",
+      "latestTag": "community-1027",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/476369601",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/476505951",
           "name": "Tizen Community",
-          "tag_name": "community-1026",
-          "published_at": "2026-12-10T08:32:50Z",
+          "tag_name": "community-1027",
+          "published_at": "2026-12-10T10:34:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Moonlight-Tizen50-Host.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50-Host.tpk",
-              "size": 720564,
-              "digest": "sha256:13793590aa00191f370d6e9e8008ea6f69aa6ebd5dbed38029d40f30d53641f2",
-              "package_version": "1.0.0",
-              "app_id": "org.moonlight.host.app",
-              "package_id": "org.moonlight.host",
-              "required_version": "4"
+              "name": "ReCaption.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/ReCaption.wgt",
+              "size": 277839,
+              "digest": "sha256:7290240f16cdd3fd09cdf925f3ed333b5e24b492db4d3db5926adb43a5212ecd",
+              "package_version": "1.7.8",
+              "app_id": "ReCaption1.ReCaption",
+              "package_id": "ReCaption1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
+              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
             },
             {
-              "name": "Moonlight-Tizen50.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50.wgt",
-              "size": 1399435,
-              "digest": "sha256:8163465938cf781ebb914fdc1d697d172b22c76a975fdc7c625a84526c216ff3",
-              "package_version": "1.0.0",
-              "app_id": "Moonlight5.ui",
-              "package_id": "Moonlight5",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5.png",
-              "icon_digest": "sha256:d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5"
+              "name": "RetroArch_dust-7.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/RetroArch_dust-7.wgt",
+              "size": 1747471,
+              "digest": "sha256:589b58cec10524bd2ec2f549e700a186e51aa2c7cde4730958078ce23e8900d2",
+              "package_version": "0.2.0",
+              "app_id": "tqgns83xtp.RetroArch",
+              "package_id": "tqgns83xtp",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73.png",
+              "icon_digest": "sha256:03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/SalahLauncher.wgt",
+              "size": 27864383,
+              "digest": "sha256:224d875d948bca39703a8d03bc93e89cdae3b79b0c632d458e524582e76d6ac6",
+              "package_version": "8.9.137",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/Tessel.wgt",
+              "size": 695044,
+              "digest": "sha256:2596ba8ea8e4797154d579f5756e199726048407bdf34e7a6653b352ddad3494",
+              "package_version": "1.45.3",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/TV-Store.wgt",
+              "size": 319068,
+              "digest": "sha256:d047afa10b45585dcc6f10477e3bb1a4ab8e2a3ef8bd91a370acac2bb2a077e2",
+              "package_version": "0.3.53",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4404,6 +4454,28 @@
               "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
             },
             {
+              "name": "Moonlight-Tizen50-Host.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50-Host.tpk",
+              "size": 720564,
+              "digest": "sha256:13793590aa00191f370d6e9e8008ea6f69aa6ebd5dbed38029d40f30d53641f2",
+              "package_version": "1.0.0",
+              "app_id": "org.moonlight.host.app",
+              "package_id": "org.moonlight.host",
+              "required_version": "4"
+            },
+            {
+              "name": "Moonlight-Tizen50.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/Moonlight-Tizen50.wgt",
+              "size": 1399435,
+              "digest": "sha256:8163465938cf781ebb914fdc1d697d172b22c76a975fdc7c625a84526c216ff3",
+              "package_version": "1.0.0",
+              "app_id": "Moonlight5.ui",
+              "package_id": "Moonlight5",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5.png",
+              "icon_digest": "sha256:d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5"
+            },
+            {
               "name": "MoonlightWebRTC-NoGameMode.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/MoonlightWebRTC-NoGameMode.wgt",
               "size": 192800,
@@ -4740,18 +4812,6 @@
               "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
             },
             {
-              "name": "ReCaption.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1022/ReCaption.wgt",
-              "size": 277786,
-              "digest": "sha256:5211894e8aed2bdcde3abea5bf0797cd9dd1472b36224e787c8649bfe74ec55d",
-              "package_version": "1.7.5",
-              "app_id": "ReCaption1.ReCaption",
-              "package_id": "ReCaption1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
-              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
-            },
-            {
               "name": "reel-samsung-tv.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1018/reel-samsung-tv.wgt",
               "size": 17391000,
@@ -4834,18 +4894,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/9e609881de093329d20ddba1c1f72d78c6d33be92fd1c7d3be42ca3f0ab6ffd8.png",
               "icon_digest": "sha256:9e609881de093329d20ddba1c1f72d78c6d33be92fd1c7d3be42ca3f0ab6ffd8"
-            },
-            {
-              "name": "RetroArch_dust-7.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/RetroArch_dust-7.wgt",
-              "size": 28719406,
-              "digest": "sha256:b357ed2c63bbf2c5bfec455736e5dd3e8c2c8c261cce4aecaae11cb8015a40ee",
-              "package_version": "0.1.1",
-              "app_id": "tqgns83xtp.RetroArch",
-              "package_id": "tqgns83xtp",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73.png",
-              "icon_digest": "sha256:03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73"
             },
             {
               "name": "RetroTV.wgt",
@@ -4978,18 +5026,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1022/SalahLauncher.wgt",
-              "size": 27857141,
-              "digest": "sha256:0ea38f36cfd766fee5b4b421e5f38f1e31a93994454a8e84e9d356fd3605fd33",
-              "package_version": "8.9.136",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -5352,30 +5388,6 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1023/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1023/Tessel.wgt",
-              "size": 693985,
-              "digest": "sha256:b310c1dfdd846d9389bf97733aaed3c2d402d0b554d5abf38e681151e63da95a",
-              "package_version": "1.45.2",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -5664,18 +5676,6 @@
               "icon_digest": "sha256:876c087ba79c1e8ef51a9d75bfb410fea69a1e86990eddd7037be84a1fd196c4"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1021/TV-Store.wgt",
-              "size": 317808,
-              "digest": "sha256:526c94b1bd2ecda312acf5f5068c51423b5a1ace8713330b42bedb4adf64f756",
-              "package_version": "0.3.52",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TV_Hub.wgt",
               "size": 269064,
@@ -5942,7 +5942,7 @@
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1026/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/catalog.json"
         }
       ],
       "catalog": {
@@ -8448,14 +8448,14 @@
             "variant": "ReCaption",
             "repo": "ReCaptionAS/recaption-tv",
             "host": "github",
-            "version": "1.7.5",
+            "version": "1.7.8",
             "app_id": "ReCaption1.ReCaption",
             "package_id": "ReCaption1",
             "required_version": "2.3",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1022/ReCaption.wgt",
-            "size": 277786,
-            "sha256": "5211894e8aed2bdcde3abea5bf0797cd9dd1472b36224e787c8649bfe74ec55d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/ReCaption.wgt",
+            "size": 277839,
+            "sha256": "7290240f16cdd3fd09cdf925f3ed333b5e24b492db4d3db5926adb43a5212ecd"
           },
           {
             "file": "reel-samsung-tv.wgt",
@@ -8595,14 +8595,14 @@
             "variant": "dust-7",
             "repo": "dust-7/retroarch-tizen",
             "host": "github",
-            "version": "0.1.1",
+            "version": "0.2.0",
             "app_id": "tqgns83xtp.RetroArch",
             "package_id": "tqgns83xtp",
             "required_version": "5.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/RetroArch_dust-7.wgt",
-            "size": 28719406,
-            "sha256": "b357ed2c63bbf2c5bfec455736e5dd3e8c2c8c261cce4aecaae11cb8015a40ee",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/RetroArch_dust-7.wgt",
+            "size": 1747471,
+            "sha256": "589b58cec10524bd2ec2f549e700a186e51aa2c7cde4730958078ce23e8900d2",
             "preview_image": "https://raw.githubusercontent.com/dust-7/retroarch-tizen/refs/heads/main/docs/images/main-menu.webp"
           },
           {
@@ -8834,14 +8834,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.136",
+            "version": "8.9.137",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1022/SalahLauncher.wgt",
-            "size": 27857141,
-            "sha256": "0ea38f36cfd766fee5b4b421e5f38f1e31a93994454a8e84e9d356fd3605fd33"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/SalahLauncher.wgt",
+            "size": 27864383,
+            "sha256": "224d875d948bca39703a8d03bc93e89cdae3b79b0c632d458e524582e76d6ac6"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -9476,7 +9476,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1023/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9490,14 +9490,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.45.2",
+            "version": "1.45.3",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1023/Tessel.wgt",
-            "size": 693985,
-            "sha256": "b310c1dfdd846d9389bf97733aaed3c2d402d0b554d5abf38e681151e63da95a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/Tessel.wgt",
+            "size": 695044,
+            "sha256": "2596ba8ea8e4797154d579f5756e199726048407bdf34e7a6653b352ddad3494",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
@@ -10018,14 +10018,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.52",
+            "version": "0.3.53",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1021/TV-Store.wgt",
-            "size": 317808,
-            "sha256": "526c94b1bd2ecda312acf5f5068c51423b5a1ace8713330b42bedb4adf64f756"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/TV-Store.wgt",
+            "size": 319068,
+            "sha256": "d047afa10b45585dcc6f10477e3bb1a4ab8e2a3ef8bd91a370acac2bb2a077e2"
           },
           {
             "file": "TV_Hub.wgt",
