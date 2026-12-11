@@ -434,6 +434,8 @@ namespace Apps2Samsung.ViewModels
             // A catalog in a newer format than this build knows: said under the list.
             if (CatalogSchema.Notice(L) is { } newer)
                 CatalogFoot += " " + newer;
+            if (SavedCatalogCopy.Notice(_catalogSavedAt, L) is { } savedCopy)
+                CatalogFoot += " " + savedCopy;
             RemovedSearchLines = RemovedApps.Search(SearchText, _removedApps).Select(r => RemovedApps.SearchLine(r, L)).ToList();
         }
 
@@ -582,6 +584,8 @@ namespace Apps2Samsung.ViewModels
         private CatalogChanges _catalogNews = CatalogChanges.None;
         private CatalogChanges _lastCatalogChanges = CatalogChanges.None;
         private bool _catalogRefreshPending;
+        // Set while the list on screen is the copy saved on disk (SavedCatalogCopy): when it was saved.
+        private DateTimeOffset? _catalogSavedAt;
         private bool _quietLoading;
 
         /// <summary>
@@ -2113,7 +2117,16 @@ namespace Apps2Samsung.ViewModels
             }
             else if (sayWhenNothing)
             {
-                SetStatus("statusCatalogUpToDate");
+                // A refresh that ended on the saved copy is not "up to date": it could not look.
+                if (SavedCatalogCopy.Notice(_catalogSavedAt, L) is { } savedCopy)
+                {
+                    _currentStatusKey = string.Empty;
+                    StatusBar = savedCopy;
+                }
+                else
+                {
+                    SetStatus("statusCatalogUpToDate");
+                }
             }
         }
 
@@ -2132,6 +2145,7 @@ namespace Apps2Samsung.ViewModels
             {
                 var list = new List<GitHubRelease>();
                 var removed = new List<CommunityCatalogRemoved>();
+                var savedAt = new List<DateTimeOffset?>();
                 _multiVersionApps.Clear();
                 // Fetched alongside the providers; never fails, at worst there are no counts.
                 var stats = _downloadStats.GetAsync(cancellationToken);
@@ -2159,6 +2173,7 @@ namespace Apps2Samsung.ViewModels
                     var release = fetched.Releases;
                     if (release.Count == 0)
                         continue;
+                    savedAt.Add(fetched.SavedAt);
 
                     // Apps declaring cert_level: partner auto-request Partner signing at install.
                     bool requiresPartner = string.Equals(provider.CertLevel, "partner", StringComparison.OrdinalIgnoreCase);
@@ -2212,6 +2227,9 @@ namespace Apps2Samsung.ViewModels
                 }
                 _allReleases = list;
                 _removedApps = removed;
+                _catalogSavedAt = SavedCatalogCopy.Oldest(savedAt);
+                if (_catalogSavedAt is { } saved)
+                    Trace.WriteLine($"[Catalog] Showing the copy saved on disk, generated {saved:u}: the catalog could not be reached.");
                 RebuildCategories();
                 ApplyCategoryFilter();
                 _catalogWatcher.MarkShown();

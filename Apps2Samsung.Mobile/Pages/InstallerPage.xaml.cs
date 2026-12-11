@@ -62,6 +62,8 @@ public partial class InstallerPage : ContentPage
 	private CatalogChanges _catalogNews = CatalogChanges.None;
 	private bool _catalogRefreshPending;
 	private bool _catalogRefreshing;
+	// Set while the list on screen is the copy saved on disk (SavedCatalogCopy): when it was saved.
+	private DateTimeOffset? _catalogSavedAt;
 	private IDispatcherTimer? _catalogTimer;
 	// The provider manifest, for the preview images the app sheet shows; null until it loaded.
 	private ProviderManifest? _manifest;
@@ -180,6 +182,8 @@ public partial class InstallerPage : ContentPage
 			SetStatus(L10n.Get("statusCatalogEmpty"));
 		else if (catalog.Failed > 0)
 			SetStatus(string.Format(L10n.Get("statusCatalogPartial"), catalog.Failed, catalog.Total));
+		else if (SavedCatalogCopy.Notice(catalog.SavedAt, L10n.Get) is { } savedCopy)
+			SetStatus(savedCopy);
 
 		// Quietly check for a newer build (best-effort; never blocks the UI).
 		_ = CheckForUpdatesAsync();
@@ -235,6 +239,7 @@ public partial class InstallerPage : ContentPage
 			_allReleases = result.Releases;
 			CatalogStore.Set(_allReleases, result.Removed);
 			_catalogFailed = result.Failed;
+			_catalogSavedAt = result.SavedAt;
 			_catalogWatcher.MarkShown();
 			RebuildCatalog();
 			if (changes.Any)
@@ -260,11 +265,13 @@ public partial class InstallerPage : ContentPage
 			_allReleases = result.Releases;
 			CatalogStore.Set(_allReleases, result.Removed);
 			_catalogFailed = result.Failed;
+			_catalogSavedAt = result.SavedAt;
 			_catalogWatcher.MarkShown();
 		}
 		catch (Exception ex)
 		{
 			SetStatus(string.Format(L10n.Get("statusCatalogFailed"), ex.Message));
+			_catalogSavedAt = null;
 			_allReleases = new List<GitHubRelease>();
 			CatalogStore.Set(_allReleases);
 		}
@@ -407,6 +414,8 @@ public partial class InstallerPage : ContentPage
 		// A catalog in a newer format than this build knows: said under the list.
 		if (CatalogSchema.Notice(L10n.Get) is { } newer)
 			CatalogFoot.Text += " " + newer;
+		if (SavedCatalogCopy.Notice(_catalogSavedAt, L10n.Get) is { } savedCopy)
+			CatalogFoot.Text += " " + savedCopy;
 	}
 
 	private static Border GroupBorder(View content) => new()
@@ -797,17 +806,21 @@ public partial class InstallerPage : ContentPage
 			await LoadCatalogAsync();
 	}
 
-	// Reads the catalog again: the way out of an empty list after a failed load (#1127).
+	// Reads the catalog again: the way out of an empty list after a failed load (#1127). Asked for
+	// by hand, from the menu or by pulling the list (#1162): past the ten minutes a download is
+	// otherwise reused for. When it ends on the saved copy again, the status line says so.
 	private async Task ReloadCatalogAsync()
 	{
-		if (!_catalogLoading)
-			await LoadCatalogAsync();
+		if (_catalogLoading)
+			return;
+		_catalogWatcher.Invalidate();
+		var result = await LoadCatalogAsync();
+		if (SavedCatalogCopy.Notice(result?.SavedAt, L10n.Get) is { } savedCopy)
+			SetStatus(savedCopy);
 	}
 
 	private async void OnCatalogPulled(object? sender, EventArgs e)
 	{
-		// Asked for by hand (#1162): past the ten minutes a download is otherwise reused for.
-		_catalogWatcher.Invalidate();
 		try { await ReloadCatalogAsync(); }
 		finally { CatalogRefresher.IsRefreshing = false; }
 	}

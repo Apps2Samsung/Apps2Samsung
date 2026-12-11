@@ -37,8 +37,11 @@ namespace Apps2Samsung.Helpers.Core
         /// One manifest provider's releases, plus where they came from. <paramref name="Catalog"/>
         /// is the community bundle's <c>catalog.json</c> when the snapshot carried it inline, so the
         /// caller can skip that download too; null means "fetch it yourself if you need it".
+        /// <paramref name="SavedAt"/> is set only for <see cref="ProviderReleaseSource.CachedSnapshot"/>:
+        /// when the copy on disk was generated (see <see cref="SavedCatalogCopy"/>).
         /// </summary>
-        public sealed record ProviderReleases(List<GitHubRelease> Releases, bool Ok, CommunityCatalog? Catalog, ProviderReleaseSource Source);
+        public sealed record ProviderReleases(List<GitHubRelease> Releases, bool Ok, CommunityCatalog? Catalog, ProviderReleaseSource Source,
+            DateTimeOffset? SavedAt = null);
 
         public enum ProviderReleaseSource { Snapshot, Live, CachedSnapshot, None, Repository }
 
@@ -86,12 +89,13 @@ namespace Apps2Samsung.Helpers.Core
 
             if (_snapshot is not null)
             {
-                var cached = ResolvedCatalogService.Find(await _snapshot.GetCachedAsync(), provider);
+                var saved = await _snapshot.GetCachedAsync();
+                var cached = ResolvedCatalogService.Find(saved, provider);
                 if (cached is not null)
                 {
                     Trace.WriteLine($"[AddLatestRelease] {provider.Url}: live fetch failed, serving the cached snapshot from {cached.LatestTag}.");
                     return new ProviderReleases(
-                        ResolvedCatalogService.CopyReleases(cached, take), true, cached.Catalog, ProviderReleaseSource.CachedSnapshot);
+                        ResolvedCatalogService.CopyReleases(cached, take), true, cached.Catalog, ProviderReleaseSource.CachedSnapshot, saved!.GeneratedAt);
                 }
             }
 
