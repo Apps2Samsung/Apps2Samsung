@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T10:35:17.7426119+00:00",
+  "generatedAt": "2026-12-11T10:51:09.5977773+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,39 +3238,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1033",
+      "latestTag": "community-1034",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477921353",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/478035864",
           "name": "Tizen Community",
-          "tag_name": "community-1033",
-          "published_at": "2026-12-11T09:02:04Z",
+          "tag_name": "community-1034",
+          "published_at": "2026-12-11T10:50:37Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/j-flix.wgt",
-              "size": 1124425,
-              "digest": "sha256:a9d76946f3103cb6e128cd0fc569aea63d179dab6fbb1f37f7e1a478f6652e59",
-              "package_version": "1.1.3",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
-            },
-            {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/KMTV.wgt",
-              "size": 649815,
-              "digest": "sha256:3245a94e469612ac576c2776db8f4ee234750dc92994bdc7cbf1a6442cba72c2",
-              "package_version": "1.0.176",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/KMTV.wgt",
+              "size": 651296,
+              "digest": "sha256:56ac766e64da0206760209c5743b77f12ef59e03838707898774478cab90d070",
+              "package_version": "1.0.180",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
               "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Nour-TV.wgt",
+              "size": 263309,
+              "digest": "sha256:68ea0860bbbe1f5ad4b541bc7321578fa83255336214f805159889e48ac3827e",
+              "package_version": "1.13.2",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel.wgt",
+              "size": 714355,
+              "digest": "sha256:8ea8febf75d08094f35c5d8c7fa86944da0acc7351628a4d5111e66d17cec4b8",
+              "package_version": "1.47.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4035,6 +4059,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e.png",
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
+            },
+            {
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/j-flix.wgt",
+              "size": 1124425,
+              "digest": "sha256:a9d76946f3103cb6e128cd0fc569aea63d179dab6fbb1f37f7e1a478f6652e59",
+              "package_version": "1.1.3",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
               "name": "Jellyfin-Bonfire.wgt",
@@ -5374,30 +5410,6 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Tessel.wgt",
-              "size": 695523,
-              "digest": "sha256:4989d066526741b7127098bc9745229fc8c3c0b7f4e2cb4d25c55fa144f067c5",
-              "package_version": "1.46.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -5976,7 +5988,7 @@
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/catalog.json"
         }
       ],
       "catalog": {
@@ -7488,14 +7500,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.176",
+            "version": "1.0.180",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/KMTV.wgt",
-            "size": 649815,
-            "sha256": "3245a94e469612ac576c2776db8f4ee234750dc92994bdc7cbf1a6442cba72c2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/KMTV.wgt",
+            "size": 651296,
+            "sha256": "56ac766e64da0206760209c5743b77f12ef59e03838707898774478cab90d070",
             "flags": [
               "closed-source",
               "self-updating",
@@ -8055,6 +8067,26 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/NhaMinh.wgt",
             "size": 12981250,
             "sha256": "90fcfec546f843b3c2bab51d79124f6a64fced82a1ac480eb227127e132ba7ee"
+          },
+          {
+            "file": "Nour-TV.wgt",
+            "name": "Nour TV",
+            "description": "30-day free trial, then activation required (introductory pricing for the first 1000 subscribers: 2.50/year or 4.99 lifetime). IPTV player for Samsung Tizen TVs: live TV, movies and series from your own M3U or Xtream playlist. No channels or subscription included.",
+            "category": "iptv",
+            "variant": "Nour-TV",
+            "repo": "Amedeo2027/nour-tv",
+            "host": "github",
+            "version": "1.13.2",
+            "app_id": "NourTV1234.NourTV",
+            "package_id": "NourTV1234",
+            "required_version": "4.0",
+            "added": "2026-12-11",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Nour-TV.wgt",
+            "size": 263309,
+            "sha256": "68ea0860bbbe1f5ad4b541bc7321578fa83255336214f805159889e48ac3827e",
+            "flags": [
+              "paid"
+            ]
           },
           {
             "file": "Nuvio-Legacy-tizen4.tpk",
@@ -9587,7 +9619,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9601,14 +9633,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.46.0",
+            "version": "1.47.0",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Tessel.wgt",
-            "size": 695523,
-            "sha256": "4989d066526741b7127098bc9745229fc8c3c0b7f4e2cb4d25c55fa144f067c5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel.wgt",
+            "size": 714355,
+            "sha256": "8ea8febf75d08094f35c5d8c7fa86944da0acc7351628a4d5111e66d17cec4b8",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
