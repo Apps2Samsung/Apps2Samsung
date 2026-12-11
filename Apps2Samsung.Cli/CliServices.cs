@@ -94,7 +94,7 @@ public sealed class CliServices : IAsyncDisposable
         Catalog = new CatalogLoader(Http, options.GitHubToken, () =>
             Apps2Samsung.Catalog.UserSources.Parse(Desktop.UserSourcesJson)
                 .Concat(options.Sources.Select(link => new Apps2Samsung.Catalog.UserSource { Url = link }))
-                .ToList(), Out.Warn);
+                .ToList(), Out.Warn, key => Strings.GetString(key));
         Repositories = new Apps2Samsung.Catalog.Repositories.SignedRepositories(Http, Path.Combine(CliPaths.CliDir, "repositories"));
         Strings = new LocalizationCatalog();
 

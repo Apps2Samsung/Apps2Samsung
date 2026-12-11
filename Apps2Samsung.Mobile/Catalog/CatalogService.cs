@@ -55,8 +55,9 @@ public sealed class CatalogService
 	/// <summary>The catalog plus how many providers failed to load (e.g. GitHub rate limit).</summary>
 	/// <param name="Removed">Apps the official catalog stopped distributing (#1033): never listed, only
 	/// named under a search for them and flagged on an installed copy.</param>
+	/// <param name="SavedAt">Set when the list is the copy saved on disk (<see cref="SavedCatalogCopy"/>): when it was saved.</param>
 	public sealed record CatalogResult(IReadOnlyList<GitHubRelease> Releases, int Failed, int Total,
-		IReadOnlyList<CommunityCatalogRemoved>? Removed = null);
+		IReadOnlyList<CommunityCatalogRemoved>? Removed = null, DateTimeOffset? SavedAt = null);
 
 	/// <summary>Loads the catalog and returns the selectable releases, sorted by name.</summary>
 	public async Task<CatalogResult> LoadReleasesAsync()
@@ -119,7 +120,7 @@ public sealed class CatalogService
 			}
 			DownloadStatsService.Stamp(entries, provider, await stats);
 
-			return (Entries: entries, Ok: ok);
+			return (Entries: entries, Ok: ok, fetched.SavedAt);
 		}).ToList();
 
 		var results = await Task.WhenAll(tasks);
@@ -127,7 +128,7 @@ public sealed class CatalogService
 		var failed = results.Count(r => !r.Ok);
 
 		list.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
-		return new CatalogResult(list, failed, providers.Count, removed);
+		return new CatalogResult(list, failed, providers.Count, removed, SavedCatalogCopy.Oldest(results.Select(r => r.SavedAt)));
 	}
 
 	/// <summary>Fetches the provider manifest (remote, else cached, else empty). Public so the
