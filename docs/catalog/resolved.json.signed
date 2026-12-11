@@ -1,7 +1,7 @@
-tA7Q9bNpgujyHGbZRxWFM7CmmAw8Xzq7vUNlDiTc870fgPUKzR21/5lZB7JLyZF/BH+xRpU/V0batN5++sSp7Z4JQpEWQzw66wjRpfFDqbXpIvu5sdCTT2AaMHrqY/qARCe1maEe4kuaGvHNPcbKdUYLlNFis0/+tq9G+xN4ttiZ/rbuetxzSdmMuRgEQbLtePn70LhrBqiMFzStzV3dwb4zNBoWVOF07Ysjk1QQPG3xMl+oorqWk/pGVn0jV/8RxU0NRDTC88IR85JkgK0+uf+2rBi+KQdm0rNLJaL806mJBjdj8VfHkkL8LbxEdvWrLBoJfVCMjYv6k5Y2TvAlCdu0SwrclnGUDz9NR0xyPm3ErtQNJ5TgV8gkQ6oPUdQUXEjjn8pa5K8NKQKmukIyGisit6CdA9UjEeG9zKtPuo4eomQU/O8cZoceKRuQq+lL2+lpJfST/OcX9VRSsT0d72eEnSJr3H/aQBZk8RAZNfn0CCvFHTRl6800AyGyaE5c
+X5f99dYgY+k2itXOVQi8xRMU1Stuk69X4du87pT9j/yztbzrlKhtkdt2oxP3SsO5eBTQjWDAWLY1yFB3ksajTEd+0lTUYqUI3+wLXarZkgTsYoViiOPx9kgW6vHuk3mk8ElCu8VXcv3YaC19nt4R5+72OBI36svTS+nRZWQs3YbOOC1a+Hq3xUZ0vcwe/ni3Nd0lQzulDxdSSou+2nqzpZ1Ip3Um8Meh/szy10Lli5LcdQGH+QxaT0koBRETLotq6mNsdtYZcn/6FHaaKcU1MtUDIFjBkQPHbxxtOG6bR+bKi63gJC2KF4ZtRzSuL6d6sc9siVFqluZP8A1zNs4rjBgL0WHPZC1PBA1Nt/yrQjc2WwokRPaLl8N3fpKgf/c3hOF6rFf3zvrEDGzHvxMACEC9nyo8ukGhXmXBAjQzqLvQ6l2RsDXcAGtdb3Ayem8y8SNv8yYgIjrcCdjWggacmGKaVXWDdS3ZdjWXiwukgev+pEwylrw4ugN/hkt5a43q
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:51:22.4339173+00:00",
+  "generatedAt": "2026-12-11T09:02:44.7672912+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,34 +3239,34 @@ tA7Q9bNpgujyHGbZRxWFM7CmmAw8Xzq7vUNlDiTc870fgPUKzR21/5lZB7JLyZF/BH+xRpU/V0batN5+
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1032",
+      "latestTag": "community-1033",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477909857",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477921353",
           "name": "Tizen Community",
-          "tag_name": "community-1032",
-          "published_at": "2026-12-11T08:50:39Z",
+          "tag_name": "community-1033",
+          "published_at": "2026-12-11T09:02:04Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/Famcue.wgt",
-              "size": 397638,
-              "digest": "sha256:011235d04fd7bed136e9da038dbf00c144bb2bf4653157fb3ffd0b1d8c2a3624",
-              "package_version": "2.0.7",
-              "app_id": "FamcueTV01.Famcue",
-              "package_id": "FamcueTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/j-flix.wgt",
+              "size": 1124425,
+              "digest": "sha256:a9d76946f3103cb6e128cd0fc569aea63d179dab6fbb1f37f7e1a478f6652e59",
+              "package_version": "1.1.3",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/KMTV.wgt",
-              "size": 649817,
-              "digest": "sha256:9007c9496785c254af2417b45398b4d1eb16abd91f742bbec7d405b65d65b67e",
-              "package_version": "1.0.175",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/KMTV.wgt",
+              "size": 649815,
+              "digest": "sha256:3245a94e469612ac576c2776db8f4ee234750dc92994bdc7cbf1a6442cba72c2",
+              "package_version": "1.0.176",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
@@ -3796,6 +3796,18 @@ tA7Q9bNpgujyHGbZRxWFM7CmmAw8Xzq7vUNlDiTc870fgPUKzR21/5lZB7JLyZF/BH+xRpU/V0batN5+
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda.png",
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
+            },
+            {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/Famcue.wgt",
+              "size": 397638,
+              "digest": "sha256:011235d04fd7bed136e9da038dbf00c144bb2bf4653157fb3ffd0b1d8c2a3624",
+              "package_version": "2.0.7",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
             },
             {
               "name": "FCastReceiver.wgt",
@@ -5965,7 +5977,7 @@ tA7Q9bNpgujyHGbZRxWFM7CmmAw8Xzq7vUNlDiTc870fgPUKzR21/5lZB7JLyZF/BH+xRpU/V0batN5+
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/catalog.json"
         }
       ],
       "catalog": {
@@ -7345,6 +7357,24 @@ tA7Q9bNpgujyHGbZRxWFM7CmmAw8Xzq7vUNlDiTc870fgPUKzR21/5lZB7JLyZF/BH+xRpU/V0batN5+
             "sha256": "dc2cd70128439751f2a7ee1bd28ec003f5b71688ff8329cb1af5a1065ddaea7e"
           },
           {
+            "file": "j-flix.wgt",
+            "name": "J-FLIX",
+            "description": "Plex client for Samsung TVs: opens fast, direct-plays your media, with music, insights, live settings previews and a customisable UI.",
+            "category": "media",
+            "variant": "j-flix",
+            "repo": "ChickenTenderer/j-flix",
+            "host": "github",
+            "version": "1.1.3",
+            "app_id": "JFlixApp01.jflix",
+            "package_id": "JFlixApp01",
+            "required_version": "6.0",
+            "added": "2026-12-11",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/j-flix.wgt",
+            "size": 1124425,
+            "sha256": "a9d76946f3103cb6e128cd0fc569aea63d179dab6fbb1f37f7e1a478f6652e59",
+            "preview_image": "https://raw.githubusercontent.com/ChickenTenderer/j-flix/main/docs/media/home.jpg"
+          },
+          {
             "file": "Jellyfin-Bonfire.wgt",
             "name": "Jellyfin \u002B Bonfire",
             "description": "Official Jellyfin Tizen client patched with the Bonfire loader for multi-user profile switching. Requires the Bonfire plugin on your Jellyfin server.",
@@ -7459,14 +7489,14 @@ tA7Q9bNpgujyHGbZRxWFM7CmmAw8Xzq7vUNlDiTc870fgPUKzR21/5lZB7JLyZF/BH+xRpU/V0batN5+
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.175",
+            "version": "1.0.176",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/KMTV.wgt",
-            "size": 649817,
-            "sha256": "9007c9496785c254af2417b45398b4d1eb16abd91f742bbec7d405b65d65b67e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1033/KMTV.wgt",
+            "size": 649815,
+            "sha256": "3245a94e469612ac576c2776db8f4ee234750dc92994bdc7cbf1a6442cba72c2",
             "flags": [
               "closed-source",
               "self-updating",
