@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T08:39:37.3822817+00:00",
+  "generatedAt": "2026-12-11T08:51:22.4339173+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,39 +3238,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1031",
+      "latestTag": "community-1032",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477887608",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477909857",
           "name": "Tizen Community",
-          "tag_name": "community-1031",
-          "published_at": "2026-12-11T08:38:56Z",
+          "tag_name": "community-1032",
+          "published_at": "2026-12-11T08:50:39Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/Famcue.wgt",
+              "size": 397638,
+              "digest": "sha256:011235d04fd7bed136e9da038dbf00c144bb2bf4653157fb3ffd0b1d8c2a3624",
+              "package_version": "2.0.7",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+            },
+            {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/KMTV.wgt",
-              "size": 649717,
-              "digest": "sha256:b7379934af05d05b3fd1e1ec1e767b60689ec5214dd558876bed318dc1301502",
-              "package_version": "1.0.174",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/KMTV.wgt",
+              "size": 649817,
+              "digest": "sha256:9007c9496785c254af2417b45398b4d1eb16abd91f742bbec7d405b65d65b67e",
+              "package_version": "1.0.175",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
               "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
-              "name": "OmarchyTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/OmarchyTV.wgt",
-              "size": 12676034,
-              "digest": "sha256:0afcc527ef9aceadd3c4b5368b2c885a3754cc361ed2b94d70d915d09fe1be93",
-              "package_version": "2.24.0",
-              "app_id": "OmarchyTV0.OmarchyTV",
-              "package_id": "OmarchyTV0",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37.png",
-              "icon_digest": "sha256:0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4532,6 +4532,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
               "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
+            },
+            {
+              "name": "OmarchyTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/OmarchyTV.wgt",
+              "size": 12676034,
+              "digest": "sha256:0afcc527ef9aceadd3c4b5368b2c885a3754cc361ed2b94d70d915d09fe1be93",
+              "package_version": "2.24.0",
+              "app_id": "OmarchyTV0.OmarchyTV",
+              "package_id": "OmarchyTV0",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37.png",
+              "icon_digest": "sha256:0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37"
             },
             {
               "name": "OmegaTube.tpk",
@@ -5952,7 +5964,7 @@
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/catalog.json"
         }
       ],
       "catalog": {
@@ -6913,6 +6925,26 @@
             "preview_image": "https://raw.githubusercontent.com/nicbra/f1tv-tizen/master/docs/screenshots/multiview.jpg"
           },
           {
+            "file": "Famcue.wgt",
+            "name": "Famcue",
+            "description": "Free IPTV player for your own M3U and Xtream lists and Stremio addons: live TV with a guide, catch-up, movies and series, profiles, set up from your phone at famcue.app. Needs a free Famcue account. No channels or addons included.",
+            "category": "iptv",
+            "variant": "Famcue",
+            "repo": "VMrenato/famcue-downloads",
+            "host": "github",
+            "version": "2.0.7",
+            "app_id": "FamcueTV01.Famcue",
+            "package_id": "FamcueTV01",
+            "required_version": "4.0",
+            "added": "2026-12-11",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/Famcue.wgt",
+            "size": 397638,
+            "sha256": "011235d04fd7bed136e9da038dbf00c144bb2bf4653157fb3ffd0b1d8c2a3624",
+            "flags": [
+              "closed-source"
+            ]
+          },
+          {
             "file": "FCastReceiver.wgt",
             "name": "FCast",
             "description": "FCast is an open source protocol that enables wireless streaming of audio and video content between devices.",
@@ -7426,14 +7458,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.174",
+            "version": "1.0.175",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/KMTV.wgt",
-            "size": 649717,
-            "sha256": "b7379934af05d05b3fd1e1ec1e767b60689ec5214dd558876bed318dc1301502",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/KMTV.wgt",
+            "size": 649817,
+            "sha256": "9007c9496785c254af2417b45398b4d1eb16abd91f742bbec7d405b65d65b67e",
             "flags": [
               "closed-source",
               "self-updating",
