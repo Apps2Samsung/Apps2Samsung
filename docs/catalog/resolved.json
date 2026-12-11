@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:27:28.2681417+00:00",
+  "generatedAt": "2026-12-11T08:39:37.3822817+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,75 +3238,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1029",
+      "latestTag": "community-1031",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477715444",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/477887608",
           "name": "Tizen Community",
-          "tag_name": "community-1029",
-          "published_at": "2026-12-11T05:26:48Z",
+          "tag_name": "community-1031",
+          "published_at": "2026-12-11T08:38:56Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Auger.wgt",
-              "size": 1923520,
-              "digest": "sha256:8732bab70cefc699a6be89235464dd3679433027a7353a2b257fdada4a391667",
-              "package_version": "0.32.2",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "8.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/KMTV.wgt",
+              "size": 649717,
+              "digest": "sha256:b7379934af05d05b3fd1e1ec1e767b60689ec5214dd558876bed318dc1301502",
+              "package_version": "1.0.174",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
-              "name": "Mdluex-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Mdluex-IPTV.wgt",
-              "size": 678641,
-              "digest": "sha256:c154e9e3691ee9076e78da4a6b92bf31d1ebd75b0359ebafd27d4a3bf7669b96",
-              "package_version": "1.6.9",
-              "app_id": "MdlxIPTV01.MdluexIPTV",
-              "package_id": "MdlxIPTV01",
+              "name": "OmarchyTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/OmarchyTV.wgt",
+              "size": 12676034,
+              "digest": "sha256:0afcc527ef9aceadd3c4b5368b2c885a3754cc361ed2b94d70d915d09fe1be93",
+              "package_version": "2.24.0",
+              "app_id": "OmarchyTV0.OmarchyTV",
+              "package_id": "OmarchyTV0",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
-              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Pley.wgt",
-              "size": 531345,
-              "digest": "sha256:77c80551725ef965b34b6a9390e6fd92ad1140720593cb24add530958080e0a9",
-              "package_version": "0.1.22",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/SalahLauncher.wgt",
-              "size": 27877199,
-              "digest": "sha256:4007dc3fc370f4a0826d70e1461dc7d9212ad5795ce01b873afd0c2d0326c8a6",
-              "package_version": "8.9.141",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
-              "name": "TV-Lock.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/TV-Lock.wgt",
-              "size": 46994,
-              "digest": "sha256:15b69cdd03f03877af7f7215ebef91d9aa5875af85bbfceb767b353555f5670e",
-              "package_version": "1.5.0",
-              "app_id": "TVPinLock0.Lock",
-              "package_id": "TVPinLock0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be.png",
-              "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
+              "icon": "https://apps2samsung.com/catalog/icons/0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37.png",
+              "icon_digest": "sha256:0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3523,6 +3487,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Auger.wgt",
+              "size": 1923520,
+              "digest": "sha256:8732bab70cefc699a6be89235464dd3679433027a7353a2b257fdada4a391667",
+              "package_version": "0.32.2",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "8.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -4122,18 +4098,6 @@
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/KMTV.wgt",
-              "size": 1418320,
-              "digest": "sha256:cdd9228597d12de23028bba1fa3a0e1f29e2d9c58baafcd585d5b9ff4aa23379",
-              "package_version": "1.0.169",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b940a32f2e6a8b520c65bdf4637c444585e5ec6246f58e4951b567be5bbe1f80.png",
-              "icon_digest": "sha256:b940a32f2e6a8b520c65bdf4637c444585e5ec6246f58e4951b567be5bbe1f80"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4276,6 +4240,18 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/b4cd2f7ee57e49d72ba7f379a167aa1e5d527a1616eb88794acce269c6e8e458.png",
               "icon_digest": "sha256:b4cd2f7ee57e49d72ba7f379a167aa1e5d527a1616eb88794acce269c6e8e458"
+            },
+            {
+              "name": "Mdluex-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Mdluex-IPTV.wgt",
+              "size": 678641,
+              "digest": "sha256:c154e9e3691ee9076e78da4a6b92bf31d1ebd75b0359ebafd27d4a3bf7669b96",
+              "package_version": "1.6.9",
+              "app_id": "MdlxIPTV01.MdluexIPTV",
+              "package_id": "MdlxIPTV01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
+              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
             },
             {
               "name": "Megatron.wgt",
@@ -4714,6 +4690,18 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Pley.wgt",
+              "size": 531345,
+              "digest": "sha256:77c80551725ef965b34b6a9390e6fd92ad1140720593cb24add530958080e0a9",
+              "package_version": "0.1.22",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Prairie.tpk",
               "size": 10438087,
@@ -4988,6 +4976,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/SalahLauncher.wgt",
+              "size": 27877199,
+              "digest": "sha256:4007dc3fc370f4a0826d70e1461dc7d9212ad5795ce01b873afd0c2d0326c8a6",
+              "package_version": "8.9.141",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -5662,6 +5662,18 @@
               "icon_digest": "sha256:876c087ba79c1e8ef51a9d75bfb410fea69a1e86990eddd7037be84a1fd196c4"
             },
             {
+              "name": "TV-Lock.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/TV-Lock.wgt",
+              "size": 46994,
+              "digest": "sha256:15b69cdd03f03877af7f7215ebef91d9aa5875af85bbfceb767b353555f5670e",
+              "package_version": "1.5.0",
+              "app_id": "TVPinLock0.Lock",
+              "package_id": "TVPinLock0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be.png",
+              "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
+            },
+            {
               "name": "TV-Store.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/TV-Store.wgt",
               "size": 319068,
@@ -5940,7 +5952,7 @@
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/catalog.json"
         }
       ],
       "catalog": {
@@ -7414,14 +7426,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.169",
+            "version": "1.0.174",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/KMTV.wgt",
-            "size": 1418320,
-            "sha256": "cdd9228597d12de23028bba1fa3a0e1f29e2d9c58baafcd585d5b9ff4aa23379",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/KMTV.wgt",
+            "size": 649717,
+            "sha256": "b7379934af05d05b3fd1e1ec1e767b60689ec5214dd558876bed318dc1301502",
             "flags": [
               "closed-source",
               "self-updating",
@@ -8109,6 +8121,24 @@
             "flags": [
               "self-updating"
             ]
+          },
+          {
+            "file": "OmarchyTV.wgt",
+            "name": "OmarchyTV",
+            "description": "Omarchy-style home screen for the TV: your installed apps and inputs in a tiling layout, 32 themes with TV wallpapers, the Omarchy Pulse screensaver, an arcade and the Cinemarchy media hub. Optionally links to an Omarchy, Linux or macOS PC. Unofficial fan project.",
+            "category": "home",
+            "variant": "OmarchyTV",
+            "repo": "piermark/omarchytv",
+            "host": "github",
+            "version": "2.24.0",
+            "app_id": "OmarchyTV0.OmarchyTV",
+            "package_id": "OmarchyTV0",
+            "required_version": "2.3",
+            "added": "2026-12-11",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/OmarchyTV.wgt",
+            "size": 12676034,
+            "sha256": "0afcc527ef9aceadd3c4b5368b2c885a3754cc361ed2b94d70d915d09fe1be93",
+            "preview_image": "https://raw.githubusercontent.com/piermark/omarchytv/main/docs/media/tizen-home.jpg"
           },
           {
             "file": "OmegaTube.tpk",
