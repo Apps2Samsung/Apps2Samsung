@@ -1,7 +1,7 @@
-JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LSrgbwjwc+jJGYeoJZ0Mx3l31LuEtpnrm+zd7EPfs7vCJ2LK81JJXmRSqWCJcWQviuwF7E2LOINfjwphLYQJBrKrAIijCoucHsoyfIeUgnE0K/+dKCxboHah0qxWJboN3NQ2cKpLyEz53r2YejDHirSpfDbqw8E3ytpfWu8IrytDLqV5UEyUx9HIN+kR4VtroW1CLq0K0ycKpRKwD9PnoiRnuovamseZ8xBGW+GuDqAehtjJla6sIPl1ol1bw7rWSsk9AEomRZBapk4PTDQ+Yg6Dji8FTO/aDo+iG+cURehdnh3zFBa5iH02AHR5xzAagiKjmilCu9T7FXhnyZx4ueez9Ua4EK9lkIqh7zui5T7FtXi8iRagVh3bzkh+/GP4qep6f5iQDM/9PCwjPlA9R54qVm/wJccj+GbJ1C7q7CiRJRudLf
+H5yJMBTJbvpVnqE4RaTSftL4tx2Pgi+4W+R4T+ySzDKyIhfQ+CHjPj3tWZzHly7Ec6tiLFn7Nz3ptJYk0XHnmuQlMXhtIE6sr4qaScIj2rn+FuAaydfi6hojOAbB9YDT1+nTyA7F++klou8EkwhX26rfQ1aVoS0SHG2XlEEL3JJp4xqClqxH85/dy4ejEQN+di1LJukQ34ZEhIauASWKUR7gDhiQry7nOluOQd0wP0SxNr3mGZBmkqRsEdFMkXm7bHfnJwa7nhPLz4LSI/+YgCJcAF28A36eGKZNBQAAYzx5+4g2MOqweOUuMs5Z3QfEweOj6aYzkOnsbEB3KMZ/kjxhoWIimmDpz4DDwgCCdec0mfFUrWplkEDv8qpj7CVgW50W8DrEUJxK30Rbz++iezWuqFVjV8/DpA2nprBXY/JVK84wuTGA6FLgi19VPuRBCDSxoClKsVOi/xSiFNFU16YGPuPk8CuOhgVoXmPlzRdvJ4bm8FTehzfJN6yr42mX
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T10:51:09.5977773+00:00",
+  "generatedAt": "2026-12-11T17:33:31.7465657+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,22 +3239,34 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1034",
+      "latestTag": "community-1035",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/478035864",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/478584306",
           "name": "Tizen Community",
-          "tag_name": "community-1034",
-          "published_at": "2026-12-11T10:50:37Z",
+          "tag_name": "community-1035",
+          "published_at": "2026-12-11T17:32:49Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Arn0Plus.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Arn0Plus.wgt",
+              "size": 4346809,
+              "digest": "sha256:8e901d5c91bfe8f883840ba7b5715e97c6038c19a46f7db06b5b30ee38828bda",
+              "package_version": "0.9.14",
+              "app_id": "Arn0Lnchr0.Launcher",
+              "package_id": "Arn0Lnchr0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
+              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
+            },
+            {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/KMTV.wgt",
-              "size": 651296,
-              "digest": "sha256:56ac766e64da0206760209c5743b77f12ef59e03838707898774478cab90d070",
-              "package_version": "1.0.180",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/KMTV.wgt",
+              "size": 651760,
+              "digest": "sha256:2a4c74bf54dcd6e496966b89aaed694e182c6ab5f4302b14bb91ddd1d01351b5",
+              "package_version": "1.0.187",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
@@ -3262,20 +3274,68 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Nour-TV.wgt",
-              "size": 263309,
-              "digest": "sha256:68ea0860bbbe1f5ad4b541bc7321578fa83255336214f805159889e48ac3827e",
-              "package_version": "1.13.2",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/MonoServer.wgt",
+              "size": 1510784,
+              "digest": "sha256:3829733e2086265dc0a79a67d783451ac7983797d88d314bb3723e0ab26edaa6",
+              "package_version": "2.0.4",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "NativeAIO.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/NativeAIO.tpk",
+              "size": 1725487,
+              "digest": "sha256:42ecb12d76b1ccc1cbf7bcc23469f9683e2e11e6b6ffd0758faa280de8214f87",
+              "package_version": "1.3.0",
+              "app_id": "io.github.thomasrtg.nativeaio",
+              "package_id": "io.github.thomasrtg.nativeaio",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac.png",
+              "icon_digest": "sha256:5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Pley.wgt",
+              "size": 531345,
+              "digest": "sha256:162158f4624e90061ec5264fb84297e5363df7ccbc0d369cddd51949f0f6ec6d",
+              "package_version": "0.1.22",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Reelo.wgt",
+              "size": 13523384,
+              "digest": "sha256:1f24297bfd48dd53ca97ced12727cbc1aa9a428c0c642e972c38b5bfeddefc29",
+              "package_version": "0.17.45",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558.png",
+              "icon_digest": "sha256:1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558"
+            },
+            {
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/sard-samsung.wgt",
+              "size": 718862,
+              "digest": "sha256:04bbbb74971b55e451596e93332b4e081cb363863d046806720eea5b17f7ffba",
+              "package_version": "0.2.7",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Tessel-Lite.wgt",
               "size": 95733,
               "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
               "package_version": "1.1.0",
@@ -3287,15 +3347,27 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             },
             {
               "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel.wgt",
-              "size": 714355,
-              "digest": "sha256:8ea8febf75d08094f35c5d8c7fa86944da0acc7351628a4d5111e66d17cec4b8",
-              "package_version": "1.47.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Tessel.wgt",
+              "size": 717599,
+              "digest": "sha256:cea4d7afe44dc702aca796d8d2d1b8845f8a5ecb71d7b4baf935a55426ce1c5c",
+              "package_version": "1.48.0",
               "app_id": "madebypatk.vlcweb",
               "package_id": "madebypatk",
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
               "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "VortixTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/VortixTV.wgt",
+              "size": 1848944,
+              "digest": "sha256:f2237190818ee0b6c6276d9c098472de1d19132a208e8605f59d455b50937623",
+              "package_version": "2.2.7",
+              "app_id": "vortixtvv2.VortixTV",
+              "package_id": "vortixtvv2",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
+              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3476,18 +3548,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec.png",
               "icon_digest": "sha256:8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec"
-            },
-            {
-              "name": "Arn0Plus.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Arn0Plus.wgt",
-              "size": 4298025,
-              "digest": "sha256:0dad6da9e662616fc05339c248828a2edf3b8c74e323b0d74fc127888dd299ee",
-              "package_version": "0.9.12",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
-              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AthanTV.wgt",
@@ -4315,18 +4375,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "icon_digest": "sha256:cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711"
             },
             {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/MonoServer.wgt",
-              "size": 1507118,
-              "digest": "sha256:b81b4684a152d0218542850e287efe6f3c46fb1a826675e606f1b4109920a2cf",
-              "package_version": "2.0.2",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
               "name": "Moonfin-Lica-Fork.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Moonfin-Lica-Fork.wgt",
               "size": 15125659,
@@ -4475,18 +4523,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "icon_digest": "sha256:c53472d52c30b733113057d941acc010cb458188e89783c997cea07cb94901ca"
             },
             {
-              "name": "NativeAIO.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1018/NativeAIO.tpk",
-              "size": 1531864,
-              "digest": "sha256:92df545afcb8de121d9ae2e4249cd65edabf310318a953e6d8917928dba51b50",
-              "package_version": "1.2.2",
-              "app_id": "io.github.thomasrtg.nativeaio",
-              "package_id": "io.github.thomasrtg.nativeaio",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac.png",
-              "icon_digest": "sha256:5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac"
-            },
-            {
               "name": "NhaMinh.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/NhaMinh.wgt",
               "size": 12981250,
@@ -4497,6 +4533,18 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3.png",
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
+            },
+            {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Nour-TV.wgt",
+              "size": 263309,
+              "digest": "sha256:68ea0860bbbe1f5ad4b541bc7321578fa83255336214f805159889e48ac3827e",
+              "package_version": "1.13.2",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
             },
             {
               "name": "Nuvio-Legacy-tizen4.tpk",
@@ -4751,18 +4799,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Pley.wgt",
-              "size": 531345,
-              "digest": "sha256:77c80551725ef965b34b6a9390e6fd92ad1140720593cb24add530958080e0a9",
-              "package_version": "0.1.22",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Prairie.tpk",
               "size": 10438087,
@@ -4821,18 +4857,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Reelo.wgt",
-              "size": 13495694,
-              "digest": "sha256:1e3ed4b867b441212c62298567d940e967b1a5ef98bad3b71799489b8b21c12f",
-              "package_version": "0.17.43",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558.png",
-              "icon_digest": "sha256:1c10f081d732645edd73cd5ba240dc745de94281a79ce9640737b3deb47c4558"
             },
             {
               "name": "Reiverr.wgt",
@@ -5073,18 +5097,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
-            },
-            {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/sard-samsung.wgt",
-              "size": 720372,
-              "digest": "sha256:f167c392d965064c8d314f30f312ecda86f57b4e531a15f55c349de092f8d0e8",
-              "package_version": "0.2.5",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "ScummVM-no-games.wgt",
@@ -5891,18 +5903,6 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "VortixTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VortixTV.wgt",
-              "size": 1708715,
-              "digest": "sha256:6e209898bc7052f150e47ebe9efb65f7a0e00ba066c349628db4084875140571",
-              "package_version": "2.2.6",
-              "app_id": "vortixtvv2.VortixTV",
-              "package_id": "vortixtvv2",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
-              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
-            },
-            {
               "name": "Wall.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Wall.wgt",
               "size": 9543,
@@ -5977,19 +5977,13 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
           ],
           "beta_assets": [
             {
-              "name": "Arn0Plus.wgt.beta",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Arn0Plus.wgt.beta",
-              "size": 4335925,
-              "digest": "sha256:7a7760861ac0276c7b63b3e4a4567c94c4d657719fde6e0eb868c61cd7034dde"
-            },
-            {
               "name": "ChiakiForSamsungTV.wgt.beta",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/ChiakiForSamsungTV.wgt.beta",
               "size": 2478431,
               "digest": "sha256:5a5b38667197eec80cd21a791237679b00b200cb15b01f1e1e1d3f54fe60f1b7"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/catalog.json"
         }
       ],
       "catalog": {
@@ -6396,24 +6390,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "dx616b \u00B7 Arn0\u002B",
             "repo": "dx616b/arn0-tv",
             "host": "github",
-            "version": "0.9.12",
+            "version": "0.9.14",
             "app_id": "Arn0Lnchr0.Launcher",
             "package_id": "Arn0Lnchr0",
             "required_version": "3.0",
             "added": "2026-11-20",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Arn0Plus.wgt",
-            "size": 4298025,
-            "sha256": "0dad6da9e662616fc05339c248828a2edf3b8c74e323b0d74fc127888dd299ee",
-            "beta": {
-              "file": "Arn0Plus.wgt.beta",
-              "sha256": "7a7760861ac0276c7b63b3e4a4567c94c4d657719fde6e0eb868c61cd7034dde",
-              "version": "0.9.14",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1028/Arn0Plus.wgt.beta",
-              "size": 4335925
-            }
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Arn0Plus.wgt",
+            "size": 4346809,
+            "sha256": "8e901d5c91bfe8f883840ba7b5715e97c6038c19a46f7db06b5b30ee38828bda"
           },
           {
             "file": "AthanTV.wgt",
@@ -7496,23 +7480,22 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
           {
             "file": "KMTV.wgt",
             "name": "KM TV",
-            "description": "Remote-first IPTV player for your own M3U playlists, Xtream accounts, Stalker portals and Jellyfin: live TV with a guide, movies and series, subtitles and audio menus, add a playlist from your phone by QR code. No channels included. Optional account: free plan supports 1 TV; paid plans may support more.",
+            "description": "Free IPTV player for your own M3U playlists, Xtream accounts, Stalker portals and Jellyfin: live TV with a guide, movies and series, subtitles and audio menus, Arabic and English, add a playlist from your phone by QR code. No account and no channels included.",
             "category": "iptv",
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.180",
+            "version": "1.0.187",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/KMTV.wgt",
-            "size": 651296,
-            "sha256": "56ac766e64da0206760209c5743b77f12ef59e03838707898774478cab90d070",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/KMTV.wgt",
+            "size": 651760,
+            "sha256": "2a4c74bf54dcd6e496966b89aaed694e182c6ab5f4302b14bb91ddd1d01351b5",
             "flags": [
               "closed-source",
-              "self-updating",
-              "freemium"
+              "self-updating"
             ],
             "preview_image": "https://km-tv.pages.dev/screens/home.webp"
           },
@@ -7779,14 +7762,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.2",
+            "version": "2.0.4",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/MonoServer.wgt",
-            "size": 1507118,
-            "sha256": "b81b4684a152d0218542850e287efe6f3c46fb1a826675e606f1b4109920a2cf"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/MonoServer.wgt",
+            "size": 1510784,
+            "sha256": "3829733e2086265dc0a79a67d783451ac7983797d88d314bb3723e0ab26edaa6"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -8043,14 +8026,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "NativeAIO",
             "repo": "thomasrtg/native-aio",
             "host": "github",
-            "version": "1.2.2",
+            "version": "1.3.0",
             "app_id": "io.github.thomasrtg.nativeaio",
             "package_id": "io.github.thomasrtg.nativeaio",
             "required_version": "6.0",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1018/NativeAIO.tpk",
-            "size": 1531864,
-            "sha256": "92df545afcb8de121d9ae2e4249cd65edabf310318a953e6d8917928dba51b50"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/NativeAIO.tpk",
+            "size": 1725487,
+            "sha256": "42ecb12d76b1ccc1cbf7bcc23469f9683e2e11e6b6ffd0758faa280de8214f87"
           },
           {
             "file": "NhaMinh.wgt",
@@ -8524,9 +8507,9 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Pley.wgt",
             "size": 531345,
-            "sha256": "77c80551725ef965b34b6a9390e6fd92ad1140720593cb24add530958080e0a9"
+            "sha256": "162158f4624e90061ec5264fb84297e5363df7ccbc0d369cddd51949f0f6ec6d"
           },
           {
             "file": "Prairie.tpk",
@@ -8627,14 +8610,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.43",
+            "version": "0.17.45",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Reelo.wgt",
-            "size": 13495694,
-            "sha256": "1e3ed4b867b441212c62298567d940e967b1a5ef98bad3b71799489b8b21c12f",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Reelo.wgt",
+            "size": 13523384,
+            "sha256": "1f24297bfd48dd53ca97ced12727cbc1aa9a428c0c642e972c38b5bfeddefc29",
             "flags": [
               "closed-source"
             ]
@@ -9031,14 +9014,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "sard-samsung",
             "repo": "d7ooye/sard-samsung",
             "host": "github",
-            "version": "0.2.5",
+            "version": "0.2.7",
             "app_id": "SardTv7Sm1.SARD",
             "package_id": "SardTv7Sm1",
             "required_version": "3.0",
             "added": "2026-11-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/sard-samsung.wgt",
-            "size": 720372,
-            "sha256": "f167c392d965064c8d314f30f312ecda86f57b4e531a15f55c349de092f8d0e8",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/sard-samsung.wgt",
+            "size": 718862,
+            "sha256": "04bbbb74971b55e451596e93332b4e081cb363863d046806720eea5b17f7ffba",
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
@@ -9620,7 +9603,7 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9634,14 +9617,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.47.0",
+            "version": "1.48.0",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1034/Tessel.wgt",
-            "size": 714355,
-            "sha256": "8ea8febf75d08094f35c5d8c7fa86944da0acc7351628a4d5111e66d17cec4b8",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/Tessel.wgt",
+            "size": 717599,
+            "sha256": "cea4d7afe44dc702aca796d8d2d1b8845f8a5ecb71d7b4baf935a55426ce1c5c",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
@@ -10519,14 +10502,14 @@ JsF1MDKxbAHNl5mjgin617Hd7+d6TLNg4ZXj+ORIY3qaEaVEbsqTghbQvqFeyZzsl5+8eDdxHn9Ay5LS
             "variant": "VortixTV",
             "repo": "Rusty24h/VortixTV",
             "host": "github",
-            "version": "2.2.6",
+            "version": "2.2.7",
             "app_id": "vortixtvv2.VortixTV",
             "package_id": "vortixtvv2",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VortixTV.wgt",
-            "size": 1708715,
-            "sha256": "6e209898bc7052f150e47ebe9efb65f7a0e00ba066c349628db4084875140571",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1035/VortixTV.wgt",
+            "size": 1848944,
+            "sha256": "f2237190818ee0b6c6276d9c098472de1d19132a208e8605f59d455b50937623",
             "cert_level": "partner"
           },
           {
