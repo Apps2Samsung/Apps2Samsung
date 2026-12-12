@@ -86,6 +86,17 @@ public sealed class DesktopSettings
         set => Set(UserSourcesKey, value ?? string.Empty, "the source");
     }
 
+    /// <summary>The launcher icon chosen per app (Core <c>CustomIconPackagePatcher</c>): the desktop's
+    /// map of Settings > App icons, so an icon set by `icons set` shows there and the other way round.</summary>
+    public string CustomAppIconsJson
+    {
+        get => Get("CustomAppIconsJson");
+        set => Set("CustomAppIconsJson", value ?? string.Empty, "the app icon");
+    }
+
+    /// <summary>The launcher title chosen per app in the desktop's Settings > App icons; an install from here applies it too.</summary>
+    public string CustomAppTitlesJson => Get("CustomAppTitlesJson");
+
     /// <summary>The desktop's "Include beta updates" (Settings): the CLI's `self-update` follows the
     /// same releases and `--channel` sets it. Null when nothing chose yet (no desktop on this device).</summary>
     public bool? IncludeBetaUpdates
