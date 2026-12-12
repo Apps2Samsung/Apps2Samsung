@@ -179,6 +179,8 @@ namespace Apps2Samsung.ViewModels
                 // Asked before the tunnel exists: the TV takes one developer connection at a time, and
                 // from the attach on the tunnel is it, so the app list would not get through.
                 await LoadServiceSuggestionsAsync();
+                if (await AbandonIfClosedAsync())
+                    return;
 
                 // Debug mode only reports an inspector port for the launch it performs itself, so the
                 // app has to be down first. It may well not be running — that is not a failure.
@@ -191,22 +193,37 @@ namespace Apps2Samsung.ViewModels
                     Trace.WriteLine($"[debug] pre-stop of {_app.TizenId} failed (continuing): {ex.Message}");
                 }
 
+                if (await AbandonIfClosedAsync())
+                    return;
+
                 var (port, session) = await _installer.DebugAppAsync(_tvIp, _app.TizenId);
                 _session = session;
                 _localPort = port;
+                if (await AbandonIfClosedAsync())
+                    return;
 
                 var targets = await DevToolsInspector.ListTargetsAsync(port);
+                if (await AbandonIfClosedAsync())
+                    return;
                 foreach (var target in targets)
                     Targets.Add(target);
 
                 // A .wgt normally has exactly one page. When the TV reports several, attach to the
                 // first and let the picker in the header switch — no modal question on the way in.
                 await ConnectAsync(targets[0]);
+                if (await AbandonIfClosedAsync())
+                    return;
                 Attached?.Invoke(port);
             }
             catch (Exception ex)
             {
                 Trace.WriteLine($"[debug] attach to {_app.TizenId} failed: {ex}");
+
+                // Closed while attaching: nobody is looking at this console any more, so no
+                // error dialog over a window that is gone.
+                if (await AbandonIfClosedAsync())
+                    return;
+
                 SetStatus(ConsoleStatus.Detached);
                 Append(new ConsoleEntry(DateTimeOffset.Now, ConsoleLevel.Error,
                     string.Format("statusDebugAttachFailed".Localized(), _app.DisplayName, Apps2Samsung.Sdb.TizenAppDebugger.FailureText(ex, key => key.Localized())), null));
@@ -218,6 +235,28 @@ namespace Apps2Samsung.ViewModels
             {
                 IsAttaching = false;
             }
+        }
+
+        // The window can be closed while the TV is still answering the attach. The detach that
+        // close runs finds nothing to take down yet, so whatever the attach brings up after it
+        // (the tunnel, the console) is taken down here; otherwise it would stay up behind a closed
+        // window and keep the TV's one developer connection.
+        private async Task<bool> AbandonIfClosedAsync()
+        {
+            if (!_detaching && !IsDetached)
+                return false;
+
+            await CloseConsoleAsync();
+
+            var session = _session;
+            _session = null;
+            if (session is not null)
+            {
+                try { await session.DisposeAsync(); }
+                catch (Exception ex) { Trace.WriteLine($"[debug] tunnel teardown: {ex.Message}"); }
+            }
+
+            return true;
         }
 
         private async Task ConnectAsync(DevToolsTarget target, ConsoleReplayMark seen = default)
@@ -311,11 +350,12 @@ namespace Apps2Samsung.ViewModels
             await CloseConsoleAsync();
             await CloseServiceConsoleAsync();
 
-            if (_session is not null)
+            var session = _session;
+            _session = null;
+            if (session is not null)
             {
-                try { await _session.DisposeAsync(); }
+                try { await session.DisposeAsync(); }
                 catch (Exception ex) { Trace.WriteLine($"[debug] tunnel teardown: {ex.Message}"); }
-                _session = null;
             }
 
             if (_serviceSession is not null)
