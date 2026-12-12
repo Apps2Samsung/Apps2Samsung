@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T19:57:52.6440469+00:00",
+  "generatedAt": "2026-12-12T21:57:59.3981527+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,27 +3238,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1044",
+      "latestTag": "community-1045",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/479789788",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/479870079",
           "name": "Tizen Community",
-          "tag_name": "community-1044",
-          "published_at": "2026-12-12T19:57:15Z",
+          "tag_name": "community-1045",
+          "published_at": "2026-12-12T21:57:21Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1044/Reelo.wgt",
-              "size": 13806791,
-              "digest": "sha256:feb2340e00cdbd111879b62c6dca722625480466e390382d91d75b00c26a408a",
-              "package_version": "0.17.47",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+              "name": "Arn0Plus.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/Arn0Plus.wgt",
+              "size": 4355147,
+              "digest": "sha256:eb4c086583dc3ba3056b763036e5ceb23c858b165980ad1a4388e7a7bf747a68",
+              "package_version": "0.9.16",
+              "app_id": "Arn0Lnchr0.Launcher",
+              "package_id": "Arn0Lnchr0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
+              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/KMTV.wgt",
+              "size": 687780,
+              "digest": "sha256:b4e2de0cb6271c33aed4ed63890e1189cb7ecd0c3f9bf9ae9e640e870c38937b",
+              "package_version": "1.0.200",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/Pley.wgt",
+              "size": 532207,
+              "digest": "sha256:3c3ff8c50ae35721e2e07d6f2679c6d846a6aebfe466b4612fe9ee4520443573",
+              "package_version": "0.1.23",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "WiiM-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/WiiM-TV.wgt",
+              "size": 154324,
+              "digest": "sha256:db5f6947476ae6cf03828e2fe6a7b4fbf0319a5e2020acf93bfd85803c2aecca",
+              "package_version": "1.61.0",
+              "app_id": "wiimtvnas1.NowPlaying",
+              "package_id": "wiimtvnas1",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ec4220f2b6c89d93e4d5654ea20c8c4fed1ccb731075b339ce07b379a45872b6.png",
+              "icon_digest": "sha256:ec4220f2b6c89d93e4d5654ea20c8c4fed1ccb731075b339ce07b379a45872b6"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3439,18 +3475,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec.png",
               "icon_digest": "sha256:8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec"
-            },
-            {
-              "name": "Arn0Plus.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/Arn0Plus.wgt",
-              "size": 4355798,
-              "digest": "sha256:286239196b4d5f7edd0abeae5376e3319011b3f9b2155563e7d46f8551967b39",
-              "package_version": "0.9.15",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
-              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AthanTV.wgt",
@@ -4110,18 +4134,6 @@
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/KMTV.wgt",
-              "size": 686390,
-              "digest": "sha256:e7650a7e06ab7827b505c36c561f8ba4f85059825b2d393a554846618e7b2582",
-              "package_version": "1.0.199",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4738,18 +4750,6 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Pley.wgt",
-              "size": 532207,
-              "digest": "sha256:531926597a79eadedaad4b045f0c96f74ef44135d4af44bfcda984e77948e87a",
-              "package_version": "0.1.23",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Prairie.tpk",
               "size": 10438087,
@@ -4808,6 +4808,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1044/Reelo.wgt",
+              "size": 13806791,
+              "digest": "sha256:feb2340e00cdbd111879b62c6dca722625480466e390382d91d75b00c26a408a",
+              "package_version": "0.17.47",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5926,18 +5938,6 @@
               "icon_digest": "sha256:0c1414bde5e28c0d383659a9b3ee4fb6898ebf11f706c0d32c876d2312fe9a6e"
             },
             {
-              "name": "WiiM-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1043/WiiM-TV.wgt",
-              "size": 148876,
-              "digest": "sha256:a5f8b7107dd2b326dd918fb2e2ad714f8fdb2730deea743c5161083da2708891",
-              "package_version": "1.60.0",
-              "app_id": "wiimtvnas1.NowPlaying",
-              "package_id": "wiimtvnas1",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ec4220f2b6c89d93e4d5654ea20c8c4fed1ccb731075b339ce07b379a45872b6.png",
-              "icon_digest": "sha256:ec4220f2b6c89d93e4d5654ea20c8c4fed1ccb731075b339ce07b379a45872b6"
-            },
-            {
               "name": "Xtivio-IPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Xtivio-IPTV.wgt",
               "size": 2358055,
@@ -5986,7 +5986,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1044/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/catalog.json"
         }
       ],
       "catalog": {
@@ -6393,14 +6393,14 @@
             "variant": "dx616b \u00B7 Arn0\u002B",
             "repo": "dx616b/arn0-tv",
             "host": "github",
-            "version": "0.9.15",
+            "version": "0.9.16",
             "app_id": "Arn0Lnchr0.Launcher",
             "package_id": "Arn0Lnchr0",
             "required_version": "3.0",
             "added": "2026-11-20",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/Arn0Plus.wgt",
-            "size": 4355798,
-            "sha256": "286239196b4d5f7edd0abeae5376e3319011b3f9b2155563e7d46f8551967b39"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/Arn0Plus.wgt",
+            "size": 4355147,
+            "sha256": "eb4c086583dc3ba3056b763036e5ceb23c858b165980ad1a4388e7a7bf747a68"
           },
           {
             "file": "AthanTV.wgt",
@@ -7478,14 +7478,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.199",
+            "version": "1.0.200",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/KMTV.wgt",
-            "size": 686390,
-            "sha256": "e7650a7e06ab7827b505c36c561f8ba4f85059825b2d393a554846618e7b2582",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/KMTV.wgt",
+            "size": 687780,
+            "sha256": "b4e2de0cb6271c33aed4ed63890e1189cb7ecd0c3f9bf9ae9e640e870c38937b",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8500,9 +8500,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/Pley.wgt",
             "size": 532207,
-            "sha256": "531926597a79eadedaad4b045f0c96f74ef44135d4af44bfcda984e77948e87a"
+            "sha256": "3c3ff8c50ae35721e2e07d6f2679c6d846a6aebfe466b4612fe9ee4520443573"
           },
           {
             "file": "Prairie.tpk",
@@ -10550,14 +10550,14 @@
             "variant": "WiiM-TV",
             "repo": "Balgio-ca/wiim-app-tizen-samsung-tv",
             "host": "github",
-            "version": "1.60.0",
+            "version": "1.61.0",
             "app_id": "wiimtvnas1.NowPlaying",
             "package_id": "wiimtvnas1",
             "required_version": "6.0",
             "added": "2026-12-12",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1043/WiiM-TV.wgt",
-            "size": 148876,
-            "sha256": "a5f8b7107dd2b326dd918fb2e2ad714f8fdb2730deea743c5161083da2708891",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/WiiM-TV.wgt",
+            "size": 154324,
+            "sha256": "db5f6947476ae6cf03828e2fe6a7b4fbf0319a5e2020acf93bfd85803c2aecca",
             "flags": [
               "self-updating"
             ],
