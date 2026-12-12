@@ -38,6 +38,8 @@ public static class Help
                                        there is one, --channel stable|beta picks which releases count
           sources [add|remove ...]     your own sources: a GitHub repository, a release, a .wgt/.tpk link or a
                                        .json feed, listed by `catalog` next to the community apps
+          icons [set|reset ...]        your own launcher icon for an app: a PNG that goes into the package at
+                                       every install of it
 
         options
           --json                       one JSON document on stdout instead of text (progress stays on stderr)
@@ -314,6 +316,29 @@ public static class Help
         in the browser when none covers the TV yet. It is stopped again when the command ends.
         """;
 
+    private const string Icons = """
+        usage: apps2samsung-cli icons [--json]
+               apps2samsung-cli icons set <app|file.wgt> <image.png> [--from <source>]
+               apps2samsung-cli icons reset <app>
+
+        Your own launcher icon for an app, the same choice the desktop app keeps under Settings >
+        App icons (shared through its settings.json). `icons` lists the icons that are set.
+
+        `icons set` takes a catalog app by name, as `install` does, or a .wgt file of your own, and a
+        PNG image. The image is copied into the data folder, so the original can go. From then on
+        every `install`, `update` and `sign` of that app writes it into the package before signing,
+        whichever variant or version is installed.
+
+        An app that is on the TV already keeps its icon until it is installed again:
+          apps2samsung-cli install <app> --tv <ip>
+
+        `icons reset <app>` goes back to the app's own icon, again from the next install on.
+
+        Only .wgt web apps: a native .tpk app's icon cannot be swapped. The TV shows the image as it
+        is, so give it the shape of the app's own icon. A title set in the desktop app is applied
+        here too.
+        """;
+
     private const string Sources = """
         usage: apps2samsung-cli sources [--json]
                apps2samsung-cli sources add <link> [--name <name>] [--category <id>] [--partner]
@@ -465,6 +490,7 @@ public static class Help
         "menu" => Menu,
         "catalog" or "search" or "apps" => Catalog,
         "sources" or "source" => Sources,
+        "icons" or "icon" => Icons,
         "tv" => Tv,
         "install" => Install,
         "update" or "upgrade" => Update,

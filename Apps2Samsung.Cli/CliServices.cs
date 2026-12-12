@@ -102,8 +102,14 @@ public sealed class CliServices : IAsyncDisposable
         var certService = new TizenCertificateService(Http, CertificateEndpoints.Default);
         Provisioning = new CertificateProvisioningService(certService, login);
 
-        // Only the patcher that has input here: a community package's user_settings (#791).
-        Installer = new PackageInstaller(Sdb, Config, new IPackagePatcher[] { new UserSettingsPatcher(Config), new TvStoreAddressPatcher() });
+        // Only the patchers that have input here: a community package's user_settings (#791), and the
+        // launcher icon or title chosen per app (`icons`, or the desktop's Settings > App icons), last
+        // so the choice wins over the package's own.
+        Installer = new PackageInstaller(Sdb, Config, new IPackagePatcher[]
+        {
+            new UserSettingsPatcher(Config), new TvStoreAddressPatcher(),
+            new AppTitlePackagePatcher(Config), new CustomIconPackagePatcher(Config, new NoOblongIconSource()),
+        });
     }
 
     public async ValueTask DisposeAsync()

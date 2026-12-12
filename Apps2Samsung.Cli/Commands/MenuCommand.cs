@@ -175,6 +175,7 @@ internal sealed class Menu
             items.Add(new Item(TvLabel(tv), tv));
         items.Add(new Item($"{A("+")} Another address{Ellipsis}", "address"));
         items.Add(new Item($"{A("↻".Length == 1 && _unicode ? "↻" : "*")} Scan again", "scan"));
+        items.Add(new Item(M("App icons"), "icons"));
         items.Add(new Item(M("Session log"), "log"));
         items.Add(new Item(_update.IsCompletedSuccessfully && _update.Result is { Available: true } newer
             ? $"{A("Update Apps2Samsung")}  {M(E(newer.Rebuilt ? "a newer build of " + newer.Latest : newer.Latest + " is available"))}"
@@ -201,6 +202,9 @@ internal sealed class Menu
                 case "scan":
                     await ScanAsync();
                     return await PickTvAsync(listed: true);
+                case "icons":
+                    await AppIconsAsync();
+                    return await PickTvAsync();
                 case "log":
                     await SessionLogAsync();
                     return await PickTvAsync();
@@ -630,6 +634,49 @@ internal sealed class Menu
         }
         _con.WriteLine();
         await PauseAsync();
+    }
+
+    // ---- app icons ----
+
+    /// <summary>The user's own launcher icons (#975): the list, then one to set or to take away. No TV involved.</summary>
+    private async Task AppIconsAsync()
+    {
+        while (true)
+        {
+            Screen();
+            _con.MarkupLine("[bold]App icons[/]");
+            _con.MarkupLine(M("Your own launcher icon for an app, written into the package at every install of it."));
+            _con.WriteLine();
+            await Dispatch.RunLineAsync(new[] { "icons" }.Concat(_s.Options.Passthrough).ToList(), _ct, _s.Sdb);
+            _con.WriteLine();
+            var set = IconsCommand.Load(_s.Desktop.CustomAppIconsJson).Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase).ToList();
+            var items = new List<Item> { Act("Set an icon", "a PNG for a catalog app or a .wgt file", "set") };
+            if (set.Count > 0)
+                items.Add(Act("Reset an icon", "back to the app's own", "reset"));
+            items.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
+            var pick = await SelectAsync(M("App icons"), items);
+            if (pick.Tag is "set")
+            {
+                var app = await AskAsync($"The app's catalog name, or a .wgt file{M(" (empty goes back)")}:", allowEmpty: true);
+                if (string.IsNullOrWhiteSpace(app))
+                    continue;
+                var image = await AskAsync($"The path of the PNG image{M(" (empty goes back)")}:", allowEmpty: true);
+                if (string.IsNullOrWhiteSpace(image))
+                    continue;
+                await RunAsync("icons", "set", app.Trim().Trim('"', '\''), image.Trim().Trim('"', '\''));
+            }
+            else if (pick.Tag is "reset")
+            {
+                var rows = set.Select(k => new Item(E(k), k)).ToList();
+                rows.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
+                var which = await SelectAsync(M("Reset which app's icon"), rows);
+                if (which.Tag is "back")
+                    continue;
+                await RunAsync("icons", "reset", (string)which.Tag!);
+            }
+            else
+                return;
+        }
     }
 
     // ---- install ----

@@ -275,6 +275,10 @@ public static class InstallCommand
             }
         }
 
+        // The user's own launcher icon (`icons`), said so the swap is no surprise on the TV.
+        if (IconsCommand.IconFor(s.Config.CustomAppIconsJson, Path.GetFileName(packagePath)) is { } ownIcon)
+            s.Out.Progress($"Using your icon {Path.GetFileName(ownIcon)} for {appName}…");
+
         try
         {
             if (viaTvStore)
