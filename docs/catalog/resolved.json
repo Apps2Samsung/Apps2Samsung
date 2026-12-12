@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T17:57:10.0164464+00:00",
+  "generatedAt": "2026-12-12T18:06:27.8620119+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,39 +3238,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1042",
+      "latestTag": "community-1043",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/479699093",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/479706395",
           "name": "Tizen Community",
-          "tag_name": "community-1042",
-          "published_at": "2026-12-12T17:56:37Z",
+          "tag_name": "community-1043",
+          "published_at": "2026-12-12T18:06:10Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Bilibili.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1042/Bilibili.wgt",
-              "size": 681334,
-              "digest": "sha256:7910c949eec77b058cb9503092117d52e57c9ee4c77e658c43fddb70a15d3e43",
-              "package_version": "1.6.6",
-              "app_id": "BiliTvApp0.Bilibili",
-              "package_id": "BiliTvApp0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
-              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
-            },
-            {
-              "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1042/ChiakiForSamsungTV.wgt",
-              "size": 2503376,
-              "digest": "sha256:37aa12d0dc1c39be88a9b7aa90f2be575877165aab28656c7aedcd27ad3dd2ac",
-              "package_version": "0.5.8",
-              "app_id": "ChIaKiTiZ1.ChiakiTizen",
-              "package_id": "ChIaKiTiZ1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
-              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
+              "name": "WiiM-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1043/WiiM-TV.wgt",
+              "size": 148876,
+              "digest": "sha256:a5f8b7107dd2b326dd918fb2e2ad714f8fdb2730deea743c5161083da2708891",
+              "package_version": "1.60.0",
+              "app_id": "wiimtvnas1.NowPlaying",
+              "package_id": "wiimtvnas1",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ec4220f2b6c89d93e4d5654ea20c8c4fed1ccb731075b339ce07b379a45872b6.png",
+              "icon_digest": "sha256:ec4220f2b6c89d93e4d5654ea20c8c4fed1ccb731075b339ce07b379a45872b6"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3523,6 +3511,18 @@
               "icon_digest": "sha256:f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e"
             },
             {
+              "name": "Bilibili.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1042/Bilibili.wgt",
+              "size": 681334,
+              "digest": "sha256:7910c949eec77b058cb9503092117d52e57c9ee4c77e658c43fddb70a15d3e43",
+              "package_version": "1.6.6",
+              "app_id": "BiliTvApp0.Bilibili",
+              "package_id": "BiliTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
+              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
+            },
+            {
               "name": "BiliTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/BiliTV.wgt",
               "size": 63035,
@@ -3569,6 +3569,18 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de.png",
               "icon_digest": "sha256:c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de"
+            },
+            {
+              "name": "ChiakiForSamsungTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1042/ChiakiForSamsungTV.wgt",
+              "size": 2503376,
+              "digest": "sha256:37aa12d0dc1c39be88a9b7aa90f2be575877165aab28656c7aedcd27ad3dd2ac",
+              "package_version": "0.5.8",
+              "app_id": "ChIaKiTiZ1.ChiakiTizen",
+              "package_id": "ChIaKiTiZ1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
+              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
               "name": "Chouette-TV.wgt",
@@ -5974,7 +5986,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1042/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1043/catalog.json"
         }
       ],
       "catalog": {
@@ -10529,6 +10541,27 @@
             "flags": [
               "closed-source"
             ]
+          },
+          {
+            "file": "WiiM-TV.wgt",
+            "name": "WiiM TV",
+            "description": "Now playing screen and remote for a WiiM streamer. REQUIRES the free WiiM TV server, installed with Docker on an always-on device on your network (a NAS, a Raspberry Pi or a Linux computer): the app does nothing without it. On first start, the app looks for the server and shows a QR code to the install guide if it finds none. Shows the cover and audio quality, queue, library, source, EQ, subwoofer and multiroom settings, a vinyl turntable, VU meters and a fireplace mode.",
+            "category": "media",
+            "variant": "WiiM-TV",
+            "repo": "Balgio-ca/wiim-app-tizen-samsung-tv",
+            "host": "github",
+            "version": "1.60.0",
+            "app_id": "wiimtvnas1.NowPlaying",
+            "package_id": "wiimtvnas1",
+            "required_version": "6.0",
+            "added": "2026-12-12",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1043/WiiM-TV.wgt",
+            "size": 148876,
+            "sha256": "a5f8b7107dd2b326dd918fb2e2ad714f8fdb2730deea743c5161083da2708891",
+            "flags": [
+              "self-updating"
+            ],
+            "preview_image": "https://raw.githubusercontent.com/Balgio-ca/wiim-app-tizen-samsung-tv/main/docs/images/now-playing.jpg"
           },
           {
             "file": "Xtivio-IPTV.wgt",
