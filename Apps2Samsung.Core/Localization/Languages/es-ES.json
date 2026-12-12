@@ -470,6 +470,7 @@
   "lblToolboxFilter": "Buscar aplicaciones...",
   "lblToolboxOnTv": "en esta TV",
   "lblToolboxSystemApps": "Aplicaciones de sistema ocultas",
+  "lblToolboxSystemAppsHint": "Los menús propios del televisor, que se abren con ID porque la combinación de teclas que solía abrirlos ha dejado de funcionar. No son aplicaciones de Smart Hub, por lo que ni el canal de red ni la conexión del desarrollador las admiten; se inician desde el agente de depuración, que realiza la solicitud directamente a la plataforma. Primero, conéctalo con el botón de la parte superior. No todos los modelos disponen de todos ellos.",
   "lblToolboxSystemAppCaution": "Cuidado: esta puede cambiar o restablecer la configuración de la TV.",
   "lblToolboxLaunchRefused": "La TV rechazó abrir {0}: {1}",
   "lblToolboxAgent": "Agente de depuración",
