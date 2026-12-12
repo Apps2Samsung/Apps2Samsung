@@ -2,7 +2,10 @@ using Apps2Samsung.ViewModels;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Threading;
+using System;
 using System.Collections.Specialized;
+using System.Diagnostics;
+using System.Threading.Tasks;
 
 namespace Apps2Samsung.Views
 {
@@ -10,6 +13,7 @@ namespace Apps2Samsung.Views
     {
         private readonly DebugConsoleViewModel? _vm;
         private bool _scrollQueued;
+        private bool _closeStarted;
         private bool _closingForReal;
 
         public DebugConsoleWindow(DebugConsoleViewModel vm)
@@ -18,7 +22,9 @@ namespace Apps2Samsung.Views
             _vm = vm;
             DataContext = vm;
 
-            vm.OnRequestClose += Close;
+            // The close button's click is still routing when the command runs; closing under it
+            // disposes the window mid-event, so the close waits for the dispatcher (as the dialogs do).
+            vm.OnRequestClose += () => Dispatcher.UIThread.Post(Close);
             vm.Rows.CollectionChanged += OnRowsChanged;
 
             // Attach once the window is up so the user sees the "Attaching…" state while the TV
@@ -27,16 +33,40 @@ namespace Apps2Samsung.Views
 
             // Closing has to wait for the tunnel to come down, and Avalonia's Closing is synchronous:
             // cancel the first attempt, detach, then close for real.
-            Closing += async (_, e) =>
+            Closing += (_, e) =>
             {
                 if (_closingForReal || vm.IsDetached)
                     return;
 
                 e.Cancel = true;
-                await vm.DetachAsync();
-                _closingForReal = true;
-                Close();
+
+                // A second close while the first still waits on the TV changes nothing.
+                if (_closeStarted)
+                    return;
+                _closeStarted = true;
+                _ = CloseAfterDetachAsync(vm);
             };
+        }
+
+        // The window leaves the screen at once and is destroyed only after the tunnel is down, from
+        // the dispatcher and never from inside the close request that asked for it. Windows was
+        // seen keeping the frame of this window on the desktop after a close (#1236); a window that
+        // is already hidden when it is destroyed has no frame left to keep. It also means a slow TV
+        // no longer leaves a window that looks like it ignored the click.
+        private async Task CloseAfterDetachAsync(DebugConsoleViewModel vm)
+        {
+            Hide();
+            try
+            {
+                await vm.DetachAsync();
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[debug] detach on close failed: {ex.Message}");
+            }
+
+            _closingForReal = true;
+            Dispatcher.UIThread.Post(Close);
         }
 
         // Parameterless ctor for the XAML designer.
