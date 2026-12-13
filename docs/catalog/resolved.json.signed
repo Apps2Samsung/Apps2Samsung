@@ -1,7 +1,7 @@
-eE3MOs5pGP+WriR4S9cCaYDO6+AdJSRYHlqtghxlK3CNmuFZK8rsIWi2fWBrG/pdx9ZLQ38NzlPl/A+c8beT0BbcINjMsCmbo3qA83r8OfFmB/9OPqNYCZ29dngIdl2z5YpvBgVsn+/4AUSFCxo9Y9RBbR0l7GGsGbyEaG82KFaTCeSOe4D+fL88m5gT9qhTjrGMQyOyjWF4oeT1P7vdb9mpOdy7s7hMlvLMLGXoVfo3r9S2cAVSemL4x/La/EjffbMEBVhIJQQGTMAiDljXNIwuO/40KQEgYVxC4ngDJKfbpeu2JdN+04IFD98YlmgjPxzTH/vg7O9kT5haog2GeFmr+98diCUgbf9CXePu6PVZteTo0zSwlAhZDN9EjG6vXMHednrymCk/p4lG8vaXHNNidQEJsq/+qOP4vK71x8U7Xc/8xNndJsQ4IgflYDLQjsOTt5jKTxjFYMZ5T2WSKsNUdqIOG3csgxt6TA2Wk8YAxgf1pwjom4WaBKL6qtL2
+nH3IfrsjJRDA6xq1ul0vXZ17PdRLy29pxkpK0Hlx2MBhqFEne/e6wrhvEljFmdidukgddla5nV0OH629LFU9vz/7u/pQHMCE+4yCZ1E21Azw7JNC7xf65a43MeO0PL+7OAlIl2kkeNW+E8xoQ7c9WPfcaivF2Aj7HABDJZlCxVNHD3CNzJinPa5ESvF4gf/S8hnkieLWrN0g0AB22GvA1As0xgDcOZTFqJGAJ/oRiNVHVj9SchpkjTEwMHFJOp81aYgTs5589z+qMUt7976p6kufnVSoRnlk8wf/6/ppJBURhYoilPs20jjCf///2Ri0Im4plNIr5hzWhCUsDGd6vYhYEAWK8+0Xk3XZm30afS4ImcOosPpCaxspYmjMECmuW9/sJCAPQE5pJMKJSBaGHOkrjqEzn42Tw64ZUyXH6OSr3ISr2mbplb+1EFsoR6hKA/mSoTUH7YkmvOPNxoRzWTsx4tAV6e3TGykPnZhYUBzTpi8Lv2Stn3fF9lkNniJC
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T04:06:51.7864133+00:00",
+  "generatedAt": "2026-12-13T05:56:53.1385343+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,40 +3239,16 @@ eE3MOs5pGP+WriR4S9cCaYDO6+AdJSRYHlqtghxlK3CNmuFZK8rsIWi2fWBrG/pdx9ZLQ38NzlPl/A+c
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1048",
+      "latestTag": "community-1049",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480071421",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480133781",
           "name": "Tizen Community",
-          "tag_name": "community-1048",
-          "published_at": "2026-12-13T03:57:37Z",
+          "tag_name": "community-1049",
+          "published_at": "2026-12-13T05:56:16Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1048/APLTV.wgt",
-              "size": 1778088,
-              "digest": "sha256:152f608b6cc73a82422e8d3a51194aa215c53a8683f95e7df8d92aa927b84d5c",
-              "package_version": "2.1.3",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1048/Pley.wgt",
-              "size": 532207,
-              "digest": "sha256:61e97bdee79b153850e86ca374cff1f86d6a41af5972f12934a88fe0916468ef",
-              "package_version": "0.1.23",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AerialScreensaver.wgt",
@@ -3404,6 +3380,18 @@ eE3MOs5pGP+WriR4S9cCaYDO6+AdJSRYHlqtghxlK3CNmuFZK8rsIWi2fWBrG/pdx9ZLQ38NzlPl/A+c
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
               "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1048/APLTV.wgt",
+              "size": 1778088,
+              "digest": "sha256:152f608b6cc73a82422e8d3a51194aa215c53a8683f95e7df8d92aa927b84d5c",
+              "package_version": "2.1.3",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
+              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -4739,6 +4727,18 @@ eE3MOs5pGP+WriR4S9cCaYDO6+AdJSRYHlqtghxlK3CNmuFZK8rsIWi2fWBrG/pdx9ZLQ38NzlPl/A+c
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1048/Pley.wgt",
+              "size": 532207,
+              "digest": "sha256:61e97bdee79b153850e86ca374cff1f86d6a41af5972f12934a88fe0916468ef",
+              "package_version": "0.1.23",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Prairie.tpk",
               "size": 10438087,
@@ -5995,7 +5995,7 @@ eE3MOs5pGP+WriR4S9cCaYDO6+AdJSRYHlqtghxlK3CNmuFZK8rsIWi2fWBrG/pdx9ZLQ38NzlPl/A+c
               "digest": "sha256:d4aee9b40ef1f0a7c49f1e29cf9be9941365c3e0355765957d8430efd2814e86"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1048/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1049/catalog.json"
         }
       ],
       "catalog": {
