@@ -1,7 +1,7 @@
-fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9fBDVuLbJBoAA9I0r0YCynlhf280Tq1KDvWqQr/BzsqsCYRzDwhBRIilL5YKcpewBHSFSJDu3v8IQFZLbn3OOrL1+I284cf/iScaOLLTXFg92tQFy3TG3ntoLlTYGnnUW8ke/aTLvjMFE44LkecA4u06BheTZbsKBTTZyP2aFpJCOxrmAr4qZU1jqA8/dR58BvpHPdleQxggmVY0hTNGhXbqF5OshrxIOqrRvfEkWhRbGxVbnEr2WTXusZ9P4Zcx0tqGzEH/efq4/WHScsQc6w1kDOFmMTusHJpxD+K0oMQAu8p6kgEc1srlqRnDHdq177psYe+2hr9d+5/qKkw5JdIztJPjWyQVFj5Xh5eLq+7u/18hnoooeG9frs5uBnyXNz+VaFErgWGmUCIAj8ER/QmtoBkJhfmsPYTYGqO+ipJafYf7M2
+bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8sJDZkP9BD5R0RyWdN4uC4gNQ2SSR7zD1ZGwAxSobjmlq7ilOtqE45VNQlQTTWDfNd1HAAUb5rAgsiZknVJ80l/di/OFRchabPQ3rd0aO8ilibLWSn4KCw4wHka4I6A/luV+c92wNo3bS9RGc59rx7tAYZpAhSF3hDk4CBeX2wZM4S/aTE8Ftaz5o3ia+fseFdZUOaSOy3die8jBD6ARRitrhyQnC6IAkvTFiwRJHxSqyadmPsvgTYgotR0EQILepJ8UgpyWNdRpiIWCjHZagJayQn+4B3wBO+0d62nmVuTuQX9CpYfTlMXb7boX74v/59BXpSqTEAikzefZ7fJoAY8wnirreOOP0bdw7JdWpafzOt7s4gfZuV/bWDOkQTYIOaeuxl/PrHuZbfnV8Bvw80wDTqnl2iE4uArM1X2hSkty+Hu3d
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T17:58:51.6498089+00:00",
+  "generatedAt": "2026-12-13T19:57:16.7863258+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,51 +3239,27 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1057",
+      "latestTag": "community-1058",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480664378",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480756205",
           "name": "Tizen Community",
-          "tag_name": "community-1057",
-          "published_at": "2026-12-13T17:58:14Z",
+          "tag_name": "community-1058",
+          "published_at": "2026-12-13T19:56:39Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Film-Merkezi.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/Film-Merkezi.wgt",
-              "size": 4179208,
-              "digest": "sha256:0f028a3dba5fc9c887d0746f9dba08673d8a7704d7f5dc73d54d24e0a73316a3",
-              "package_version": "3.0.0",
-              "app_id": "FilmMerkez.FilmMerkezi",
-              "package_id": "FilmMerkez",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409.png",
-              "icon_digest": "sha256:2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409"
-            },
-            {
-              "name": "LightKickTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/LightKickTV.wgt",
-              "size": 294337,
-              "digest": "sha256:e4451839af315191aef6079a77de6a03b1220cd32a217f56060f0f0767342074",
-              "package_version": "1.3.2",
-              "app_id": "KickIzle26.KickIzle",
-              "package_id": "KickIzle26",
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/Famcue.wgt",
+              "size": 415121,
+              "digest": "sha256:f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
+              "package_version": "2.1.0",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11.png",
-              "icon_digest": "sha256:de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11"
-            },
-            {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/Vetro.wgt",
-              "size": 1201355,
-              "digest": "sha256:a49f6c11baeebd11c2df34b4213b94afd252d2f43abb2bffd70e4b12cc599584",
-              "package_version": "0.7.6",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3822,18 +3798,6 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
             },
             {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Famcue.wgt",
-              "size": 414004,
-              "digest": "sha256:c12bc3c9406cb8f14f5a2c41300749b5ee7ebaf585731ef1571c105565bc2d3c",
-              "package_version": "2.0.9",
-              "app_id": "FamcueTV01.Famcue",
-              "package_id": "FamcueTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
-            },
-            {
               "name": "FCastReceiver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FCastReceiver.wgt",
               "size": 6669120,
@@ -3844,6 +3808,18 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/052b7ae138efde46f3342647543e2e9c7ff4da48677f5bddde1ea46c852b71a0.png",
               "icon_digest": "sha256:052b7ae138efde46f3342647543e2e9c7ff4da48677f5bddde1ea46c852b71a0"
+            },
+            {
+              "name": "Film-Merkezi.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/Film-Merkezi.wgt",
+              "size": 4179208,
+              "digest": "sha256:0f028a3dba5fc9c887d0746f9dba08673d8a7704d7f5dc73d54d24e0a73316a3",
+              "package_version": "3.0.0",
+              "app_id": "FilmMerkez.FilmMerkezi",
+              "package_id": "FilmMerkez",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409.png",
+              "icon_digest": "sha256:2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409"
             },
             {
               "name": "Fladder.tpk",
@@ -4205,6 +4181,18 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/22fcb939b55bad5a9d43d087b9c966bad2744b6d88647d6d058af141bb9b3d76.png",
               "icon_digest": "sha256:22fcb939b55bad5a9d43d087b9c966bad2744b6d88647d6d058af141bb9b3d76"
+            },
+            {
+              "name": "LightKickTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/LightKickTV.wgt",
+              "size": 294337,
+              "digest": "sha256:e4451839af315191aef6079a77de6a03b1220cd32a217f56060f0f0767342074",
+              "package_version": "1.3.2",
+              "app_id": "KickIzle26.KickIzle",
+              "package_id": "KickIzle26",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11.png",
+              "icon_digest": "sha256:de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11"
             },
             {
               "name": "Lobby.wgt",
@@ -5867,6 +5855,18 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/Vetro.wgt",
+              "size": 1201355,
+              "digest": "sha256:a49f6c11baeebd11c2df34b4213b94afd252d2f43abb2bffd70e4b12cc599584",
+              "package_version": "0.7.6",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
+            {
               "name": "VexonTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VexonTV.wgt",
               "size": 5814163,
@@ -5999,7 +5999,7 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/catalog.json"
         }
       ],
       "catalog": {
@@ -6967,14 +6967,14 @@ fMBuVLZsG+Wb/EthB/q2fNYhivVRwUmQxIw8Tn4VQbn0ylUn1MQPqN/KE/Nku39cvWSUggVgIM3RDx9f
             "variant": "Famcue",
             "repo": "VMrenato/famcue-downloads",
             "host": "github",
-            "version": "2.0.9",
+            "version": "2.1.0",
             "app_id": "FamcueTV01.Famcue",
             "package_id": "FamcueTV01",
             "required_version": "4.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Famcue.wgt",
-            "size": 414004,
-            "sha256": "c12bc3c9406cb8f14f5a2c41300749b5ee7ebaf585731ef1571c105565bc2d3c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/Famcue.wgt",
+            "size": 415121,
+            "sha256": "f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
             "flags": [
               "closed-source"
             ]
