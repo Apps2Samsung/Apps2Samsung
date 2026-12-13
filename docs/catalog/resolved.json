@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T05:56:53.1385343+00:00",
+  "generatedAt": "2026-12-13T07:57:01.3022208+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,16 +3238,52 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1049",
+      "latestTag": "community-1051",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480133781",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480201302",
           "name": "Tizen Community",
-          "tag_name": "community-1049",
-          "published_at": "2026-12-13T05:56:16Z",
+          "tag_name": "community-1051",
+          "published_at": "2026-12-13T07:56:31Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/j-flix.wgt",
+              "size": 1133383,
+              "digest": "sha256:418d9e32a494a0fb42d290d0cb5b3906f34cecb5e041207379081c17a8b36915",
+              "package_version": "1.1.5",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel.wgt",
+              "size": 731677,
+              "digest": "sha256:cb3d0548bbedabb29dc7931f069381b64f08a6237278efdd47419f091b60b453",
+              "package_version": "1.51.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AerialScreensaver.wgt",
@@ -4011,18 +4047,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e.png",
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
-            },
-            {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1036/j-flix.wgt",
-              "size": 1129357,
-              "digest": "sha256:5171fa00ed51a9ecd09d7da682b1ee2b0526d27bb314ba55715502f6725de027",
-              "package_version": "1.1.4",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
               "name": "Jellyfin-Bonfire.wgt",
@@ -5386,30 +5410,6 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/Tessel.wgt",
-              "size": 719418,
-              "digest": "sha256:1815262b87c383ec6d42179754e0d1477f99f75c9c7b4a0f24397a155fd73a2a",
-              "package_version": "1.49.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -5994,7 +5994,7 @@
               "digest": "sha256:d4aee9b40ef1f0a7c49f1e29cf9be9941365c3e0355765957d8430efd2814e86"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1049/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/catalog.json"
         }
       ],
       "catalog": {
@@ -7371,14 +7371,14 @@
             "variant": "j-flix",
             "repo": "ChickenTenderer/j-flix",
             "host": "github",
-            "version": "1.1.4",
+            "version": "1.1.5",
             "app_id": "JFlixApp01.jflix",
             "package_id": "JFlixApp01",
             "required_version": "6.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1036/j-flix.wgt",
-            "size": 1129357,
-            "sha256": "5171fa00ed51a9ecd09d7da682b1ee2b0526d27bb314ba55715502f6725de027",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/j-flix.wgt",
+            "size": 1133383,
+            "sha256": "418d9e32a494a0fb42d290d0cb5b3906f34cecb5e041207379081c17a8b36915",
             "preview_image": "https://raw.githubusercontent.com/ChickenTenderer/j-flix/main/docs/media/home.jpg"
           },
           {
@@ -9614,7 +9614,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9628,14 +9628,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.49.0",
+            "version": "1.51.0",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/Tessel.wgt",
-            "size": 719418,
-            "sha256": "1815262b87c383ec6d42179754e0d1477f99f75c9c7b4a0f24397a155fd73a2a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel.wgt",
+            "size": 731677,
+            "sha256": "cb3d0548bbedabb29dc7931f069381b64f08a6237278efdd47419f091b60b453",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
