@@ -1,7 +1,7 @@
-eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INko1lUOfgT2rDfAyo9zXFTfy5iKmBGnBwRLbMnCzRZZd8HtR1ZE6Pzx1anoLGlW6y05oDsnssZ8nGy7h/OscuaMnqam/JY9NcMZsmtbSnw80XhmCGWkpj6BC2524BIP0Yid13q/NPNum/N5fL7UH8eBdKP9XV4Myg+E0i+jdzXLTb3sVcfoijKOVOAucI2Rd3ygvp94hBjX8INmA8XPuRt8qu+o700dUGIwev+hEwhAEp0yzTgkPHd00Glpupa44qvOxR43aFp4Z2S6LdKTBYZJMo+1eo+XiwHB+hnsrK3XkPb4KoEQAW3YQAC48gAsuRKiicCdqg3SsDTQG4qp9+2tHIrgKh2s3iff1g3Pn56p40aoEPw+Uw0S0zHh1Ie3lbYkPDPlnOfIaPm/BJFD1ttKfvemVxASDUeZ6zqM1g8/WhpdtFk
+n50lkHQCpfTXxWHomPeoyUr8tfreoZpgVDjjrIjZnWWh8dfHLfT8yNnLsj2SSPMTNAbuJfirwdBRLygEZtiytjILy2hTu98I78FkF0gIKuK5iHIpZUWnJwuCHLVdHyNBPSd4vBdIEwpN8DQXWPjWNoiVgFMo6FPahhg3J+heSOZZS2djfqYuWmDqlk7Jxntuxd3FPooqRTqchrFPYsUcNHuW5WeVsuZMN3HTS+DQgY3rfXXp+gK1XX1sdvMDehLsSzgVNgcsxY1hV7NFUJPoI1d/cUhDHdQgrKKHcbDodPsL33mL3QrxdfsdA2iqIOYJqS5Zed20fLtjuUOPb+ZjC78S8kGqmAZjzxBFMfxr1YUcxmWfiLT7dvdVF3v9M0cRCK4ZzGqYCjb9d4CuwcEnjpTZjCU368QQzn2mxFf6SSaYIEQHOStiAgewoCaSVz2W+jD+C+rmtWLHAm6G2lD0Svrso2wYe/OKwvDZRrT2jEIr2F+YGkMpYC3FCfzEAH9V
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T09:57:44.0933458+00:00",
+  "generatedAt": "2026-12-13T11:57:23.9863221+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,27 +3239,39 @@ eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INk
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1052",
+      "latestTag": "community-1053",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480277796",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480360944",
           "name": "Tizen Community",
-          "tag_name": "community-1052",
-          "published_at": "2026-12-13T09:57:06Z",
+          "tag_name": "community-1053",
+          "published_at": "2026-12-13T11:56:51Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1052/ChiakiForSamsungTV.wgt",
-              "size": 2788538,
-              "digest": "sha256:203af6d9336ce4b9b1f2560cb084331b17eb14b8273824160d972bff2eacaf14",
-              "package_version": "0.5.10",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/ChiakiForSamsungTV.wgt",
+              "size": 2789553,
+              "digest": "sha256:bf847b84a0c6d7a0a2e4a23c78e8b9898a2bb1cadbde69e1bcf8f41aad57c024",
+              "package_version": "0.6.0",
               "app_id": "ChIaKiTiZ1.ChiakiTizen",
               "package_id": "ChIaKiTiZ1",
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
               "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/KMTV.wgt",
+              "size": 687413,
+              "digest": "sha256:af5f9091709f789f83357d1c19e07b994ee7903000c16972fe7714db1709d27f",
+              "package_version": "1.0.208",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4097,18 +4109,6 @@ eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INk
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/KMTV.wgt",
-              "size": 687408,
-              "digest": "sha256:2b9fd156615cedbc72fd0a3f3c0ccd5200c13f23c6ae6e644e68168996862987",
-              "package_version": "1.0.205",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -5987,7 +5987,7 @@ eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INk
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1052/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/catalog.json"
         }
       ],
       "catalog": {
@@ -6611,14 +6611,14 @@ eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INk
             "variant": "ChiakiForSamsungTV",
             "repo": "wrongsounds/chiaki-for-samsung-tv",
             "host": "github",
-            "version": "0.5.10",
+            "version": "0.6.0",
             "app_id": "ChIaKiTiZ1.ChiakiTizen",
             "package_id": "ChIaKiTiZ1",
             "required_version": "2.3",
             "added": "2026-12-07",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1052/ChiakiForSamsungTV.wgt",
-            "size": 2788538,
-            "sha256": "203af6d9336ce4b9b1f2560cb084331b17eb14b8273824160d972bff2eacaf14",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/ChiakiForSamsungTV.wgt",
+            "size": 2789553,
+            "sha256": "bf847b84a0c6d7a0a2e4a23c78e8b9898a2bb1cadbde69e1bcf8f41aad57c024",
             "preview_image": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/main/docs/images/home.png"
           },
           {
@@ -7479,14 +7479,14 @@ eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INk
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.205",
+            "version": "1.0.208",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/KMTV.wgt",
-            "size": 687408,
-            "sha256": "2b9fd156615cedbc72fd0a3f3c0ccd5200c13f23c6ae6e644e68168996862987",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/KMTV.wgt",
+            "size": 687413,
+            "sha256": "af5f9091709f789f83357d1c19e07b994ee7903000c16972fe7714db1709d27f",
             "flags": [
               "closed-source",
               "self-updating"
