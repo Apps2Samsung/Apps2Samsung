@@ -1,7 +1,7 @@
-XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+HCwOhVbqHhB3hCr3kaFnzQQKoXRaDqmZBqEu7v3ELKjy5145mD2+qOGIooXa7ge2h/iW4Ey7qJoaqmZcW08txgJBFlE/IlluEA6OzaLgW8+UD7/la1uCHcKNA2xg3bYkchqT8YvP8hZVQZG8WisK4akprltoYtc5dThczDGTSyVMFnRy9nBg4ZZUI3gqAQG6JsJfUA6fQZu74x3g8Ad5ZlIx+QHhwHAUVKCszThR1BUU4J6JYm6zKiO1rdRE3vZj1r/yOpZik8vi8BY953G58GpAKNw1CPzv/jgA8a40vhTVFDhoRoaaU/WfFFIyS4VNMGUyjGFVJje/jFBhPeCikPeW2YphjkGydhPSjjW+3MCuLP71F3pnf0UI2sL1Tm1tZqoFK0uzcwABD7CLNhwEAHpZT2H6H5UHYoTRBn9YMJVKK+PRT
+Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2NE0epfxoMrLYF0gXpRvLC1iQLv9K/RBe+TlZSAM1AFyUh5KG/cVCfk9MHVOWfEa7Sdr5a/syCKPgBA7vt7LDkkNykjfUVIX+6lMwsmRe2lc6fl/F+IMr7xv1W7OYXiQxQdo3ADaOdW6r2jmhwAqMKML9cpof7xXz+So/cpebGEDIMcWDEYmVpN6Is4IYpNnsiMfc8+51bweTf0HML43j9lUC05LmgJB34kTOpgIW2dYa8X8N18cEVNdmU2tpzY5h/Yjtekv8R2o9LvrT3j8ZjqmFbvfHpplXrGn9DHDRJUgJCkJkUwuy9bU5GjTTBHa26qOWPAPckfX8z4L3y/HXWns9J6HgF0rat63ntgDKjh7ncdLsflyVOoONmaxvbOcTC0x/zOD6HKDo7dc53Mqi36bDybQZYrNgQ9WEcGZrItPjRS8wk
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T21:58:07.3955222+00:00",
+  "generatedAt": "2026-12-13T23:55:55.4860279+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,39 +3239,39 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1059",
+      "latestTag": "community-1060",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480848972",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480926565",
           "name": "Tizen Community",
-          "tag_name": "community-1059",
-          "published_at": "2026-12-13T21:57:31Z",
+          "tag_name": "community-1060",
+          "published_at": "2026-12-13T23:55:23Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Megatron.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
-              "size": 515809,
-              "digest": "sha256:f0a845be3fa0e1f5f22bbca9d4e4f90b7ba6d8b19389524b15446c9d035c804a",
-              "package_version": "1.0.4",
-              "app_id": "megatrontv.megatron",
-              "package_id": "megatrontv",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711.png",
-              "icon_digest": "sha256:cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711"
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/KMTV.wgt",
+              "size": 687413,
+              "digest": "sha256:747a373332486abca175dfb6e80078b0b9d8e33b6ede762510c9300e90697015",
+              "package_version": "1.0.216",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
-              "name": "Prairie.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Prairie.tpk",
-              "size": 10687297,
-              "digest": "sha256:6be8240d5027f5b8b5de2e1b7ab76c81c88b2f35167f40cbd9383f05302aeac9",
-              "package_version": "0.5.5",
-              "app_id": "org.prairieserver.prairie_tizen",
-              "package_id": "org.prairieserver.prairie_tizen",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52.png",
-              "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
+              "name": "Mdluex-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
+              "size": 685890,
+              "digest": "sha256:25fd927a208cdd44ce7cffdab488335834540d48ba358daea7ed0fd5b4413097",
+              "package_version": "1.6.11",
+              "app_id": "MdlxIPTV01.MdluexIPTV",
+              "package_id": "MdlxIPTV01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
+              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4135,18 +4135,6 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/KMTV.wgt",
-              "size": 687413,
-              "digest": "sha256:af5f9091709f789f83357d1c19e07b994ee7903000c16972fe7714db1709d27f",
-              "package_version": "1.0.208",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4291,16 +4279,16 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
               "icon_digest": "sha256:4fa2b581757d145c9547d0fbc07f163e4f0fffc5088a3a49c98a2ad2348bc3d7"
             },
             {
-              "name": "Mdluex-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1036/Mdluex-IPTV.wgt",
-              "size": 683344,
-              "digest": "sha256:d27bc2c9159b04519c6635f68b43c227fc31fa869c38cf691a92cdad498cae0e",
-              "package_version": "1.6.10",
-              "app_id": "MdlxIPTV01.MdluexIPTV",
-              "package_id": "MdlxIPTV01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
-              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
+              "name": "Megatron.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
+              "size": 515809,
+              "digest": "sha256:f0a845be3fa0e1f5f22bbca9d4e4f90b7ba6d8b19389524b15446c9d035c804a",
+              "package_version": "1.0.4",
+              "app_id": "megatrontv.megatron",
+              "package_id": "megatrontv",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711.png",
+              "icon_digest": "sha256:cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711"
             },
             {
               "name": "MonoServer.wgt",
@@ -4761,6 +4749,18 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "Prairie.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Prairie.tpk",
+              "size": 10687297,
+              "digest": "sha256:6be8240d5027f5b8b5de2e1b7ab76c81c88b2f35167f40cbd9383f05302aeac9",
+              "package_version": "0.5.5",
+              "app_id": "org.prairieserver.prairie_tizen",
+              "package_id": "org.prairieserver.prairie_tizen",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52.png",
+              "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
             },
             {
               "name": "RadioActive2Samsung.wgt",
@@ -5999,7 +5999,7 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/catalog.json"
         }
       ],
       "catalog": {
@@ -7511,14 +7511,14 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.208",
+            "version": "1.0.216",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1053/KMTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/KMTV.wgt",
             "size": 687413,
-            "sha256": "af5f9091709f789f83357d1c19e07b994ee7903000c16972fe7714db1709d27f",
+            "sha256": "747a373332486abca175dfb6e80078b0b9d8e33b6ede762510c9300e90697015",
             "flags": [
               "closed-source",
               "self-updating"
@@ -7752,14 +7752,14 @@ XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+H
             "variant": "Mdluex-IPTV",
             "repo": "mdluex/mdluex-iptv",
             "host": "github",
-            "version": "1.6.10",
+            "version": "1.6.11",
             "app_id": "MdlxIPTV01.MdluexIPTV",
             "package_id": "MdlxIPTV01",
             "required_version": "2.3",
             "added": "2026-11-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1036/Mdluex-IPTV.wgt",
-            "size": 683344,
-            "sha256": "d27bc2c9159b04519c6635f68b43c227fc31fa869c38cf691a92cdad498cae0e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
+            "size": 685890,
+            "sha256": "25fd927a208cdd44ce7cffdab488335834540d48ba358daea7ed0fd5b4413097",
             "preview_image": "https://mdluex.github.io/mdluex-iptv/screens/home.png"
           },
           {
