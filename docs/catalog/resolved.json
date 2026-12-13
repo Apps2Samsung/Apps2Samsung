@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T14:00:24.8551861+00:00",
+  "generatedAt": "2026-12-13T15:57:40.1363589+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,27 +3238,75 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1055",
+      "latestTag": "community-1056",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480470796",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480566066",
           "name": "Tizen Community",
-          "tag_name": "community-1055",
-          "published_at": "2026-12-13T13:59:45Z",
+          "tag_name": "community-1056",
+          "published_at": "2026-12-13T15:57:07Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1055/Reelo.wgt",
-              "size": 13812583,
-              "digest": "sha256:22df9f772af75a61648ebe0e6d6fa86431a18ca7c9dd9593a8af5199617a8e98",
-              "package_version": "0.17.48",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
+              "name": "APLLauncher-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/APLLauncher-Tizen6.wgt",
+              "size": 8721082,
+              "digest": "sha256:84547c1ab4212f88b1f5f5e93c49783fd2fb648d3a1c5a07710728055b7344c2",
+              "package_version": "1.3.14",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
+              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
+              "name": "APLLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/APLLauncher.wgt",
+              "size": 9012737,
+              "digest": "sha256:bb55fead5ea3992c47c9efb5dda47d34f9f55fb424bfef1bef937f3e176fb52f",
+              "package_version": "1.3.14",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
+              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/APLTV.wgt",
+              "size": 1796899,
+              "digest": "sha256:59bebfd08962365a00de48ea5cf28e2c438fabe1f147c4f9989231c03bff3c55",
+              "package_version": "2.2.0",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
+              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
+            },
+            {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Famcue.wgt",
+              "size": 414004,
+              "digest": "sha256:c12bc3c9406cb8f14f5a2c41300749b5ee7ebaf585731ef1571c105565bc2d3c",
+              "package_version": "2.0.9",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+            },
+            {
+              "name": "Nyx.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
+              "size": 128143,
+              "digest": "sha256:d57872904d5e7dd4f514fea368c83e239a14d022000dc1c27e9e271f1f3a8cf3",
+              "package_version": "1.13.3",
+              "app_id": "NyxTvApp01.Nyx",
+              "package_id": "NyxTvApp01",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
+              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3367,42 +3415,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7.png",
               "icon_digest": "sha256:d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7"
-            },
-            {
-              "name": "APLLauncher-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/APLLauncher-Tizen6.wgt",
-              "size": 8670084,
-              "digest": "sha256:ea7f342b87efe8015e964a1242e4f015b0eab4ea7a1199b4b64cedc6c7cfa011",
-              "package_version": "1.3.13",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
-              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
-            },
-            {
-              "name": "APLLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/APLLauncher.wgt",
-              "size": 8960587,
-              "digest": "sha256:0c9106c0d211cfb1ff9aad3414545c54b9b076f700e6e4fc77d06d4a29acbff7",
-              "package_version": "1.3.13",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
-              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1054/APLTV.wgt",
-              "size": 1781192,
-              "digest": "sha256:ca081035bf411aacc47497e50d650933f2f3446174f64a776ec6a9fc4c78f0a5",
-              "package_version": "2.1.5",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -3795,18 +3807,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda.png",
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
-            },
-            {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/Famcue.wgt",
-              "size": 397638,
-              "digest": "sha256:011235d04fd7bed136e9da038dbf00c144bb2bf4653157fb3ffd0b1d8c2a3624",
-              "package_version": "2.0.7",
-              "app_id": "FamcueTV01.Famcue",
-              "package_id": "FamcueTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
             },
             {
               "name": "FCastReceiver.wgt",
@@ -4570,18 +4570,6 @@
               "icon_digest": "sha256:cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994"
             },
             {
-              "name": "Nyx.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nyx.wgt",
-              "size": 127448,
-              "digest": "sha256:43039a4e514b7bc614fa2d737978d3417548f23dfebe48ff13654c2329c6e5bd",
-              "package_version": "1.12.0",
-              "app_id": "NyxTvApp01.Nyx",
-              "package_id": "NyxTvApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
-              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
-            },
-            {
               "name": "OmarchyTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/OmarchyTV.wgt",
               "size": 12676034,
@@ -4820,6 +4808,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1055/Reelo.wgt",
+              "size": 13812583,
+              "digest": "sha256:22df9f772af75a61648ebe0e6d6fa86431a18ca7c9dd9593a8af5199617a8e98",
+              "package_version": "0.17.48",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5998,7 +5998,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1055/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/catalog.json"
         }
       ],
       "catalog": {
@@ -6195,14 +6195,14 @@
             "variant": "Tizen 6 (launcher alone)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "1.3.13",
+            "version": "1.3.14",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/APLLauncher-Tizen6.wgt",
-            "size": 8670084,
-            "sha256": "ea7f342b87efe8015e964a1242e4f015b0eab4ea7a1199b4b64cedc6c7cfa011",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/APLLauncher-Tizen6.wgt",
+            "size": 8721082,
+            "sha256": "84547c1ab4212f88b1f5f5e93c49783fd2fb648d3a1c5a07710728055b7344c2",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -6253,14 +6253,14 @@
             "variant": "Tizen 7 and newer (full package)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "1.3.13",
+            "version": "1.3.14",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/APLLauncher.wgt",
-            "size": 8960587,
-            "sha256": "0c9106c0d211cfb1ff9aad3414545c54b9b076f700e6e4fc77d06d4a29acbff7",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/APLLauncher.wgt",
+            "size": 9012737,
+            "sha256": "bb55fead5ea3992c47c9efb5dda47d34f9f55fb424bfef1bef937f3e176fb52f",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -6310,14 +6310,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.1.5",
+            "version": "2.2.0",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1054/APLTV.wgt",
-            "size": 1781192,
-            "sha256": "ca081035bf411aacc47497e50d650933f2f3446174f64a776ec6a9fc4c78f0a5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/APLTV.wgt",
+            "size": 1796899,
+            "sha256": "59bebfd08962365a00de48ea5cf28e2c438fabe1f147c4f9989231c03bff3c55",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -6966,14 +6966,14 @@
             "variant": "Famcue",
             "repo": "VMrenato/famcue-downloads",
             "host": "github",
-            "version": "2.0.7",
+            "version": "2.0.9",
             "app_id": "FamcueTV01.Famcue",
             "package_id": "FamcueTV01",
             "required_version": "4.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1032/Famcue.wgt",
-            "size": 397638,
-            "sha256": "011235d04fd7bed136e9da038dbf00c144bb2bf4653157fb3ffd0b1d8c2a3624",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Famcue.wgt",
+            "size": 414004,
+            "sha256": "c12bc3c9406cb8f14f5a2c41300749b5ee7ebaf585731ef1571c105565bc2d3c",
             "flags": [
               "closed-source"
             ]
@@ -8213,14 +8213,14 @@
             "variant": "Nyx",
             "repo": "victorreinor/nyx-tv",
             "host": "github",
-            "version": "1.12.0",
+            "version": "1.13.3",
             "app_id": "NyxTvApp01.Nyx",
             "package_id": "NyxTvApp01",
             "required_version": "2.3",
             "added": "2026-11-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nyx.wgt",
-            "size": 127448,
-            "sha256": "43039a4e514b7bc614fa2d737978d3417548f23dfebe48ff13654c2329c6e5bd",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
+            "size": 128143,
+            "sha256": "d57872904d5e7dd4f514fea368c83e239a14d022000dc1c27e9e271f1f3a8cf3",
             "flags": [
               "self-updating"
             ]
