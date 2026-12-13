@@ -1,7 +1,7 @@
-bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8sJDZkP9BD5R0RyWdN4uC4gNQ2SSR7zD1ZGwAxSobjmlq7ilOtqE45VNQlQTTWDfNd1HAAUb5rAgsiZknVJ80l/di/OFRchabPQ3rd0aO8ilibLWSn4KCw4wHka4I6A/luV+c92wNo3bS9RGc59rx7tAYZpAhSF3hDk4CBeX2wZM4S/aTE8Ftaz5o3ia+fseFdZUOaSOy3die8jBD6ARRitrhyQnC6IAkvTFiwRJHxSqyadmPsvgTYgotR0EQILepJ8UgpyWNdRpiIWCjHZagJayQn+4B3wBO+0d62nmVuTuQX9CpYfTlMXb7boX74v/59BXpSqTEAikzefZ7fJoAY8wnirreOOP0bdw7JdWpafzOt7s4gfZuV/bWDOkQTYIOaeuxl/PrHuZbfnV8Bvw80wDTqnl2iE4uArM1X2hSkty+Hu3d
+XBXsI77uMys5NCb8VgkE+EOYG3e/vUuEYJX1XyLHPGQ0CO81AlFfdd0XcbzdCWgQs4z7eRPdVcC7X5+HCwOhVbqHhB3hCr3kaFnzQQKoXRaDqmZBqEu7v3ELKjy5145mD2+qOGIooXa7ge2h/iW4Ey7qJoaqmZcW08txgJBFlE/IlluEA6OzaLgW8+UD7/la1uCHcKNA2xg3bYkchqT8YvP8hZVQZG8WisK4akprltoYtc5dThczDGTSyVMFnRy9nBg4ZZUI3gqAQG6JsJfUA6fQZu74x3g8Ad5ZlIx+QHhwHAUVKCszThR1BUU4J6JYm6zKiO1rdRE3vZj1r/yOpZik8vi8BY953G58GpAKNw1CPzv/jgA8a40vhTVFDhoRoaaU/WfFFIyS4VNMGUyjGFVJje/jFBhPeCikPeW2YphjkGydhPSjjW+3MCuLP71F3pnf0UI2sL1Tm1tZqoFK0uzcwABD7CLNhwEAHpZT2H6H5UHYoTRBn9YMJVKK+PRT
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T19:57:16.7863258+00:00",
+  "generatedAt": "2026-12-13T21:58:07.3955222+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,27 +3239,39 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1058",
+      "latestTag": "community-1059",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480756205",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480848972",
           "name": "Tizen Community",
-          "tag_name": "community-1058",
-          "published_at": "2026-12-13T19:56:39Z",
+          "tag_name": "community-1059",
+          "published_at": "2026-12-13T21:57:31Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/Famcue.wgt",
-              "size": 415121,
-              "digest": "sha256:f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
-              "package_version": "2.1.0",
-              "app_id": "FamcueTV01.Famcue",
-              "package_id": "FamcueTV01",
+              "name": "Megatron.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
+              "size": 515809,
+              "digest": "sha256:f0a845be3fa0e1f5f22bbca9d4e4f90b7ba6d8b19389524b15446c9d035c804a",
+              "package_version": "1.0.4",
+              "app_id": "megatrontv.megatron",
+              "package_id": "megatrontv",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+              "icon": "https://apps2samsung.com/catalog/icons/cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711.png",
+              "icon_digest": "sha256:cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711"
+            },
+            {
+              "name": "Prairie.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Prairie.tpk",
+              "size": 10687297,
+              "digest": "sha256:6be8240d5027f5b8b5de2e1b7ab76c81c88b2f35167f40cbd9383f05302aeac9",
+              "package_version": "0.5.5",
+              "app_id": "org.prairieserver.prairie_tizen",
+              "package_id": "org.prairieserver.prairie_tizen",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52.png",
+              "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3798,6 +3810,18 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
             },
             {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/Famcue.wgt",
+              "size": 415121,
+              "digest": "sha256:f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
+              "package_version": "2.1.0",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+            },
+            {
               "name": "FCastReceiver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FCastReceiver.wgt",
               "size": 6669120,
@@ -4279,18 +4303,6 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
               "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
             },
             {
-              "name": "Megatron.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Megatron.wgt",
-              "size": 657792,
-              "digest": "sha256:bdae79b10b95364553f2dd9c16e239002ce63f4d46c6024ccc241146ba4a3598",
-              "package_version": "1.0.3",
-              "app_id": "megatrontv.megatron",
-              "package_id": "megatrontv",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711.png",
-              "icon_digest": "sha256:cb443b79e03b32746be7574acf442b37e55ee4988d1dce3c54254675e1108711"
-            },
-            {
               "name": "MonoServer.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1054/MonoServer.wgt",
               "size": 1511837,
@@ -4749,18 +4761,6 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
-              "name": "Prairie.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Prairie.tpk",
-              "size": 10438087,
-              "digest": "sha256:48f6af5f724a931c4c5055bb6a138b9737a79b2986b217355316b200cc3e7916",
-              "package_version": "0.5.4",
-              "app_id": "org.prairieserver.prairie_tizen",
-              "package_id": "org.prairieserver.prairie_tizen",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52.png",
-              "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
             },
             {
               "name": "RadioActive2Samsung.wgt",
@@ -5999,7 +5999,7 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/catalog.json"
         }
       ],
       "catalog": {
@@ -7770,14 +7770,14 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
             "variant": "Megatron",
             "repo": "Megatro-nn/megatron-tizen-tv",
             "host": "github",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "app_id": "megatrontv.megatron",
             "package_id": "megatrontv",
             "required_version": "4.0",
             "added": "2026-11-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Megatron.wgt",
-            "size": 657792,
-            "sha256": "bdae79b10b95364553f2dd9c16e239002ce63f4d46c6024ccc241146ba4a3598",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
+            "size": 515809,
+            "sha256": "f0a845be3fa0e1f5f22bbca9d4e4f90b7ba6d8b19389524b15446c9d035c804a",
             "preview_image": "https://raw.githubusercontent.com/Megatro-nn/megatron-tizen-tv/main/docs/screenshots/home-aurora.jpg"
           },
           {
@@ -8545,14 +8545,14 @@ bZmkiwxY4FwVZZx6gzcc3lQ/qCITq7Zy3aMbcbGoZw4RFZOC/7drR23X1ejme7xnuR/5sVTx8a5Kj6A8
             "variant": "Prairie",
             "repo": "Prairie-Server/prairie-smarttv",
             "host": "github",
-            "version": "0.5.4",
+            "version": "0.5.5",
             "app_id": "org.prairieserver.prairie_tizen",
             "package_id": "org.prairieserver.prairie_tizen",
             "required_version": "6.5",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Prairie.tpk",
-            "size": 10438087,
-            "sha256": "48f6af5f724a931c4c5055bb6a138b9737a79b2986b217355316b200cc3e7916"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Prairie.tpk",
+            "size": 10687297,
+            "sha256": "6be8240d5027f5b8b5de2e1b7ab76c81c88b2f35167f40cbd9383f05302aeac9"
           },
           {
             "file": "RadioActive2Samsung.wgt",
