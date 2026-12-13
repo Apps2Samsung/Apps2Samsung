@@ -1,7 +1,7 @@
-BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5uf0I7IilT/eQLsiTYtmJT9mPlQXRpBai09NqNy9yrz2Q7o1Qu9XBV28PZCnAzhObOUqc0qIzkpVN+AtEabsXcr0k6jICRZJ5OZu7xSwt4FwL84YaamjFnqxn3mAyPuVh8EPZbJ8+72rNbcKwQGS2SCkJB34HOspDqOiG6CmwWmz3Gsi6HW+DMRfmfIXqovCBJlygtaCNVyH9fdCXSr9GxZc9KxpPfeQno0pM0tpnQOnDPDx+W7Iu0ZtKo5Puw9i8wNvC1HQhtP0YvmQ/mZclaoOGZoEOJaIVChFKZ59fSXzCGqsLmDUZ0y/WT8va3rUgqx2bFcmvCbAqrGesh08yj1WkgkYMhOMb7BDDTyes9WD4R17CxNAV3fznOkb71XgdjXKIT+dHxgwi6k8KbCxUBR7z4Nrg9kEwcTAWaHS7jJI09tkoM
+eHV/kB5UxgGgEvvOVOfAaZit+NZRhstrVl3LjZUZ2umvphwKbAHlAuRJqh+XWnrecsNU0NTUEvN/7INko1lUOfgT2rDfAyo9zXFTfy5iKmBGnBwRLbMnCzRZZd8HtR1ZE6Pzx1anoLGlW6y05oDsnssZ8nGy7h/OscuaMnqam/JY9NcMZsmtbSnw80XhmCGWkpj6BC2524BIP0Yid13q/NPNum/N5fL7UH8eBdKP9XV4Myg+E0i+jdzXLTb3sVcfoijKOVOAucI2Rd3ygvp94hBjX8INmA8XPuRt8qu+o700dUGIwev+hEwhAEp0yzTgkPHd00Glpupa44qvOxR43aFp4Z2S6LdKTBYZJMo+1eo+XiwHB+hnsrK3XkPb4KoEQAW3YQAC48gAsuRKiicCdqg3SsDTQG4qp9+2tHIrgKh2s3iff1g3Pn56p40aoEPw+Uw0S0zHh1Ie3lbYkPDPlnOfIaPm/BJFD1ttKfvemVxASDUeZ6zqM1g8/WhpdtFk
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T07:57:01.3022208+00:00",
+  "generatedAt": "2026-12-13T09:57:44.0933458+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,51 +3239,27 @@ BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5u
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1051",
+      "latestTag": "community-1052",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480201302",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480277796",
           "name": "Tizen Community",
-          "tag_name": "community-1051",
-          "published_at": "2026-12-13T07:56:31Z",
+          "tag_name": "community-1052",
+          "published_at": "2026-12-13T09:57:06Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/j-flix.wgt",
-              "size": 1133383,
-              "digest": "sha256:418d9e32a494a0fb42d290d0cb5b3906f34cecb5e041207379081c17a8b36915",
-              "package_version": "1.1.5",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
+              "name": "ChiakiForSamsungTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1052/ChiakiForSamsungTV.wgt",
+              "size": 2788538,
+              "digest": "sha256:203af6d9336ce4b9b1f2560cb084331b17eb14b8273824160d972bff2eacaf14",
+              "package_version": "0.5.10",
+              "app_id": "ChIaKiTiZ1.ChiakiTizen",
+              "package_id": "ChIaKiTiZ1",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel.wgt",
-              "size": 731677,
-              "digest": "sha256:cb3d0548bbedabb29dc7931f069381b64f08a6237278efdd47419f091b60b453",
-              "package_version": "1.51.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
+              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3594,18 +3570,6 @@ BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5u
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de.png",
               "icon_digest": "sha256:c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de"
-            },
-            {
-              "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/ChiakiForSamsungTV.wgt",
-              "size": 2503376,
-              "digest": "sha256:37aa12d0dc1c39be88a9b7aa90f2be575877165aab28656c7aedcd27ad3dd2ac",
-              "package_version": "0.5.8",
-              "app_id": "ChIaKiTiZ1.ChiakiTizen",
-              "package_id": "ChIaKiTiZ1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
-              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
               "name": "Chouette-TV.wgt",
@@ -4048,6 +4012,18 @@ BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5u
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e.png",
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
+            },
+            {
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/j-flix.wgt",
+              "size": 1133383,
+              "digest": "sha256:418d9e32a494a0fb42d290d0cb5b3906f34cecb5e041207379081c17a8b36915",
+              "package_version": "1.1.5",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
               "name": "Jellyfin-Bonfire.wgt",
@@ -5411,6 +5387,30 @@ BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5u
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel.wgt",
+              "size": 731677,
+              "digest": "sha256:cb3d0548bbedabb29dc7931f069381b64f08a6237278efdd47419f091b60b453",
+              "package_version": "1.51.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -5987,15 +5987,7 @@ BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5u
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "beta_assets": [
-            {
-              "name": "ChiakiForSamsungTV.wgt.beta",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/ChiakiForSamsungTV.wgt.beta",
-              "size": 2503520,
-              "digest": "sha256:d4aee9b40ef1f0a7c49f1e29cf9be9941365c3e0355765957d8430efd2814e86"
-            }
-          ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1052/catalog.json"
         }
       ],
       "catalog": {
@@ -6619,24 +6611,14 @@ BmUn4vtCipWYlq3RR/oZ5W6QzgJw43/pd9UOfbT+rxtgqzyBe9FzbM3C8qIwOGAmA+DUSgCDs1tOeC5u
             "variant": "ChiakiForSamsungTV",
             "repo": "wrongsounds/chiaki-for-samsung-tv",
             "host": "github",
-            "version": "0.5.8",
+            "version": "0.5.10",
             "app_id": "ChIaKiTiZ1.ChiakiTizen",
             "package_id": "ChIaKiTiZ1",
             "required_version": "2.3",
             "added": "2026-12-07",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/ChiakiForSamsungTV.wgt",
-            "size": 2503376,
-            "sha256": "37aa12d0dc1c39be88a9b7aa90f2be575877165aab28656c7aedcd27ad3dd2ac",
-            "beta": {
-              "file": "ChiakiForSamsungTV.wgt.beta",
-              "sha256": "d4aee9b40ef1f0a7c49f1e29cf9be9941365c3e0355765957d8430efd2814e86",
-              "version": "0.5.9",
-              "app_id": "ChIaKiTiZ1.ChiakiTizen",
-              "package_id": "ChIaKiTiZ1",
-              "required_version": "2.3",
-              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/ChiakiForSamsungTV.wgt.beta",
-              "size": 2503520
-            },
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1052/ChiakiForSamsungTV.wgt",
+            "size": 2788538,
+            "sha256": "203af6d9336ce4b9b1f2560cb084331b17eb14b8273824160d972bff2eacaf14",
             "preview_image": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/main/docs/images/home.png"
           },
           {
