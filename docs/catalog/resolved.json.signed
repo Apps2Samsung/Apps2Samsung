@@ -1,7 +1,7 @@
-Y2H5jta75ddJHzTlxQzwvek6dh+10vLWiGweLpiO3wAzHpd7oFttQCn/S9wENvqxV0N4IErrTtPd+mMTOo8/umXOYIcNwq8p4i6NA7is30EmeEneCzRWmYlOFCe/9RzPbrlz+urQ2RJlUEFi3cF0ZGkX/U0DGlQj5PP44xV7PYB+8r+1Z2ump3hHaqThU8lrKTS8zR2+mKoIYR8vhm5zZMIGoxSeO/dwfMKqekuJgvYbNA9O5pXtpMcv9XsBLwEEbPknCe+GUwcnJG5dNwgUOcYVKTvE5Zo8ByNIT4oHO8wxgJPDktLbMW6Udizm/aW7Aj1rhyyGvRyRfB3fgvtCaEEIqEuMA4LNW2jlxACLHstXUOV3s7vNxuHp8ewKxk176dZAgPJK4kixwNJSZ6YIWYdQKvE69l0AFyTXAHcrSs2az0iqcbb3O4EpI7rW0SB1f7sDeXLSLmB+VJwqXvFpXDjZfxnWpZj5nCS8sMkZ9/WFd8PcTXjz9Bpzc3zHN6Q8
+aYbo2XacQ1+rO3kHQKyVCGp2UzL0gOr/mP6x/CB8UEJw5uatAURVYy6ohqZok3ytQDugDz06bJvCnWmEmGRLyvWYwfePtc5iG4gU+jxv14x/9h/9+2rFt0D2saBlcMRliZxZYmIYQaaptI9nrqKC1GD/1PDD0/omFshZOJRZZUFdlORC6R8M81Vzs/g4msGCeIqmjQP/sSfEzIySHdPABHVl884UanozXQ+1FBt8jgsAhMwjdXJDy0pPTgnB9LwCZR9NOvO1Q0G77z/07deDRFKS+P9SNHLVocGujKXL5eVKPeUwiQ4PL7M0IktIhb7hzR9qat5EdKTYOLoAbTBtipvaNAoqB1Ilyf7qDwze+TawR5C02tMnja/EAajzmtRuQcaVm7pSbHeiOHoZbBF8JuypbB7IKBTJZQmh7zxd6jgX8nqA/eqDfEjUdMqJ+SRg2vU1j/lXgVFPaPtS2aIsLDje6Tz5KKlYp14qHOgjUqkoF6EfIxVNbiLTxalZPkyE
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T17:59:46.085743+00:00",
+  "generatedAt": "2026-12-14T18:23:41.8621369+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,51 +3239,27 @@ Y2H5jta75ddJHzTlxQzwvek6dh+10vLWiGweLpiO3wAzHpd7oFttQCn/S9wENvqxV0N4IErrTtPd+mMT
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1074",
+      "latestTag": "community-1075",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/482071698",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/482101584",
           "name": "Tizen Community",
-          "tag_name": "community-1074",
-          "published_at": "2026-12-14T17:59:15Z",
+          "tag_name": "community-1075",
+          "published_at": "2026-12-14T18:23:02Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/Nour-TV.wgt",
-              "size": 326481,
-              "digest": "sha256:97cf85b1babe34e73cc2f5e7b72560a55fa756af390fc2a01f06c976de10fdd4",
-              "package_version": "1.13.2",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
-            },
-            {
-              "name": "SamsungTizenLocalAgent.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/SamsungTizenLocalAgent.wgt",
-              "size": 1206367,
-              "digest": "sha256:092161901abf367154d87edc7e02116684f40f17097ff1f1ccbb25ae6b1781f2",
-              "package_version": "0.2.5",
-              "app_id": "stlAgent01.SamsungTizenLocalAgent",
-              "package_id": "stlAgent01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
-              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
-            },
-            {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/sard-samsung.wgt",
-              "size": 720920,
-              "digest": "sha256:1978f9e4c29779e2439e3de9668bf3fdae0844c190652461bd5434e51fca2dd2",
-              "package_version": "0.2.12",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+              "name": "SpectrePlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1075/SpectrePlayer.wgt",
+              "size": 8029596,
+              "digest": "sha256:4de096a56facd1498e85a179b3b874b774c346fe0601be84300ea18d44493b52",
+              "package_version": "0.1.9",
+              "app_id": "DStrTV2026.DreamStarTV",
+              "package_id": "DStrTV2026",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
+              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4535,6 +4511,18 @@ Y2H5jta75ddJHzTlxQzwvek6dh+10vLWiGweLpiO3wAzHpd7oFttQCn/S9wENvqxV0N4IErrTtPd+mMT
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
             },
             {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/Nour-TV.wgt",
+              "size": 326481,
+              "digest": "sha256:97cf85b1babe34e73cc2f5e7b72560a55fa756af390fc2a01f06c976de10fdd4",
+              "package_version": "1.13.2",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
               "name": "Nuvio-Legacy-tizen4.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
               "size": 37478878,
@@ -5097,6 +5085,30 @@ Y2H5jta75ddJHzTlxQzwvek6dh+10vLWiGweLpiO3wAzHpd7oFttQCn/S9wENvqxV0N4IErrTtPd+mMT
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733.png",
               "icon_digest": "sha256:27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733"
+            },
+            {
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/SamsungTizenLocalAgent.wgt",
+              "size": 1206367,
+              "digest": "sha256:092161901abf367154d87edc7e02116684f40f17097ff1f1ccbb25ae6b1781f2",
+              "package_version": "0.2.5",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
+            },
+            {
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/sard-samsung.wgt",
+              "size": 720920,
+              "digest": "sha256:1978f9e4c29779e2439e3de9668bf3fdae0844c190652461bd5434e51fca2dd2",
+              "package_version": "0.2.12",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "ScummVM-no-games.wgt",
@@ -6031,7 +6043,7 @@ Y2H5jta75ddJHzTlxQzwvek6dh+10vLWiGweLpiO3wAzHpd7oFttQCn/S9wENvqxV0N4IErrTtPd+mMT
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1075/catalog.json"
         }
       ],
       "catalog": {
@@ -9459,6 +9471,26 @@ Y2H5jta75ddJHzTlxQzwvek6dh+10vLWiGweLpiO3wAzHpd7oFttQCn/S9wENvqxV0N4IErrTtPd+mMT
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SOVideoPlayer.wgt",
             "size": 26831,
             "sha256": "962455cc04f39de3dc86f5b396d54bd0072c275fdb754ad57cb3c9a31aa49e89"
+          },
+          {
+            "file": "SpectrePlayer.wgt",
+            "name": "Spectre Player",
+            "description": "Free player for your own live TV and on-demand playlists. Pair the TV with the Spectre Player web panel to add an authorized source from your phone or computer. No TV service is included.",
+            "category": "iptv",
+            "variant": "SpectrePlayer",
+            "repo": "mamidag/spectre-player-downloads",
+            "host": "github",
+            "version": "0.1.9",
+            "app_id": "DStrTV2026.DreamStarTV",
+            "package_id": "DStrTV2026",
+            "required_version": "5.5",
+            "added": "2026-12-14",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1075/SpectrePlayer.wgt",
+            "size": 8029596,
+            "sha256": "4de096a56facd1498e85a179b3b874b774c346fe0601be84300ea18d44493b52",
+            "flags": [
+              "closed-source"
+            ]
           },
           {
             "file": "Spelunkr.wgt",
