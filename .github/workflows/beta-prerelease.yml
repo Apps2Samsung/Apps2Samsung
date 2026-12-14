@@ -81,6 +81,9 @@ jobs:
       - name: Generate changelog
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Tags sit behind the "Release tags" ruleset (code-scanning #13). The GitHub Actions app
+          # can't be a bypass actor on this repo, so the tag is moved with the admin PAT instead.
+          TAG_PUSH_TOKEN: ${{ secrets.CI_PUSH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           LAST_TAG=$(git tag --sort=-creatordate | grep beta | grep -vx "$VERSION_TAG" | head -n 1)
 
@@ -91,7 +94,7 @@ jobs:
           # tag to the current commit first so the notes reflect everything merged
           # since the previous beta tag.
           git tag -f "$VERSION_TAG" "$GITHUB_SHA"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "refs/tags/$VERSION_TAG"
+          git push -f "https://x-access-token:${TAG_PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "refs/tags/$VERSION_TAG"
 
           ARGS=(-f tag_name="$VERSION_TAG" -f target_commitish="$GITHUB_SHA")
           if [ -n "$LAST_TAG" ]; then
@@ -188,6 +191,8 @@ jobs:
       # ---------------- RELEASE (UPDATE SAME TAG EVERY COMMIT) ----------------
       - uses: softprops/action-gh-release@v3.0.5
         with:
+          # Admin PAT: creating the tag is restricted by the "Release tags" ruleset.
+          token: ${{ secrets.CI_PUSH_TOKEN || github.token }}
           tag_name: ${{ env.VERSION_TAG }}
           target_commitish: ${{ github.sha }}
           name: ${{ env.VERSION_TAG }}
