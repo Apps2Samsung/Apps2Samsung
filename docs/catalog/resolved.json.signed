@@ -1,7 +1,7 @@
-fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2slKW7aSsk10Mu1OmmywYHiY2kQwIObutDdGYRLRDVCU+M19A341/Jl/fCZGMT5GgpcF7LwERIVbIK69+rZgAur9IeDVFz3MRehhz+zVhqnDewhvdDgcYEE70DAkWeIru3QEKoBi93wd/Q342BQyakp17moe3RxnxZqnaXV4KiRI/2gk3TihrFtsAGUYlXrL+uY9wP1cNutpup6mnQY5SReSv1cnNiiH97WZC13x7LusnXlyZF0BCl7NBkTNiboqH9vSgwA+LSfZ8Rl6spHz09mwTIGgR6bxBP/84Dlb7wVLQviNDCZJ7op39CUusKZvt7LuR64X67snWM3unJlmvXZLxU1ttDZdExdo90hXRHdxBp71cwZCopcpTF9fj2e/181BxRG2TwhyaDMbadSxbc7HH+rNS05uzxI3jDHrL55Ix3J0x
+cmZyMX3Zz+QCF7xdD61iK8tMU+v0Jx6b8AzZ7fz5baP+YlmepsfVyNLFVEWrr9bnKWddmjECDg2Nprx6rVsWSeVFnEVW6GNhzqjwXxb3pzOYTX+VFRFJk0MsFrXmnUP5sy6F6f0U3dKcg2R9zGkm/0g4QgGlynvckfIERJ9VY/H/wCQtgjlQSMINiFrM3BFSKeVluCborQyknLBNdWxbQpB+p4+hlwR3ggZ+BE4LBUxXHxNdLlzdF21MsIQcEEAlObbTUG6xbWy0vKDTLNwvqZKL4GQWobjU1TztWxUVVKSEW4ROLJJkerH3EQ344dP1IBGfi2sER9N8rN77RSFLxhODHgRd74m9kgpOGNeVm7BnctKs5S5TihAM1+ds+LnSq/Np64luui6iG1l+OYPmVatTOJJFoJdwdBm03aTyc7zLGyquk/13b31xekQvhNMD0SLESuKRy1Eh0IWXKw4N1A2KTaoiWtVHcHuNMW9aLUYuNQyHij0qYNMu6emSYClM
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T05:57:25.5452051+00:00",
+  "generatedAt": "2026-12-14T07:57:35.9069942+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,27 +3239,39 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1064",
+      "latestTag": "community-1065",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481169863",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481274047",
           "name": "Tizen Community",
-          "tag_name": "community-1064",
-          "published_at": "2026-12-14T05:56:51Z",
+          "tag_name": "community-1065",
+          "published_at": "2026-12-14T07:56:55Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
-              "size": 436618,
-              "digest": "sha256:1fb91511f097c75d3ac40548048098a84da474a0de2fe0dee2d705aca31adb26",
-              "package_version": "3.0.8",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/j-flix.wgt",
+              "size": 1145983,
+              "digest": "sha256:b851b53a7e481a6cf14191be6f7a18b19cf554ccac62c7391a6406515cda0fb8",
+              "package_version": "1.1.6",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
+            },
+            {
+              "name": "MakkaIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/MakkaIPTV.wgt",
+              "size": 176403,
+              "digest": "sha256:bf2244cd797d3d5dd69db9aec302a995e4c56f335b41c0422c773336577a8edf",
+              "package_version": "3.0.0",
+              "app_id": "MakkaIPTV0.MakkaIPTV",
+              "package_id": "MakkaIPTV0",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
+              "icon": "https://apps2samsung.com/catalog/icons/63ff0d9500e857fcf860feb5e6adb521852d07a647218dc55ae486c982cf52a1.png",
+              "icon_digest": "sha256:63ff0d9500e857fcf860feb5e6adb521852d07a647218dc55ae486c982cf52a1"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4038,18 +4050,6 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
             },
             {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/j-flix.wgt",
-              "size": 1133383,
-              "digest": "sha256:418d9e32a494a0fb42d290d0cb5b3906f34cecb5e041207379081c17a8b36915",
-              "package_version": "1.1.5",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
-            },
-            {
               "name": "Jellyfin-Bonfire.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Jellyfin-Bonfire.wgt",
               "size": 10556826,
@@ -4265,18 +4265,6 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/4b3982d1c9700ba4ed038c7cd2f09390baebb2d733aa892dbed54d4420626ff2.png",
               "icon_digest": "sha256:4b3982d1c9700ba4ed038c7cd2f09390baebb2d733aa892dbed54d4420626ff2"
-            },
-            {
-              "name": "MakkaIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/MakkaIPTV.wgt",
-              "size": 325327,
-              "digest": "sha256:8274e72ea8faebd37d632768dae71465ba2026e1fd48f572cc10a8a0ae377347",
-              "package_version": "1.4.1",
-              "app_id": "MakkaIPTV0.MakkaIPTV",
-              "package_id": "MakkaIPTV0",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4fa2b581757d145c9547d0fbc07f163e4f0fffc5088a3a49c98a2ad2348bc3d7.png",
-              "icon_digest": "sha256:4fa2b581757d145c9547d0fbc07f163e4f0fffc5088a3a49c98a2ad2348bc3d7"
             },
             {
               "name": "Mdluex-IPTV.wgt",
@@ -4629,6 +4617,18 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
+              "size": 436618,
+              "digest": "sha256:1fb91511f097c75d3ac40548048098a84da474a0de2fe0dee2d705aca31adb26",
+              "package_version": "3.0.8",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
             },
             {
               "name": "OTTplay-FOSS.wgt",
@@ -5999,7 +5999,7 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/catalog.json"
         }
       ],
       "catalog": {
@@ -7386,14 +7386,14 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
             "variant": "j-flix",
             "repo": "ChickenTenderer/j-flix",
             "host": "github",
-            "version": "1.1.5",
+            "version": "1.1.6",
             "app_id": "JFlixApp01.jflix",
             "package_id": "JFlixApp01",
             "required_version": "6.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/j-flix.wgt",
-            "size": 1133383,
-            "sha256": "418d9e32a494a0fb42d290d0cb5b3906f34cecb5e041207379081c17a8b36915",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/j-flix.wgt",
+            "size": 1145983,
+            "sha256": "b851b53a7e481a6cf14191be6f7a18b19cf554ccac62c7391a6406515cda0fb8",
             "preview_image": "https://raw.githubusercontent.com/ChickenTenderer/j-flix/main/docs/media/home.jpg"
           },
           {
@@ -7732,14 +7732,14 @@ fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2
             "variant": "MakkaIPTV",
             "repo": "alibasha1212/moka1212",
             "host": "github",
-            "version": "1.4.1",
+            "version": "3.0.0",
             "app_id": "MakkaIPTV0.MakkaIPTV",
             "package_id": "MakkaIPTV0",
-            "required_version": "4.0",
+            "required_version": "2.3",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/MakkaIPTV.wgt",
-            "size": 325327,
-            "sha256": "8274e72ea8faebd37d632768dae71465ba2026e1fd48f572cc10a8a0ae377347",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/MakkaIPTV.wgt",
+            "size": 176403,
+            "sha256": "bf2244cd797d3d5dd69db9aec302a995e4c56f335b41c0422c773336577a8edf",
             "flags": [
               "closed-source"
             ]
