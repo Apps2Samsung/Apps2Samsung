@@ -1,7 +1,7 @@
-ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8ETUCxTCrP6weJ694TGUa/t6FYlmE2oqHRBK+FAoa9KQ+VK9eJQ4NFIAltFhnQ0+su4/5o8tEX3a0Qutbsoi0PUcRoaFc3ArZrBiQdyI0LqEqMvAa4yPkZZt5W8Y2efv7UhL9ROX7LUOjmtRgOcSyLoxsY83TOC0vs3lkOGmjpVp9UJ/eSmFsOCq5d7WlPLGnFIXx9Qx/LcvHpmGmUqzYlSY/oAhITXRwfvZEzFc7meeBhOuFQqaA+n/VsRdG6tEO9M9ChTIYICw0ioRQixgeRycgLNRq2U0zYVNDZmGNq/KsEBMrxBjNWRNIK1+cFeXIrKC0lHoLJ4IaYJhTSxZF3Q5dlqvRPtsOBLVNrOuTQP4UKAUTUdySLB4tUsxDdOlyYakiD29KwUpp3AY49KmPmtOC3Prm+cP9IdGG2PLlSAxdDRtO
+fi7rQBGcHHCqPuPvAoIUkQq7ai+yBO/D4kAS3Zf8QOo6N9JUaTlGHpGgYgc6N8SD7GmFcbYimevzecQ2slKW7aSsk10Mu1OmmywYHiY2kQwIObutDdGYRLRDVCU+M19A341/Jl/fCZGMT5GgpcF7LwERIVbIK69+rZgAur9IeDVFz3MRehhz+zVhqnDewhvdDgcYEE70DAkWeIru3QEKoBi93wd/Q342BQyakp17moe3RxnxZqnaXV4KiRI/2gk3TihrFtsAGUYlXrL+uY9wP1cNutpup6mnQY5SReSv1cnNiiH97WZC13x7LusnXlyZF0BCl7NBkTNiboqH9vSgwA+LSfZ8Rl6spHz09mwTIGgR6bxBP/84Dlb7wVLQviNDCZJ7op39CUusKZvt7LuR64X67snWM3unJlmvXZLxU1ttDZdExdo90hXRHdxBp71cwZCopcpTF9fj2e/181BxRG2TwhyaDMbadSxbc7HH+rNS05uzxI3jDHrL55Ix3J0x
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T01:57:30.7181756+00:00",
+  "generatedAt": "2026-12-14T05:57:25.5452051+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,39 +3239,27 @@ ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1062",
+      "latestTag": "community-1064",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481003938",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481169863",
           "name": "Tizen Community",
-          "tag_name": "community-1062",
-          "published_at": "2026-12-14T01:56:53Z",
+          "tag_name": "community-1064",
+          "published_at": "2026-12-14T05:56:51Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/KMTV.wgt",
-              "size": 687432,
-              "digest": "sha256:87fd17db752b00556aa65fbc3cfe09e1ca65b568fd5dcd305cc01186b9cb3ca3",
-              "package_version": "1.0.219",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/Reelo.wgt",
-              "size": 13826739,
-              "digest": "sha256:2ede95a29cf7ca3f45b4029d30f12ad1ebb0b6691fe581924958bc3c9a99c774",
-              "package_version": "0.17.49",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
+              "size": 436618,
+              "digest": "sha256:1fb91511f097c75d3ac40548048098a84da474a0de2fe0dee2d705aca31adb26",
+              "package_version": "3.0.8",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4135,6 +4123,18 @@ ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
             },
             {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/KMTV.wgt",
+              "size": 687432,
+              "digest": "sha256:87fd17db752b00556aa65fbc3cfe09e1ca65b568fd5dcd305cc01186b9cb3ca3",
+              "package_version": "1.0.219",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4631,18 +4631,6 @@ ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/OsmTwich.wgt",
-              "size": 412908,
-              "digest": "sha256:1b30acb8610cacba203e20be794d0284df9318dce86c98e8940b7e353fb678a9",
-              "package_version": "3.0.6",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
-            },
-            {
               "name": "OTTplay-FOSS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/OTTplay-FOSS.wgt",
               "size": 10090,
@@ -4821,6 +4809,18 @@ ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/Reelo.wgt",
+              "size": 13826739,
+              "digest": "sha256:2ede95a29cf7ca3f45b4029d30f12ad1ebb0b6691fe581924958bc3c9a99c774",
+              "package_version": "0.17.49",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5999,7 +5999,7 @@ ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/catalog.json"
         }
       ],
       "catalog": {
@@ -8349,14 +8349,14 @@ ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8
             "variant": "OsmTwich",
             "repo": "josepvarela/OsmTwichPlayer",
             "host": "github",
-            "version": "3.0.6",
+            "version": "3.0.8",
             "app_id": "OsmTwichTV.OsmTwich",
             "package_id": "OsmTwichTV",
             "required_version": "2.3",
             "added": "2026-10-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/OsmTwich.wgt",
-            "size": 412908,
-            "sha256": "1b30acb8610cacba203e20be794d0284df9318dce86c98e8940b7e353fb678a9",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
+            "size": 436618,
+            "sha256": "1fb91511f097c75d3ac40548048098a84da474a0de2fe0dee2d705aca31adb26",
             "preview_image": "https://raw.githubusercontent.com/josepvarela/OsmTwichPlayer/refs/heads/main/screenshots/01-featured-streams.png"
           },
           {
