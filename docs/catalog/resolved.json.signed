@@ -1,7 +1,7 @@
-YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6iMdIgOXEqJI9ZYrjIj7MCJVAWx81/3/XYyn2PfSQA9sAkmF6N3r3jytbS//NxU41KTnkRU2QO1Gehh/WHCEV8LdbuksMdIauHBur6q0qI7Yt0GNAqHi2l5/n5cOMKiJBUEUiENYUCs1/DaH+EBfhU4MMT/BEyNdOKhVO/bm004UBFRnDxH28xpF7T0z4Dj3EEMqbr1JyB3vdYyHfi833u3bXXAXjYAay9Bx7rqGnP9u6l5pcsHVum21uqHCFPeAbkvpwPIVti9x85UD0xj2PNUzOma8x3PmpvF0rfddQWIcxqDJoAoYIVkLVqMmYrANEpNZCJ9KKU1Wx2/tfIeI5w2yBws/3Pklj88B2Tp1+6NPcfIkaq4E6I3cAg4HM2wW9RlNPQvqex6VfsVk9N7cHIZWWVpZ3XA0JjJTh1pf5Un7Bjcw9B
+P3GLpYwawOpNKfAo39qZMyrXZmlHMdhCSuW5nxStIwzKLxd3VsSxigtxhbJLgMkS+j/6M/cw8EH13RwzS4nLEYCJWVJDBd7J7ZFZEGw9m5cmmsX13Wcv94gnA/vSk6xk3d+Db8KW0IC8axDxr9gizOPrijI6OLe4ChgCMQsIbSM6XMNoBGaaD6vx2TYDPPalVAMYcjdn2s7zwKHxBzej4zWOPdps+CIX6dyRUJi0crfvZ8avvvRUPWtR7H8etkGbfFtPIsTFnGi1mYuwmr+WefYk0wCPXq/n5K4uORYEEnqj8csKuz0oX1vD9E8juuiJ/5GBmpDkcCpyOopzkOGb50TMcNdYKkUESrsHtusZgvjGL4oyuzz0PxR4LSfEYDikQ2XX/6VddpRvowjUbZq6hFIIVX+98vy9OUkE17XIk6VF2/XSskfUlARDKOmL2TxSapN8QhiDBmOgfkS+ura8fJkwqs6rYr7gYhrFvhhb32mB5Vk5+jtMXa3Ut/qMwfFt
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T15:58:17.9019983+00:00",
+  "generatedAt": "2026-12-14T16:38:12.9651478+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,39 +3239,51 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1072",
+      "latestTag": "community-1073",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481906135",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481962490",
           "name": "Tizen Community",
-          "tag_name": "community-1072",
-          "published_at": "2026-12-14T15:57:24Z",
+          "tag_name": "community-1073",
+          "published_at": "2026-12-14T16:37:35Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Bilibili.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/Bilibili.wgt",
-              "size": 690652,
-              "digest": "sha256:e4558df498d068a765065839582c155455b79706a2c61958915d4629ae92ee45",
-              "package_version": "1.6.8",
-              "app_id": "BiliTvApp0.Bilibili",
-              "package_id": "BiliTvApp0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
-              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
+              "name": "miauwatch.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/miauwatch.wgt",
+              "size": 2325778,
+              "digest": "sha256:b33ffbf511b0a5d20f4a65682f0a81b8005f26fd5cc97e653d1dba949ac3f04a",
+              "package_version": "0.5.0",
+              "app_id": "8nvJKZYaJb.Mauflix",
+              "package_id": "8nvJKZYaJb",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
+              "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
             },
             {
-              "name": "pelagica-tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/pelagica-tizen.wgt",
-              "size": 2851575,
-              "digest": "sha256:8cb1b0bdba91f52c32feb3369bc199f3e1160bb346327bcb8a46c96dbcaac092",
-              "package_version": "4.18.0",
-              "app_id": "Pel4g1c4Ap.pelagica",
-              "package_id": "Pel4g1c4Ap",
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/SalahLauncher.wgt",
+              "size": 27883371,
+              "digest": "sha256:998ae630108531c769ddebf7850553f3747f68b56a60336caabcd292f4eca8d5",
+              "package_version": "8.9.142",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
               "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35.png",
-              "icon_digest": "sha256:2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35"
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/StremioK.wgt",
+              "size": 3380846,
+              "digest": "sha256:fe2ea21ff86ddcdf72b192616f90030ca4e36e8917e7f74e18ff0451f02bd63c",
+              "package_version": "2.4.25",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3522,6 +3534,18 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e.png",
               "icon_digest": "sha256:f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e"
+            },
+            {
+              "name": "Bilibili.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/Bilibili.wgt",
+              "size": 690652,
+              "digest": "sha256:e4558df498d068a765065839582c155455b79706a2c61958915d4629ae92ee45",
+              "package_version": "1.6.8",
+              "app_id": "BiliTvApp0.Bilibili",
+              "package_id": "BiliTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
+              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
             },
             {
               "name": "BiliTV.wgt",
@@ -4703,6 +4727,18 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
               "icon_digest": "sha256:782e92712fa0f5f07b4c8cce58a69e796ff53a5ba5980f5543548fe4f9f4588a"
             },
             {
+              "name": "pelagica-tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/pelagica-tizen.wgt",
+              "size": 2851575,
+              "digest": "sha256:8cb1b0bdba91f52c32feb3369bc199f3e1160bb346327bcb8a46c96dbcaac092",
+              "package_version": "4.18.0",
+              "app_id": "Pel4g1c4Ap.pelagica",
+              "package_id": "Pel4g1c4Ap",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35.png",
+              "icon_digest": "sha256:2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35"
+            },
+            {
               "name": "Phlix.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Phlix.wgt",
               "size": 1078257,
@@ -5039,18 +5075,6 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/SalahLauncher.wgt",
-              "size": 27877199,
-              "digest": "sha256:4007dc3fc370f4a0826d70e1461dc7d9212ad5795ce01b873afd0c2d0326c8a6",
-              "package_version": "8.9.141",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
               "name": "SamSUCKS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SamSUCKS.wgt",
               "size": 606291,
@@ -5337,18 +5361,6 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/StremioK.wgt",
-              "size": 3356666,
-              "digest": "sha256:8a39ff5f3b7fa841133853dd6016fb35444789c6613fc05c61f580ba210e341f",
-              "package_version": "2.4.24",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -6011,7 +6023,15 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/catalog.json"
+          "beta_assets": [
+            {
+              "name": "miauwatch.wgt.beta",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/miauwatch.wgt.beta",
+              "size": 2327701,
+              "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
+            }
+          ],
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/catalog.json"
         }
       ],
       "catalog": {
@@ -7814,6 +7834,49 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
             "preview_image": "https://raw.githubusercontent.com/Megatro-nn/megatron-tizen-tv/main/docs/screenshots/home-aurora.jpg"
           },
           {
+            "file": "miauwatch.wgt",
+            "name": "Miauwatch",
+            "description": "Watch movies and TV shows from your own Miauwatch server. Requires a self-hosted server. No media providers are enabled by default.",
+            "category": "media",
+            "variant": "miauwatch",
+            "repo": "maury91/miauwatch",
+            "host": "github",
+            "version": "0.5.0",
+            "app_id": "8nvJKZYaJb.Mauflix",
+            "package_id": "8nvJKZYaJb",
+            "required_version": "2.3",
+            "added": "2026-12-14",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/miauwatch.wgt",
+            "size": 2325778,
+            "sha256": "b33ffbf511b0a5d20f4a65682f0a81b8005f26fd5cc97e653d1dba949ac3f04a",
+            "user_settings": {
+              "file": "index.html",
+              "fields": [
+                {
+                  "key": "server_url",
+                  "label": "Server URL (leave blank to choose on TV)",
+                  "type": "text",
+                  "required": false,
+                  "pattern": "^(/|https?://[a-zA-Z0-9.-]\u002B(:[0-9]{1,5})?)$",
+                  "find": "window.API_URL = \u0027/\u0027;",
+                  "replace": "window.API_URL = \u0027{value}\u0027;",
+                  "default": "/",
+                  "isNumber": false
+                }
+              ]
+            },
+            "beta": {
+              "file": "miauwatch.wgt.beta",
+              "sha256": "882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99",
+              "version": "0.5.212",
+              "app_id": "8nvJKZYaJb.Mauflix",
+              "package_id": "8nvJKZYaJb",
+              "required_version": "2.3",
+              "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/miauwatch.wgt.beta",
+              "size": 2327701
+            }
+          },
+          {
             "file": "MonoServer.wgt",
             "name": "MonoServer",
             "description": "TorrServer rewritten in C# (MonoTorrent) that runs as a background service on the TV itself, including Tizen 5.5 where the official TorrServer cannot start. TorrServer MatriX API on port 8090, with a small status launcher.",
@@ -9020,14 +9083,14 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.141",
+            "version": "8.9.142",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/SalahLauncher.wgt",
-            "size": 27877199,
-            "sha256": "4007dc3fc370f4a0826d70e1461dc7d9212ad5795ce01b873afd0c2d0326c8a6"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/SalahLauncher.wgt",
+            "size": 27883371,
+            "sha256": "998ae630108531c769ddebf7850553f3747f68b56a60336caabcd292f4eca8d5"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -9546,14 +9609,14 @@ YFbxP8H4kP9b1DZIXKMn4DQo51yZCOPNJPGyeCwYAOn0R4PjwbIApvQDTyR8Ms56sC0nCKE6FboVAm6i
             "variant": "StremioK",
             "repo": "Kepler75/StremioK",
             "host": "github",
-            "version": "2.4.24",
+            "version": "2.4.25",
             "app_id": "StremioK01.StremioK",
             "package_id": "StremioK01",
             "required_version": "3.0",
             "added": "2026-10-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1046/StremioK.wgt",
-            "size": 3356666,
-            "sha256": "8a39ff5f3b7fa841133853dd6016fb35444789c6613fc05c61f580ba210e341f"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/StremioK.wgt",
+            "size": 3380846,
+            "sha256": "fe2ea21ff86ddcdf72b192616f90030ca4e36e8917e7f74e18ff0451f02bd63c"
           },
           {
             "file": "SubTizen.wgt",
