@@ -1,7 +1,7 @@
-EUYzgKyEKSMLone1U0vWIF04APT3B9VCBt+wLucLB3CMKzMVMpKZfz36lDan4qcbJWJQeF1tbWMfzklIfH40TBp3VwCj7ZyiXJr1xiik6qBzjGeDFXdK9Lka+1Yo9UdkGFeROo3ZS6AoJgYyPfLfO1OrvcrVmEZW/wXTzO3MuAekQY8Z8RySx95F6pdyXZ3JI5APFPBqCGIN0tsf5W3YXah8PfS97bO4R1MzNprjvhcCd49T1k45HiWlfvb4QXDj0kUkryM9t3I8TdgEUu8PWaJaJnQhUMLhp6+1RZqp3Vb7ogbgaI/eQQrfpzNGr25ql/w5aOgS5WRN3QSLWk9tmmikeRHyxLsLOGq0E6THs3EVD8GTE3U1bTYuU3Efb1sSzB91Ev1kXWoE1wijed66i01cYf5+JAdwbq0TeqmHuUoE+RVEBWom/MKerWaS0q7KBgedN83MFmBIk7UmLM2NCgqviC9roqAEQ0x8Jk6BRSnTKbgcAdRjZDQlJWdKQH6F
+UThTo8T6DO8pvL5KvjUygYa4uDV4S56kUEumHIzb5M3CiPy19ieljVYaEV7rIOKWUUeQbOxgeXedEyEr9fe3r4t9Y7blLxBjZSh0g7RxiMr8NXAdIoESya0xBdZtR7hjlOH/i94ElWOhTzBE3G/ypO3ErNw6Vfc2YBFQ9678N5J2VMhYbbMT9rOVV+40BV2tbB4Jk2NNg5WWevCt+SfsUGPPg9p9kMQj/NTyZscFetjVneL9x5n6CIhWqPKTRnH4SmpJx+RlnWYPOirt5pDaEkxhTis8qo8GVHks9MtoOHxdkSQEfaEUOKnsegpX3qUA8O+3/FV/mucFDJd+pw4+AK1miu+0rSHcw7GgFpYL6DCGFP2inJkW4ljyM22tb4gVesmlAYfcxRtms9RBEZE54h1AngmkfBt+UDMLjvfPsMAJGPcEVuTpyahQp/Ayam0T0ChwP8vUmpTvr4AOHwKBaX1ksyEl/MG6M7obpt8oUe35jHeM29j/SGTuxQpUIcAt
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T11:57:36.6962193+00:00",
+  "generatedAt": "2026-12-14T12:44:41.5146375+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,51 +3239,27 @@ EUYzgKyEKSMLone1U0vWIF04APT3B9VCBt+wLucLB3CMKzMVMpKZfz36lDan4qcbJWJQeF1tbWMfzklI
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1067",
+      "latestTag": "community-1068",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481569703",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481628348",
           "name": "Tizen Community",
-          "tag_name": "community-1067",
-          "published_at": "2026-12-14T11:57:03Z",
+          "tag_name": "community-1068",
+          "published_at": "2026-12-14T12:44:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/sard-samsung.wgt",
-              "size": 721587,
-              "digest": "sha256:d155b46718225ed6d73ff8b98ca21ca17f24ba64f7f9f62b90f80ae11bb645a9",
-              "package_version": "0.2.11",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
+              "name": "KLC-IPTV-Player.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1068/KLC-IPTV-Player.wgt",
+              "size": 2925748,
+              "digest": "sha256:49c73d86d110b9ff1f9e801d3e9d3169713e3a61277808b5bd88ad0b3061365f",
+              "package_version": "1.0.2",
+              "app_id": "KLCIptvApp.klciptv",
+              "package_id": "KLCIptvApp",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel.wgt",
-              "size": 737435,
-              "digest": "sha256:0a27aefde772b97796e81dec8dde32430ceee8a414857c24ea07d65daddc54d7",
-              "package_version": "1.52.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+              "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
+              "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -5099,6 +5075,18 @@ EUYzgKyEKSMLone1U0vWIF04APT3B9VCBt+wLucLB3CMKzMVMpKZfz36lDan4qcbJWJQeF1tbWMfzklI
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/sard-samsung.wgt",
+              "size": 721587,
+              "digest": "sha256:d155b46718225ed6d73ff8b98ca21ca17f24ba64f7f9f62b90f80ae11bb645a9",
+              "package_version": "0.2.11",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+            },
+            {
               "name": "ScummVM-no-games.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/ScummVM-no-games.wgt",
               "size": 29283811,
@@ -5421,6 +5409,30 @@ EUYzgKyEKSMLone1U0vWIF04APT3B9VCBt+wLucLB3CMKzMVMpKZfz36lDan4qcbJWJQeF1tbWMfzklI
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel.wgt",
+              "size": 737435,
+              "digest": "sha256:0a27aefde772b97796e81dec8dde32430ceee8a414857c24ea07d65daddc54d7",
+              "package_version": "1.52.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Tizen-IPTV-Player.wgt",
@@ -5999,7 +6011,7 @@ EUYzgKyEKSMLone1U0vWIF04APT3B9VCBt+wLucLB3CMKzMVMpKZfz36lDan4qcbJWJQeF1tbWMfzklI
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1068/catalog.json"
         }
       ],
       "catalog": {
@@ -7502,6 +7514,27 @@ EUYzgKyEKSMLone1U0vWIF04APT3B9VCBt+wLucLB3CMKzMVMpKZfz36lDan4qcbJWJQeF1tbWMfzklI
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/KickTV20.wgt",
             "size": 167828,
             "sha256": "fb4e1c6eecedf0adc5f30aea9f92e7a51c2f7ff50b5e159de9596014ba7dc874"
+          },
+          {
+            "file": "KLC-IPTV-Player.wgt",
+            "name": "KLC IPTV Player",
+            "description": "IPTV player for your own M3U, Xtream Codes and Stalker sources, with guide, movies and series; no channels included. Free with no account (2 sources, 2 profiles); an optional subscription removes the limits and adds sync and resume.",
+            "category": "iptv",
+            "variant": "KLC-IPTV-Player",
+            "repo": "nicolagues/klc-iptv-player",
+            "host": "github",
+            "version": "1.0.2",
+            "app_id": "KLCIptvApp.klciptv",
+            "package_id": "KLCIptvApp",
+            "required_version": "3.0",
+            "added": "2026-12-14",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1068/KLC-IPTV-Player.wgt",
+            "size": 2925748,
+            "sha256": "49c73d86d110b9ff1f9e801d3e9d3169713e3a61277808b5bd88ad0b3061365f",
+            "flags": [
+              "closed-source",
+              "freemium"
+            ]
           },
           {
             "file": "KMTV.wgt",
