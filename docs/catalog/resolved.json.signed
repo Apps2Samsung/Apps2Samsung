@@ -1,7 +1,7 @@
-Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2NE0epfxoMrLYF0gXpRvLC1iQLv9K/RBe+TlZSAM1AFyUh5KG/cVCfk9MHVOWfEa7Sdr5a/syCKPgBA7vt7LDkkNykjfUVIX+6lMwsmRe2lc6fl/F+IMr7xv1W7OYXiQxQdo3ADaOdW6r2jmhwAqMKML9cpof7xXz+So/cpebGEDIMcWDEYmVpN6Is4IYpNnsiMfc8+51bweTf0HML43j9lUC05LmgJB34kTOpgIW2dYa8X8N18cEVNdmU2tpzY5h/Yjtekv8R2o9LvrT3j8ZjqmFbvfHpplXrGn9DHDRJUgJCkJkUwuy9bU5GjTTBHa26qOWPAPckfX8z4L3y/HXWns9J6HgF0rat63ntgDKjh7ncdLsflyVOoONmaxvbOcTC0x/zOD6HKDo7dc53Mqi36bDybQZYrNgQ9WEcGZrItPjRS8wk
+ZO1w/X1mTYJ3dfKkmeYvwKlnHz3KIw8EW5K36oVuRWF9NxhiZtO3d52UFdN8XaUZG8RpTCfmQvcUhsZ8ETUCxTCrP6weJ694TGUa/t6FYlmE2oqHRBK+FAoa9KQ+VK9eJQ4NFIAltFhnQ0+su4/5o8tEX3a0Qutbsoi0PUcRoaFc3ArZrBiQdyI0LqEqMvAa4yPkZZt5W8Y2efv7UhL9ROX7LUOjmtRgOcSyLoxsY83TOC0vs3lkOGmjpVp9UJ/eSmFsOCq5d7WlPLGnFIXx9Qx/LcvHpmGmUqzYlSY/oAhITXRwfvZEzFc7meeBhOuFQqaA+n/VsRdG6tEO9M9ChTIYICw0ioRQixgeRycgLNRq2U0zYVNDZmGNq/KsEBMrxBjNWRNIK1+cFeXIrKC0lHoLJ4IaYJhTSxZF3Q5dlqvRPtsOBLVNrOuTQP4UKAUTUdySLB4tUsxDdOlyYakiD29KwUpp3AY49KmPmtOC3Prm+cP9IdGG2PLlSAxdDRtO
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T23:55:55.4860279+00:00",
+  "generatedAt": "2026-12-14T01:57:30.7181756+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,22 +3239,22 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1060",
+      "latestTag": "community-1062",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/480926565",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481003938",
           "name": "Tizen Community",
-          "tag_name": "community-1060",
-          "published_at": "2026-12-13T23:55:23Z",
+          "tag_name": "community-1062",
+          "published_at": "2026-12-14T01:56:53Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/KMTV.wgt",
-              "size": 687413,
-              "digest": "sha256:747a373332486abca175dfb6e80078b0b9d8e33b6ede762510c9300e90697015",
-              "package_version": "1.0.216",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/KMTV.wgt",
+              "size": 687432,
+              "digest": "sha256:87fd17db752b00556aa65fbc3cfe09e1ca65b568fd5dcd305cc01186b9cb3ca3",
+              "package_version": "1.0.219",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
@@ -3262,16 +3262,16 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
               "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
-              "name": "Mdluex-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
-              "size": 685890,
-              "digest": "sha256:25fd927a208cdd44ce7cffdab488335834540d48ba358daea7ed0fd5b4413097",
-              "package_version": "1.6.11",
-              "app_id": "MdlxIPTV01.MdluexIPTV",
-              "package_id": "MdlxIPTV01",
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/Reelo.wgt",
+              "size": 13826739,
+              "digest": "sha256:2ede95a29cf7ca3f45b4029d30f12ad1ebb0b6691fe581924958bc3c9a99c774",
+              "package_version": "0.17.49",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
-              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4279,6 +4279,18 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
               "icon_digest": "sha256:4fa2b581757d145c9547d0fbc07f163e4f0fffc5088a3a49c98a2ad2348bc3d7"
             },
             {
+              "name": "Mdluex-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
+              "size": 685890,
+              "digest": "sha256:25fd927a208cdd44ce7cffdab488335834540d48ba358daea7ed0fd5b4413097",
+              "package_version": "1.6.11",
+              "app_id": "MdlxIPTV01.MdluexIPTV",
+              "package_id": "MdlxIPTV01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
+              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
+            },
+            {
               "name": "Megatron.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
               "size": 515809,
@@ -4809,18 +4821,6 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1055/Reelo.wgt",
-              "size": 13812583,
-              "digest": "sha256:22df9f772af75a61648ebe0e6d6fa86431a18ca7c9dd9593a8af5199617a8e98",
-              "package_version": "0.17.48",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5999,7 +5999,7 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/catalog.json"
         }
       ],
       "catalog": {
@@ -7511,14 +7511,14 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.216",
+            "version": "1.0.219",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/KMTV.wgt",
-            "size": 687413,
-            "sha256": "747a373332486abca175dfb6e80078b0b9d8e33b6ede762510c9300e90697015",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/KMTV.wgt",
+            "size": 687432,
+            "sha256": "87fd17db752b00556aa65fbc3cfe09e1ca65b568fd5dcd305cc01186b9cb3ca3",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8636,14 +8636,14 @@ Oo/oI1pjy2uz2pbX1ZZArYbyi7tGCZvLGNI6EUUyOonSsrjMHxWleH/h2FLFwIu4LZ5YWW02vY2wNp2N
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.48",
+            "version": "0.17.49",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1055/Reelo.wgt",
-            "size": 13812583,
-            "sha256": "22df9f772af75a61648ebe0e6d6fa86431a18ca7c9dd9593a8af5199617a8e98",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1062/Reelo.wgt",
+            "size": 13826739,
+            "sha256": "2ede95a29cf7ca3f45b4029d30f12ad1ebb0b6691fe581924958bc3c9a99c774",
             "flags": [
               "closed-source"
             ]
