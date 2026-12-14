@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T12:44:41.5146375+00:00",
+  "generatedAt": "2026-12-14T13:57:49.6303402+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,27 +3238,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1068",
+      "latestTag": "community-1069",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481628348",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481728282",
           "name": "Tizen Community",
-          "tag_name": "community-1068",
-          "published_at": "2026-12-14T12:44:01Z",
+          "tag_name": "community-1069",
+          "published_at": "2026-12-14T13:57:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "KLC-IPTV-Player.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1068/KLC-IPTV-Player.wgt",
-              "size": 2925748,
-              "digest": "sha256:49c73d86d110b9ff1f9e801d3e9d3169713e3a61277808b5bd88ad0b3061365f",
-              "package_version": "1.0.2",
-              "app_id": "KLCIptvApp.klciptv",
-              "package_id": "KLCIptvApp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
-              "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
+              "name": "Sportlink-Club-Viewer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1069/Sportlink-Club-Viewer.wgt",
+              "size": 3701678,
+              "digest": "sha256:40794e7e72a73823984bd480a29900aa27c25bcdb1062d845596f213a99ea1e2",
+              "package_version": "1.2.1",
+              "app_id": "Lt8KPyCeb1.SportlinkClubViewer",
+              "package_id": "Lt8KPyCeb1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34.png",
+              "icon_digest": "sha256:41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4120,6 +4120,18 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
+            },
+            {
+              "name": "KLC-IPTV-Player.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1068/KLC-IPTV-Player.wgt",
+              "size": 2925748,
+              "digest": "sha256:49c73d86d110b9ff1f9e801d3e9d3169713e3a61277808b5bd88ad0b3061365f",
+              "package_version": "1.0.2",
+              "app_id": "KLCIptvApp.klciptv",
+              "package_id": "KLCIptvApp",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
+              "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
               "name": "KMTV.wgt",
@@ -5254,18 +5266,6 @@
               "icon_digest": "sha256:17007af84d266d334a20ef499d686d88002f1956abfadcaec033e340c569328a"
             },
             {
-              "name": "Sportlink-Club-Viewer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Sportlink-Club-Viewer.wgt",
-              "size": 3682129,
-              "digest": "sha256:691a9ae63e7a094d52f39dd2693a928402613553d2f7b1c2c06a20aed2e1c925",
-              "package_version": "1.1.0",
-              "app_id": "Lt8KPyCeb1.SportlinkClubViewer",
-              "package_id": "Lt8KPyCeb1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34.png",
-              "icon_digest": "sha256:41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34"
-            },
-            {
               "name": "StashZen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/StashZen.wgt",
               "size": 314390,
@@ -6010,7 +6010,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1068/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1069/catalog.json"
         }
       ],
       "catalog": {
@@ -9421,14 +9421,14 @@
             "variant": "Sportlink-Club-Viewer",
             "repo": "PatrickSt1991/Sportlink.Club.Info.Viewer",
             "host": "github",
-            "version": "1.1.0",
+            "version": "1.2.1",
             "app_id": "Lt8KPyCeb1.SportlinkClubViewer",
             "package_id": "Lt8KPyCeb1",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Sportlink-Club-Viewer.wgt",
-            "size": 3682129,
-            "sha256": "691a9ae63e7a094d52f39dd2693a928402613553d2f7b1c2c06a20aed2e1c925",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1069/Sportlink-Club-Viewer.wgt",
+            "size": 3701678,
+            "sha256": "40794e7e72a73823984bd480a29900aa27c25bcdb1062d845596f213a99ea1e2",
             "preview_image": "https://iili.io/fsviHQV.png"
           },
           {
