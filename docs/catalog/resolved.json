@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T14:28:04.1051869+00:00",
+  "generatedAt": "2026-12-14T14:56:26.1243474+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,19 +3238,19 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1070",
+      "latestTag": "community-1071",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481772809",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481814247",
           "name": "Tizen Community",
-          "tag_name": "community-1070",
-          "published_at": "2026-12-14T14:27:26Z",
+          "tag_name": "community-1071",
+          "published_at": "2026-12-14T14:55:43Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Sportlink-Club-Viewer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1070/Sportlink-Club-Viewer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/Sportlink-Club-Viewer.wgt",
               "size": 3703267,
               "digest": "sha256:f1b54fba2eae626a1c66d53b360216039bf54ad4eb2aeffd9898bce1ce8ef7d4",
               "package_version": "1.2.3",
@@ -3259,6 +3259,30 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34.png",
               "icon_digest": "sha256:41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/Tessel.wgt",
+              "size": 741585,
+              "digest": "sha256:2220591380692955c0b4967d3bc7801eb19ddc6264f0561d1e8155264c5e442b",
+              "package_version": "1.52.1",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -5410,30 +5434,6 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel.wgt",
-              "size": 737435,
-              "digest": "sha256:0a27aefde772b97796e81dec8dde32430ceee8a414857c24ea07d65daddc54d7",
-              "package_version": "1.52.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -6010,7 +6010,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1070/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/catalog.json"
         }
       ],
       "catalog": {
@@ -9419,14 +9419,14 @@
             "description": "Solution for sports clubs to display match information in real time and in a clear, organized way on screens throughout the club!",
             "category": "other",
             "variant": "Sportlink-Club-Viewer",
-            "repo": "PatrickSt1991/Sportlink.Club.Info.Viewer",
+            "repo": "PatrickSt1991/Clubscherm",
             "host": "github",
             "version": "1.2.3",
             "app_id": "Lt8KPyCeb1.SportlinkClubViewer",
             "package_id": "Lt8KPyCeb1",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1070/Sportlink-Club-Viewer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/Sportlink-Club-Viewer.wgt",
             "size": 3703267,
             "sha256": "f1b54fba2eae626a1c66d53b360216039bf54ad4eb2aeffd9898bce1ce8ef7d4",
             "preview_image": "https://iili.io/fsviHQV.png"
@@ -9661,7 +9661,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9675,14 +9675,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.52.0",
+            "version": "1.52.1",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel.wgt",
-            "size": 737435,
-            "sha256": "0a27aefde772b97796e81dec8dde32430ceee8a414857c24ea07d65daddc54d7",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1071/Tessel.wgt",
+            "size": 741585,
+            "sha256": "2220591380692955c0b4967d3bc7801eb19ddc6264f0561d1e8155264c5e442b",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
