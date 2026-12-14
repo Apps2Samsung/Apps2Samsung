@@ -90,8 +90,8 @@
     <PackageReference Include="Fleck" Version="1.2.0" />
     <PackageReference Include="FluentAvaloniaUI" Version="2.5.1" />
     <PackageReference Include="Jint" Version="4.18.2" />
-    <PackageReference Include="Microsoft.AspNetCore" Version="2.3.14" />
-  <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Core" Version="2.3.14" />
+    <PackageReference Include="Microsoft.AspNetCore" Version="2.3.15" />
+  <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Core" Version="2.3.15" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
   </ItemGroup>
