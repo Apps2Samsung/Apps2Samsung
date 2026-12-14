@@ -1,7 +1,7 @@
-LI8s6ducBwkLDJ0sN6eQ0EbSjctYtd7pNxvCv+cdeHfiPS5i/HM3kxaGscEpuFKpZvQQI6JNjbqLJTZqmxVJQJbqI3nU+PBeNPz/m0aN4mdHYVG+r81hwVd/iqGAc2w+wR88o4CZdwHJ1/TRKA+O5P4jl4RwZN2VCr0rgPg4c6i0nSbtUbG3DIARnT1NvsX0H7Y61xHMYHd48QmBXmYygHBcUAexwJ4M+vyjn1EQRwai1lRjMwJ35NdlRyeuLCmRzUFYaFpR9rLLkh13QhKcnOaGwfy/cR7RdK3f7K6pgeFfS+Sw9xvNhiH6B/SNbLqmGvMDP9/+orBzj3e8sdygES9mKfR/Cs/hDtiH2nC1N9tOYcF8/sxyHe5MYsW8GNwZktlIoAXWVwRb1u2AM/+ybjvj4p7WgJYsh/lb2+SlQFp2EcmziU1ag3RUgYK4QzWOz2LXJ1Cd6u36/r8Z5IAjSC6ckeOOlY88jQFv9CEsSjmhjxKcJUcyPUmPZ4dQq2cL
+AaI4IEYvgdpsRfXm5wgCejqgwBKDBohBgUIHbl1AB9NekHXy/xRBZ1i/cM2xReTuOxsYBKrkGkVA331/3ik0jaJM/qGoOrnY+V3q5u+K9h2/pFpdr/nbgxlbBLR+2kOxlopJu7QNdXomRxJaIGQ1xafYT9oBNkMV7qRSvc0m1HOHRneuaVAfZhis+PfGIOm+dtKEPphkPk6COixepHUIjuQ1X/vw2EiGgUkGXY35E6x4c0VemBdTH1+gk/UTVAZfqpBCOuvMwcQIZ3hVhbFl3u0jPwvvZZFF/MDY+bq7uOhrYvIHGQLNQ/GkD8eV2CweyQFaukszv6XY2xaHPgbQCILXBsEUjznBQjWxoQbwwufVwQg596qTlp8gxrtrujeZnYJtPq9rIfuOA1acxiDymjhneLGVcZsHEm9PcRbRggW4N/rlCAT9clSfEVJOFfHKG+ZEGal7MQvk3A+3p19Uvskx+3FXopcVdD4EsRdHrhfdUGZLG8C0LITI5cbzTsmA
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T13:57:49.6303402+00:00",
+  "generatedAt": "2026-12-14T14:28:04.1051869+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,22 +3239,22 @@ LI8s6ducBwkLDJ0sN6eQ0EbSjctYtd7pNxvCv+cdeHfiPS5i/HM3kxaGscEpuFKpZvQQI6JNjbqLJTZq
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1069",
+      "latestTag": "community-1070",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481728282",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481772809",
           "name": "Tizen Community",
-          "tag_name": "community-1069",
-          "published_at": "2026-12-14T13:57:12Z",
+          "tag_name": "community-1070",
+          "published_at": "2026-12-14T14:27:26Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Sportlink-Club-Viewer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1069/Sportlink-Club-Viewer.wgt",
-              "size": 3701678,
-              "digest": "sha256:40794e7e72a73823984bd480a29900aa27c25bcdb1062d845596f213a99ea1e2",
-              "package_version": "1.2.1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1070/Sportlink-Club-Viewer.wgt",
+              "size": 3703267,
+              "digest": "sha256:f1b54fba2eae626a1c66d53b360216039bf54ad4eb2aeffd9898bce1ce8ef7d4",
+              "package_version": "1.2.3",
               "app_id": "Lt8KPyCeb1.SportlinkClubViewer",
               "package_id": "Lt8KPyCeb1",
               "required_version": "2.3",
@@ -6011,7 +6011,7 @@ LI8s6ducBwkLDJ0sN6eQ0EbSjctYtd7pNxvCv+cdeHfiPS5i/HM3kxaGscEpuFKpZvQQI6JNjbqLJTZq
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1069/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1070/catalog.json"
         }
       ],
       "catalog": {
@@ -9422,14 +9422,14 @@ LI8s6ducBwkLDJ0sN6eQ0EbSjctYtd7pNxvCv+cdeHfiPS5i/HM3kxaGscEpuFKpZvQQI6JNjbqLJTZq
             "variant": "Sportlink-Club-Viewer",
             "repo": "PatrickSt1991/Sportlink.Club.Info.Viewer",
             "host": "github",
-            "version": "1.2.1",
+            "version": "1.2.3",
             "app_id": "Lt8KPyCeb1.SportlinkClubViewer",
             "package_id": "Lt8KPyCeb1",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1069/Sportlink-Club-Viewer.wgt",
-            "size": 3701678,
-            "sha256": "40794e7e72a73823984bd480a29900aa27c25bcdb1062d845596f213a99ea1e2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1070/Sportlink-Club-Viewer.wgt",
+            "size": 3703267,
+            "sha256": "f1b54fba2eae626a1c66d53b360216039bf54ad4eb2aeffd9898bce1ce8ef7d4",
             "preview_image": "https://iili.io/fsviHQV.png"
           },
           {
