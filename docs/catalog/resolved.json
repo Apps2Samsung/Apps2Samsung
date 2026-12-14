@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T07:57:35.9069942+00:00",
+  "generatedAt": "2026-12-14T09:58:45.4901808+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,39 +3238,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1065",
+      "latestTag": "community-1066",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481274047",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481420656",
           "name": "Tizen Community",
-          "tag_name": "community-1065",
-          "published_at": "2026-12-14T07:56:55Z",
+          "tag_name": "community-1066",
+          "published_at": "2026-12-14T09:58:06Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/j-flix.wgt",
-              "size": 1145983,
-              "digest": "sha256:b851b53a7e481a6cf14191be6f7a18b19cf554ccac62c7391a6406515cda0fb8",
-              "package_version": "1.1.6",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/NuvioTV-Official.wgt",
+              "size": 10650802,
+              "digest": "sha256:8f88cef24dd0d4474d16ac492bb0b9df8f5e518d877c227b98b9aa57c5408e5e",
+              "package_version": "1.6.0",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994.png",
+              "icon_digest": "sha256:cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994"
             },
             {
-              "name": "MakkaIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/MakkaIPTV.wgt",
-              "size": 176403,
-              "digest": "sha256:bf2244cd797d3d5dd69db9aec302a995e4c56f335b41c0422c773336577a8edf",
-              "package_version": "3.0.0",
-              "app_id": "MakkaIPTV0.MakkaIPTV",
-              "package_id": "MakkaIPTV0",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/63ff0d9500e857fcf860feb5e6adb521852d07a647218dc55ae486c982cf52a1.png",
-              "icon_digest": "sha256:63ff0d9500e857fcf860feb5e6adb521852d07a647218dc55ae486c982cf52a1"
+              "name": "Velvet-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/Velvet-TV.wgt",
+              "size": 94286,
+              "digest": "sha256:09641b2fb2e7013f7c6f2dc9b00efb489e9dd2e40cfbaca9d362f8d091fc9047",
+              "package_version": "__VELVET_TV_VERSION__",
+              "app_id": "VelvetTV00.VelvetTV",
+              "package_id": "VelvetTV00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
+              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4049,6 +4049,18 @@
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
             },
             {
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/j-flix.wgt",
+              "size": 1145983,
+              "digest": "sha256:b851b53a7e481a6cf14191be6f7a18b19cf554ccac62c7391a6406515cda0fb8",
+              "package_version": "1.1.6",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
+            },
+            {
               "name": "Jellyfin-Bonfire.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Jellyfin-Bonfire.wgt",
               "size": 10556826,
@@ -4264,6 +4276,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/4b3982d1c9700ba4ed038c7cd2f09390baebb2d733aa892dbed54d4420626ff2.png",
               "icon_digest": "sha256:4b3982d1c9700ba4ed038c7cd2f09390baebb2d733aa892dbed54d4420626ff2"
+            },
+            {
+              "name": "MakkaIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/MakkaIPTV.wgt",
+              "size": 176403,
+              "digest": "sha256:bf2244cd797d3d5dd69db9aec302a995e4c56f335b41c0422c773336577a8edf",
+              "package_version": "3.0.0",
+              "app_id": "MakkaIPTV0.MakkaIPTV",
+              "package_id": "MakkaIPTV0",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/63ff0d9500e857fcf860feb5e6adb521852d07a647218dc55ae486c982cf52a1.png",
+              "icon_digest": "sha256:63ff0d9500e857fcf860feb5e6adb521852d07a647218dc55ae486c982cf52a1"
             },
             {
               "name": "Mdluex-IPTV.wgt",
@@ -4544,18 +4568,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/NuvioTV-Official.wgt",
-              "size": 10523224,
-              "digest": "sha256:f9b71a34ccc2a110c7978ca77d72ab891df60bbfe8054e4c91ec108616c74500",
-              "package_version": "1.5.9",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994.png",
-              "icon_digest": "sha256:cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994"
             },
             {
               "name": "Nyx.wgt",
@@ -5830,18 +5842,6 @@
               "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
             },
             {
-              "name": "Velvet-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Velvet-TV.wgt",
-              "size": 94286,
-              "digest": "sha256:d05d2e4eae284730d4a70581d40c0209b63f663bfc0944d52501d0e14ca3a7d8",
-              "package_version": "__VELVET_TV_VERSION__",
-              "app_id": "VelvetTV00.VelvetTV",
-              "package_id": "VelvetTV00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
-              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
-            },
-            {
               "name": "Vemm.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Vemm.wgt",
               "size": 291215,
@@ -5998,7 +5998,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/catalog.json"
         }
       ],
       "catalog": {
@@ -8196,14 +8196,14 @@
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.5.9",
+            "version": "1.6.0",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/NuvioTV-Official.wgt",
-            "size": 10523224,
-            "sha256": "f9b71a34ccc2a110c7978ca77d72ab891df60bbfe8054e4c91ec108616c74500"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/NuvioTV-Official.wgt",
+            "size": 10650802,
+            "sha256": "8f88cef24dd0d4474d16ac492bb0b9df8f5e518d877c227b98b9aa57c5408e5e"
           },
           {
             "file": "Nyx.wgt",
@@ -10376,9 +10376,9 @@
             "package_id": "VelvetTV00",
             "required_version": "5.5",
             "added": "2026-08-09",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Velvet-TV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/Velvet-TV.wgt",
             "size": 94286,
-            "sha256": "d05d2e4eae284730d4a70581d40c0209b63f663bfc0944d52501d0e14ca3a7d8"
+            "sha256": "09641b2fb2e7013f7c6f2dc9b00efb489e9dd2e40cfbaca9d362f8d091fc9047"
           },
           {
             "file": "Vemm.wgt",
