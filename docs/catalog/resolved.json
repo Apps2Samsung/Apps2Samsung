@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T09:58:45.4901808+00:00",
+  "generatedAt": "2026-12-14T11:57:36.6962193+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,39 +3238,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1066",
+      "latestTag": "community-1067",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481420656",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/481569703",
           "name": "Tizen Community",
-          "tag_name": "community-1066",
-          "published_at": "2026-12-14T09:58:06Z",
+          "tag_name": "community-1067",
+          "published_at": "2026-12-14T11:57:03Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/NuvioTV-Official.wgt",
-              "size": 10650802,
-              "digest": "sha256:8f88cef24dd0d4474d16ac492bb0b9df8f5e518d877c227b98b9aa57c5408e5e",
-              "package_version": "1.6.0",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/sard-samsung.wgt",
+              "size": 721587,
+              "digest": "sha256:d155b46718225ed6d73ff8b98ca21ca17f24ba64f7f9f62b90f80ae11bb645a9",
+              "package_version": "0.2.11",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994.png",
-              "icon_digest": "sha256:cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994"
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
-              "name": "Velvet-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/Velvet-TV.wgt",
-              "size": 94286,
-              "digest": "sha256:09641b2fb2e7013f7c6f2dc9b00efb489e9dd2e40cfbaca9d362f8d091fc9047",
-              "package_version": "__VELVET_TV_VERSION__",
-              "app_id": "VelvetTV00.VelvetTV",
-              "package_id": "VelvetTV00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
-              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel.wgt",
+              "size": 737435,
+              "digest": "sha256:0a27aefde772b97796e81dec8dde32430ceee8a414857c24ea07d65daddc54d7",
+              "package_version": "1.52.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4570,6 +4582,18 @@
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/NuvioTV-Official.wgt",
+              "size": 10650802,
+              "digest": "sha256:8f88cef24dd0d4474d16ac492bb0b9df8f5e518d877c227b98b9aa57c5408e5e",
+              "package_version": "1.6.0",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994.png",
+              "icon_digest": "sha256:cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994"
+            },
+            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
               "size": 128143,
@@ -5074,18 +5098,6 @@
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/sard-samsung.wgt",
-              "size": 720919,
-              "digest": "sha256:3bf18b7afce371082b7d79272d41ddfcb0214ed1ff34ef257531b7e4e08cdfc9",
-              "package_version": "0.2.9",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
-            },
-            {
               "name": "ScummVM-no-games.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/ScummVM-no-games.wgt",
               "size": 29283811,
@@ -5408,30 +5420,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel.wgt",
-              "size": 731677,
-              "digest": "sha256:cb3d0548bbedabb29dc7931f069381b64f08a6237278efdd47419f091b60b453",
-              "package_version": "1.51.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Tizen-IPTV-Player.wgt",
@@ -5842,6 +5830,18 @@
               "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
             },
             {
+              "name": "Velvet-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/Velvet-TV.wgt",
+              "size": 94286,
+              "digest": "sha256:09641b2fb2e7013f7c6f2dc9b00efb489e9dd2e40cfbaca9d362f8d091fc9047",
+              "package_version": "__VELVET_TV_VERSION__",
+              "app_id": "VelvetTV00.VelvetTV",
+              "package_id": "VelvetTV00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
+              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
+            },
+            {
               "name": "Vemm.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Vemm.wgt",
               "size": 291215,
@@ -5998,7 +5998,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1066/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/catalog.json"
         }
       ],
       "catalog": {
@@ -9039,14 +9039,14 @@
             "variant": "sard-samsung",
             "repo": "d7ooye/sard-samsung",
             "host": "github",
-            "version": "0.2.9",
+            "version": "0.2.11",
             "app_id": "SardTv7Sm1.SARD",
             "package_id": "SardTv7Sm1",
             "required_version": "3.0",
             "added": "2026-11-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1039/sard-samsung.wgt",
-            "size": 720919,
-            "sha256": "3bf18b7afce371082b7d79272d41ddfcb0214ed1ff34ef257531b7e4e08cdfc9",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/sard-samsung.wgt",
+            "size": 721587,
+            "sha256": "d155b46718225ed6d73ff8b98ca21ca17f24ba64f7f9f62b90f80ae11bb645a9",
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
@@ -9628,7 +9628,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9642,14 +9642,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.51.0",
+            "version": "1.52.0",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1051/Tessel.wgt",
-            "size": 731677,
-            "sha256": "cb3d0548bbedabb29dc7931f069381b64f08a6237278efdd47419f091b60b453",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1067/Tessel.wgt",
+            "size": 737435,
+            "sha256": "0a27aefde772b97796e81dec8dde32430ceee8a414857c24ea07d65daddc54d7",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
