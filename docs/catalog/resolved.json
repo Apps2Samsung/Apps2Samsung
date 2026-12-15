@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T09:38:12.0319455+00:00",
+  "generatedAt": "2026-12-15T09:59:41.4242866+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,27 +3238,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1082",
+      "latestTag": "community-1083",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/482855009",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/482996251",
           "name": "Tizen Community",
-          "tag_name": "community-1082",
-          "published_at": "2026-12-15T07:57:43Z",
+          "tag_name": "community-1083",
+          "published_at": "2026-12-15T09:59:03Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1082/EasyPlay-Tizen.wgt",
-              "size": 1030636,
-              "digest": "sha256:dab3137bb1711dc620fb62fef71bf14b8c1ca878533b8c462762786853b4a718",
-              "package_version": "3.4.7",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/EasyPlay-Tizen.wgt",
+              "size": 1030129,
+              "digest": "sha256:6f26fdc58d109d12e753385ead106048d68980d1d59862448602cffd4bf5d4b5",
+              "package_version": "3.4.9",
               "app_id": "EasyPlayTV.EasyPlay",
               "package_id": "EasyPlayTV",
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
               "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
+              "name": "Haven.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/Haven.wgt",
+              "size": 1285060,
+              "digest": "sha256:31c8219725ec64f847be770329a19a19068cae74079ceb39062a170d8440c6a6",
+              "package_version": "1.1.0",
+              "app_id": "HavenHome1.Haven",
+              "package_id": "HavenHome1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
+              "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+            },
+            {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/Nour-TV.wgt",
+              "size": 339026,
+              "digest": "sha256:d3b38b4fac815f53e576f5732d084323681493c5c51e69bc4da3a5fc883d6cf7",
+              "package_version": "1.13.2",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/sard-samsung.wgt",
+              "size": 724655,
+              "digest": "sha256:8f1de61c9cbfdc74196f354b7e5a703751221a6d4542c746d1ae3b9ff101c96d",
+              "package_version": "0.2.16",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3941,18 +3977,6 @@
               "icon_digest": "sha256:bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9"
             },
             {
-              "name": "Haven.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1076/Haven.wgt",
-              "size": 1284134,
-              "digest": "sha256:90c25298a358642fe84c86f689ed85db3a8c9057b8584a1d5f21029635cbf345",
-              "package_version": "1.0.0",
-              "app_id": "HavenHome1.Haven",
-              "package_id": "HavenHome1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
-              "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
-            },
-            {
               "name": "HyperTizen.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/HyperTizen.tpk",
               "size": 6216432,
@@ -4496,18 +4520,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3.png",
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
-            },
-            {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/Nour-TV.wgt",
-              "size": 326481,
-              "digest": "sha256:97cf85b1babe34e73cc2f5e7b72560a55fa756af390fc2a01f06c976de10fdd4",
-              "package_version": "1.13.2",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
             },
             {
               "name": "Nuvio-Legacy-tizen4.tpk",
@@ -5084,18 +5096,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
-            },
-            {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/sard-samsung.wgt",
-              "size": 720920,
-              "digest": "sha256:1978f9e4c29779e2439e3de9668bf3fdae0844c190652461bd5434e51fca2dd2",
-              "package_version": "0.2.12",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "ScummVM-no-games.wgt",
@@ -6042,7 +6042,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1082/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/catalog.json"
         }
       ],
       "catalog": {
@@ -6938,14 +6938,14 @@
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.4.7",
+            "version": "3.4.9",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1082/EasyPlay-Tizen.wgt",
-            "size": 1030636,
-            "sha256": "dab3137bb1711dc620fb62fef71bf14b8c1ca878533b8c462762786853b4a718",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/EasyPlay-Tizen.wgt",
+            "size": 1030129,
+            "sha256": "6f26fdc58d109d12e753385ead106048d68980d1d59862448602cffd4bf5d4b5",
             "flags": [
               "closed-source"
             ]
@@ -7259,14 +7259,14 @@
             "variant": "Haven",
             "repo": "natureglass/haven-tizen-ha",
             "host": "github",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "app_id": "HavenHome1.Haven",
             "package_id": "HavenHome1",
             "required_version": "3.0",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1076/Haven.wgt",
-            "size": 1284134,
-            "sha256": "90c25298a358642fe84c86f689ed85db3a8c9057b8584a1d5f21029635cbf345",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/Haven.wgt",
+            "size": 1285060,
+            "sha256": "31c8219725ec64f847be770329a19a19068cae74079ceb39062a170d8440c6a6",
             "user_settings": {
               "help_url": "https://github.com/natureglass/haven-tizen-ha#readme",
               "file": "shell-config.js",
@@ -8198,9 +8198,9 @@
             "package_id": "NourTV1234",
             "required_version": "4.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/Nour-TV.wgt",
-            "size": 326481,
-            "sha256": "97cf85b1babe34e73cc2f5e7b72560a55fa756af390fc2a01f06c976de10fdd4",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/Nour-TV.wgt",
+            "size": 339026,
+            "sha256": "d3b38b4fac815f53e576f5732d084323681493c5c51e69bc4da3a5fc883d6cf7",
             "flags": [
               "paid"
             ]
@@ -9147,14 +9147,14 @@
             "variant": "sard-samsung",
             "repo": "d7ooye/sard-samsung",
             "host": "github",
-            "version": "0.2.12",
+            "version": "0.2.16",
             "app_id": "SardTv7Sm1.SARD",
             "package_id": "SardTv7Sm1",
             "required_version": "3.0",
             "added": "2026-11-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1074/sard-samsung.wgt",
-            "size": 720920,
-            "sha256": "1978f9e4c29779e2439e3de9668bf3fdae0844c190652461bd5434e51fca2dd2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/sard-samsung.wgt",
+            "size": 724655,
+            "sha256": "8f1de61c9cbfdc74196f354b7e5a703751221a6d4542c746d1ae3b9ff101c96d",
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
