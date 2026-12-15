@@ -120,7 +120,7 @@ Name:           $APP_ID
 Version:        $VERSION
 Release:        1
 Summary:        Install apps on Samsung Tizen TVs
-License:        MIT
+License:        GPL-3.0-only
 URL:            https://github.com/Apps2Samsung/Apps2Samsung
 Provides:       jellyfin2samsung
 # Versioned, or rpm warns: this replaces any jellyfin2samsung up to the rename.
