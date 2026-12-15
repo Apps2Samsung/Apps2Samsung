@@ -1,7 +1,7 @@
-Mc2r/xPO0tB9Ihy1x3LF8G4Bua6nrdhSeOEnUlsK9wUYrXP2naFTopj8Yi+Da6z+B3+8viPn5tkKqe5+KEChNIgYOl6uOWW6HLlHV9WeWRYXRJ3n+doili11EFuMawoj7xp7HGLsrBjLx7/tsGCRYTlm2XxylVL4GwNyunwsBcbyAT0WNMZgreoORCiL+m9GE572zTzO7zVlkPmU01DVKQhjKopCmqPKkD/5C9qzngvSoWp8PBKqNyQdtZiaU2PNCOjt3XbYRJOiOBpay2HNzu+Q11+o5Q4Nc0uhZtWQ/fPvx7fvxM7Lukr85y7X/9iYGNfzQUKaUiqUi+nYL2y56sP1j/zdD68kIBI56vgGVfoY4TeEjc/BoeTBxjVXyoQltMTIJ2xvLkGFK6Ku9eo1OxIvCztfRG5UD/st/bmtX4v+tbfcUTjwoFEhtakVp6lO2I9iG9dBmiUzgukAWuL4BJ/rLJMYFHK/SED/yxnmNmtk2wfs6MUe43FRxyfZOQVI
+HTYqMzgEwQNRUsuBDuLp3FBBlRf6mPMrSUvXMP60Dm01IBN9LAwKDyVDNXjNERG/M9rf+EUGmRWC2chuOinbCtwXeD6eJWuL/knx/HHIHqP07N6ymd9DAvuedyYI70mEVxNVJQLCMKsOChPM5A7XtYKzDdqSm1HHbOITvO618y/lZm3vux1U6Dj28lGdKG5itRo90TTIJevZBfHhXxHSp4zZPr/n0dDdX+juEbXT/meoV6Y22uSBpsgn8mvOLvUy29/6Ym+0CZXtZmZ9CDdAG2nMWyUwB7dRNUKNJj8gsDfEuvk6y9/GUyx3gYHh76C1ruYX28Ve3TzUQ7JPenX0wetIYLZGzLxxMEcBV034mubrKsfqk3mZyuDAw3JOjaWJvqH4A2qiyDwNDIEyPKIl44yyejxKIPMBTiq7AXX1fDfIrmYRWrNaSwDJtRTBQGQ4RzuTr7sHxnxCvwjC0WJNnrfbDW68FJI3WMiRjgosjOZ52sIw7w0lHC5Gdrt/PGLR
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T05:59:25.3327139+00:00",
+  "generatedAt": "2026-12-15T07:58:20.8808628+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3239,51 +3239,27 @@ Mc2r/xPO0tB9Ihy1x3LF8G4Bua6nrdhSeOEnUlsK9wUYrXP2naFTopj8Yi+Da6z+B3+8viPn5tkKqe5+
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1081",
+      "latestTag": "community-1082",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/482745640",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/482855009",
           "name": "Tizen Community",
-          "tag_name": "community-1081",
-          "published_at": "2026-12-15T05:58:50Z",
+          "tag_name": "community-1082",
+          "published_at": "2026-12-15T07:57:43Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/EasyPlay-Tizen.wgt",
-              "size": 1029949,
-              "digest": "sha256:b5229cbd5b691743f61e854b9bbb22e6567cd043d7694dad41965c3e0c3fe91f",
-              "package_version": "3.4.5",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1082/EasyPlay-Tizen.wgt",
+              "size": 1030636,
+              "digest": "sha256:dab3137bb1711dc620fb62fef71bf14b8c1ca878533b8c462762786853b4a718",
+              "package_version": "3.4.7",
               "app_id": "EasyPlayTV.EasyPlay",
               "package_id": "EasyPlayTV",
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
               "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
-              "name": "MakkaIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
-              "size": 353560,
-              "digest": "sha256:c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
-              "package_version": "4.0.0",
-              "app_id": "MakkaIPTV0.MakkaIPTV",
-              "package_id": "MakkaIPTV0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
-              "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/Pley.wgt",
-              "size": 532541,
-              "digest": "sha256:628e70a2ddd8306bd1c16e6576443391516dc151847cc1f84b1ce6b13d0cd24c",
-              "package_version": "0.1.23",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4291,6 +4267,18 @@ Mc2r/xPO0tB9Ihy1x3LF8G4Bua6nrdhSeOEnUlsK9wUYrXP2naFTopj8Yi+Da6z+B3+8viPn5tkKqe5+
               "icon_digest": "sha256:4b3982d1c9700ba4ed038c7cd2f09390baebb2d733aa892dbed54d4420626ff2"
             },
             {
+              "name": "MakkaIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
+              "size": 353560,
+              "digest": "sha256:c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
+              "package_version": "4.0.0",
+              "app_id": "MakkaIPTV0.MakkaIPTV",
+              "package_id": "MakkaIPTV0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
+              "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
+            },
+            {
               "name": "Mdluex-IPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
               "size": 685890,
@@ -4773,6 +4761,18 @@ Mc2r/xPO0tB9Ihy1x3LF8G4Bua6nrdhSeOEnUlsK9wUYrXP2naFTopj8Yi+Da6z+B3+8viPn5tkKqe5+
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/Pley.wgt",
+              "size": 532541,
+              "digest": "sha256:628e70a2ddd8306bd1c16e6576443391516dc151847cc1f84b1ce6b13d0cd24c",
+              "package_version": "0.1.23",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6043,7 +6043,7 @@ Mc2r/xPO0tB9Ihy1x3LF8G4Bua6nrdhSeOEnUlsK9wUYrXP2naFTopj8Yi+Da6z+B3+8viPn5tkKqe5+
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1082/catalog.json"
         }
       ],
       "catalog": {
@@ -6939,14 +6939,14 @@ Mc2r/xPO0tB9Ihy1x3LF8G4Bua6nrdhSeOEnUlsK9wUYrXP2naFTopj8Yi+Da6z+B3+8viPn5tkKqe5+
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.4.5",
+            "version": "3.4.7",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/EasyPlay-Tizen.wgt",
-            "size": 1029949,
-            "sha256": "b5229cbd5b691743f61e854b9bbb22e6567cd043d7694dad41965c3e0c3fe91f",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1082/EasyPlay-Tizen.wgt",
+            "size": 1030636,
+            "sha256": "dab3137bb1711dc620fb62fef71bf14b8c1ca878533b8c462762786853b4a718",
             "flags": [
               "closed-source"
             ]
