@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T17:58:12.7106391+00:00",
+  "generatedAt": "2026-12-15T19:58:53.5555661+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3243,39 +3243,75 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1090",
+      "latestTag": "community-1091",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483656091",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483803428",
           "name": "Tizen Community",
-          "tag_name": "community-1090",
-          "published_at": "2026-12-15T17:57:27Z",
+          "tag_name": "community-1091",
+          "published_at": "2026-12-15T19:58:15Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/KMTV.wgt",
-              "size": 691670,
-              "digest": "sha256:1d22863ab8ab9eda76e65acef730039666efd91220cad142af604ac7599fb5de",
-              "package_version": "1.0.237",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/Famcue.wgt",
+              "size": 415121,
+              "digest": "sha256:f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
+              "package_version": "2.1.0",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
             },
             {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/OpenIPTV.wgt",
-              "size": 15342374,
-              "digest": "sha256:14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278",
-              "package_version": "2.1.4",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/sard-samsung.wgt",
+              "size": 720921,
+              "digest": "sha256:d12f52255dc8ba4a90125ffe940abe49c8607fa85212eabde309ebc6e16fa3ba",
+              "package_version": "0.2.17",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/StremioK.wgt",
+              "size": 3622383,
+              "digest": "sha256:19066e17b722ab09bcd833c88f6b527793a690ee2d0f160607d5b389ef2d124c",
+              "package_version": "2.4.26",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
+              "name": "TV_Hub.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
+              "size": 320859,
+              "digest": "sha256:9cb9f97133712bbcebb3c22ddb033def516ec74ee57fe5cdf84949d62114f736",
+              "package_version": "2.1.0",
+              "app_id": "TvHubApp01.TVHub",
+              "package_id": "TvHubApp01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91.png",
+              "icon_digest": "sha256:1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91"
+            },
+            {
+              "name": "Velvet-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/Velvet-TV.wgt",
+              "size": 94286,
+              "digest": "sha256:d7ed9009a258d3e1387e8fd59ef64de428277cbc443437087a5e6ea278e2a067",
+              "package_version": "__VELVET_TV_VERSION__",
+              "app_id": "VelvetTV00.VelvetTV",
+              "package_id": "VelvetTV00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
+              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3814,18 +3850,6 @@
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
             },
             {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/Famcue.wgt",
-              "size": 415121,
-              "digest": "sha256:f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
-              "package_version": "2.1.0",
-              "app_id": "FamcueTV01.Famcue",
-              "package_id": "FamcueTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
-            },
-            {
               "name": "FCastReceiver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FCastReceiver.wgt",
               "size": 6669120,
@@ -4149,6 +4173,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/KMTV.wgt",
+              "size": 691670,
+              "digest": "sha256:1d22863ab8ab9eda76e65acef730039666efd91220cad142af604ac7599fb5de",
+              "package_version": "1.0.237",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -4647,6 +4683,18 @@
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/OpenIPTV.wgt",
+              "size": 15342374,
+              "digest": "sha256:14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278",
+              "package_version": "2.1.4",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
               "name": "OsmTwich.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
               "size": 436618,
@@ -5091,18 +5139,6 @@
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/sard-samsung.wgt",
-              "size": 724655,
-              "digest": "sha256:8f1de61c9cbfdc74196f354b7e5a703751221a6d4542c746d1ae3b9ff101c96d",
-              "package_version": "0.2.16",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
-            },
-            {
               "name": "ScummVM-no-games.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/ScummVM-no-games.wgt",
               "size": 29283811,
@@ -5365,18 +5401,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/StremioK.wgt",
-              "size": 3380846,
-              "digest": "sha256:fe2ea21ff86ddcdf72b192616f90030ca4e36e8917e7f74e18ff0451f02bd63c",
-              "package_version": "2.4.25",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -5775,18 +5799,6 @@
               "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
-              "name": "TV_Hub.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TV_Hub.wgt",
-              "size": 269064,
-              "digest": "sha256:005f0dee225c90e4ccbd307345b5944297801c131f096a6c15889cbfdb522673",
-              "package_version": "2.0.0",
-              "app_id": "TvHubApp01.TVHub",
-              "package_id": "TvHubApp01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91.png",
-              "icon_digest": "sha256:1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91"
-            },
-            {
               "name": "TVApp.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TVApp.wgt",
               "size": 979034,
@@ -5869,18 +5881,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
               "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
-            },
-            {
-              "name": "Velvet-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/Velvet-TV.wgt",
-              "size": 94286,
-              "digest": "sha256:486388ffc8b6d3983fe6bbadb6e67533e0f46dd40fd398f6cd2fdf8bccdd8fc9",
-              "package_version": "__VELVET_TV_VERSION__",
-              "app_id": "VelvetTV00.VelvetTV",
-              "package_id": "VelvetTV00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
-              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
               "name": "Vemm.wgt",
@@ -6047,7 +6047,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/catalog.json"
         }
       ],
       "catalog": {
@@ -7025,7 +7025,7 @@
             "package_id": "FamcueTV01",
             "required_version": "4.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1058/Famcue.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/Famcue.wgt",
             "size": 415121,
             "sha256": "f1e6e85a376f65ccd4457119b5a9115952e693c207eb04c944b65a1e05152bc9",
             "flags": [
@@ -9157,14 +9157,14 @@
             "variant": "sard-samsung",
             "repo": "d7ooye/sard-samsung",
             "host": "github",
-            "version": "0.2.16",
+            "version": "0.2.17",
             "app_id": "SardTv7Sm1.SARD",
             "package_id": "SardTv7Sm1",
             "required_version": "3.0",
             "added": "2026-11-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/sard-samsung.wgt",
-            "size": 724655,
-            "sha256": "8f1de61c9cbfdc74196f354b7e5a703751221a6d4542c746d1ae3b9ff101c96d",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/sard-samsung.wgt",
+            "size": 720921,
+            "sha256": "d12f52255dc8ba4a90125ffe940abe49c8607fa85212eabde309ebc6e16fa3ba",
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
@@ -9650,14 +9650,14 @@
             "variant": "StremioK",
             "repo": "Kepler75/StremioK",
             "host": "github",
-            "version": "2.4.25",
+            "version": "2.4.26",
             "app_id": "StremioK01.StremioK",
             "package_id": "StremioK01",
             "required_version": "3.0",
             "added": "2026-10-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/StremioK.wgt",
-            "size": 3380846,
-            "sha256": "fe2ea21ff86ddcdf72b192616f90030ca4e36e8917e7f74e18ff0451f02bd63c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/StremioK.wgt",
+            "size": 3622383,
+            "sha256": "19066e17b722ab09bcd833c88f6b527793a690ee2d0f160607d5b389ef2d124c"
           },
           {
             "file": "SubTizen.wgt",
@@ -10343,14 +10343,14 @@
             "variant": "TV_Hub",
             "repo": "developerdmar-cpu/TV-Hub",
             "host": "github",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "app_id": "TvHubApp01.TVHub",
             "package_id": "TvHubApp01",
             "required_version": "4.0",
             "added": "2026-12-06",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TV_Hub.wgt",
-            "size": 269064,
-            "sha256": "005f0dee225c90e4ccbd307345b5944297801c131f096a6c15889cbfdb522673",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
+            "size": 320859,
+            "sha256": "9cb9f97133712bbcebb3c22ddb033def516ec74ee57fe5cdf84949d62114f736",
             "flags": [
               "closed-source"
             ]
@@ -10514,9 +10514,9 @@
             "package_id": "VelvetTV00",
             "required_version": "5.5",
             "added": "2026-08-09",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/Velvet-TV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/Velvet-TV.wgt",
             "size": 94286,
-            "sha256": "486388ffc8b6d3983fe6bbadb6e67533e0f46dd40fd398f6cd2fdf8bccdd8fc9"
+            "sha256": "d7ed9009a258d3e1387e8fd59ef64de428277cbc443437087a5e6ea278e2a067"
           },
           {
             "file": "Vemm.wgt",
