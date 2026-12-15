@@ -182,3 +182,16 @@ Apps2Samsung is released under the [GNU General Public License v3.0](LICENSE) (G
 Releases up to and including v3.2.1 were MIT licensed. Third-party components redistributed in
 the builds (bundled binaries, Samsung CA certificates, NuGet dependencies, fonts and app artwork)
 are listed in [NOTICE.md](NOTICE.md).
+
+### Reusing the code, the texts or the catalog
+
+- **Code and texts** (including the translations in `Localization/Languages`): GPL-3.0-only. You can
+  build on them when your app is released under the GPL too, with its source. Taking parts into a
+  closed-source app is not allowed.
+- **What you took from v3.2.1 or earlier** was MIT licensed: keep `Copyright (c) 2025 Patrick Stel`
+  and the MIT licence text in your app and its repository.
+- **The app catalog** is not part of this repository. It has its own terms, in
+  [Licence and attribution](https://github.com/Apps2Samsung/tizen-community-packages/blob/main/docs/catalog.md#licence-and-attribution):
+  credit it where your users see it, and share your own version under the same licence.
+- **The name and the logo**: "Apps2Samsung" and its icon are not covered by the licence. Don't use
+  them as the name or icon of your own app or fork.
