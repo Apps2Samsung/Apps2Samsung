@@ -1,7 +1,7 @@
-LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53gf3kvoWWFlDOzFcw5KNa1ea8WUpqH2+65u2tYWrNdAu1KCDGSz+qMZi0jYakOVpzJiO/hKQXo3vgm7cXRGGB8zpG6YAoVTi3LMjxiRVQR1sDwu+Ax9e52d6KAjpbCFUiBWJwisIsrpmahvYGSSIk8rYflNHBXu2Qode+18wssnH5pxp1ZqiTkoDvURtnzwQyKswyTemxoRZAtGAss1Yryz+zxDObwnAPYzKEAKlQGqLEWk5Mp/vX9e3/Unv5bx1IgJCINSJkX4WEU6n9q2jmSu/91slmhRJCwcvlk1bNwXWYNaepH0ANP0By8PmQo3GxeCLHaHpp29MZm2nblvSuNOutp4HrIhOGyb6L/KV9aPv2C3+fmzTaXgJdnzuXwwg8IZ2f5fhzrAO3Uk2G0cMDvkwWs8lN9V6ZqdGL4qvTs3HtgEVBr
+O6ycqBBvdpx/dWYeGGjEHRw5bxRgPfkW07Nq/RrchLuIv8Aw6AClUNXEFYOoixzGNTT1mcU6HVuu+jU4Lgtgo6FYeBKjCW+7O6O19ajHMi+gp6hcXQYY+8FVGTogCXGcMg6jnBgmSM6vGs7XkncDKb2uidPGK/nXDWGnl5i3vsjEjm6Uk8cJ9FTEVyWxF/Z9x/ZRACJuGUDpp+N3AJGVNPTYUxXImyOaqiujRk7Kt7dj7LCAFwSofwDk1nFYfcpoOj8egtlzbLxLSw504HqnEjPYqkNeU3vXgQUeUchH+k2CbWECxQJ3jip8XJVd+iVYWdOzbyEpluiVzq+o4Tp20+gbGoVz6rH9gBIlbQun0w5EHL9qRc+sfixfFP/n+19z+f26m3sBYB44iN3bQpT3nFH7ij/e/jU789/bUW4el1iAePs3S5NnqwQHqpoqQoeF/bGbtMDusyt4BesBmNjVNZX1zNRIZh2O55DKlg8C6bUFQdKuzh5wD3AFvqZulkCY
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T13:57:48.4658294+00:00",
+  "generatedAt": "2026-12-15T15:58:29.1508854+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3244,39 +3244,39 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1088",
+      "latestTag": "community-1089",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483313344",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483491728",
           "name": "Tizen Community",
-          "tag_name": "community-1088",
-          "published_at": "2026-12-15T13:57:14Z",
+          "tag_name": "community-1089",
+          "published_at": "2026-12-15T15:57:45Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/MonoServer.wgt",
-              "size": 1511840,
-              "digest": "sha256:e4c9ef3c7264c4adf91710379f11e183d05aa20e76d11d0a017f7e0066cc7079",
-              "package_version": "2.0.8",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
+              "name": "AIOStreams-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/AIOStreams-Official.wgt",
+              "size": 8510154,
+              "digest": "sha256:92201ba2d06dfdbbec70d41e930721d60c54620f78f02a311fa7d29011dbcab8",
+              "package_version": "0.17.1",
+              "app_id": "AIOStreams.aiostreams",
+              "package_id": "AIOStreams",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
             },
             {
-              "name": "SamsungTizenLocalAgent.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/SamsungTizenLocalAgent.wgt",
-              "size": 1210578,
-              "digest": "sha256:cf8ebcd5c8d53f59885a634086c0ff5dbf978872462aeafb9f6d2954904212de",
-              "package_version": "0.4.0",
-              "app_id": "stlAgent01.SamsungTizenLocalAgent",
-              "package_id": "stlAgent01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
-              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
+              "name": "Lobby.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/Lobby.wgt",
+              "size": 16070336,
+              "digest": "sha256:b1cb62d13aad9f829dfc531fa7d3bbbdf05126551b3dde0af6993b1e09669870",
+              "package_version": "0.9.41",
+              "app_id": "lobbyTV001.Lobby",
+              "package_id": "lobbyTV001",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
+              "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3289,18 +3289,6 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72.png",
               "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
-            },
-            {
-              "name": "AIOStreams-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AIOStreams-Official.wgt",
-              "size": 8509425,
-              "digest": "sha256:a99ffcf9ddbec0b646274c4af01685f8bf49db6cda330a45ed57d8dfaf459426",
-              "package_version": "0.17.0",
-              "app_id": "AIOStreams.aiostreams",
-              "package_id": "AIOStreams",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
             },
             {
               "name": "AIOStreams-tizen6.wgt",
@@ -4236,18 +4224,6 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
               "icon_digest": "sha256:de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11"
             },
             {
-              "name": "Lobby.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/Lobby.wgt",
-              "size": 16070336,
-              "digest": "sha256:afe1248df7cabe8296cd776eb14fe702dcfe3a4c55708175c7471336af00faa3",
-              "package_version": "0.9.41",
-              "app_id": "lobbyTV001.Lobby",
-              "package_id": "lobbyTV001",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
-              "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
-            },
-            {
               "name": "Lumen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1025/Lumen.wgt",
               "size": 71559,
@@ -4342,6 +4318,18 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
+            },
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/MonoServer.wgt",
+              "size": 1511840,
+              "digest": "sha256:e4c9ef3c7264c4adf91710379f11e183d05aa20e76d11d0a017f7e0066cc7079",
+              "package_version": "2.0.8",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -5090,6 +5078,18 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733.png",
               "icon_digest": "sha256:27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733"
+            },
+            {
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/SamsungTizenLocalAgent.wgt",
+              "size": 1210578,
+              "digest": "sha256:cf8ebcd5c8d53f59885a634086c0ff5dbf978872462aeafb9f6d2954904212de",
+              "package_version": "0.4.0",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
               "name": "sard-samsung.wgt",
@@ -6048,7 +6048,7 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/catalog.json"
         }
       ],
       "catalog": {
@@ -6105,14 +6105,14 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
             "variant": "Official web app",
             "repo": "Viren070/AIOStreams",
             "host": "github",
-            "version": "0.17.0",
+            "version": "0.17.1",
             "app_id": "AIOStreams.aiostreams",
             "package_id": "AIOStreams",
             "required_version": "2.3",
             "added": "2026-10-29",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AIOStreams-Official.wgt",
-            "size": 8509425,
-            "sha256": "a99ffcf9ddbec0b646274c4af01685f8bf49db6cda330a45ed57d8dfaf459426"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/AIOStreams-Official.wgt",
+            "size": 8510154,
+            "sha256": "92201ba2d06dfdbbec70d41e930721d60c54620f78f02a311fa7d29011dbcab8"
           },
           {
             "file": "AIOStreams-tizen6.wgt",
@@ -7720,9 +7720,9 @@ LCEb+Ra8FilNU7LAADz5h/jLHntuTzpmEbkB4m7Nx+IiperJmjs5/0FhhOHUCxmKtBVL+LNMUdL9A53g
             "package_id": "lobbyTV001",
             "required_version": "6.5",
             "added": "2026-11-06",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/Lobby.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/Lobby.wgt",
             "size": 16070336,
-            "sha256": "afe1248df7cabe8296cd776eb14fe702dcfe3a4c55708175c7471336af00faa3"
+            "sha256": "b1cb62d13aad9f829dfc531fa7d3bbbdf05126551b3dde0af6993b1e09669870"
           },
           {
             "file": "Lumen.wgt",
