@@ -1,39 +1,44 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T04:25:44.8105577+00:00",
+  "generatedAt": "2026-12-15T12:56:03.377084+00:00",
+  "license": "CC-BY-SA-4.0",
+  "attribution": {
+    "name": "Apps2Samsung app catalog",
+    "url": "https://github.com/Apps2Samsung/tizen-community-packages/blob/main/docs/catalog.md#licence-and-attribution"
+  },
   "recentSince": "2026-11-15",
   "providers": {
     "jellyfin-tizen-builds": {
-      "total": 614220,
-      "recent": 157617
+      "total": 614388,
+      "recent": 157785
     },
     "moonfin": {
-      "total": 44355,
-      "recent": 7241
+      "total": 44383,
+      "recent": 7269
     },
     "litefin": {
-      "total": 18770,
-      "recent": 3494
+      "total": 18787,
+      "recent": 3511
     },
     "tizentube": {
-      "total": 146164,
-      "recent": 53713
+      "total": 146592,
+      "recent": 54141
     },
     "jellyfin-avplay": {
-      "total": 12655,
-      "recent": 885
+      "total": 12661,
+      "recent": 891
     },
     "jellyfin-avplay-smarthub": {
-      "total": 5724,
-      "recent": 435
+      "total": 5730,
+      "recent": 441
     },
     "jellyfin-legacy": {
-      "total": 10030,
-      "recent": 1021
+      "total": 10033,
+      "recent": 1024
     },
     "tizen-community": {
-      "total": 618571,
-      "recent": 294002,
+      "total": 619338,
+      "recent": 294769,
       "files": {
         "AerialScreensaver.wgt": {
           "total": 3246,
@@ -48,8 +53,8 @@
           "recent": 791
         },
         "airplayer.wgt": {
-          "total": 756,
-          "recent": 756
+          "total": 770,
+          "recent": 770
         },
         "AirTizen.wgt": {
           "total": 14763,
@@ -96,20 +101,20 @@
           "recent": 1680
         },
         "Arn0Plus.wgt": {
-          "total": 2160,
-          "recent": 2160
+          "total": 2178,
+          "recent": 2178
         },
         "AthanTV.wgt": {
-          "total": 631,
-          "recent": 631
+          "total": 640,
+          "recent": 640
         },
         "AudioRecorder.wgt": {
           "total": 1803,
           "recent": 491
         },
         "Auger.wgt": {
-          "total": 471,
-          "recent": 471
+          "total": 479,
+          "recent": 479
         },
         "Baobab.wgt": {
           "total": 655,
@@ -124,16 +129,16 @@
           "recent": 986
         },
         "BiliTV.wgt": {
-          "total": 444,
-          "recent": 444
+          "total": 451,
+          "recent": 451
         },
         "BroTV.wgt": {
-          "total": 129,
-          "recent": 129
+          "total": 139,
+          "recent": 139
         },
         "CalmBook.wgt": {
-          "total": 264,
-          "recent": 264
+          "total": 271,
+          "recent": 271
         },
         "CameraPip.wgt": {
           "total": 1769,
@@ -144,8 +149,8 @@
           "recent": 1754
         },
         "ChiakiForSamsungTV.wgt": {
-          "total": 410,
-          "recent": 410
+          "total": 425,
+          "recent": 425
         },
         "Chouette-TV.wgt": {
           "total": 2917,
@@ -156,32 +161,32 @@
           "recent": 440
         },
         "CouchTV.wgt": {
-          "total": 767,
-          "recent": 767
+          "total": 777,
+          "recent": 777
         },
         "Crunchyroll-Custom.wgt": {
-          "total": 341,
-          "recent": 341
+          "total": 350,
+          "recent": 350
         },
         "Crunchyroll.wgt": {
           "total": 1613,
           "recent": 856
         },
         "DeAmbient.wgt": {
-          "total": 413,
-          "recent": 413
+          "total": 424,
+          "recent": 424
         },
         "DefinitiveTV.wgt": {
-          "total": 439,
-          "recent": 439
+          "total": 449,
+          "recent": 449
         },
         "DevNull-TV.wgt": {
           "total": 3247,
           "recent": 945
         },
         "DirigeraTizen.wgt": {
-          "total": 271,
-          "recent": 271
+          "total": 279,
+          "recent": 279
         },
         "Doom-tizen55.wgt": {
           "total": 1660,
@@ -200,8 +205,8 @@
           "recent": 483
         },
         "EasyPlay-Tizen.wgt": {
-          "total": 422,
-          "recent": 422
+          "total": 452,
+          "recent": 452
         },
         "EDuke32.wgt": {
           "total": 621,
@@ -216,8 +221,8 @@
           "recent": 943
         },
         "Famcue.wgt": {
-          "total": 289,
-          "recent": 289
+          "total": 297,
+          "recent": 297
         },
         "FCastReceiver.wgt": {
           "total": 3692,
@@ -236,8 +241,8 @@
           "recent": 1141
         },
         "FnTV.wgt": {
-          "total": 451,
-          "recent": 451
+          "total": 458,
+          "recent": 458
         },
         "Frame-Dashboard.wgt": {
           "total": 796,
@@ -252,8 +257,8 @@
           "recent": 411
         },
         "FrigateViewer.wgt": {
-          "total": 148,
-          "recent": 148
+          "total": 156,
+          "recent": 156
         },
         "GameBoy-Emulator.wgt": {
           "total": 3724,
@@ -296,8 +301,8 @@
           "recent": 1060
         },
         "j-flix.wgt": {
-          "total": 132,
-          "recent": 132
+          "total": 140,
+          "recent": 140
         },
         "Jellyfin-Bonfire.wgt": {
           "total": 2777,
@@ -324,12 +329,12 @@
           "recent": 892
         },
         "KLC-IPTV-Player.wgt": {
-          "total": 111,
-          "recent": 111
+          "total": 134,
+          "recent": 134
         },
         "KMTV.wgt": {
-          "total": 596,
-          "recent": 596
+          "total": 611,
+          "recent": 611
         },
         "Kodi-Chorus.wgt": {
           "total": 4894,
@@ -352,16 +357,16 @@
           "recent": 1909
         },
         "LightKickTV.wgt": {
-          "total": 405,
-          "recent": 405
+          "total": 414,
+          "recent": 414
         },
         "Lobby.wgt": {
           "total": 666,
           "recent": 463
         },
         "Lumen.wgt": {
-          "total": 376,
-          "recent": 376
+          "total": 391,
+          "recent": 391
         },
         "LumenTV.wgt": {
           "total": 850,
@@ -372,24 +377,24 @@
           "recent": 1229
         },
         "Lumora-TV.wgt": {
-          "total": 702,
-          "recent": 702
+          "total": 708,
+          "recent": 708
         },
         "MakkaIPTV.wgt": {
-          "total": 377,
-          "recent": 377
+          "total": 391,
+          "recent": 391
         },
         "Mdluex-IPTV.wgt": {
-          "total": 1489,
-          "recent": 1489
+          "total": 1504,
+          "recent": 1504
         },
         "Megatron.wgt": {
-          "total": 414,
-          "recent": 414
+          "total": 423,
+          "recent": 423
         },
         "miauwatch.wgt": {
-          "total": 18,
-          "recent": 18
+          "total": 28,
+          "recent": 28
         },
         "MonoServer.wgt": {
           "total": 1259,
@@ -428,36 +433,36 @@
           "recent": 9595
         },
         "Moonlight-Tizen50-Host.tpk": {
-          "total": 266,
-          "recent": 266
+          "total": 274,
+          "recent": 274
         },
         "Moonlight-Tizen50.wgt": {
-          "total": 210,
-          "recent": 210
+          "total": 217,
+          "recent": 217
         },
         "MoonlightWebRTC-NoGameMode.wgt": {
-          "total": 135,
-          "recent": 135
+          "total": 141,
+          "recent": 141
         },
         "MoonlightWebRTC.wgt": {
-          "total": 238,
-          "recent": 238
+          "total": 245,
+          "recent": 245
         },
         "n7player.wgt": {
-          "total": 229,
-          "recent": 229
+          "total": 239,
+          "recent": 239
         },
         "NativeAIO.tpk": {
-          "total": 380,
-          "recent": 380
+          "total": 387,
+          "recent": 387
         },
         "NhaMinh.wgt": {
           "total": 1876,
           "recent": 861
         },
         "Nour-TV.wgt": {
-          "total": 143,
-          "recent": 143
+          "total": 153,
+          "recent": 153
         },
         "Nuvio-Legacy-tizen4.tpk": {
           "total": 6868,
@@ -488,8 +493,8 @@
           "recent": 968
         },
         "OmarchyTV.wgt": {
-          "total": 206,
-          "recent": 206
+          "total": 213,
+          "recent": 213
         },
         "OmegaTube.tpk": {
           "total": 6285,
@@ -520,8 +525,8 @@
           "recent": 495
         },
         "panorama-tv-samsung.wgt": {
-          "total": 171,
-          "recent": 171
+          "total": 178,
+          "recent": 178
         },
         "pelagica-tizen.wgt": {
           "total": 1617,
@@ -540,8 +545,8 @@
           "recent": 1206
         },
         "Pley-native.tpk": {
-          "total": 215,
-          "recent": 215
+          "total": 226,
+          "recent": 226
         },
         "Pley.wgt": {
           "total": 670,
@@ -552,20 +557,20 @@
           "recent": 333
         },
         "RadioActive2Samsung.wgt": {
-          "total": 271,
-          "recent": 271
+          "total": 283,
+          "recent": 283
         },
         "RainbowMusicLed.wgt": {
-          "total": 140,
-          "recent": 140
+          "total": 146,
+          "recent": 146
         },
         "ReCaption.wgt": {
-          "total": 470,
-          "recent": 470
+          "total": 480,
+          "recent": 480
         },
         "reel-samsung-tv.wgt": {
-          "total": 719,
-          "recent": 719
+          "total": 731,
+          "recent": 731
         },
         "Reelo.wgt": {
           "total": 2926,
@@ -592,16 +597,16 @@
           "recent": 1114
         },
         "RetroArch_dust-7.wgt": {
-          "total": 794,
-          "recent": 794
+          "total": 809,
+          "recent": 809
         },
         "RetroTV.wgt": {
           "total": 1388,
           "recent": 598
         },
         "Route.wgt": {
-          "total": 130,
-          "recent": 130
+          "total": 137,
+          "recent": 137
         },
         "RTSP-Camera-Viewer.wgt": {
           "total": 2090,
@@ -640,28 +645,28 @@
           "recent": 333
         },
         "SalahLauncher.wgt": {
-          "total": 462,
-          "recent": 462
+          "total": 468,
+          "recent": 468
         },
         "SamSUCKS.wgt": {
           "total": 1256,
           "recent": 439
         },
         "SamsungTizenLocalAgent.wgt": {
-          "total": 291,
-          "recent": 291
+          "total": 302,
+          "recent": 302
         },
         "sard-samsung.wgt": {
-          "total": 18727,
-          "recent": 18727
+          "total": 18764,
+          "recent": 18764
         },
         "ScummVM-no-games.wgt": {
-          "total": 95,
-          "recent": 95
+          "total": 101,
+          "recent": 101
         },
         "ScummVM.wgt": {
-          "total": 111,
-          "recent": 111
+          "total": 117,
+          "recent": 117
         },
         "SeanimeTV.wgt": {
           "total": 2011,
@@ -672,8 +677,8 @@
           "recent": 461
         },
         "Settle.wgt": {
-          "total": 647,
-          "recent": 647
+          "total": 654,
+          "recent": 654
         },
         "ShmupCup.wgt": {
           "total": 687,
@@ -704,12 +709,12 @@
           "recent": 460
         },
         "SOVideoPlayer.wgt": {
-          "total": 433,
-          "recent": 433
+          "total": 444,
+          "recent": 444
         },
         "SpectrePlayer.wgt": {
-          "total": 33,
-          "recent": 33
+          "total": 48,
+          "recent": 48
         },
         "Spelunkr.wgt": {
           "total": 661,
@@ -736,8 +741,8 @@
           "recent": 580
         },
         "Stremio-Origin.tpk": {
-          "total": 863,
-          "recent": 863
+          "total": 878,
+          "recent": 878
         },
         "Stremio-Tizen4.wgt": {
           "total": 10410,
@@ -764,12 +769,12 @@
           "recent": 1035
         },
         "Televis.wgt": {
-          "total": 205,
-          "recent": 205
+          "total": 213,
+          "recent": 213
         },
         "Tessel-Lite.wgt": {
-          "total": 183,
-          "recent": 183
+          "total": 194,
+          "recent": 194
         },
         "Tessel.wgt": {
           "total": 7846,
@@ -780,12 +785,12 @@
           "recent": 2078
         },
         "tizen-youtube-andremaiqui-tizen-5.0.wgt": {
-          "total": 2405,
-          "recent": 2405
+          "total": 2429,
+          "recent": 2429
         },
         "tizen-youtube-andremaiqui-tizen-5.5.wgt": {
-          "total": 1710,
-          "recent": 1710
+          "total": 1733,
+          "recent": 1733
         },
         "tizen-youtube-tizen-5.0.wgt": {
           "total": 7938,
@@ -796,12 +801,12 @@
           "recent": 2720
         },
         "Tizen24MediaPlayer.wgt": {
-          "total": 370,
-          "recent": 370
+          "total": 380,
+          "recent": 380
         },
         "Tizen5YouTube-tizen-5.0.wgt": {
-          "total": 139,
-          "recent": 139
+          "total": 147,
+          "recent": 147
         },
         "TizenAmbilight.tpk": {
           "total": 1366,
@@ -828,16 +833,16 @@
           "recent": 2147
         },
         "TizenTube-2.4-Native.wgt": {
-          "total": 1660,
-          "recent": 1660
+          "total": 1680,
+          "recent": 1680
         },
         "TizenTube-old-tizen.wgt": {
           "total": 6599,
           "recent": 3679
         },
         "TizenTubeX.wgt": {
-          "total": 620,
-          "recent": 620
+          "total": 638,
+          "recent": 638
         },
         "TizenUtility.wgt": {
           "total": 4468,
@@ -872,16 +877,16 @@
           "recent": 760
         },
         "TV-Lock.wgt": {
-          "total": 107,
-          "recent": 107
+          "total": 113,
+          "recent": 113
         },
         "TV-Store.wgt": {
           "total": 40338,
           "recent": 30506
         },
         "TV_Hub.wgt": {
-          "total": 256,
-          "recent": 256
+          "total": 266,
+          "recent": 266
         },
         "TVApp.wgt": {
           "total": 9334,
@@ -928,8 +933,8 @@
           "recent": 1233
         },
         "Vibelight.tpk": {
-          "total": 166,
-          "recent": 166
+          "total": 173,
+          "recent": 173
         },
         "VideoPlayer.wgt": {
           "total": 3697,
@@ -944,28 +949,28 @@
           "recent": 591
         },
         "WEMIN-TV-Player-Samsung.wgt": {
-          "total": 340,
-          "recent": 340
+          "total": 346,
+          "recent": 346
         },
         "WiiM-TV.wgt": {
-          "total": 71,
-          "recent": 71
+          "total": 77,
+          "recent": 77
         },
         "Xtivio-IPTV.wgt": {
-          "total": 1479,
-          "recent": 1479
+          "total": 1503,
+          "recent": 1503
         },
         "youtube-dummy.wgt": {
           "total": 5643,
           "recent": 2697
         },
         "Zencast.tpk": {
-          "total": 130,
-          "recent": 130
+          "total": 141,
+          "recent": 141
         },
         "Zorofin.tpk": {
-          "total": 192,
-          "recent": 192
+          "total": 198,
+          "recent": 198
         }
       }
     }
