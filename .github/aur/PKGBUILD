@@ -14,7 +14,7 @@ pkgrel=@PKGREL@
 pkgdesc="Install Jellyfin, Moonlight and other apps on Samsung Tizen TVs, projectors and smart monitors"
 arch=('x86_64' 'aarch64')
 url="https://apps2samsung.com"
-license=('MIT')
+license=('GPL-3.0-only')
 # The payload is a self-contained .NET/Avalonia build, so only its native hosts are needed: ICU and
 # OpenSSL for the runtime, X11 + fontconfig + Mesa for the Skia-backed UI, gcc-libs for libSkiaSharp.
 depends=('gcc-libs' 'icu' 'openssl' 'zlib'
