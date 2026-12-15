@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T15:58:29.1508854+00:00",
+  "generatedAt": "2026-12-15T17:58:12.7106391+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3243,39 +3243,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1089",
+      "latestTag": "community-1090",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483491728",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483656091",
           "name": "Tizen Community",
-          "tag_name": "community-1089",
-          "published_at": "2026-12-15T15:57:45Z",
+          "tag_name": "community-1090",
+          "published_at": "2026-12-15T17:57:27Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AIOStreams-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/AIOStreams-Official.wgt",
-              "size": 8510154,
-              "digest": "sha256:92201ba2d06dfdbbec70d41e930721d60c54620f78f02a311fa7d29011dbcab8",
-              "package_version": "0.17.1",
-              "app_id": "AIOStreams.aiostreams",
-              "package_id": "AIOStreams",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/KMTV.wgt",
+              "size": 691670,
+              "digest": "sha256:1d22863ab8ab9eda76e65acef730039666efd91220cad142af604ac7599fb5de",
+              "package_version": "1.0.237",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
-              "name": "Lobby.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/Lobby.wgt",
-              "size": 16070336,
-              "digest": "sha256:b1cb62d13aad9f829dfc531fa7d3bbbdf05126551b3dde0af6993b1e09669870",
-              "package_version": "0.9.41",
-              "app_id": "lobbyTV001.Lobby",
-              "package_id": "lobbyTV001",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
-              "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/OpenIPTV.wgt",
+              "size": 15342374,
+              "digest": "sha256:14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278",
+              "package_version": "2.1.4",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3288,6 +3288,18 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72.png",
               "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
+            },
+            {
+              "name": "AIOStreams-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/AIOStreams-Official.wgt",
+              "size": 8510154,
+              "digest": "sha256:92201ba2d06dfdbbec70d41e930721d60c54620f78f02a311fa7d29011dbcab8",
+              "package_version": "0.17.1",
+              "app_id": "AIOStreams.aiostreams",
+              "package_id": "AIOStreams",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
             },
             {
               "name": "AIOStreams-tizen6.wgt",
@@ -4139,18 +4151,6 @@
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/KMTV.wgt",
-              "size": 689251,
-              "digest": "sha256:2f8a62ae29bb3a894f718d9e725557c454a8a9b6b60ff7d2cd2ffe2cf912e497",
-              "package_version": "1.0.230",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4221,6 +4221,18 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11.png",
               "icon_digest": "sha256:de8339396230ec0744356f359c62c398a8fc658bc1cb4c3aa689f91dadc7cb11"
+            },
+            {
+              "name": "Lobby.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/Lobby.wgt",
+              "size": 16070336,
+              "digest": "sha256:b1cb62d13aad9f829dfc531fa7d3bbbdf05126551b3dde0af6993b1e09669870",
+              "package_version": "0.9.41",
+              "app_id": "lobbyTV001.Lobby",
+              "package_id": "lobbyTV001",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
+              "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
             },
             {
               "name": "Lumen.wgt",
@@ -4633,18 +4645,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b.png",
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
-            },
-            {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/OpenIPTV.wgt",
-              "size": 15340586,
-              "digest": "sha256:61e1e81eac6ab4a3ebbbc3d6d1a0d673e5da305679bf25fc69a0c18ef124e506",
-              "package_version": "2.1.2",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
               "name": "OsmTwich.wgt",
@@ -6047,7 +6047,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/catalog.json"
         }
       ],
       "catalog": {
@@ -7585,14 +7585,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.230",
+            "version": "1.0.237",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/KMTV.wgt",
-            "size": 689251,
-            "sha256": "2f8a62ae29bb3a894f718d9e725557c454a8a9b6b60ff7d2cd2ffe2cf912e497",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/KMTV.wgt",
+            "size": 691670,
+            "sha256": "1d22863ab8ab9eda76e65acef730039666efd91220cad142af604ac7599fb5de",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8449,14 +8449,14 @@
             "variant": "OpenIPTV",
             "repo": "shayanline/OpenIPTV",
             "host": "github",
-            "version": "2.1.2",
+            "version": "2.1.4",
             "app_id": "5mzc7dQsGK.OpenIPTV",
             "package_id": "5mzc7dQsGK",
             "required_version": "2.4",
             "added": "2026-09-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/OpenIPTV.wgt",
-            "size": 15340586,
-            "sha256": "61e1e81eac6ab4a3ebbbc3d6d1a0d673e5da305679bf25fc69a0c18ef124e506"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/OpenIPTV.wgt",
+            "size": 15342374,
+            "sha256": "14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278"
           },
           {
             "file": "OsmTwich.wgt",
