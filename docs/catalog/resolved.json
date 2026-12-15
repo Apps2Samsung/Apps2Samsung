@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T12:56:06.3856138+00:00",
+  "generatedAt": "2026-12-15T13:57:48.4658294+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3243,39 +3243,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1087",
+      "latestTag": "community-1088",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483219603",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483313344",
           "name": "Tizen Community",
-          "tag_name": "community-1087",
-          "published_at": "2026-12-15T12:49:55Z",
+          "tag_name": "community-1088",
+          "published_at": "2026-12-15T13:57:14Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/KMTV.wgt",
-              "size": 689251,
-              "digest": "sha256:2f8a62ae29bb3a894f718d9e725557c454a8a9b6b60ff7d2cd2ffe2cf912e497",
-              "package_version": "1.0.230",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/MonoServer.wgt",
+              "size": 1511840,
+              "digest": "sha256:e4c9ef3c7264c4adf91710379f11e183d05aa20e76d11d0a017f7e0066cc7079",
+              "package_version": "2.0.8",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
-              "name": "TizenOsAmbilight.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/TizenOsAmbilight.wgt",
-              "size": 134890,
-              "digest": "sha256:7f90754668f3f8dda7148f416613a43ca8379f2ea84022f45391073b197c4270",
-              "package_version": "1.4.2",
-              "app_id": "fCAYP0k0uD.ui",
-              "package_id": "fCAYP0k0uD",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
-              "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/SamsungTizenLocalAgent.wgt",
+              "size": 1210578,
+              "digest": "sha256:cf8ebcd5c8d53f59885a634086c0ff5dbf978872462aeafb9f6d2954904212de",
+              "package_version": "0.4.0",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4151,6 +4151,18 @@
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/KMTV.wgt",
+              "size": 689251,
+              "digest": "sha256:2f8a62ae29bb3a894f718d9e725557c454a8a9b6b60ff7d2cd2ffe2cf912e497",
+              "package_version": "1.0.230",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4329,18 +4341,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/MonoServer.wgt",
-              "size": 1511839,
-              "digest": "sha256:653e1dddae76868efc10c295d92d2a1ff8e837af167f3a881d640874088c10c1",
-              "package_version": "2.0.7",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -5091,18 +5091,6 @@
               "icon_digest": "sha256:27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733"
             },
             {
-              "name": "SamsungTizenLocalAgent.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/SamsungTizenLocalAgent.wgt",
-              "size": 1206931,
-              "digest": "sha256:7dadad2918660cc097fc0c179d55c42f27afb17f92f7646a78b8b9e1ed80076c",
-              "package_version": "0.3.0",
-              "app_id": "stlAgent01.SamsungTizenLocalAgent",
-              "package_id": "stlAgent01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
-              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
-            },
-            {
               "name": "sard-samsung.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1083/sard-samsung.wgt",
               "size": 724655,
@@ -5607,6 +5595,18 @@
               "icon_digest": "sha256:52a268ec7eb2c1bdfe951b2515a044dd459a3eeb6fa041372a4bbd3eb159401c"
             },
             {
+              "name": "TizenOsAmbilight.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/TizenOsAmbilight.wgt",
+              "size": 134890,
+              "digest": "sha256:7f90754668f3f8dda7148f416613a43ca8379f2ea84022f45391073b197c4270",
+              "package_version": "1.4.2",
+              "app_id": "fCAYP0k0uD.ui",
+              "package_id": "fCAYP0k0uD",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
+              "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
               "name": "TizenSteamLink.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenSteamLink.wgt",
               "size": 409982,
@@ -6047,7 +6047,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/catalog.json"
         }
       ],
       "catalog": {
@@ -7905,14 +7905,14 @@
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.7",
+            "version": "2.0.8",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/MonoServer.wgt",
-            "size": 1511839,
-            "sha256": "653e1dddae76868efc10c295d92d2a1ff8e837af167f3a881d640874088c10c1"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/MonoServer.wgt",
+            "size": 1511840,
+            "sha256": "e4c9ef3c7264c4adf91710379f11e183d05aa20e76d11d0a017f7e0066cc7079"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -9138,14 +9138,14 @@
             "variant": "SamsungTizenLocalAgent",
             "repo": "molhamalnasr/samsung-tizen-local",
             "host": "github",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "app_id": "stlAgent01.SamsungTizenLocalAgent",
             "package_id": "stlAgent01",
             "required_version": "5.0",
             "added": "2026-12-09",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/SamsungTizenLocalAgent.wgt",
-            "size": 1206931,
-            "sha256": "7dadad2918660cc097fc0c179d55c42f27afb17f92f7646a78b8b9e1ed80076c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/SamsungTizenLocalAgent.wgt",
+            "size": 1210578,
+            "sha256": "cf8ebcd5c8d53f59885a634086c0ff5dbf978872462aeafb9f6d2954904212de",
             "preview_image": "https://raw.githubusercontent.com/molhamalnasr/samsung-tizen-local/main/docs/images/tv-pair-mode.png",
             "cert_level": "partner"
           },
