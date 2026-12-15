@@ -148,6 +148,30 @@ public sealed class CatalogCategoriesTests : IDisposable
     }
 
     [Fact]
+    public void The_snapshot_round_trips_the_licence_and_the_credit()
+    {
+        var catalog = Parse("""
+            {
+              "schemaVersion": 1,
+              "license": "CC-BY-SA-4.0",
+              "attribution": { "name": "Apps2Samsung community catalog", "url": "https://github.com/Apps2Samsung/tizen-community-packages" },
+              "categories": { "other": "Other" },
+              "apps": []
+            }
+            """);
+        var json = JsonSerializer.Serialize(catalog, JsonSerializerOptionsProvider.Indented);
+        var again = Parse(json);
+
+        Assert.Contains("\"license\": \"CC-BY-SA-4.0\"", json);
+        Assert.Equal("Apps2Samsung community catalog", again.Attribution!.Name);
+        Assert.Equal("https://github.com/Apps2Samsung/tizen-community-packages", again.Attribution.Url);
+
+        var old = JsonSerializer.Serialize(Parse(OldBundle), JsonSerializerOptionsProvider.Indented);
+        Assert.DoesNotContain("\"license\"", old);
+        Assert.DoesNotContain("\"attribution\"", old);
+    }
+
+    [Fact]
     public void The_snapshot_round_trips_colors_order_and_raw_ids()
     {
         var catalog = Parse(WithLauncher);

@@ -15,6 +15,22 @@ namespace Apps2Samsung.Models
         public int SchemaVersion { get; set; } = 1;
 
         /// <summary>
+        /// SPDX id of the licence the catalog data is under ("CC-BY-SA-4.0"; tizen-community-packages
+        /// docs/catalog.md, Licence and attribution). Null in a bundle built before the field existed;
+        /// written only when present, so the copy of the catalog in resolved.json carries the same
+        /// notice as catalog.json itself.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? License { get; set; }
+
+        /// <summary>
+        /// How to credit the catalog (name and link). Null in a bundle built before the field existed;
+        /// written only when present, like <see cref="License"/>.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public CommunityCatalogAttribution? Attribution { get; set; }
+
+        /// <summary>
         /// Category id → English display name (#1054). The key order is the display order, so it is
         /// kept as read and never sorted; the snapshot writes it back in that order. A head shows its
         /// own translation for an id it has one for, else this name.
@@ -41,6 +57,13 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public List<CommunityCatalogRemoved>? Removed { get; set; }
+    }
+
+    /// <summary>The <c>attribution</c> block of <c>catalog.json</c>: the name and link to credit the catalog with.</summary>
+    public sealed class CommunityCatalogAttribution
+    {
+        public string Name { get; set; } = "";
+        public string Url { get; set; } = "";
     }
 
     /// <summary>
