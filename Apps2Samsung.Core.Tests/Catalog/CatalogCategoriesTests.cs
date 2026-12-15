@@ -172,6 +172,19 @@ public sealed class CatalogCategoriesTests : IDisposable
     }
 
     [Fact]
+    public void Every_snapshot_states_its_licence_and_credit_before_the_providers()
+    {
+        var json = JsonSerializer.Serialize(new ResolvedCatalog(), JsonSerializerOptionsProvider.Indented);
+
+        Assert.Contains("\"license\": \"CC-BY-SA-4.0\"", json);
+        Assert.Contains("\"name\": \"Apps2Samsung app catalog\"", json);
+        Assert.True(json.IndexOf("\"license\"", StringComparison.Ordinal) < json.IndexOf("\"providers\"", StringComparison.Ordinal));
+
+        var old = JsonSerializer.Deserialize<ResolvedCatalog>("""{ "schemaVersion": 1, "providers": [] }""", JsonSerializerOptionsProvider.Default)!;
+        Assert.Empty(old.Providers);
+    }
+
+    [Fact]
     public void The_snapshot_round_trips_colors_order_and_raw_ids()
     {
         var catalog = Parse(WithLauncher);

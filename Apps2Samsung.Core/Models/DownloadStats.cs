@@ -19,6 +19,13 @@ namespace Apps2Samsung.Models
 
         public int SchemaVersion { get; set; } = CurrentSchemaVersion;
         public DateTimeOffset GeneratedAt { get; set; }
+        /// <summary>The licence and credit of the file, the same as on <see cref="ResolvedCatalog"/>. Clients ignore both.</summary>
+        public string License { get; set; } = ResolvedCatalog.DataLicense;
+        public CommunityCatalogAttribution Attribution { get; set; } = new()
+        {
+            Name = ResolvedCatalog.AttributionName,
+            Url = ResolvedCatalog.AttributionUrl,
+        };
         /// <summary>The day the <c>recent</c> counts start from: 30 days back, or the first day the generator ran when that is later.</summary>
         public string? RecentSince { get; set; }
         /// <summary>Per manifest provider id.</summary>

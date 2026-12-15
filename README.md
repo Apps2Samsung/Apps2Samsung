@@ -192,6 +192,9 @@ are listed in [NOTICE.md](NOTICE.md).
   and the MIT licence text in your app and its repository.
 - **The app catalog** is not part of this repository. It has its own terms, in
   [Licence and attribution](https://github.com/Apps2Samsung/tizen-community-packages/blob/main/docs/catalog.md#licence-and-attribution):
-  credit it where your users see it, and share your own version under the same licence.
+  credit it where your users see it, and share your own version under the same licence. The same
+  terms cover the catalog files this site serves under `apps2samsung.com/catalog/`
+  (`resolved.json`, the download counts and the app icons); the two files state them in their
+  `license` and `attribution` fields.
 - **The name and the logo**: "Apps2Samsung" and its icon are not covered by the licence. Don't use
   them as the name or icon of your own app or fork.
