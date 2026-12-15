@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T11:59:58.0244236+00:00",
+  "generatedAt": "2026-12-15T12:50:28.5560302+00:00",
   "manifestSchemaVersion": 2,
   "providers": [
     {
@@ -3238,39 +3238,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1086",
+      "latestTag": "community-1087",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483153582",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483219603",
           "name": "Tizen Community",
-          "tag_name": "community-1086",
-          "published_at": "2026-12-15T11:59:23Z",
+          "tag_name": "community-1087",
+          "published_at": "2026-12-15T12:49:55Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1086/EasyPlay-Tizen.wgt",
-              "size": 1030443,
-              "digest": "sha256:7a43a108f73ff01716244a3039706e564dd8f3ab0630bc528a900651a41533fc",
-              "package_version": "3.5.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/KMTV.wgt",
+              "size": 689251,
+              "digest": "sha256:2f8a62ae29bb3a894f718d9e725557c454a8a9b6b60ff7d2cd2ffe2cf912e497",
+              "package_version": "1.0.230",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
               "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
-              "name": "Haven.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1086/Haven.wgt",
-              "size": 1285538,
-              "digest": "sha256:d4fe0748ccab67bfd0903fbe0c7380fbb51b2c887bea6674e8abbc36609b708b",
-              "package_version": "1.1.0",
-              "app_id": "HavenHome1.Haven",
-              "package_id": "HavenHome1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
-              "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+              "name": "TizenOsAmbilight.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/TizenOsAmbilight.wgt",
+              "size": 134890,
+              "digest": "sha256:7f90754668f3f8dda7148f416613a43ca8379f2ea84022f45391073b197c4270",
+              "package_version": "1.4.2",
+              "app_id": "fCAYP0k0uD.ui",
+              "package_id": "fCAYP0k0uD",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
+              "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3763,6 +3763,18 @@
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
             },
             {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1086/EasyPlay-Tizen.wgt",
+              "size": 1030443,
+              "digest": "sha256:7a43a108f73ff01716244a3039706e564dd8f3ab0630bc528a900651a41533fc",
+              "package_version": "3.5.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
               "name": "EDuke32.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/EDuke32.wgt",
               "size": 13640578,
@@ -3953,6 +3965,18 @@
               "icon_digest": "sha256:bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9"
             },
             {
+              "name": "Haven.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1086/Haven.wgt",
+              "size": 1285538,
+              "digest": "sha256:d4fe0748ccab67bfd0903fbe0c7380fbb51b2c887bea6674e8abbc36609b708b",
+              "package_version": "1.1.0",
+              "app_id": "HavenHome1.Haven",
+              "package_id": "HavenHome1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
+              "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+            },
+            {
               "name": "HyperTizen.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/HyperTizen.tpk",
               "size": 6216432,
@@ -4120,18 +4144,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/KMTV.wgt",
-              "size": 686118,
-              "digest": "sha256:1d89885b98ee44e62545e84e77ee2dbe59018ee50e77c309611dbce5d0f5a7bb",
-              "package_version": "1.0.227",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -5590,18 +5602,6 @@
               "icon_digest": "sha256:52a268ec7eb2c1bdfe951b2515a044dd459a3eeb6fa041372a4bbd3eb159401c"
             },
             {
-              "name": "TizenOsAmbilight.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenOsAmbilight.wgt",
-              "size": 134890,
-              "digest": "sha256:7f90754668f3f8dda7148f416613a43ca8379f2ea84022f45391073b197c4270",
-              "package_version": "1.4.2",
-              "app_id": "fCAYP0k0uD.ui",
-              "package_id": "fCAYP0k0uD",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
-              "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
               "name": "TizenSteamLink.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenSteamLink.wgt",
               "size": 409982,
@@ -6042,7 +6042,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1086/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/catalog.json"
         }
       ],
       "catalog": {
@@ -7580,14 +7580,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.227",
+            "version": "1.0.230",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/KMTV.wgt",
-            "size": 686118,
-            "sha256": "1d89885b98ee44e62545e84e77ee2dbe59018ee50e77c309611dbce5d0f5a7bb",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/KMTV.wgt",
+            "size": 689251,
+            "sha256": "2f8a62ae29bb3a894f718d9e725557c454a8a9b6b60ff7d2cd2ffe2cf912e497",
             "flags": [
               "closed-source",
               "self-updating"
@@ -10059,7 +10059,7 @@
             "package_id": "fCAYP0k0uD",
             "required_version": "2.3",
             "added": "2026-11-02",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenOsAmbilight.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1087/TizenOsAmbilight.wgt",
             "size": 134890,
             "sha256": "7f90754668f3f8dda7148f416613a43ca8379f2ea84022f45391073b197c4270"
           },
