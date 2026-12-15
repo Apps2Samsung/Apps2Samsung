@@ -16,11 +16,26 @@ namespace Apps2Samsung.Models
     {
         /// <summary>The schema a client must understand to use the file; see <see cref="CurrentSchemaVersion"/>.</summary>
         public const int CurrentSchemaVersion = 1;
+        public const string DataLicense = "CC-BY-SA-4.0";
+        public const string AttributionName = "Apps2Samsung app catalog";
+        public const string AttributionUrl = "https://github.com/Apps2Samsung/tizen-community-packages/blob/main/docs/catalog.md#licence-and-attribution";
 
         public int SchemaVersion { get; set; } = CurrentSchemaVersion;
         public DateTimeOffset GeneratedAt { get; set; }
         /// <summary>The <c>schemaVersion</c> of the manifest the snapshot was resolved from.</summary>
         public int ManifestSchemaVersion { get; set; }
+        /// <summary>
+        /// The SPDX id of the licence this file is shared under, as a compilation: the same one the
+        /// community catalog inside it carries. Stamped on every snapshot, at the top of the file,
+        /// so a tool that reads it finds the terms without looking anywhere else. Clients ignore it.
+        /// </summary>
+        public string License { get; set; } = DataLicense;
+        /// <summary>The name and link to credit the file with, next to <see cref="License"/>.</summary>
+        public CommunityCatalogAttribution Attribution { get; set; } = new()
+        {
+            Name = AttributionName,
+            Url = AttributionUrl,
+        };
         public List<ResolvedProvider> Providers { get; set; } = new();
     }
 
