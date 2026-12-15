@@ -1,7 +1,7 @@
-eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN2QbypW6pfIHRy5xPg54B7xLPq2Xwvo9VVqTUxv62EnO55lLFGbwhnQaCnTDlDlIZ/A2nIKZdqsb3JyqdWIy9RNBX1Fm5Q8w4gNT0e3T1BxtPCzavwAIAk/O1QAHrgKB4sWkyulTqwNzdEdkJflXMvbLSQCJqHsaM+A8oF98MEgjPvoWUPZ7xpPnHlwLzZDTNKDIpi2RJEk1HqLQJUKKflGPsPKzWy6ZFGzBqst8UhPlu7l2l0mj01MTvwuo4gcMUXYPszjJWvTMZ5i8mI9E1w6FLqMEb1p/wxZmuoOjTJ76cmwSr70TGsmsX1F1tt3NlcU0lYOawl8K5IDHjPzwGSgA8p4AlQipkJf10DEHke/vCAx1nUsdtjc6rFhqxEH0V3tRZktcj/HviVa4vinjB/7Zin8YZFJV1PJi/ykSQcDWiyVzN
+aQRo/BvSw5b1q8KOri6KtLT8WnhQ0IcVg5ouWzyFyeumBdVWxQj4GqCIZgrK6ZZPY5i9dfzc7cGYzOuW6hSjETC/6kM0D/CaV9ohBDqs5z25IX3UK5tGH2Bam6V7ALM0Js305FoNmKor66RBg/sgupmwCTyDXannjSd1MJwZx8E6QA6+FljMLVwvDZIREAUY2yb36ymrfQkORBauVIEI8g3aj8ep02tklce1bbjjps2rYMmzxmrzSIu8/kGPW/d0XB75lADJ6oj4mT+9R2B/UAi53dy5B+hIcN6P6D07ne9ysTZpTQURKYdo06QPdd1XPaV5Dnh0KoOMbUF43z8wvae1Iy1UICeCmewO7uJAgL243ea6d1Iyp7wTZB+fb8t1bLuHz8RFrSAd9Dw2/aWm0MNj/+SqSpmtfk7HuYyDYBcpJEAOQV7DE/M/7s0522TwlyxvJJeAvVbRhp5bpWG9KU9H3UBzpKHr90LmeL0ab/vHVFjJ29DJu+pPAk3ODrrs
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T21:58:38.9268469+00:00",
+  "generatedAt": "2026-12-15T23:57:51.8496201+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3244,75 +3244,39 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1092",
+      "latestTag": "community-1093",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/483944345",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/484054391",
           "name": "Tizen Community",
-          "tag_name": "community-1092",
-          "published_at": "2026-12-15T21:57:58Z",
+          "tag_name": "community-1093",
+          "published_at": "2026-12-15T23:57:18Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/EasyPlay-Tizen.wgt",
-              "size": 1050773,
-              "digest": "sha256:1107ef0162b9861cd4d6e0f05ce9f38712dfef5ab271b8ff8162af895c19e41d",
-              "package_version": "3.6.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/j-flix.wgt",
+              "size": 1327995,
+              "digest": "sha256:52d24dab11a0999503667e72f6aaec96decb8cce96f88f6ab6209a997d2b7f65",
+              "package_version": "1.1.7",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/Famcue.wgt",
-              "size": 416501,
-              "digest": "sha256:624bd592b15459a6acb1b5484f24ee09747322e73b4de0ff7a4c583fa6d90c89",
-              "package_version": "2.1.1",
-              "app_id": "FamcueTV01.Famcue",
-              "package_id": "FamcueTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/Reelo.wgt",
-              "size": 13855817,
-              "digest": "sha256:823c1e9941a328ee23f4a15586157fd67d2b094d39357ef4f4561dc2a528528b",
-              "package_version": "0.17.52",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
-              "name": "SamsungTizenLocalAgent.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SamsungTizenLocalAgent.wgt",
-              "size": 1215466,
-              "digest": "sha256:e8c015fccd93291f877c6fe4c57e9829efc6894fca0ab6d29a65046654b08994",
-              "package_version": "0.5.0",
-              "app_id": "stlAgent01.SamsungTizenLocalAgent",
-              "package_id": "stlAgent01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
-              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
-            },
-            {
-              "name": "SpectrePlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SpectrePlayer.wgt",
-              "size": 8030418,
-              "digest": "sha256:50b8950e5eb92c898b57525a1daf9656cff19805bd27bbc1fb41786f52ad4d3e",
-              "package_version": "0.1.13",
-              "app_id": "DStrTV2026.DreamStarTV",
-              "package_id": "DStrTV2026",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
-              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/OpenIPTV.wgt",
+              "size": 15358003,
+              "digest": "sha256:38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747",
+              "package_version": "2.2.0",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3805,6 +3769,18 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
             },
             {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/EasyPlay-Tizen.wgt",
+              "size": 1050773,
+              "digest": "sha256:1107ef0162b9861cd4d6e0f05ce9f38712dfef5ab271b8ff8162af895c19e41d",
+              "package_version": "3.6.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
               "name": "EDuke32.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/EDuke32.wgt",
               "size": 13640578,
@@ -3837,6 +3813,18 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda.png",
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
+            },
+            {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/Famcue.wgt",
+              "size": 416501,
+              "digest": "sha256:624bd592b15459a6acb1b5484f24ee09747322e73b4de0ff7a4c583fa6d90c89",
+              "package_version": "2.1.1",
+              "app_id": "FamcueTV01.Famcue",
+              "package_id": "FamcueTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
             },
             {
               "name": "FCastReceiver.wgt",
@@ -4065,18 +4053,6 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e.png",
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
-            },
-            {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/j-flix.wgt",
-              "size": 1145983,
-              "digest": "sha256:b851b53a7e481a6cf14191be6f7a18b19cf554ccac62c7391a6406515cda0fb8",
-              "package_version": "1.1.6",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
               "name": "Jellyfin-Bonfire.wgt",
@@ -4672,18 +4648,6 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/OpenIPTV.wgt",
-              "size": 15342374,
-              "digest": "sha256:14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278",
-              "package_version": "2.1.4",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
-            },
-            {
               "name": "OsmTwich.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
               "size": 436618,
@@ -4874,6 +4838,18 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/Reelo.wgt",
+              "size": 13855817,
+              "digest": "sha256:823c1e9941a328ee23f4a15586157fd67d2b094d39357ef4f4561dc2a528528b",
+              "package_version": "0.17.52",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5104,6 +5080,18 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "icon_digest": "sha256:27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733"
             },
             {
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SamsungTizenLocalAgent.wgt",
+              "size": 1215466,
+              "digest": "sha256:e8c015fccd93291f877c6fe4c57e9829efc6894fca0ab6d29a65046654b08994",
+              "package_version": "0.5.0",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
+            },
+            {
               "name": "sard-samsung.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/sard-samsung.wgt",
               "size": 720921,
@@ -5270,6 +5258,18 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/9d6912cef0647c1f0f1c4104f2d082f7ec9c677f26d13bdc42f991d02ce109fb.png",
               "icon_digest": "sha256:9d6912cef0647c1f0f1c4104f2d082f7ec9c677f26d13bdc42f991d02ce109fb"
+            },
+            {
+              "name": "SpectrePlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SpectrePlayer.wgt",
+              "size": 8030418,
+              "digest": "sha256:50b8950e5eb92c898b57525a1daf9656cff19805bd27bbc1fb41786f52ad4d3e",
+              "package_version": "0.1.13",
+              "app_id": "DStrTV2026.DreamStarTV",
+              "package_id": "DStrTV2026",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
+              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
             },
             {
               "name": "Spelunkr.wgt",
@@ -6048,7 +6048,7 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/catalog.json"
         }
       ],
       "catalog": {
@@ -7440,14 +7440,14 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
             "variant": "j-flix",
             "repo": "ChickenTenderer/j-flix",
             "host": "github",
-            "version": "1.1.6",
+            "version": "1.1.7",
             "app_id": "JFlixApp01.jflix",
             "package_id": "JFlixApp01",
             "required_version": "6.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1065/j-flix.wgt",
-            "size": 1145983,
-            "sha256": "b851b53a7e481a6cf14191be6f7a18b19cf554ccac62c7391a6406515cda0fb8",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/j-flix.wgt",
+            "size": 1327995,
+            "sha256": "52d24dab11a0999503667e72f6aaec96decb8cce96f88f6ab6209a997d2b7f65",
             "preview_image": "https://raw.githubusercontent.com/ChickenTenderer/j-flix/main/docs/media/home.jpg"
           },
           {
@@ -8450,14 +8450,14 @@ eNJ/34gtsjpDWcwO5G0GAVfnLbQowVRtfh/MadB+nHZ5W0Af9N2IynxiS9RSyDov2xjoqpX2ms9GfAqN
             "variant": "OpenIPTV",
             "repo": "shayanline/OpenIPTV",
             "host": "github",
-            "version": "2.1.4",
+            "version": "2.2.0",
             "app_id": "5mzc7dQsGK.OpenIPTV",
             "package_id": "5mzc7dQsGK",
             "required_version": "2.4",
             "added": "2026-09-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1090/OpenIPTV.wgt",
-            "size": 15342374,
-            "sha256": "14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/OpenIPTV.wgt",
+            "size": 15358003,
+            "sha256": "38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747"
           },
           {
             "file": "OsmTwich.wgt",
