@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T21:58:45.8462146+00:00",
+  "generatedAt": "2026-12-16T23:58:31.2209133+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,51 +3269,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1108",
+      "latestTag": "community-1109",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485516602",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485626470",
           "name": "Tizen Community",
-          "tag_name": "community-1108",
-          "published_at": "2026-12-16T21:58:14Z",
+          "tag_name": "community-1109",
+          "published_at": "2026-12-16T23:57:51Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Arn0Plus.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/Arn0Plus.wgt",
-              "size": 4363557,
-              "digest": "sha256:79682354e0a9fa29d837c7f970aa38a665757b95389e69006b46f09dcbe6d67d",
-              "package_version": "0.9.18",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
-              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/EasyPlay-Tizen.wgt",
+              "size": 1091002,
+              "digest": "sha256:99c6cee3ab89a74a4c68b5bdfcb22dac4f0a12e3295fa6ae9a8f99ef5110474b",
+              "package_version": "3.8.1",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
-              "name": "NativeAIO.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/NativeAIO.tpk",
-              "size": 1752234,
-              "digest": "sha256:2f9d46c28edaa3dae3ee908a9fb3c3696aa4e69c8248919797450fbbf8fc0d79",
-              "package_version": "1.3.1",
-              "app_id": "io.github.thomasrtg.nativeaio",
-              "package_id": "io.github.thomasrtg.nativeaio",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac.png",
-              "icon_digest": "sha256:5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac"
-            },
-            {
-              "name": "Vibelight.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/Vibelight.tpk",
-              "size": 831436,
-              "digest": "sha256:77270ed81a0db7c6f2ee0ca314fb715cff52146c217265d4077a987e8539e903",
-              "package_version": "1.2.0",
-              "app_id": "org.openstreamco.moonlighttpk",
-              "package_id": "org.openstreamco.moonlighttpk",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2.png",
-              "icon_digest": "sha256:cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/Pley.wgt",
+              "size": 533456,
+              "digest": "sha256:3f664c96fdd335c7148e277c1ee6b54a1968fd7acb0e923b81ea5d714f6d2d06",
+              "package_version": "0.1.24",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Abrar.wgt",
@@ -3506,6 +3494,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec.png",
               "icon_digest": "sha256:8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec"
+            },
+            {
+              "name": "Arn0Plus.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/Arn0Plus.wgt",
+              "size": 4363557,
+              "digest": "sha256:79682354e0a9fa29d837c7f970aa38a665757b95389e69006b46f09dcbe6d67d",
+              "package_version": "0.9.18",
+              "app_id": "Arn0Lnchr0.Launcher",
+              "package_id": "Arn0Lnchr0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
+              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AthanTV.wgt",
@@ -3804,18 +3804,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
-            },
-            {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/EasyPlay-Tizen.wgt",
-              "size": 1085923,
-              "digest": "sha256:b1ece8b737c4778466079302f0f3c6e0cee95f655c217661fdf38faeb04c4140",
-              "package_version": "3.8.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -4541,6 +4529,18 @@
               "icon_digest": "sha256:c53472d52c30b733113057d941acc010cb458188e89783c997cea07cb94901ca"
             },
             {
+              "name": "NativeAIO.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/NativeAIO.tpk",
+              "size": 1752234,
+              "digest": "sha256:2f9d46c28edaa3dae3ee908a9fb3c3696aa4e69c8248919797450fbbf8fc0d79",
+              "package_version": "1.3.1",
+              "app_id": "io.github.thomasrtg.nativeaio",
+              "package_id": "io.github.thomasrtg.nativeaio",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac.png",
+              "icon_digest": "sha256:5573911322b89d011f2b85754342d951675cfa5a847089f9c42511ffbbb147ac"
+            },
+            {
               "name": "NhaMinh.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/NhaMinh.wgt",
               "size": 12981250,
@@ -4815,18 +4815,6 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1105/Pley.wgt",
-              "size": 533457,
-              "digest": "sha256:a602bd79d1c9d4411def1226c7aeb28101dd04f0534111b6b12079da0bc4482d",
-              "package_version": "0.1.24",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -5969,6 +5957,18 @@
               "icon_digest": "sha256:6369c7a67ef706a3f0d3e3312a766c3a2e5106b3dc05aa77ee1ea8b62f98881a"
             },
             {
+              "name": "Vibelight.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/Vibelight.tpk",
+              "size": 831436,
+              "digest": "sha256:77270ed81a0db7c6f2ee0ca314fb715cff52146c217265d4077a987e8539e903",
+              "package_version": "1.2.0",
+              "app_id": "org.openstreamco.moonlighttpk",
+              "package_id": "org.openstreamco.moonlighttpk",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2.png",
+              "icon_digest": "sha256:cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2"
+            },
+            {
               "name": "VideoPlayer.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VideoPlayer.wgt",
               "size": 61404893,
@@ -6085,7 +6085,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/catalog.json"
         }
       ],
       "catalog": {
@@ -7006,14 +7006,14 @@
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.8.0",
+            "version": "3.8.1",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/EasyPlay-Tizen.wgt",
-            "size": 1085923,
-            "sha256": "b1ece8b737c4778466079302f0f3c6e0cee95f655c217661fdf38faeb04c4140",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/EasyPlay-Tizen.wgt",
+            "size": 1091002,
+            "sha256": "99c6cee3ab89a74a4c68b5bdfcb22dac4f0a12e3295fa6ae9a8f99ef5110474b",
             "flags": [
               "closed-source"
             ]
@@ -8708,9 +8708,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1105/Pley.wgt",
-            "size": 533457,
-            "sha256": "a602bd79d1c9d4411def1226c7aeb28101dd04f0534111b6b12079da0bc4482d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/Pley.wgt",
+            "size": 533456,
+            "sha256": "3f664c96fdd335c7148e277c1ee6b54a1968fd7acb0e923b81ea5d714f6d2d06"
           },
           {
             "file": "Prairie.tpk",
