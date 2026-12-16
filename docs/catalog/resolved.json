@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T06:59:01.1457872+00:00",
+  "generatedAt": "2026-12-16T09:59:53.3165638+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,16 +3269,52 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1097",
+      "latestTag": "community-1100",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/484383196",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/484579135",
           "name": "Tizen Community",
-          "tag_name": "community-1097",
-          "published_at": "2026-12-16T06:58:23Z",
+          "tag_name": "community-1100",
+          "published_at": "2026-12-16T09:59:05Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/EasyPlay-Tizen.wgt",
+              "size": 1058176,
+              "digest": "sha256:4cbc6670e7da2a6fb97fc33f212d9d47d101f1f2b89fd95fe2a333ad56701261",
+              "package_version": "3.6.1",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/Pley.wgt",
+              "size": 533456,
+              "digest": "sha256:6a22550ddff92d22938f57c844886bbf8417bd733131a02291c61dec510a1af5",
+              "package_version": "0.1.24",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/SalahLauncher.wgt",
+              "size": 27893536,
+              "digest": "sha256:4afbd9910bce3f45c1af91d4c6359c777debf66a3e9782f351a2d2d7215e8f1d",
+              "package_version": "8.9.143",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
             {
               "name": "AerialScreensaver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AerialScreensaver.wgt",
@@ -3768,18 +3804,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
-            },
-            {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/EasyPlay-Tizen.wgt",
-              "size": 1050773,
-              "digest": "sha256:1107ef0162b9861cd4d6e0f05ce9f38712dfef5ab271b8ff8162af895c19e41d",
-              "package_version": "3.6.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -4793,18 +4817,6 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1095/Pley.wgt",
-              "size": 532608,
-              "digest": "sha256:c73b91b6e73a09519a3cbf4243e7ede56da115b82611e724a94318175e715db7",
-              "package_version": "0.1.23",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5079,18 +5091,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/SalahLauncher.wgt",
-              "size": 27883371,
-              "digest": "sha256:998ae630108531c769ddebf7850553f3747f68b56a60336caabcd292f4eca8d5",
-              "package_version": "8.9.142",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -6073,7 +6073,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1097/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/catalog.json"
         }
       ],
       "catalog": {
@@ -6974,14 +6974,14 @@
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.6.0",
+            "version": "3.6.1",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/EasyPlay-Tizen.wgt",
-            "size": 1050773,
-            "sha256": "1107ef0162b9861cd4d6e0f05ce9f38712dfef5ab271b8ff8162af895c19e41d",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/EasyPlay-Tizen.wgt",
+            "size": 1058176,
+            "sha256": "4cbc6670e7da2a6fb97fc33f212d9d47d101f1f2b89fd95fe2a333ad56701261",
             "flags": [
               "closed-source"
             ]
@@ -8671,14 +8671,14 @@
             "variant": "Web app (Tizen 4.0\u002B)",
             "repo": "pley-media-server/pley",
             "host": "github",
-            "version": "0.1.23",
+            "version": "0.1.24",
             "app_id": "PleyTizen1.pley",
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1095/Pley.wgt",
-            "size": 532608,
-            "sha256": "c73b91b6e73a09519a3cbf4243e7ede56da115b82611e724a94318175e715db7"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/Pley.wgt",
+            "size": 533456,
+            "sha256": "6a22550ddff92d22938f57c844886bbf8417bd733131a02291c61dec510a1af5"
           },
           {
             "file": "Prairie.tpk",
@@ -9130,14 +9130,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.142",
+            "version": "8.9.143",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1073/SalahLauncher.wgt",
-            "size": 27883371,
-            "sha256": "998ae630108531c769ddebf7850553f3747f68b56a60336caabcd292f4eca8d5"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1100/SalahLauncher.wgt",
+            "size": 27893536,
+            "sha256": "4afbd9910bce3f45c1af91d4c6359c777debf66a3e9782f351a2d2d7215e8f1d"
           },
           {
             "file": "SamSUCKS.wgt",
