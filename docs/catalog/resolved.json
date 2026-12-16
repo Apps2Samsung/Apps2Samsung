@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T23:57:51.8496201+00:00",
+  "generatedAt": "2026-12-16T03:58:49.459667+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3243,39 +3243,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1093",
+      "latestTag": "community-1095",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/484054391",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/484241878",
           "name": "Tizen Community",
-          "tag_name": "community-1093",
-          "published_at": "2026-12-15T23:57:18Z",
+          "tag_name": "community-1095",
+          "published_at": "2026-12-16T03:58:19Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/j-flix.wgt",
-              "size": 1327995,
-              "digest": "sha256:52d24dab11a0999503667e72f6aaec96decb8cce96f88f6ab6209a997d2b7f65",
-              "package_version": "1.1.7",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
-            },
-            {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/OpenIPTV.wgt",
-              "size": 15358003,
-              "digest": "sha256:38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747",
-              "package_version": "2.2.0",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1095/Pley.wgt",
+              "size": 532608,
+              "digest": "sha256:c73b91b6e73a09519a3cbf4243e7ede56da115b82611e724a94318175e715db7",
+              "package_version": "0.1.23",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4054,6 +4042,18 @@
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
             },
             {
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/j-flix.wgt",
+              "size": 1327995,
+              "digest": "sha256:52d24dab11a0999503667e72f6aaec96decb8cce96f88f6ab6209a997d2b7f65",
+              "package_version": "1.1.7",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
+            },
+            {
               "name": "Jellyfin-Bonfire.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Jellyfin-Bonfire.wgt",
               "size": 10556826,
@@ -4647,6 +4647,18 @@
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/OpenIPTV.wgt",
+              "size": 15358003,
+              "digest": "sha256:38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747",
+              "package_version": "2.2.0",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
               "name": "OsmTwich.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1064/OsmTwich.wgt",
               "size": 436618,
@@ -4765,18 +4777,6 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/Pley.wgt",
-              "size": 532541,
-              "digest": "sha256:628e70a2ddd8306bd1c16e6576443391516dc151847cc1f84b1ce6b13d0cd24c",
-              "package_version": "0.1.23",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6047,7 +6047,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1095/catalog.json"
         }
       ],
       "catalog": {
@@ -8650,9 +8650,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/Pley.wgt",
-            "size": 532541,
-            "sha256": "628e70a2ddd8306bd1c16e6576443391516dc151847cc1f84b1ce6b13d0cd24c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1095/Pley.wgt",
+            "size": 532608,
+            "sha256": "c73b91b6e73a09519a3cbf4243e7ede56da115b82611e724a94318175e715db7"
           },
           {
             "file": "Prairie.tpk",
