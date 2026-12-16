@@ -1,7 +1,7 @@
-m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal604ALxT9Ef2o8j8uvsdd0iT6XC+45oL1IuV0jbpyry/O+vGPgD/N6YGhQ7GGdf0m7ReKSqri5ywWsg9lqgPPHxHgcifxRHnex/IqRxkza/V2I4pxxXs90/S03CW/HwBB4BQAwRBYkp2Zdf5xNXklvNGBybiF9BLPLgp3sddhzXXnq7NyLEhJ6Rp/wVlV38UetQpeo/zoRsQS/8z8uPj/s365mEmTAEzoTSYwWTpc3X+Yur7yOrar7wyLKEedl0gWfCX/KkF1Bsjnq+l4CL2iNkXgHYqSSvbDpzo/hXUqqgEFFh7I38NaP6jy0gEkh9Do4RGRSKCcZrV90LbI2u/N79PZgVQ455E6MMrr8yKvfA5fCOHeGan0bNQIEkwxi99ogM7HjHGqYvfhESQXF4d4hVWAw/A8Zs+S7I6FPrXv+UJuoURTWw
+mxsLMEFkZHs8rpVHtnCkvoPxG6KKsbnZcUPZ0ZzuKbPy6DlOof5JLwrNClgT9/YJtGk9ewPjiR1+phgRnCIRfQY+M0laIWiVRfdsGGBqrtQMa6L3IHr25e9lLuRVCkZHXe2IRs0JBQihdSeheS2KLveF9KMoWzbnGUE62m54YufNoJ5mgLX2KbWvu11ShGO6/wZqTXOGdTV7Kp/VbURgDQYqy+Ch6COz3P+n7tn1Cb3zeSuhL5bMqon2GXPEx32dv2Pe/0kdu13h3+vwgtX67TjsR0X6QAff+PW8B/Kza/AlEl/ljmFXRHn90dUeG2vovZKL7BbwkZ8EB7oab/P0sD+XpDtp/6IfowrXuomWO621t+gGyCGanglDK5aU8DeLNK00WM78UoMNsvWbQlWYNGFa0LgXe8XIeWTbOgv60WgqMzC1ITWV4NfphImlObhazibM+FzGMNPHwrAbgz4LDI6HHXZ0qYrg6a/0YLrrkM5sdtDF3ctOLX3Qa1ABNCjm
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T19:03:01.0259204+00:00",
+  "generatedAt": "2026-12-16T19:57:51.2641044+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,39 +3270,51 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1106",
+      "latestTag": "community-1107",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485308774",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485382604",
           "name": "Tizen Community",
-          "tag_name": "community-1106",
-          "published_at": "2026-12-16T19:02:22Z",
+          "tag_name": "community-1107",
+          "published_at": "2026-12-16T19:57:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1106/APLTV.wgt",
-              "size": 1979684,
-              "digest": "sha256:2df4097e2eefb6ac206a7e9c0ba7fe9d1c5b2b3b47d0bf223bec0a1029e4473b",
-              "package_version": "2.3.3",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/EasyPlay-Tizen.wgt",
+              "size": 1085923,
+              "digest": "sha256:b1ece8b737c4778466079302f0f3c6e0cee95f655c217661fdf38faeb04c4140",
+              "package_version": "3.8.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1106/Nour-TV.wgt",
-              "size": 359763,
-              "digest": "sha256:2cf239d90b8676486dff030d21f773f7437c12c6da44a979a50db8748769a9cc",
-              "package_version": "1.13.11",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/OpenIPTV.wgt",
+              "size": 15362007,
+              "digest": "sha256:9042cec04565c4f5a2d259544b3569eabd6910bc076a85d422f36675878ad526",
+              "package_version": "2.3.0",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
+              "name": "SpectrePlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/SpectrePlayer.wgt",
+              "size": 8030424,
+              "digest": "sha256:700bbdcae9db4a22e15a092014a88f88f3ccb95f769601ff5c728af16c810cf3",
+              "package_version": "0.1.14",
+              "app_id": "DStrTV2026.DreamStarTV",
+              "package_id": "DStrTV2026",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
+              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
             },
             {
               "name": "Abrar.wgt",
@@ -3447,6 +3459,18 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
               "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1106/APLTV.wgt",
+              "size": 1979684,
+              "digest": "sha256:2df4097e2eefb6ac206a7e9c0ba7fe9d1c5b2b3b47d0bf223bec0a1029e4473b",
+              "package_version": "2.3.3",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
+              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -3793,18 +3817,6 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
-            },
-            {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1103/EasyPlay-Tizen.wgt",
-              "size": 1066629,
-              "digest": "sha256:e2aa5f8bb58145a7304bf2f2263f08b9a5b2a4026a502f114f6aa97a1566a9da",
-              "package_version": "3.7.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -4554,6 +4566,18 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
             },
             {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1106/Nour-TV.wgt",
+              "size": 359763,
+              "digest": "sha256:2cf239d90b8676486dff030d21f773f7437c12c6da44a979a50db8748769a9cc",
+              "package_version": "1.13.11",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
               "name": "Nuvio-Legacy-tizen4.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
               "size": 37478878,
@@ -4672,18 +4696,6 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b.png",
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
-            },
-            {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/OpenIPTV.wgt",
-              "size": 15358003,
-              "digest": "sha256:38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747",
-              "package_version": "2.2.0",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
               "name": "OsmTwich.wgt",
@@ -5296,18 +5308,6 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/9d6912cef0647c1f0f1c4104f2d082f7ec9c677f26d13bdc42f991d02ce109fb.png",
               "icon_digest": "sha256:9d6912cef0647c1f0f1c4104f2d082f7ec9c677f26d13bdc42f991d02ce109fb"
-            },
-            {
-              "name": "SpectrePlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SpectrePlayer.wgt",
-              "size": 8030418,
-              "digest": "sha256:50b8950e5eb92c898b57525a1daf9656cff19805bd27bbc1fb41786f52ad4d3e",
-              "package_version": "0.1.13",
-              "app_id": "DStrTV2026.DreamStarTV",
-              "package_id": "DStrTV2026",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
-              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
             },
             {
               "name": "Spelunkr.wgt",
@@ -6086,7 +6086,7 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1106/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/catalog.json"
         }
       ],
       "catalog": {
@@ -7007,14 +7007,14 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.7.0",
+            "version": "3.8.0",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1103/EasyPlay-Tizen.wgt",
-            "size": 1066629,
-            "sha256": "e2aa5f8bb58145a7304bf2f2263f08b9a5b2a4026a502f114f6aa97a1566a9da",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/EasyPlay-Tizen.wgt",
+            "size": 1085923,
+            "sha256": "b1ece8b737c4778466079302f0f3c6e0cee95f655c217661fdf38faeb04c4140",
             "flags": [
               "closed-source"
             ]
@@ -8508,14 +8508,14 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
             "variant": "OpenIPTV",
             "repo": "shayanline/OpenIPTV",
             "host": "github",
-            "version": "2.2.0",
+            "version": "2.3.0",
             "app_id": "5mzc7dQsGK.OpenIPTV",
             "package_id": "5mzc7dQsGK",
             "required_version": "2.4",
             "added": "2026-09-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/OpenIPTV.wgt",
-            "size": 15358003,
-            "sha256": "38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/OpenIPTV.wgt",
+            "size": 15362007,
+            "sha256": "9042cec04565c4f5a2d259544b3569eabd6910bc076a85d422f36675878ad526"
           },
           {
             "file": "OsmTwich.wgt",
@@ -9548,14 +9548,14 @@ m8+hDw/mrsRB511yN6nyWIBOYU4tdGsWBpGgV0Mu10J6oX7UOLE9CUXli4eOfz9guwr6U44BJDcTal60
             "variant": "SpectrePlayer",
             "repo": "mamidag/spectre-player-downloads",
             "host": "github",
-            "version": "0.1.13",
+            "version": "0.1.14",
             "app_id": "DStrTV2026.DreamStarTV",
             "package_id": "DStrTV2026",
             "required_version": "5.5",
             "added": "2026-12-14",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SpectrePlayer.wgt",
-            "size": 8030418,
-            "sha256": "50b8950e5eb92c898b57525a1daf9656cff19805bd27bbc1fb41786f52ad4d3e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/SpectrePlayer.wgt",
+            "size": 8030424,
+            "sha256": "700bbdcae9db4a22e15a092014a88f88f3ccb95f769601ff5c728af16c810cf3",
             "flags": [
               "closed-source"
             ]
