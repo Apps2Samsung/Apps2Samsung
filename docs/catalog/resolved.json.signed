@@ -1,7 +1,7 @@
-cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43ZVGrZnCPp3BV4TpbJPXiaT3zjuRC4aGoSuLp7txBsc1yFM/a3vaE4tjxGDT14dCFPeSNnnSdl59TVJs9ADdAq9QncbNxZDARsLUpa44dRXiVGp86EGu/745ueHE8PxeXm24DBaLqSqHHa9k+imisq+27Ff75e3VrVrh77oheEiaF9pvm8kzrmqC0Oh30JBi3VMYEPI0sJEaNzB/NLz+GS+G6LEzXU2zvmSzpcsdGXUD2jHdWOxtJj1PIA7Plm1d/lz2DUMEGgqDGgUH0WwaTRuWXhsB4MKnui/ReuxuR3MpbKas8oI4BFp34YoLF5DcVi7eBu3dQMKxdYkIgMjMe0XlcFR8H1uEQRir3kcB4m49aGPfleFu4PIrr7WceEVRnc22a28hUDLR8vEMRDbDSfsszs7nZIdtFDxE/H2VlyykxqPQZh
+UURSldCfoEzi5JL9N5G6wd45Nooxabd3yy9Uc7qY5FEfWDEKNoQsO3TjaHr3dLxpWyf/HSB6/Lijqg+pw/VwiLMOKIH+v10tUcRrS2IB5ByZx2XCrhI6eejT2T6LsULduUv5tgz9FL7UBrdBfMfsD2fgdnBQFAsloOnMrKD1Wu7z5SOYomw3hiHv6Lic7dhKKu+Nt+rd478rqe5v4tU8YqzlP8uirPAVsXlmT8qWBm9t5m0Byrn1nE3DoRnYW/5Nxnpvk2B/PHlMdaBVJ+qN9rIRzKIrHHz6tpi9ijVhOUZk8TlPlqzpTj9SSiEQCd8UF58H41d8E188n6hR8VZrIvIXXuIe20VUxvgcrERdv8CdWEXgw+FkpbsFBhC3UDYab15v5FbEdeE9pkP0XyJJ3o7Q8SxYt/VRexbj2+4N0uu4ZDacNsXCz/s9K0YMvB1MXNJIvz6pQQ4CjwV4bysdxnco2plDLUWTHjOEvHvDIhAG41x+s6jLuoZqeP9Z8eXl
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T01:30:54.7587142+00:00",
+  "generatedAt": "2026-12-17T01:57:47.1781147+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,39 +3270,27 @@ cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43Z
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1110",
+      "latestTag": "community-1111",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485696869",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485717487",
           "name": "Tizen Community",
-          "tag_name": "community-1110",
-          "published_at": "2026-12-17T01:30:15Z",
+          "tag_name": "community-1111",
+          "published_at": "2026-12-17T01:57:05Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/NuvioTV-Official.wgt",
-              "size": 17933878,
-              "digest": "sha256:6fe6f2cfef18b6b2ab3945e650af71dbdfcd998a3dfaaa1870f799bd8598c030",
-              "package_version": "1.6.2",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/OsmTwich.wgt",
-              "size": 369918,
-              "digest": "sha256:31a6de9fa8de2e739190b9e85ba58c2d8436f41a9566905d846ada567f678da6",
-              "package_version": "4.1.0",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1111/Reelo.wgt",
+              "size": 13887051,
+              "digest": "sha256:2b03b2b7f3ac425c0de254368b071df7b826e4187b9fca9b78ebdc5b2e5009f4",
+              "package_version": "0.17.53",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Abrar.wgt",
@@ -4638,6 +4626,18 @@ cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43Z
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/NuvioTV-Official.wgt",
+              "size": 17933878,
+              "digest": "sha256:6fe6f2cfef18b6b2ab3945e650af71dbdfcd998a3dfaaa1870f799bd8598c030",
+              "package_version": "1.6.2",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
               "size": 128143,
@@ -4696,6 +4696,18 @@ cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43Z
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/OsmTwich.wgt",
+              "size": 369918,
+              "digest": "sha256:31a6de9fa8de2e739190b9e85ba58c2d8436f41a9566905d846ada567f678da6",
+              "package_version": "4.1.0",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
             },
             {
               "name": "OTTplay-FOSS.wgt",
@@ -4876,18 +4888,6 @@ cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43Z
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1105/Reelo.wgt",
-              "size": 13855817,
-              "digest": "sha256:823c1e9941a328ee23f4a15586157fd67d2b094d39357ef4f4561dc2a528528b",
-              "package_version": "0.17.52",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -6086,7 +6086,7 @@ cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43Z
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1111/catalog.json"
         }
       ],
       "catalog": {
@@ -8812,14 +8812,14 @@ cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43Z
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.52",
+            "version": "0.17.53",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1105/Reelo.wgt",
-            "size": 13855817,
-            "sha256": "823c1e9941a328ee23f4a15586157fd67d2b094d39357ef4f4561dc2a528528b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1111/Reelo.wgt",
+            "size": 13887051,
+            "sha256": "2b03b2b7f3ac425c0de254368b071df7b826e4187b9fca9b78ebdc5b2e5009f4",
             "flags": [
               "closed-source"
             ]
