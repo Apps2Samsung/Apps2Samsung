@@ -1,7 +1,7 @@
-TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg8ZZN913r6gvxDIO01f0u9Zxj78URCCqpqTokBJTFVOxVUb9CwvtlmFZFNVxtU1HzZ3vpvwOSjFDsWvysFl4DqBd7ZgQoo6pqKVXPHsO9YlcoySD3FydAbWzeVmSZ/ctlu0FfN2Uxw3VTKbH58m+Xp3SdzX8Lo8Y4ct0mRI8V/vYfJ5ak/uVe7azuL1+f2zFusN4epHhptHAXHPOzaQ4KLNM+a615ZLbaQeSm42Gts9fp87L6yUhhuy9p2mnaz34c3i2uSW3PnDTrGnRUCQgJbbcuaE2TuePXuQlEP+xjKHmnXSiIshp81iEZ6JuEZEf64ZrX4Ex735cTEqk+QqbprslnVmKj1afc4KtIChJXev+CxCZTy4wH8Ki6zlVP5zvwhmfglonLL8T5XgQXP+L/gE9mrXvg2EVNqslnD4YwcDsnG71J
+eygtHNiz0befJkGCPSduU3wHt79c7SgFgvln+ayDjRKj/43Q1mBmXwL0vMiJ3vvoB7MdcwWNBQSGB7u0HNZuIItGMPNJEuJUXxynFE5dLQucnBdoslcEVoQwJLmLPR+oFFGvP2JkdiHzVWBsIXFNICsh3VaZCx4w1j8DAFEauwrfsO88Z2881UGkiclJeONyjevKrc4t5IGGHXRJKbFwMT2jLfiIOdAuVBQbR5hUgJO34DEThILLjwM4RhijIQaCEZZPjKv/HrvGrv1fnrb9NxAbYhJuOcM04IpQu08F5R8cB+nqR4B5b0K64SmnwXjFyGUFdfUCCLBa/LsiSSBUxiAAh8wocsIyvJsvaJDeK8pSsCuHU4nxjhowOZ4Yxoe3tlUgSrGjO3z9AiG538zcIXVNBiceD3buGmYUjCo71X64WyMp5Lz/tokLJqijQAPpKLWHbLlz0sZcwsUr3ziuLcg7iysYBjO2tQXi7+b3vVMl+CAUTpY3r8H3wpOImnSG
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T05:58:11.6228478+00:00",
+  "generatedAt": "2026-12-17T07:59:14.2539336+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,27 +3270,75 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1113",
+      "latestTag": "community-1114",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485903440",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486013279",
           "name": "Tizen Community",
-          "tag_name": "community-1113",
-          "published_at": "2026-12-17T05:57:37Z",
+          "tag_name": "community-1114",
+          "published_at": "2026-12-17T07:58:35Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1113/SalahLauncher.wgt",
-              "size": 27900045,
-              "digest": "sha256:c043d46137a17fc1dede6b9519d7d27668976246e3b2bd7298225a59499d7a34",
-              "package_version": "8.9.146",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/MonoServer.wgt",
+              "size": 1511819,
+              "digest": "sha256:d0f0977431345f933f6f830a766b83093f2149669d9d9d7a4accae20fb5bab86",
+              "package_version": "2.0.9",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/Pley-native.tpk",
+              "size": 2085877,
+              "digest": "sha256:1fb24bc3b151b3d59e9d04f77e288d4d44176cef642e545956bf1b5eca298225",
+              "package_version": "0.1.23",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/Pley.wgt",
+              "size": 533501,
+              "digest": "sha256:daeb8e63d0eacf028b717f24c1dc41bf8420a627bf5f5147361411bbd776a825",
+              "package_version": "0.1.25",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "TizenAmbilight.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/TizenAmbilight.tpk",
+              "size": 67472,
+              "digest": "sha256:d972fa082268fe205ad4d417c800f6bd7370cfd0310d6b888b85ecfbaefb9fd3",
+              "package_version": "1.1.0",
+              "app_id": "dev.ritwickverma.TizenAmbilight",
+              "package_id": "dev.ritwickverma.TizenAmbilight",
               "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+              "icon": "https://apps2samsung.com/catalog/icons/d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a.png",
+              "icon_digest": "sha256:d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a"
+            },
+            {
+              "name": "TizenTubeX.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/TizenTubeX.wgt",
+              "size": 1823541,
+              "digest": "sha256:a39d0229dec1cc49cbfa8fbce057610d1349098e62263ab93283e5df3c5477d9",
+              "package_version": "1.0.7",
+              "app_id": "ttx2K8m4R9.TizenTubeX",
+              "package_id": "ttx2K8m4R9",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e.png",
+              "icon_digest": "sha256:c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e"
             },
             {
               "name": "Abrar.wgt",
@@ -4370,18 +4418,6 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
             },
             {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/MonoServer.wgt",
-              "size": 1511840,
-              "digest": "sha256:e4c9ef3c7264c4adf91710379f11e183d05aa20e76d11d0a017f7e0066cc7079",
-              "package_version": "2.0.8",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
               "name": "Moonfin-Lica-Fork.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Moonfin-Lica-Fork.wgt",
               "size": 15125659,
@@ -4806,30 +4842,6 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
             },
             {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Pley-native.tpk",
-              "size": 2085517,
-              "digest": "sha256:570f606f88f2b69b6a0c8e12674eeba849f8b6ba5cf2b04d78fee7f27b5bb92f",
-              "package_version": "0.1.22",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1112/Pley.wgt",
-              "size": 533502,
-              "digest": "sha256:3e132d335c5c620d7ca86bc041a25e8956f10895d892c60671bab291ddb6eb17",
-              "package_version": "0.1.24",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5104,6 +5116,18 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1113/SalahLauncher.wgt",
+              "size": 27900045,
+              "digest": "sha256:c043d46137a17fc1dede6b9519d7d27668976246e3b2bd7298225a59499d7a34",
+              "package_version": "8.9.146",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -5586,18 +5610,6 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
               "icon_digest": "sha256:e9dd0b57b1765137e1100afa4a602ebcd494ae157c1f91bc63c78a1252f5633b"
             },
             {
-              "name": "TizenAmbilight.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenAmbilight.tpk",
-              "size": 60478,
-              "digest": "sha256:22caa912a8df6be98b178e33ed336c4debee791be0bbdd483a5a37127f4018c7",
-              "package_version": "1.0.2",
-              "app_id": "dev.ritwickverma.TizenAmbilight",
-              "package_id": "dev.ritwickverma.TizenAmbilight",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a.png",
-              "icon_digest": "sha256:d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a"
-            },
-            {
               "name": "TizenBrew.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenBrew.wgt",
               "size": 914982,
@@ -5680,18 +5692,6 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
               "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
-            },
-            {
-              "name": "TizenTubeX.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenTubeX.wgt",
-              "size": 1821424,
-              "digest": "sha256:194811c177767e01c792104f903eb03097ab5979899efec0f8eb94fc003439b1",
-              "package_version": "1.0.6",
-              "app_id": "ttx2K8m4R9.TizenTubeX",
-              "package_id": "ttx2K8m4R9",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e.png",
-              "icon_digest": "sha256:c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e"
             },
             {
               "name": "TizenUtility.wgt",
@@ -6086,7 +6086,7 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1113/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/catalog.json"
         }
       ],
       "catalog": {
@@ -7964,14 +7964,14 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.8",
+            "version": "2.0.9",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1088/MonoServer.wgt",
-            "size": 1511840,
-            "sha256": "e4c9ef3c7264c4adf91710379f11e183d05aa20e76d11d0a017f7e0066cc7079"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/MonoServer.wgt",
+            "size": 1511819,
+            "sha256": "d0f0977431345f933f6f830a766b83093f2149669d9d9d7a4accae20fb5bab86"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -8686,14 +8686,14 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
             "variant": "Native (Tizen 9)",
             "repo": "pley-media-server/pley",
             "host": "github",
-            "version": "0.1.22",
+            "version": "0.1.23",
             "app_id": "app.pley.tizen",
             "package_id": "app.pley.tizen",
             "required_version": "9.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Pley-native.tpk",
-            "size": 2085517,
-            "sha256": "570f606f88f2b69b6a0c8e12674eeba849f8b6ba5cf2b04d78fee7f27b5bb92f"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/Pley-native.tpk",
+            "size": 2085877,
+            "sha256": "1fb24bc3b151b3d59e9d04f77e288d4d44176cef642e545956bf1b5eca298225"
           },
           {
             "file": "Pley.wgt",
@@ -8704,14 +8704,14 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
             "variant": "Web app (Tizen 4.0\u002B)",
             "repo": "pley-media-server/pley",
             "host": "github",
-            "version": "0.1.24",
+            "version": "0.1.25",
             "app_id": "PleyTizen1.pley",
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1112/Pley.wgt",
-            "size": 533502,
-            "sha256": "3e132d335c5c620d7ca86bc041a25e8956f10895d892c60671bab291ddb6eb17"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/Pley.wgt",
+            "size": 533501,
+            "sha256": "daeb8e63d0eacf028b717f24c1dc41bf8420a627bf5f5147361411bbd776a825"
           },
           {
             "file": "Prairie.tpk",
@@ -9989,14 +9989,14 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
             "variant": "TizenAmbilight",
             "repo": "RitwickVerma/TizenAmbilight",
             "host": "github",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "app_id": "dev.ritwickverma.TizenAmbilight",
             "package_id": "dev.ritwickverma.TizenAmbilight",
             "required_version": "6.5",
             "added": "2026-10-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenAmbilight.tpk",
-            "size": 60478,
-            "sha256": "22caa912a8df6be98b178e33ed336c4debee791be0bbdd483a5a37127f4018c7",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/TizenAmbilight.tpk",
+            "size": 67472,
+            "sha256": "d972fa082268fe205ad4d417c800f6bd7370cfd0310d6b888b85ecfbaefb9fd3",
             "user_settings": {
               "help_url": "https://github.com/RitwickVerma/TizenAmbilight#configuration",
               "file": "res/config.json",
@@ -10189,14 +10189,14 @@ TArs3VdzY9rRpl48qERzQN1co4sK3PsXh3fw0bHi2ivGgZeygZs/iHc4h1TnYZi6qRYB/N5tDTSa+4Rg
             "variant": "REFFIXX \u00B7 TizenTubeX",
             "repo": "REFFIXX/TizenTubeX",
             "host": "github",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "app_id": "ttx2K8m4R9.TizenTubeX",
             "package_id": "ttx2K8m4R9",
             "required_version": "3.0",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenTubeX.wgt",
-            "size": 1821424,
-            "sha256": "194811c177767e01c792104f903eb03097ab5979899efec0f8eb94fc003439b1"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1114/TizenTubeX.wgt",
+            "size": 1823541,
+            "sha256": "a39d0229dec1cc49cbfa8fbce057610d1349098e62263ab93283e5df3c5477d9"
           },
           {
             "file": "TizenUtility.wgt",
