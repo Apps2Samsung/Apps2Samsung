@@ -1,7 +1,7 @@
-mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKkteUM2DEUvLulr1lQjOvVn6IqQtAonU2akuRHzdaQ33ePFpxHOrzZwTALe5VKSW5kuH4dgQZvyQHLuz9zY8mnFv4sS6JKQ4fFYN30VzG0JtnXLtF3gAPP3k5OBizq5DKMw8zIGeAQlz3Na+oZOSW5TV+pHVKosRIehMC03C2Q+H9DWboQ8zfZFtX/DYBraLyMBU2CQVXyjVAfqe0ZsdK/nUnka+oPcDVC1rpTcSThWXXwoly7cR0dvoP7zgBFOZXBnbf5hlCpxIp13ayY5l1mIdJYE/ZiIXGSBsr6LoVG/b3MXTB8FckciF6VQaHOL9F9c04nInLW6bynPcw9C5vtN+g3PVcwfJaAIVEHawoZZ/AogkHH9pWNnEG0MkMunwAAMQdjAhjoMeif3NhcKxMU5ddCrVd9ZnJ4WYer70BZ00ohhRr4
+ggmfz0DvkXHhKfAR2JEx/yRTfivB5/Lj+Y71Rq1WMqIqhP048Ciss0jeryCPhLZJ2gvN8s7hMy2JzSTxQfnoLq2Ge7B5IGjIyXPSo4VPY89t/teiR+Xat/Il9XVfHM0sxtsr2+lSgKky8xkevVhCrFDfV5ztZc6bFVTvezf7f/8Oft3XCtP4LJDsUQoVcILz20wbOJCpc9yeZcAshBVOgSzof6e7eG6LXSOPmDZ3dxKb5RAt92KNhmVVKhlRYqJeLnXqlS5GYmjVsAMmRfs1oaNBjPC0xV1E4FLALNKMxAyoOhJssxGlJwZ9iehFVkpx+MLhIxjrE7gannJnMblG+eATlEXT41n/0SoUxSq+TjhX5leffkXe+TG0lte8DHkuu4Qs/cBU+gZt+ujNqOOi3wR78TtxoxyoYbzXfL/qd5aEwsbzAubgraFNa2D10CukY8PQKsEafZLIiYea2oqtRThORDjhoDyRSPNReQTVg4S6yNfoJRqBZd+w9793EBEj
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T16:45:14.3324769+00:00",
+  "generatedAt": "2026-12-17T17:57:54.8997964+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,111 +3270,39 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1122",
+      "latestTag": "community-1123",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486700561",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486799049",
           "name": "Tizen Community",
-          "tag_name": "community-1122",
-          "published_at": "2026-12-17T16:44:37Z",
+          "tag_name": "community-1123",
+          "published_at": "2026-12-17T17:57:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "DefinitiveTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/DefinitiveTV.wgt",
-              "size": 491612,
-              "digest": "sha256:604806d7283ea51c5cb30c3f19d5846ded3a07024892bdc4b23117a15cc2cd23",
-              "package_version": "1.1.8",
-              "app_id": "DefTVApp01.DefinitiveTV",
-              "package_id": "DefTVApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
-              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
-            },
-            {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/EasyPlay-Tizen.wgt",
-              "size": 898897,
-              "digest": "sha256:264cbb496ab1468781dd8c7c7c695be41380632d5690550b7676bed05c094c4f",
-              "package_version": "3.9.3",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/KMTV.wgt",
-              "size": 693442,
-              "digest": "sha256:67f2d2635f0936eeadf40e1e33c9bf44a3bed064e2b160d54228df3345140e5c",
-              "package_version": "1.0.245",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/NuvioTV-Official.wgt",
-              "size": 17959814,
-              "digest": "sha256:e19307f7fcfba19c21786016216d8304e235886ec74e5fe7955707d83e767bee",
-              "package_version": "1.6.3",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/OsmTwich.wgt",
-              "size": 370979,
-              "digest": "sha256:5b033bfd5fab6c087cd42a854aa58c6f73f4caaa3e15fd8d09b5715861cc5fad",
-              "package_version": "4.2.0",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/Reelo.wgt",
-              "size": 13902776,
-              "digest": "sha256:435d413de294d4ccc74a5a9e9ea97d82a0d5b65a27cb14b317ed3c836c3a55c5",
-              "package_version": "0.17.54",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
-              "name": "Velvet-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/Velvet-TV.wgt",
-              "size": 94286,
-              "digest": "sha256:9411aeb220f96da8d388a01f76619ff0c3f9bfe7a4daca2bef75ed383a12aa29",
-              "package_version": "__VELVET_TV_VERSION__",
-              "app_id": "VelvetTV00.VelvetTV",
-              "package_id": "VelvetTV00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
-              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
-            },
-            {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/Abrar.wgt",
-              "size": 14911228,
-              "digest": "sha256:1b7e7849bee01ba3a46d13eac94aaf5ff01739206ac09007e7de6a8be47c8353",
-              "package_version": "1.0.31",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1123/Abrar.wgt",
+              "size": 14911853,
+              "digest": "sha256:93ae42b6191efa9709325817699abab81a07f5144a86280e10bccf3ebff01df0",
+              "package_version": "1.0.32",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "Arn0Plus.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1123/Arn0Plus.wgt",
+              "size": 4366074,
+              "digest": "sha256:f21e5bcf585a12cd9e064491cb1699a5429ee772e2b133edda84252c877a150b",
+              "package_version": "0.9.19",
+              "app_id": "Arn0Lnchr0.Launcher",
+              "package_id": "Arn0Lnchr0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
+              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3555,18 +3483,6 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec.png",
               "icon_digest": "sha256:8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec"
-            },
-            {
-              "name": "Arn0Plus.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/Arn0Plus.wgt",
-              "size": 4363557,
-              "digest": "sha256:79682354e0a9fa29d837c7f970aa38a665757b95389e69006b46f09dcbe6d67d",
-              "package_version": "0.9.18",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
-              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AthanTV.wgt",
@@ -3795,6 +3711,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
             },
             {
+              "name": "DefinitiveTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/DefinitiveTV.wgt",
+              "size": 491612,
+              "digest": "sha256:604806d7283ea51c5cb30c3f19d5846ded3a07024892bdc4b23117a15cc2cd23",
+              "package_version": "1.1.8",
+              "app_id": "DefTVApp01.DefinitiveTV",
+              "package_id": "DefTVApp01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
+              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
+            },
+            {
               "name": "DevNull-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/DevNull-TV.wgt",
               "size": 372330,
@@ -3865,6 +3793,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
+            },
+            {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/EasyPlay-Tizen.wgt",
+              "size": 898897,
+              "digest": "sha256:264cbb496ab1468781dd8c7c7c695be41380632d5690550b7676bed05c094c4f",
+              "package_version": "3.9.3",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -4248,6 +4188,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/KMTV.wgt",
+              "size": 693442,
+              "digest": "sha256:67f2d2635f0936eeadf40e1e33c9bf44a3bed064e2b160d54228df3345140e5c",
+              "package_version": "1.0.245",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -4686,6 +4638,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/NuvioTV-Official.wgt",
+              "size": 17959814,
+              "digest": "sha256:e19307f7fcfba19c21786016216d8304e235886ec74e5fe7955707d83e767bee",
+              "package_version": "1.6.3",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
               "size": 128143,
@@ -4744,6 +4708,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/OsmTwich.wgt",
+              "size": 370979,
+              "digest": "sha256:5b033bfd5fab6c087cd42a854aa58c6f73f4caaa3e15fd8d09b5715861cc5fad",
+              "package_version": "4.2.0",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
             },
             {
               "name": "OTTplay-FOSS.wgt",
@@ -4924,6 +4900,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/Reelo.wgt",
+              "size": 13902776,
+              "digest": "sha256:435d413de294d4ccc74a5a9e9ea97d82a0d5b65a27cb14b317ed3c836c3a55c5",
+              "package_version": "0.17.54",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5946,6 +5934,18 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
             },
             {
+              "name": "Velvet-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/Velvet-TV.wgt",
+              "size": 94286,
+              "digest": "sha256:9411aeb220f96da8d388a01f76619ff0c3f9bfe7a4daca2bef75ed383a12aa29",
+              "package_version": "__VELVET_TV_VERSION__",
+              "app_id": "VelvetTV00.VelvetTV",
+              "package_id": "VelvetTV00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
+              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
+            },
+            {
               "name": "Vemm.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Vemm.wgt",
               "size": 291215,
@@ -6110,7 +6110,7 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1123/catalog.json"
         }
       ],
       "catalog": {
@@ -6149,14 +6149,14 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.31",
+            "version": "1.0.32",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/Abrar.wgt",
-            "size": 14911228,
-            "sha256": "1b7e7849bee01ba3a46d13eac94aaf5ff01739206ac09007e7de6a8be47c8353",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1123/Abrar.wgt",
+            "size": 14911853,
+            "sha256": "93ae42b6191efa9709325817699abab81a07f5144a86280e10bccf3ebff01df0",
             "flags": [
               "self-updating"
             ]
@@ -6542,14 +6542,14 @@ mIsg+NV1Wo8Si4EAoHwHTIsKjLs1v62bfcsLYledual7xmUKaZAbUQ3NE7lSZ9VnXH7Xolmbtw6ScLKk
             "variant": "dx616b \u00B7 Arn0\u002B",
             "repo": "dx616b/arn0-tv",
             "host": "github",
-            "version": "0.9.18",
+            "version": "0.9.19",
             "app_id": "Arn0Lnchr0.Launcher",
             "package_id": "Arn0Lnchr0",
             "required_version": "3.0",
             "added": "2026-11-20",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1108/Arn0Plus.wgt",
-            "size": 4363557,
-            "sha256": "79682354e0a9fa29d837c7f970aa38a665757b95389e69006b46f09dcbe6d67d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1123/Arn0Plus.wgt",
+            "size": 4366074,
+            "sha256": "f21e5bcf585a12cd9e064491cb1699a5429ee772e2b133edda84252c877a150b"
           },
           {
             "file": "AthanTV.wgt",
