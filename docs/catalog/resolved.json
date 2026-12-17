@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T11:58:16.0519373+00:00",
+  "generatedAt": "2026-12-17T13:58:26.457206+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,22 +3269,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1119",
+      "latestTag": "community-1120",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486298275",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486457621",
           "name": "Tizen Community",
-          "tag_name": "community-1119",
-          "published_at": "2026-12-17T11:57:41Z",
+          "tag_name": "community-1120",
+          "published_at": "2026-12-17T13:57:47Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/Abrar.wgt",
-              "size": 14910910,
-              "digest": "sha256:c42d52d8a045c98492a786cab0177dc85b978f8aff98b92a245e25cdf0089e0a",
-              "package_version": "1.0.30",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/Abrar.wgt",
+              "size": 14911228,
+              "digest": "sha256:1b7e7849bee01ba3a46d13eac94aaf5ff01739206ac09007e7de6a8be47c8353",
+              "package_version": "1.0.31",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
@@ -3292,11 +3292,23 @@
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
             },
             {
+              "name": "DefinitiveTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/DefinitiveTV.wgt",
+              "size": 490565,
+              "digest": "sha256:b47212abbe37869e965a1bd8ed0e962ec0f279961bdd485e4a12609edfd50870",
+              "package_version": "1.1.7",
+              "app_id": "DefTVApp01.DefinitiveTV",
+              "package_id": "DefTVApp01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
+              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
+            },
+            {
               "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/EasyPlay-Tizen.wgt",
-              "size": 897957,
-              "digest": "sha256:c7c4523d3d90162a2e0a62abe7d51a155b61f96d5c860a1617668edcd2cf92a1",
-              "package_version": "3.9.1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/EasyPlay-Tizen.wgt",
+              "size": 898919,
+              "digest": "sha256:9d47fc8035e1df2b4c921d312b33dc57aeba0c7167ffe5e2b1e56ec3abed2aaa",
+              "package_version": "3.9.2",
               "app_id": "EasyPlayTV.EasyPlay",
               "package_id": "EasyPlayTV",
               "required_version": "5.0",
@@ -3304,16 +3316,28 @@
               "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
-              "name": "highdrift.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/highdrift.wgt",
-              "size": 340934,
-              "digest": "sha256:18024e32968dae64c7ca81dae37d171e2df5016f0c439a4dd314fededebc9f6a",
-              "package_version": "0.2.1",
-              "app_id": "HghDrift01.Highdrift",
-              "package_id": "HghDrift01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
-              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+              "name": "ReCaption.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/ReCaption.wgt",
+              "size": 286417,
+              "digest": "sha256:c79780eeeba0b3bc4b78dbbca9342ffba74f4ba1c56fa94de0a72809bbe54069",
+              "package_version": "1.7.14",
+              "app_id": "ReCaption1.ReCaption",
+              "package_id": "ReCaption1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
+              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
+            },
+            {
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/SamsungTizenLocalAgent.wgt",
+              "size": 1215467,
+              "digest": "sha256:6e720e3fc0328351713c9fd8eea8696e083505adc1f859f5cc7137029c5acbae",
+              "package_version": "0.6.0",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3734,18 +3758,6 @@
               "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
             },
             {
-              "name": "DefinitiveTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/DefinitiveTV.wgt",
-              "size": 488647,
-              "digest": "sha256:0b48eac87aca42cd9189fb2ee4c53913ad76f6c5b2e1e4fabaf7f1096489e361",
-              "package_version": "1.1.6",
-              "app_id": "DefTVApp01.DefinitiveTV",
-              "package_id": "DefTVApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285.png",
-              "icon_digest": "sha256:fe56a7ee68aa958dc10a9f99af706d25895ff2769a447302d5f0ec4abda68285"
-            },
-            {
               "name": "DevNull-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/DevNull-TV.wgt",
               "size": 372330,
@@ -4018,6 +4030,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+            },
+            {
+              "name": "highdrift.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/highdrift.wgt",
+              "size": 340934,
+              "digest": "sha256:18024e32968dae64c7ca81dae37d171e2df5016f0c439a4dd314fededebc9f6a",
+              "package_version": "0.2.1",
+              "app_id": "HghDrift01.Highdrift",
+              "package_id": "HghDrift01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
+              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
             },
             {
               "name": "HyperTizen.tpk",
@@ -4877,18 +4901,6 @@
               "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
             },
             {
-              "name": "ReCaption.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/ReCaption.wgt",
-              "size": 277839,
-              "digest": "sha256:7290240f16cdd3fd09cdf925f3ed333b5e24b492db4d3db5926adb43a5212ecd",
-              "package_version": "1.7.8",
-              "app_id": "ReCaption1.ReCaption",
-              "package_id": "ReCaption1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
-              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
-            },
-            {
               "name": "reel-samsung-tv.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1018/reel-samsung-tv.wgt",
               "size": 17391000,
@@ -5139,18 +5151,6 @@
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733.png",
               "icon_digest": "sha256:27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733"
-            },
-            {
-              "name": "SamsungTizenLocalAgent.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SamsungTizenLocalAgent.wgt",
-              "size": 1215466,
-              "digest": "sha256:e8c015fccd93291f877c6fe4c57e9829efc6894fca0ab6d29a65046654b08994",
-              "package_version": "0.5.0",
-              "app_id": "stlAgent01.SamsungTizenLocalAgent",
-              "package_id": "stlAgent01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
-              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
               "name": "sard-samsung.wgt",
@@ -6109,7 +6109,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/catalog.json"
         }
       ],
       "catalog": {
@@ -6148,14 +6148,14 @@
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.30",
+            "version": "1.0.31",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/Abrar.wgt",
-            "size": 14910910,
-            "sha256": "c42d52d8a045c98492a786cab0177dc85b978f8aff98b92a245e25cdf0089e0a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/Abrar.wgt",
+            "size": 14911228,
+            "sha256": "1b7e7849bee01ba3a46d13eac94aaf5ff01739206ac09007e7de6a8be47c8353",
             "flags": [
               "self-updating"
             ]
@@ -6936,14 +6936,14 @@
             "variant": "DefinitiveTV",
             "repo": "lucjedi/DefinitiveTV",
             "host": "github",
-            "version": "1.1.6",
+            "version": "1.1.7",
             "app_id": "DefTVApp01.DefinitiveTV",
             "package_id": "DefTVApp01",
             "required_version": "2.3",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/DefinitiveTV.wgt",
-            "size": 488647,
-            "sha256": "0b48eac87aca42cd9189fb2ee4c53913ad76f6c5b2e1e4fabaf7f1096489e361"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/DefinitiveTV.wgt",
+            "size": 490565,
+            "sha256": "b47212abbe37869e965a1bd8ed0e962ec0f279961bdd485e4a12609edfd50870"
           },
           {
             "file": "DevNull-TV.wgt",
@@ -7064,14 +7064,14 @@
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.9.1",
+            "version": "3.9.2",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/EasyPlay-Tizen.wgt",
-            "size": 897957,
-            "sha256": "c7c4523d3d90162a2e0a62abe7d51a155b61f96d5c860a1617668edcd2cf92a1",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/EasyPlay-Tizen.wgt",
+            "size": 898919,
+            "sha256": "9d47fc8035e1df2b4c921d312b33dc57aeba0c7167ffe5e2b1e56ec3abed2aaa",
             "flags": [
               "closed-source"
             ]
@@ -8852,14 +8852,14 @@
             "variant": "ReCaption",
             "repo": "ReCaptionAS/recaption-tv",
             "host": "github",
-            "version": "1.7.8",
+            "version": "1.7.14",
             "app_id": "ReCaption1.ReCaption",
             "package_id": "ReCaption1",
             "required_version": "2.3",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1027/ReCaption.wgt",
-            "size": 277839,
-            "sha256": "7290240f16cdd3fd09cdf925f3ed333b5e24b492db4d3db5926adb43a5212ecd"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/ReCaption.wgt",
+            "size": 286417,
+            "sha256": "c79780eeeba0b3bc4b78dbbca9342ffba74f4ba1c56fa94de0a72809bbe54069"
           },
           {
             "file": "reel-samsung-tv.wgt",
@@ -9272,14 +9272,14 @@
             "variant": "SamsungTizenLocalAgent",
             "repo": "molhamalnasr/samsung-tizen-local",
             "host": "github",
-            "version": "0.5.0",
+            "version": "0.6.0",
             "app_id": "stlAgent01.SamsungTizenLocalAgent",
             "package_id": "stlAgent01",
             "required_version": "5.0",
             "added": "2026-12-09",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1092/SamsungTizenLocalAgent.wgt",
-            "size": 1215466,
-            "sha256": "e8c015fccd93291f877c6fe4c57e9829efc6894fca0ab6d29a65046654b08994",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1120/SamsungTizenLocalAgent.wgt",
+            "size": 1215467,
+            "sha256": "6e720e3fc0328351713c9fd8eea8696e083505adc1f859f5cc7137029c5acbae",
             "preview_image": "https://raw.githubusercontent.com/molhamalnasr/samsung-tizen-local/main/docs/images/tv-pair-mode.png",
             "cert_level": "partner"
           },
