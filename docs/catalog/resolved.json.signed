@@ -1,7 +1,7 @@
-ggmfz0DvkXHhKfAR2JEx/yRTfivB5/Lj+Y71Rq1WMqIqhP048Ciss0jeryCPhLZJ2gvN8s7hMy2JzSTxQfnoLq2Ge7B5IGjIyXPSo4VPY89t/teiR+Xat/Il9XVfHM0sxtsr2+lSgKky8xkevVhCrFDfV5ztZc6bFVTvezf7f/8Oft3XCtP4LJDsUQoVcILz20wbOJCpc9yeZcAshBVOgSzof6e7eG6LXSOPmDZ3dxKb5RAt92KNhmVVKhlRYqJeLnXqlS5GYmjVsAMmRfs1oaNBjPC0xV1E4FLALNKMxAyoOhJssxGlJwZ9iehFVkpx+MLhIxjrE7gannJnMblG+eATlEXT41n/0SoUxSq+TjhX5leffkXe+TG0lte8DHkuu4Qs/cBU+gZt+ujNqOOi3wR78TtxoxyoYbzXfL/qd5aEwsbzAubgraFNa2D10CukY8PQKsEafZLIiYea2oqtRThORDjhoDyRSPNReQTVg4S6yNfoJRqBZd+w9793EBEj
+H5ihyEdmgTv6HKVP/xufCkTeG8k8cGjb7FbOp/CZFfulfLFqvUrqF2K/vk7gO3xOr+iygz5U8lvPbc5qkf9E2UcrrJSyFTqHMNZJV1ZQOV1IOLIUQa2UkcJO6z/P7r4aZwpvYBU/x5xmtK+vFUNLdIgroF0yvFeVIX29YrqVXfXt/OlCYmwEx003y2M6mx60hHjBE8ng0nlAJjmbvkdsfNm/4mfaTwkKtcG3DXEulk7rsIV7bfKohETnDGVyj53sUpAlxxCQ//zoXp5EH16ZJf26mJP5Q6k1EJZdLdXPYj2omglz/DtHZQlCkLfAC2n/R0SJ2IuYpENUwMrtXb8PFIfRCOeWZ2eG17h3e1OIVDvRtFO6gHsMwOp4SpXOb/7r1bmddB55MNwBX9XKim/gSUPTGys18TgG+6hvs5lO5BcELiBan5mcjHHRzdUl7gu4ZMGkNjK0YXVVZiV8rBzFGg9dZ5jHHgDykYdLvIRT/kZ73mYh3p7E82fBNYvKsVLG
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T17:57:54.8997964+00:00",
+  "generatedAt": "2026-12-17T19:03:37.9813914+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -2671,49 +2671,37 @@ ggmfz0DvkXHhKfAR2JEx/yRTfivB5/Lj+Y71Rq1WMqIqhP048Ciss0jeryCPhLZJ2gvN8s7hMy2JzSTx
       "id": "moonfin",
       "url": "https://api.github.com/repos/Moonfin-Client/Smart-TV/releases",
       "ok": true,
-      "latestTag": "3.1.1",
+      "latestTag": "3.2.0",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Moonfin-Client/Smart-TV/releases/450796546",
+          "url": "https://api.github.com/repos/Moonfin-Client/Smart-TV/releases/486002522",
           "name": "Moonfin",
-          "tag_name": "3.1.1",
-          "published_at": "2026-11-19T17:45:25Z",
+          "tag_name": "3.2.0",
+          "published_at": "2026-12-17T18:37:18Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Moonfin_Tizen_Legacy_v3.1.1.wgt",
-              "browser_download_url": "https://github.com/Moonfin-Client/Smart-TV/releases/download/3.1.1/Moonfin_Tizen_Legacy_v3.1.1.wgt",
-              "size": 11557678,
-              "digest": "sha256:db8fbbef0c6c847383080339f716678d5d19a621090f3f1698c31c57f9eb65b7",
-              "package_version": "3.1.1",
+              "name": "Moonfin_Tizen_Oblong_v3.2.0.wgt",
+              "browser_download_url": "https://github.com/Moonfin-Client/Smart-TV/releases/download/3.2.0/Moonfin_Tizen_Oblong_v3.2.0.wgt",
+              "size": 15132328,
+              "digest": "sha256:f5b3f2b485846bc9a1f6e24b9d7631996570b51e92ea5ac0411bdf310d4bc7f9",
+              "package_version": "3.2.0",
               "app_id": "MoonfinApp.moonfin",
               "package_id": "MoonfinApp",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257.png",
-              "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
-            },
-            {
-              "name": "Moonfin_Tizen_Oblong_v3.1.1.wgt",
-              "browser_download_url": "https://github.com/Moonfin-Client/Smart-TV/releases/download/3.1.1/Moonfin_Tizen_Oblong_v3.1.1.wgt",
-              "size": 11624089,
-              "digest": "sha256:d7a0f8488dd7862ad18b2c7838f665e9cd0f6f7ff8b9c3e4630b6ab060f1e4aa",
-              "package_version": "3.1.1",
-              "app_id": "MoonfinApp.moonfin",
-              "package_id": "MoonfinApp",
-              "required_version": "2.4",
+              "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7b296b06d01a5b18aece8b90dbbbd8a39194eda647cd2cbb53019fb044b19de4.png",
               "icon_digest": "sha256:7b296b06d01a5b18aece8b90dbbbd8a39194eda647cd2cbb53019fb044b19de4"
             },
             {
-              "name": "Moonfin_Tizen_Regular_v3.1.1.wgt",
-              "browser_download_url": "https://github.com/Moonfin-Client/Smart-TV/releases/download/3.1.1/Moonfin_Tizen_Regular_v3.1.1.wgt",
-              "size": 11563898,
-              "digest": "sha256:fefde77af53e3237d731d69e981b3dab0b667aed48e8d5a0c99f1ffceefc1c89",
-              "package_version": "3.1.1",
+              "name": "Moonfin_Tizen_Regular_v3.2.0.wgt",
+              "browser_download_url": "https://github.com/Moonfin-Client/Smart-TV/releases/download/3.2.0/Moonfin_Tizen_Regular_v3.2.0.wgt",
+              "size": 15073603,
+              "digest": "sha256:1c549560fe8430e49a35c652c306f829db48593d121a3b2efb5434b2a9b2de8d",
+              "package_version": "3.2.0",
               "app_id": "MoonfinApp.moonfin",
               "package_id": "MoonfinApp",
-              "required_version": "2.4",
+              "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257.png",
               "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
             }
