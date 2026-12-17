@@ -1,7 +1,7 @@
-UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrtoNW+RlW69wawwW8OHnaKYv7d6UBEq+JtCxD7hRC3d2u0B+ZqaeY7g2lhl0BAAR9eefLv/2j4phhsT/IHzZhPfHM9Q4BkcicNp9cZiha7kolPOUUlSjqNehKXyibqVGqSa2Al/7KJN+hzFUd3il6OJ/hxT2y3U6lMic9QzAuik5oxQ1CK3ZjeElTUC83+xtqjap2TrfagOAvfEWuzyeF2mprxlc4gau3rZOTFBFTZE2JIyJQwM6ahFuaw7OrEvRmYoxkv5eXIIXhd9gpAFixfcwip3Cso0lpNAOgwFYq4llYObnlRGkOheRteXkRhqgJlYnTcJPXVTxA8jJ15rNH5GoTplxiK1s0ix9TMpMN1ji1nUVtoapClSRWIr9j4SxinNlkVw4AWRT2oz8vzvF9nPRyw7rIEV/gEx7JTKQ2yMpz6PGKT
+cUYMntHYm9ar88Qm2Sor601lwk5poVs4mHT07gjB0zCS/6T3E+LAJ+Md8hknRC9U4I1Z+4zW8+TUU43ZVGrZnCPp3BV4TpbJPXiaT3zjuRC4aGoSuLp7txBsc1yFM/a3vaE4tjxGDT14dCFPeSNnnSdl59TVJs9ADdAq9QncbNxZDARsLUpa44dRXiVGp86EGu/745ueHE8PxeXm24DBaLqSqHHa9k+imisq+27Ff75e3VrVrh77oheEiaF9pvm8kzrmqC0Oh30JBi3VMYEPI0sJEaNzB/NLz+GS+G6LEzXU2zvmSzpcsdGXUD2jHdWOxtJj1PIA7Plm1d/lz2DUMEGgqDGgUH0WwaTRuWXhsB4MKnui/ReuxuR3MpbKas8oI4BFp34YoLF5DcVi7eBu3dQMKxdYkIgMjMe0XlcFR8H1uEQRir3kcB4m49aGPfleFu4PIrr7WceEVRnc22a28hUDLR8vEMRDbDSfsszs7nZIdtFDxE/H2VlyykxqPQZh
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T00:10:05.0403385+00:00",
+  "generatedAt": "2026-12-17T01:30:54.7587142+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,39 +3270,39 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1109",
+      "latestTag": "community-1110",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485626470",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/485696869",
           "name": "Tizen Community",
-          "tag_name": "community-1109",
-          "published_at": "2026-12-16T23:57:51Z",
+          "tag_name": "community-1110",
+          "published_at": "2026-12-17T01:30:15Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/EasyPlay-Tizen.wgt",
-              "size": 1091002,
-              "digest": "sha256:99c6cee3ab89a74a4c68b5bdfcb22dac4f0a12e3295fa6ae9a8f99ef5110474b",
-              "package_version": "3.8.1",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/NuvioTV-Official.wgt",
+              "size": 17933878,
+              "digest": "sha256:6fe6f2cfef18b6b2ab3945e650af71dbdfcd998a3dfaaa1870f799bd8598c030",
+              "package_version": "1.6.2",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/Pley.wgt",
-              "size": 533456,
-              "digest": "sha256:3f664c96fdd335c7148e277c1ee6b54a1968fd7acb0e923b81ea5d714f6d2d06",
-              "package_version": "0.1.24",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/OsmTwich.wgt",
+              "size": 369918,
+              "digest": "sha256:31a6de9fa8de2e739190b9e85ba58c2d8436f41a9566905d846ada567f678da6",
+              "package_version": "4.1.0",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
             },
             {
               "name": "Abrar.wgt",
@@ -3805,6 +3805,18 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
+            },
+            {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/EasyPlay-Tizen.wgt",
+              "size": 1091002,
+              "digest": "sha256:99c6cee3ab89a74a4c68b5bdfcb22dac4f0a12e3295fa6ae9a8f99ef5110474b",
+              "package_version": "3.8.1",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -4626,18 +4638,6 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1101/NuvioTV-Official.wgt",
-              "size": 10826366,
-              "digest": "sha256:e3ca464873c50be934ee1724a605bab8c53e4d7301bad21c08bc6db06f95e7b5",
-              "package_version": "1.6.1",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
               "size": 128143,
@@ -4696,18 +4696,6 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
-            },
-            {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1105/OsmTwich.wgt",
-              "size": 368569,
-              "digest": "sha256:b80e98b5dcaf617a0a2e75c3b75120b48d05c9bb1f9caba0459ea43281f84c5a",
-              "package_version": "4.0.0",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
             },
             {
               "name": "OTTplay-FOSS.wgt",
@@ -4816,6 +4804,18 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/Pley.wgt",
+              "size": 533456,
+              "digest": "sha256:3f664c96fdd335c7148e277c1ee6b54a1968fd7acb0e923b81ea5d714f6d2d06",
+              "package_version": "0.1.24",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6086,7 +6086,7 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1109/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/catalog.json"
         }
       ],
       "catalog": {
@@ -8373,14 +8373,14 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.6.1",
+            "version": "1.6.2",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1101/NuvioTV-Official.wgt",
-            "size": 10826366,
-            "sha256": "e3ca464873c50be934ee1724a605bab8c53e4d7301bad21c08bc6db06f95e7b5"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/NuvioTV-Official.wgt",
+            "size": 17933878,
+            "sha256": "6fe6f2cfef18b6b2ab3945e650af71dbdfcd998a3dfaaa1870f799bd8598c030"
           },
           {
             "file": "Nyx.wgt",
@@ -8525,14 +8525,14 @@ UST8tgTg2pdgMTNCromXDYyP3mUC2XPgNh72urqwwuCKn+KReLQjP8Njid1JSIbmj4I2SecHt0NTSzrt
             "variant": "OsmTwich",
             "repo": "josepvarela/OsmTwichPlayer",
             "host": "github",
-            "version": "4.0.0",
+            "version": "4.1.0",
             "app_id": "OsmTwichTV.OsmTwich",
             "package_id": "OsmTwichTV",
             "required_version": "2.3",
             "added": "2026-10-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1105/OsmTwich.wgt",
-            "size": 368569,
-            "sha256": "b80e98b5dcaf617a0a2e75c3b75120b48d05c9bb1f9caba0459ea43281f84c5a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1110/OsmTwich.wgt",
+            "size": 369918,
+            "sha256": "31a6de9fa8de2e739190b9e85ba58c2d8436f41a9566905d846ada567f678da6",
             "preview_image": "https://raw.githubusercontent.com/josepvarela/OsmTwichPlayer/refs/heads/main/screenshots/01-featured-streams.png"
           },
           {
