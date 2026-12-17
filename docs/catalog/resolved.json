@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T22:16:34.9363843+00:00",
+  "generatedAt": "2026-12-17T23:58:05.2096465+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1126",
+      "latestTag": "community-1127",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487104518",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487193599",
           "name": "Tizen Community",
-          "tag_name": "community-1126",
-          "published_at": "2026-12-17T22:15:55Z",
+          "tag_name": "community-1127",
+          "published_at": "2026-12-17T23:57:15Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1126/Abrar.wgt",
-              "size": 14912846,
-              "digest": "sha256:589caf0fc68c97d30e3863bec326e8d00db819d862f639c7de424c7d6b8c80de",
-              "package_version": "1.0.35",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/Abrar.wgt",
+              "size": 14913787,
+              "digest": "sha256:c90173b42482466f7cc2ee722b8b7e3280bd1d8784701d44b742e32cdccef3d2",
+              "package_version": "1.0.38",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/OpenIPTV.wgt",
+              "size": 15391580,
+              "digest": "sha256:32719a52c6659b0be00ee2763e8061d544d0a516b1eca5841af560a5aeac842c",
+              "package_version": "2.3.1",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/Reelo.wgt",
+              "size": 13947222,
+              "digest": "sha256:24a620c06d158c09aed74bc40fc21264e4829be7cec1c5c838a7881e0bd10570",
+              "package_version": "0.17.55",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4685,18 +4709,6 @@
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/OpenIPTV.wgt",
-              "size": 15362007,
-              "digest": "sha256:9042cec04565c4f5a2d259544b3569eabd6910bc076a85d422f36675878ad526",
-              "package_version": "2.3.0",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
-            },
-            {
               "name": "OsmTwich.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/OsmTwich.wgt",
               "size": 383243,
@@ -4887,18 +4899,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/Reelo.wgt",
-              "size": 13902776,
-              "digest": "sha256:435d413de294d4ccc74a5a9e9ea97d82a0d5b65a27cb14b317ed3c836c3a55c5",
-              "package_version": "0.17.54",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -6097,7 +6097,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1126/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/catalog.json"
         }
       ],
       "catalog": {
@@ -6136,14 +6136,14 @@
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.35",
+            "version": "1.0.38",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1126/Abrar.wgt",
-            "size": 14912846,
-            "sha256": "589caf0fc68c97d30e3863bec326e8d00db819d862f639c7de424c7d6b8c80de",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/Abrar.wgt",
+            "size": 14913787,
+            "sha256": "c90173b42482466f7cc2ee722b8b7e3280bd1d8784701d44b742e32cdccef3d2",
             "flags": [
               "self-updating"
             ]
@@ -8571,14 +8571,14 @@
             "variant": "OpenIPTV",
             "repo": "shayanline/OpenIPTV",
             "host": "github",
-            "version": "2.3.0",
+            "version": "2.3.1",
             "app_id": "5mzc7dQsGK.OpenIPTV",
             "package_id": "5mzc7dQsGK",
             "required_version": "2.4",
             "added": "2026-09-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1107/OpenIPTV.wgt",
-            "size": 15362007,
-            "sha256": "9042cec04565c4f5a2d259544b3569eabd6910bc076a85d422f36675878ad526"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/OpenIPTV.wgt",
+            "size": 15391580,
+            "sha256": "32719a52c6659b0be00ee2763e8061d544d0a516b1eca5841af560a5aeac842c"
           },
           {
             "file": "OsmTwich.wgt",
@@ -8875,14 +8875,14 @@
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.54",
+            "version": "0.17.55",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/Reelo.wgt",
-            "size": 13902776,
-            "sha256": "435d413de294d4ccc74a5a9e9ea97d82a0d5b65a27cb14b317ed3c836c3a55c5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/Reelo.wgt",
+            "size": 13947222,
+            "sha256": "24a620c06d158c09aed74bc40fc21264e4829be7cec1c5c838a7881e0bd10570",
             "flags": [
               "closed-source"
             ]
