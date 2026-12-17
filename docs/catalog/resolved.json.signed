@@ -1,7 +1,7 @@
-psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+tAm6Ti0WqITf63axTztsX4iO95u2eoS719/m4dnF0Li2yH+jAKYnQX+qVBoiT8YtRcCHhI0OqLQZbOt2vwloGqofx1aDkFvOplBxEnobYQKPOMMGxTGWgVOi10gymBjTONfPvAmRp88ouNlJAiQOLAAKgQQPqrGuodrGGGfmxDYyQGzEMynWt+x81tuSVjhAf6S2suQSVF5egpM+OG2TLuayStCJCVkNyUFYSrJofZqmMj4Ppj03AlkuDwBmKN/f7XXXrnpLiaNtTB6FOa/l9kHXH4HorRpIFolXvcuOKYVeF520/m3eF0KcYr/oRIFnM9FDlg+xXCpIaKy4Dhtxoq47t4ZMXVHinHbaMAQFKcyncdxzrK3/wVx67BzP5S+nOqXQ5nx98hfWpDRAA8DFwzF6f6LLSGTGupym+nz5AO/pkrj/r
+ZfyBoTyHK2UB5+pv5z2qVGCWatoZ11uclubFlRbIZezsxTBNRzvxjiCpCBiC82JQ4sK+whFKX/SQQSZ86+TyGBDIIwV3FKdsSD9BmulHKHytPy5TGYxmuDhHAQqgAYVt1euhZOihqZezl4cWJ7DF/tGYO04x1cn2pSE5okvtvGgxzb9ccWsaAozT9aZSKLpEXLdlDkmxIWX75is8ua0cBk+eGX4bgkFzJn2JFYD2iFRQdEegWKY7b7B8nW15A16p+MVKmtBNSi6cG0FRw450cPmxh/7wuUEPDHQzzg1QzAlg9Q88lNCLJlvhosovnGbjwuvLxirlfV/p747E0hFPxeuRQ7KLXvPsaP2sAAphulfOtTzhK7a3KlJ05D0RjnBj1l5RwRPIg661O3JvowfR1vL4buYuF2xmT75Ly2latzLQJPTIhw88e2ufL7uekZI7dUJEni2PhzZWAW9PQHyOlZq1+wRRy3CbhakIAkwaMX8ERW9uzt2fF9Sd+C6Th6Bi
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T08:40:37.1792746+00:00",
+  "generatedAt": "2026-12-17T09:38:25.8336419+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,39 +3270,51 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1116",
+      "latestTag": "community-1117",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486058008",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/486127776",
           "name": "Tizen Community",
-          "tag_name": "community-1116",
-          "published_at": "2026-12-17T08:40:03Z",
+          "tag_name": "community-1117",
+          "published_at": "2026-12-17T09:37:50Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1116/EasyPlay-Tizen.wgt",
-              "size": 897441,
-              "digest": "sha256:bc3ae1272bf2dde1f5f636ce6fd7a0bf563bdde04268824d24b197a431673289",
-              "package_version": "3.9.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+              "name": "BlinkLive.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/BlinkLive.wgt",
+              "size": 267183,
+              "digest": "sha256:d03edde6e117445d93898d1129229a4ccccb0dfed77aeb2c71d47fe3e29eec91",
+              "package_version": "1.1.0",
+              "app_id": "BlinkLive1.Security",
+              "package_id": "BlinkLive1",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c.png",
+              "icon_digest": "sha256:b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c"
             },
             {
-              "name": "highdrift.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1116/highdrift.wgt",
-              "size": 341144,
-              "digest": "sha256:7d47f4603b53e8c51894be0988dcd2ff6e0493919ae9c81c91b80a94860156f3",
-              "package_version": "0.2.0",
-              "app_id": "HghDrift01.Highdrift",
-              "package_id": "HghDrift01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
-              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/Tessel-Lite.wgt",
+              "size": 95733,
+              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+              "package_version": "1.1.0",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/Tessel.wgt",
+              "size": 5677425,
+              "digest": "sha256:5fdcf6ba5cd8503c77309a6ea3d678d69abf439d4e5ca9e386744da46ae176bd",
+              "package_version": "1.55.2",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Abrar.wgt",
@@ -3807,6 +3819,18 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
             },
             {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1116/EasyPlay-Tizen.wgt",
+              "size": 897441,
+              "digest": "sha256:bc3ae1272bf2dde1f5f636ce6fd7a0bf563bdde04268824d24b197a431673289",
+              "package_version": "3.9.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
               "name": "EDuke32.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/EDuke32.wgt",
               "size": 13640578,
@@ -4007,6 +4031,18 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+            },
+            {
+              "name": "highdrift.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1116/highdrift.wgt",
+              "size": 341144,
+              "digest": "sha256:7d47f4603b53e8c51894be0988dcd2ff6e0493919ae9c81c91b80a94860156f3",
+              "package_version": "0.2.0",
+              "app_id": "HghDrift01.Highdrift",
+              "package_id": "HghDrift01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
+              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
             },
             {
               "name": "HyperTizen.tpk",
@@ -5490,30 +5526,6 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1103/Tessel-Lite.wgt",
-              "size": 95733,
-              "digest": "sha256:cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
-              "package_version": "1.1.0",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1103/Tessel.wgt",
-              "size": 5676522,
-              "digest": "sha256:854b038aa8dd303c6a21f16aa1d1466fbd7016417a3332fdc24cdd4232000526",
-              "package_version": "1.55.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -6098,7 +6110,7 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1116/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/catalog.json"
         }
       ],
       "catalog": {
@@ -6687,6 +6699,40 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/BiliTV.wgt",
             "size": 63035,
             "sha256": "0020f0e1b19c27afcaeff206d082b6b12c005b14ddfbc7646339c7d69241e4ec"
+          },
+          {
+            "file": "BlinkLive.wgt",
+            "name": "Blink Live",
+            "description": "Live view for Blink cameras on your TV: pick a camera with the remote and watch it full screen, with sound. Needs the project\u0027s bridge running in Docker on your LAN (it signs in to Blink and relays the stream); unofficial, not affiliated with Blink or Amazon.",
+            "category": "casting",
+            "variant": "BlinkLive",
+            "repo": "REFFIXX/blink-tizen-security-dashboard",
+            "host": "github",
+            "version": "1.1.0",
+            "app_id": "BlinkLive1.Security",
+            "package_id": "BlinkLive1",
+            "required_version": "6.0",
+            "added": "2026-12-17",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/BlinkLive.wgt",
+            "size": 267183,
+            "sha256": "d03edde6e117445d93898d1129229a4ccccb0dfed77aeb2c71d47fe3e29eec91",
+            "user_settings": {
+              "help_url": "https://github.com/REFFIXX/blink-tizen-security-dashboard#readme",
+              "file": "config.js",
+              "fields": [
+                {
+                  "key": "bridge_url",
+                  "label": "Optional. Bridge address: the Docker host\u0027s LAN IP with port 8099 (e.g. http://192.168.1.20:8099). Leave empty to enter it on the TV with the red button",
+                  "type": "text",
+                  "required": false,
+                  "pattern": "^https?://[^\\s\u0027\\\u0022\\\\]\u002B$",
+                  "find": "bridgeUrl: \u0022http://YOUR_BRIDGE_IP:8099\u0022",
+                  "replace": "bridgeUrl: \u0022{value}\u0022",
+                  "default": "http://YOUR_BRIDGE_IP:8099",
+                  "isNumber": false
+                }
+              ]
+            }
           },
           {
             "file": "BroTV.wgt",
@@ -9855,7 +9901,7 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1103/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/Tessel-Lite.wgt",
             "size": 95733,
             "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -9869,14 +9915,14 @@ psQWmqNfnXz8bdL4sssgaWeSOr67ILmXPVUbdFA58hM1b/6MfB1H2DjRrNH2u+M4EUxmWUG1ZIdZ3q+t
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.55.0",
+            "version": "1.55.2",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1103/Tessel.wgt",
-            "size": 5676522,
-            "sha256": "854b038aa8dd303c6a21f16aa1d1466fbd7016417a3332fdc24cdd4232000526",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1117/Tessel.wgt",
+            "size": 5677425,
+            "sha256": "5fdcf6ba5cd8503c77309a6ea3d678d69abf439d4e5ca9e386744da46ae176bd",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
