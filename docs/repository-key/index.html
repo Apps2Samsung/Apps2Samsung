@@ -16,16 +16,35 @@
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
     />
     <style>
+      /* Colours follow Apps2Samsung.Core/Design/DesignTokens.cs, like the home page. */
       :root {
-        color-scheme: dark;
-        --bg: #101212;
-        --surface: #1b1e1d;
-        --surface2: #252a28;
-        --text: #f0f3ef;
-        --muted: #a9b3ae;
-        --accent: #37ddbd;
-        --warn: #ffc56b;
-        --line: #2b302e;
+        color-scheme: light dark;
+        --bg: #f2f2f7;
+        --surface: #ffffff;
+        --surface2: #f7f7fa;
+        --text: #1c1c1e;
+        --muted: #6c6c70;
+        --hair: rgba(60, 60, 67, 0.18);
+        --fill: rgba(118, 118, 128, 0.12);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.12);
+        --on-accent: #ffffff;
+        --warn: #c77700;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000000;
+          --surface: #1c1c1e;
+          --surface2: #2c2c2e;
+          --text: #f2f2f7;
+          --muted: #98989f;
+          --hair: rgba(84, 84, 88, 0.55);
+          --fill: rgba(118, 118, 128, 0.24);
+          --accent: #2dd4bf;
+          --accent-soft: rgba(45, 212, 191, 0.18);
+          --on-accent: #042f2e;
+          --warn: #f0a020;
+        }
       }
       * {
         box-sizing: border-box;
@@ -66,8 +85,8 @@
       }
       .card {
         background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 14px;
+        border: 1px solid var(--hair);
+        border-radius: 12px;
         padding: 20px;
         margin: 0 0 16px;
       }
@@ -81,7 +100,7 @@
         height: 30px;
         border-radius: 50%;
         background: var(--accent);
-        color: var(--bg);
+        color: var(--on-accent);
         font-weight: 700;
         display: grid;
         place-items: center;
@@ -101,7 +120,7 @@
         font: inherit;
         color: var(--text);
         background: var(--surface2);
-        border: 1px solid var(--line);
+        border: 1px solid var(--hair);
         border-radius: 10px;
         padding: 10px 12px;
       }
@@ -110,16 +129,16 @@
         font: inherit;
         font-weight: 600;
         border: 0;
-        border-radius: 10px;
+        border-radius: 12px;
         padding: 10px 16px;
         background: var(--accent);
-        color: var(--bg);
+        color: var(--on-accent);
         cursor: pointer;
         text-decoration: none;
         display: inline-block;
       }
       button.ghost {
-        background: var(--surface2);
+        background: var(--fill);
         color: var(--text);
       }
       button:disabled {
