@@ -1,7 +1,7 @@
-jyw5r3VBkuQe2ER+ceYcH4Z2HCw1w4nE+XmZFrcejdIl2T9vW5pdG5FnJmtnZB5bv1vb6KNBpsTTvSB8mXxgqdy4Z9PGc/XquTi8ljh3su3Yn5Of1yZF4yFzdU1WjjImxAWBpzjYljRxAOV9nIvfaPFcH7UAOo736s6VyR6JsZ4e5U+ih6jsxAXFs9NLL1iCfWk8C1uhNtXZKACK3EvpZIlMLNexMhDi3MGDFX6LNwN8rdSwEIMBKhVYwUfwh9srVVYLuboDtH6dHI3hSnkeZf4l/aZtDUh38qkUYtUPQ0lZSAAuq8Luw9VEzukbfqqIFNeoMt8mQF7xoEfkfZqVs5zUS5vO5V6CwZOcm0qR2zX9gXfcM1er/aCALAYwlsZpAekm52psZGozN2K4TMG77ixpvn4i6zki/NU4fk8oeNDfwAFSB8gMSL35Dav5ALUqcxnOqTOKiIEuzf4ephqvcXxeJAA21TjsJSzi+Z9WCkQ4E0VCWkSYRwlRZ2GXi35a
+CRZuzKUdh6g1f+mJkR/0bYLCVF+O8zRcJ5BZCikZE1gFcPT/qbQBUiru0dEF75TWMeUPaX8sKSezQF/baPQBmoX4IdhqJxEJv98VjHPoUj78Ls+G4U9R0eGbX4ayvUEySmUt5IkpSPXEDcUh1L669OjdA4s8UwQZZDRuoSyho9hWKJjNkRFpNqG81txxn6P89eMW3XWGDWaqGSN+lEmk7SoQ4eH6LbwSdZSVTmDVs/ua9h7vX2DiLzraYHl3wb+bQJ6SDVN4g5LYZ3BjZj25/JzVCrff9l7Mv/1aNjUbH3IOYK81BfRK4tCbega/abST37hIzx5Oi7dUiW64f1Z685Cq6MJdZ44Panv1PrjKykRbw65I+q5hORXV/zP7s5so6xKtB3FgN9UrbU/1gkNcjMkGf1PScxOHhFjudBV1vZPvQXGqkStZLdk55RMqnHLXQn5xbwxo0L3HxidMLLkjgxH/AGAn1Wam+kg+1sbzeZuuRcSJeclIhQxKS+krLzDg
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T02:32:59.5343506+00:00",
+  "generatedAt": "2026-12-18T03:58:03.4272458+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,34 +3258,22 @@ jyw5r3VBkuQe2ER+ceYcH4Z2HCw1w4nE+XmZFrcejdIl2T9vW5pdG5FnJmtnZB5bv1vb6KNBpsTTvSB8
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1129",
+      "latestTag": "community-1130",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487283545",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487371114",
           "name": "Tizen Community",
-          "tag_name": "community-1129",
-          "published_at": "2026-12-18T01:57:27Z",
+          "tag_name": "community-1130",
+          "published_at": "2026-12-18T03:57:26Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1129/OpenIPTV.wgt",
-              "size": 15392423,
-              "digest": "sha256:4f46b3012fe3bd1ecf70ee22470bb3c05cc56a2409577eba211d98dd04f5b484",
-              "package_version": "2.3.2",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
-            },
-            {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/Abrar.wgt",
-              "size": 14913787,
-              "digest": "sha256:c90173b42482466f7cc2ee722b8b7e3280bd1d8784701d44b742e32cdccef3d2",
-              "package_version": "1.0.38",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1130/Abrar.wgt",
+              "size": 14919625,
+              "digest": "sha256:709a2487af536119960c63b92c91380d978b21164ca8458ed17a770b7f1b2c73",
+              "package_version": "1.0.46",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
@@ -4698,6 +4686,18 @@ jyw5r3VBkuQe2ER+ceYcH4Z2HCw1w4nE+XmZFrcejdIl2T9vW5pdG5FnJmtnZB5bv1vb6KNBpsTTvSB8
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1129/OpenIPTV.wgt",
+              "size": 15392423,
+              "digest": "sha256:4f46b3012fe3bd1ecf70ee22470bb3c05cc56a2409577eba211d98dd04f5b484",
+              "package_version": "2.3.2",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
+            },
+            {
               "name": "OsmTwich.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/OsmTwich.wgt",
               "size": 383243,
@@ -6098,7 +6098,7 @@ jyw5r3VBkuQe2ER+ceYcH4Z2HCw1w4nE+XmZFrcejdIl2T9vW5pdG5FnJmtnZB5bv1vb6KNBpsTTvSB8
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1129/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1130/catalog.json"
         }
       ],
       "catalog": {
@@ -6137,14 +6137,14 @@ jyw5r3VBkuQe2ER+ceYcH4Z2HCw1w4nE+XmZFrcejdIl2T9vW5pdG5FnJmtnZB5bv1vb6KNBpsTTvSB8
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.38",
+            "version": "1.0.46",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1127/Abrar.wgt",
-            "size": 14913787,
-            "sha256": "c90173b42482466f7cc2ee722b8b7e3280bd1d8784701d44b742e32cdccef3d2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1130/Abrar.wgt",
+            "size": 14919625,
+            "sha256": "709a2487af536119960c63b92c91380d978b21164ca8458ed17a770b7f1b2c73",
             "flags": [
               "self-updating"
             ]
