@@ -1,7 +1,7 @@
-GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ8zioNiXL9coDBFMXysaDcfly+An/6oxDuDJCpwlDdTvCoiNX7NPCVl1p8ScPvljFkg5cSbp2UnZ7x9c6RQSyOqikdkJ/c1bxRofo4XbepuVuRpyCdlZArSRhHPLUhs3zG2Q+uxR64oqTzUKT9tgrVliXpz55C2p75zlSV/WunOsMrQd0uHPNOutpqhoMShNsickysSPQHcNs6Ogq0e2XYZFCXB+8WUWHBqBUpiAWJyJQ5lPP9wVFh2wHCwuoiEGgjdSrnOiGQLS81Ai3g7C6kErhxazggoxBS39KV3X/hL/xKiNmr/zcGeT7QkakT163JxuiAFGEjxeS8iLS4DyLnYpkZ5HTkzZmA0XwvAo0VAE6sBWbWIfGDRKRA85WD0XdaMdkSjtiWSMfymihaC1Expi7onHYdXltoHRsFNIbRBeXqtmQ
+ehjLchKEOEo4VAGZ41DJYoM3yoBiK74J9Ms33+c+197Z5X9Cl36p1JQeB+fHSbweihVDS3WkDff7VNtFEihA7Kq5p893uPPhmMpSfPAkymKcxFCYXMkQqqcZhrpuzFQVDykhHU7/i6piliTvDtuWPCGIIi2tNK89q6VHfciqH/Il2dX3KzHzcwOf55scrn9fX44mhzuZEwEyMn3ngTvsLzEyd9gGc9GYCd9NCDu9ut4Y704qCWfL4dOFej0bTQy+mppmOfHzE9/LzdwEsZDF5g/L1d318alwZCAi49NPzmfmDJbnT2inQbmjOCazlb5XuzI90lchjBTAD2mkzzOX6VwnLXxOKb/Ms4hC5af/Vja5Xtj1Jb+EF7iqram7njHr6OBgzUURIfZ+IFeDw9EstbTXkE2dj1y11Pi5rltScWVMbOF9ztGWpitbzUzEMUr3d8soO649nXA6CwAx/Qdeck0zGm3PC7puBv8NpWa2N/4fk+dZmbsu+UNmduQeGXTL
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T13:46:07.087847+00:00",
+  "generatedAt": "2026-12-18T13:57:36.8123397+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,28 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1136",
+      "latestTag": "community-1137",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487958353",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487973382",
           "name": "Tizen Community",
-          "tag_name": "community-1136",
-          "published_at": "2026-12-18T13:45:20Z",
+          "tag_name": "community-1137",
+          "published_at": "2026-12-18T13:56:57Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1137/KMTV.wgt",
+              "size": 697055,
+              "digest": "sha256:4a61303b6278579f26767826767ded67a22db1472675decd5e152ab9ae5cacea",
+              "package_version": "1.0.265",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/Abrar.wgt",
@@ -3279,54 +3291,6 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/KMTV.wgt",
-              "size": 694261,
-              "digest": "sha256:714fa7cbf8834c2b4e171a32f27c86eda473f41a538287c9a37307b91e140d63",
-              "package_version": "1.0.263",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/NuvioTV-Official.wgt",
-              "size": 17991601,
-              "digest": "sha256:4835257478c80fb1455c2a066ffeac20807afe34095ce4ee58562c1d6cf21233",
-              "package_version": "1.6.4",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/StremioK.wgt",
-              "size": 3642298,
-              "digest": "sha256:3237092a6be387312be587f75cf4508d95c8036de6b009e1938a39d9d61ed75b",
-              "package_version": "2.4.27",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
-              "name": "TizenOsAmbilight.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/TizenOsAmbilight.wgt",
-              "size": 274566,
-              "digest": "sha256:b13c3ee3ed361133c3e1e6de60e99e0d409e01ff256ab8f5e3a9252b7f782653",
-              "package_version": "1.5.1",
-              "app_id": "fCAYP0k0uD.ui",
-              "package_id": "fCAYP0k0uD",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/831693465e9279a6377b55ee55e7900dc7a47b1c4863fac04ac141911ab2dd74.png",
-              "icon_digest": "sha256:831693465e9279a6377b55ee55e7900dc7a47b1c4863fac04ac141911ab2dd74"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4662,6 +4626,18 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/NuvioTV-Official.wgt",
+              "size": 17991601,
+              "digest": "sha256:4835257478c80fb1455c2a066ffeac20807afe34095ce4ee58562c1d6cf21233",
+              "package_version": "1.6.4",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
               "size": 128143,
@@ -5442,6 +5418,18 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/StremioK.wgt",
+              "size": 3642298,
+              "digest": "sha256:3237092a6be387312be587f75cf4508d95c8036de6b009e1938a39d9d61ed75b",
+              "package_version": "2.4.27",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -5656,6 +5644,18 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/52a268ec7eb2c1bdfe951b2515a044dd459a3eeb6fa041372a4bbd3eb159401c.png",
               "icon_digest": "sha256:52a268ec7eb2c1bdfe951b2515a044dd459a3eeb6fa041372a4bbd3eb159401c"
+            },
+            {
+              "name": "TizenOsAmbilight.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/TizenOsAmbilight.wgt",
+              "size": 274566,
+              "digest": "sha256:b13c3ee3ed361133c3e1e6de60e99e0d409e01ff256ab8f5e3a9252b7f782653",
+              "package_version": "1.5.1",
+              "app_id": "fCAYP0k0uD.ui",
+              "package_id": "fCAYP0k0uD",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/831693465e9279a6377b55ee55e7900dc7a47b1c4863fac04ac141911ab2dd74.png",
+              "icon_digest": "sha256:831693465e9279a6377b55ee55e7900dc7a47b1c4863fac04ac141911ab2dd74"
             },
             {
               "name": "TizenSteamLink.wgt",
@@ -6098,7 +6098,7 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1137/catalog.json"
         }
       ],
       "catalog": {
@@ -7708,14 +7708,14 @@ GWj3skUK7xMzn1uzbcbKqhQUEUf24aPAxt0UCkBmBqqnB9gDjMCRGtduCyhxltCWtiI6fs5+kcVajTkJ
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.263",
+            "version": "1.0.265",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1136/KMTV.wgt",
-            "size": 694261,
-            "sha256": "714fa7cbf8834c2b4e171a32f27c86eda473f41a538287c9a37307b91e140d63",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1137/KMTV.wgt",
+            "size": 697055,
+            "sha256": "4a61303b6278579f26767826767ded67a22db1472675decd5e152ab9ae5cacea",
             "flags": [
               "closed-source",
               "self-updating"
