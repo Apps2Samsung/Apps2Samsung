@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T03:58:03.4272458+00:00",
+  "generatedAt": "2026-12-18T05:58:05.0436451+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1130",
+      "latestTag": "community-1131",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487371114",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487454653",
           "name": "Tizen Community",
-          "tag_name": "community-1130",
-          "published_at": "2026-12-18T03:57:26Z",
+          "tag_name": "community-1131",
+          "published_at": "2026-12-18T05:57:23Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1130/Abrar.wgt",
-              "size": 14919625,
-              "digest": "sha256:709a2487af536119960c63b92c91380d978b21164ca8458ed17a770b7f1b2c73",
-              "package_version": "1.0.46",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1131/Abrar.wgt",
+              "size": 14924276,
+              "digest": "sha256:520687cb1d61370a493833172fd2a0adfa15a85c30d75c332cc6fbd26d9c50ad",
+              "package_version": "1.0.53",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1131/KMTV.wgt",
+              "size": 694111,
+              "digest": "sha256:7136f11177ac79efd499715622d6344b1cb9331f41a9d4930f9da5e2fc7c9db7",
+              "package_version": "1.0.247",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4175,18 +4187,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/KMTV.wgt",
-              "size": 693442,
-              "digest": "sha256:67f2d2635f0936eeadf40e1e33c9bf44a3bed064e2b160d54228df3345140e5c",
-              "package_version": "1.0.245",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -6097,7 +6097,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1130/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1131/catalog.json"
         }
       ],
       "catalog": {
@@ -6136,14 +6136,14 @@
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.46",
+            "version": "1.0.53",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1130/Abrar.wgt",
-            "size": 14919625,
-            "sha256": "709a2487af536119960c63b92c91380d978b21164ca8458ed17a770b7f1b2c73",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1131/Abrar.wgt",
+            "size": 14924276,
+            "sha256": "520687cb1d61370a493833172fd2a0adfa15a85c30d75c332cc6fbd26d9c50ad",
             "flags": [
               "self-updating"
             ]
@@ -7707,14 +7707,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.245",
+            "version": "1.0.247",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1122/KMTV.wgt",
-            "size": 693442,
-            "sha256": "67f2d2635f0936eeadf40e1e33c9bf44a3bed064e2b160d54228df3345140e5c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1131/KMTV.wgt",
+            "size": 694111,
+            "sha256": "7136f11177ac79efd499715622d6344b1cb9331f41a9d4930f9da5e2fc7c9db7",
             "flags": [
               "closed-source",
               "self-updating"
