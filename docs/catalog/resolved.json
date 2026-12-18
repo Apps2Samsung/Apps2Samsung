@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T07:57:55.8185188+00:00",
+  "generatedAt": "2026-12-18T08:28:48.7714132+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,16 +3257,28 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1132",
+      "latestTag": "community-1133",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487558958",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/487590603",
           "name": "Tizen Community",
-          "tag_name": "community-1132",
-          "published_at": "2026-12-18T07:57:22Z",
+          "tag_name": "community-1133",
+          "published_at": "2026-12-18T08:28:19Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1133/KMTV.wgt",
+              "size": 691895,
+              "digest": "sha256:e4c1fcd8f2807ce8e62c60a2d9f5e554ab19b2120d8de3e59b8ff8b4277b44d2",
+              "package_version": "1.0.255",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/Abrar.wgt",
@@ -3278,42 +3290,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/KMTV.wgt",
-              "size": 690698,
-              "digest": "sha256:c05bd687a76793d10b5bf66fe75ab5357698d024370ec3123e5523dae66ec0bf",
-              "package_version": "1.0.252",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/MonoServer.wgt",
-              "size": 1511999,
-              "digest": "sha256:564376dbc08c19cba97a0458e688c6fcec8d45e55544ceb8784a789ef9f8d04b",
-              "package_version": "2.0.10",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
-              "name": "RetroArch_dust-7.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/RetroArch_dust-7.wgt",
-              "size": 1790496,
-              "digest": "sha256:93ea0b91a34358ff61fee65e98083016d4fd4fac36aaddd3f8bb41ce0b2a7a0d",
-              "package_version": "0.3.0",
-              "app_id": "tqgns83xtp.RetroArch",
-              "package_id": "tqgns83xtp",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73.png",
-              "icon_digest": "sha256:03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4393,6 +4369,18 @@
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
             },
             {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/MonoServer.wgt",
+              "size": 1511999,
+              "digest": "sha256:564376dbc08c19cba97a0458e688c6fcec8d45e55544ceb8784a789ef9f8d04b",
+              "package_version": "2.0.10",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
               "name": "Moonfin-Lica-Fork.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Moonfin-Lica-Fork.wgt",
               "size": 15125659,
@@ -4971,6 +4959,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/9e609881de093329d20ddba1c1f72d78c6d33be92fd1c7d3be42ca3f0ab6ffd8.png",
               "icon_digest": "sha256:9e609881de093329d20ddba1c1f72d78c6d33be92fd1c7d3be42ca3f0ab6ffd8"
+            },
+            {
+              "name": "RetroArch_dust-7.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/RetroArch_dust-7.wgt",
+              "size": 1790496,
+              "digest": "sha256:93ea0b91a34358ff61fee65e98083016d4fd4fac36aaddd3f8bb41ce0b2a7a0d",
+              "package_version": "0.3.0",
+              "app_id": "tqgns83xtp.RetroArch",
+              "package_id": "tqgns83xtp",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73.png",
+              "icon_digest": "sha256:03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73"
             },
             {
               "name": "RetroTV.wgt",
@@ -6097,7 +6097,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1133/catalog.json"
         }
       ],
       "catalog": {
@@ -7707,14 +7707,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.252",
+            "version": "1.0.255",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/KMTV.wgt",
-            "size": 690698,
-            "sha256": "c05bd687a76793d10b5bf66fe75ab5357698d024370ec3123e5523dae66ec0bf",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1133/KMTV.wgt",
+            "size": 691895,
+            "sha256": "e4c1fcd8f2807ce8e62c60a2d9f5e554ab19b2120d8de3e59b8ff8b4277b44d2",
             "flags": [
               "closed-source",
               "self-updating"
