@@ -1,7 +1,7 @@
-Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYkjqlcewuC15rJ/mL/LIILIcFxIUcYgEdTW0KnGwLV19oUsqNFSVNecauvWljUOIi5UGJCM4VGa7Q4P/MX+8ZsPQBO9hzrhf+bkcXNAuA+xYwNDnPZj1k27iy8oFJS4FfgC/aoFKoniBXYCDhPK/j6A9C8EOghVG13qDIzdf4ahejRpJ1M7s0lXVjVO9XuoQ9sXARG6WynBk/0IdYdDoaUcJ3AY+J7/ywKOeP9m+3gpCXRfmbycUNJTuEjWhtwROmgxBCUQo1TjqlPI7dBcwp37KPac1joslnIq5fHN6RwE2sGLq4f0iainKe4EhHwrjB4YSAGiWixd79ZfV+ZzTkWrX/eV91RD0HichYuyeT8l6Wnc7gc3ctE5k1SpHlntTkfH8IN3x8whbtF3xqovf1vbBykTqk13QYxkNxNAHmK/RClJXkP
+b25MRD2GkzDm9soHGVDTrM5CahB+h0nO4yhKfFIDQ3xrsdLI0x7xz21VUvXRLJTmBOflhALdWg2SPSdfOLu/uSc98eBkr2+OWiAP5hzqq8QpPnQ2H5gEcNbscVZQ9yKeODLwKEzuGBEFJWJ1geUNL3qP9n9Mh3mG8h0hjxzMWps/HRm/i+yjfqPTl6wpheTUVH04szdY4wZiKu83L09pFEzUWI7HnGJAzTsjnt9gE/y2PAn24zeKIhMPyq6CV0A0ThfB8GeZJAK3fquQGxlMY/FB52092Aoy1gEsT/zI313tCXHRkOw0jCBZFXhkQejluJXcJWpC9nl/Fkr9HTdYV628CsB/zFmjC4Yrggk1kk5UPDUGFCtTzskQIsUHFrVrGjMkAcRgwEghTA6W1DOH+e5HlMpZV7MC5xRcz1Vewj8DnzlzvRQ92UImKVPNe9IFkT2cLX4SWp0/ZaTAEW8V4EaM7xfLwazNko399yxvu0voDCQ3pdTot+8A4mI/4Uu1
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T21:58:32.6297417+00:00",
+  "generatedAt": "2026-12-18T23:59:37.278357+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,75 +3258,63 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1144",
+      "latestTag": "community-1145",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488522534",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488615711",
           "name": "Tizen Community",
-          "tag_name": "community-1144",
-          "published_at": "2026-12-18T21:58:03Z",
+          "tag_name": "community-1145",
+          "published_at": "2026-12-18T23:58:39Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/AirTizen.wgt",
-              "size": 3424121,
-              "digest": "sha256:f13256a6336254c88d63796f0f838cc27cfeeba5daef6b031e7b138d2f5a92a1",
-              "package_version": "2.3.7",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b86f58e3306b074f0fe5b4fcb87351a78454371337f470c4ab916fed707eb46.png",
-              "icon_digest": "sha256:3b86f58e3306b074f0fe5b4fcb87351a78454371337f470c4ab916fed707eb46"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/NuvioTV-Official.wgt",
-              "size": 17993932,
-              "digest": "sha256:a6a523ab3e66330df479466349618b5696e3e8cf260bb0fabdf5e4f41890b0da",
-              "package_version": "1.6.5",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
-              "name": "tizen-youtube-andremaiqui-tizen-5.0.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.0.wgt",
-              "size": 1919820,
-              "digest": "sha256:a0e83deca74cb87c323eae1cbfc6b01c8c6d14be524224caeabb48e5ee071979",
-              "package_version": "1.6.4",
-              "app_id": "AMaiqYt500.AndreYT",
-              "package_id": "AMaiqYt500",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
-              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
-            },
-            {
-              "name": "tizen-youtube-andremaiqui-tizen-5.5.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.5.wgt",
-              "size": 1841544,
-              "digest": "sha256:a4bf9cc5f33b9a7c1c472611cd4b5708294fa7632353e7ccd5b1e9a5670e9718",
-              "package_version": "1.6.4",
-              "app_id": "AMaiqYt550.AndreYT",
-              "package_id": "AMaiqYt550",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
-              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
-            },
-            {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1143/Abrar.wgt",
-              "size": 9662057,
-              "digest": "sha256:d02437d22417ab527c949e808d445da29fa547d328e9080fd92d6375cc9e92fb",
-              "package_version": "1.0.77",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/Abrar.wgt",
+              "size": 9662388,
+              "digest": "sha256:7d1996a182a219cf27380ed4ee6c0003d1835b084ee870d39d7a8ab3d5da3a41",
+              "package_version": "1.0.78",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/AirTizen.wgt",
+              "size": 3577725,
+              "digest": "sha256:8f94523f143dc071c327320b44413bd28be3231ce625c07568c5431a07c549bf",
+              "package_version": "2.4.0",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/Auger.wgt",
+              "size": 1923505,
+              "digest": "sha256:6a42af6dbb05658c02e290027ddfde8b7095243265956250eac7542074f393cb",
+              "package_version": "0.32.4",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "8.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "OpenIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/OpenIPTV.wgt",
+              "size": 15497027,
+              "digest": "sha256:7c50e05b292d3890242475a730b237c8b8b337d792bcb54d94e2b767080b406a",
+              "package_version": "2.3.4",
+              "app_id": "5mzc7dQsGK.OpenIPTV",
+              "package_id": "5mzc7dQsGK",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
+              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3531,18 +3519,6 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1054/Auger.wgt",
-              "size": 1923496,
-              "digest": "sha256:81dae28fe4e16b9de82b3717a0199500035489554dbe19a0ab1e0d87ba7ec88e",
-              "package_version": "0.32.3",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "8.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -4662,6 +4638,18 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/NuvioTV-Official.wgt",
+              "size": 17993932,
+              "digest": "sha256:a6a523ab3e66330df479466349618b5696e3e8cf260bb0fabdf5e4f41890b0da",
+              "package_version": "1.6.5",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
               "size": 128143,
@@ -4708,18 +4696,6 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b.png",
               "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
-            },
-            {
-              "name": "OpenIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1141/OpenIPTV.wgt",
-              "size": 15394060,
-              "digest": "sha256:8bdc86db6c7212c73a0dc7f496c04b6dcad0749e46e6d16165cb6a1df07f0057",
-              "package_version": "2.3.3",
-              "app_id": "5mzc7dQsGK.OpenIPTV",
-              "package_id": "5mzc7dQsGK",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60.png",
-              "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
               "name": "OsmTwich.wgt",
@@ -5550,6 +5526,30 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
               "icon_digest": "sha256:d1d62edba707c32b10be474c74a01d1b2e9497cbf46262fd213ef20d55ce53d3"
             },
             {
+              "name": "tizen-youtube-andremaiqui-tizen-5.0.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.0.wgt",
+              "size": 1919820,
+              "digest": "sha256:a0e83deca74cb87c323eae1cbfc6b01c8c6d14be524224caeabb48e5ee071979",
+              "package_version": "1.6.4",
+              "app_id": "AMaiqYt500.AndreYT",
+              "package_id": "AMaiqYt500",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
+              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
+            },
+            {
+              "name": "tizen-youtube-andremaiqui-tizen-5.5.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.5.wgt",
+              "size": 1841544,
+              "digest": "sha256:a4bf9cc5f33b9a7c1c472611cd4b5708294fa7632353e7ccd5b1e9a5670e9718",
+              "package_version": "1.6.4",
+              "app_id": "AMaiqYt550.AndreYT",
+              "package_id": "AMaiqYt550",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
+              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
+            },
+            {
               "name": "tizen-youtube-tizen-5.0.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/tizen-youtube-tizen-5.0.wgt",
               "size": 795032,
@@ -6110,7 +6110,7 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/catalog.json"
         }
       ],
       "catalog": {
@@ -6149,14 +6149,14 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.77",
+            "version": "1.0.78",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1143/Abrar.wgt",
-            "size": 9662057,
-            "sha256": "d02437d22417ab527c949e808d445da29fa547d328e9080fd92d6375cc9e92fb",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/Abrar.wgt",
+            "size": 9662388,
+            "sha256": "7d1996a182a219cf27380ed4ee6c0003d1835b084ee870d39d7a8ab3d5da3a41",
             "flags": [
               "self-updating"
             ]
@@ -6243,14 +6243,14 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "2.3.7",
+            "version": "2.4.0",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "3.0",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/AirTizen.wgt",
-            "size": 3424121,
-            "sha256": "f13256a6336254c88d63796f0f838cc27cfeeba5daef6b031e7b138d2f5a92a1"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/AirTizen.wgt",
+            "size": 3577725,
+            "sha256": "8f94523f143dc071c327320b44413bd28be3231ce625c07568c5431a07c549bf"
           },
           {
             "file": "AmbientTV.wgt",
@@ -6594,14 +6594,14 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "0.32.3",
+            "version": "0.32.4",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "8.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1054/Auger.wgt",
-            "size": 1923496,
-            "sha256": "81dae28fe4e16b9de82b3717a0199500035489554dbe19a0ab1e0d87ba7ec88e"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/Auger.wgt",
+            "size": 1923505,
+            "sha256": "6a42af6dbb05658c02e290027ddfde8b7095243265956250eac7542074f393cb"
           },
           {
             "file": "Baobab.wgt",
@@ -8584,14 +8584,14 @@ Tt0w/zzbuxjwIgoHvsf8WO9GdAWmqIAkqIspGxYmape+hZ2scYRnk8Dqirotzc8Zdlog0Q23FJGslKYk
             "variant": "OpenIPTV",
             "repo": "shayanline/OpenIPTV",
             "host": "github",
-            "version": "2.3.3",
+            "version": "2.3.4",
             "app_id": "5mzc7dQsGK.OpenIPTV",
             "package_id": "5mzc7dQsGK",
             "required_version": "2.4",
             "added": "2026-09-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1141/OpenIPTV.wgt",
-            "size": 15394060,
-            "sha256": "8bdc86db6c7212c73a0dc7f496c04b6dcad0749e46e6d16165cb6a1df07f0057"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/OpenIPTV.wgt",
+            "size": 15497027,
+            "sha256": "7c50e05b292d3890242475a730b237c8b8b337d792bcb54d94e2b767080b406a"
           },
           {
             "file": "OsmTwich.wgt",
