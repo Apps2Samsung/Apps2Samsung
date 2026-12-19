@@ -1,7 +1,7 @@
-goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAahxHtdyMtmr9LpiOm0UiyeXCKri/oFCDPg//pmoqVBsv/LOinJ7LS93KJvZSjg3AqCUViGy8vMs3GFYtaXcH1IMqfnIilqt+x6K4Rdbz4xm733WfEO2ri+AzIm1lFCYFwKdy5Yo/aq4ozAeE0M8AvU8WawKvOnqvLb1e3M+Sue7XwpUhV01rZZI70RnQwT7MMVZbxIQkqBWTRWUTU4LGW42CQRYRAlv5dJfCk4UH3JsNFTNl6+D4J3bLaRg5vq28yzcXk53UDfMjnVL1XSF5UjzKCyydWkgF7JudGYZMZOhwVBAgjKG5rzDERpPqC/0BcVgb7Go6K7ByoaiIfZjtV5/iZpaPTtN4pOgchNymyfBlvKPulaNEH4kvS7ccrYEOeU+B1GaeElFaA61BcPkA4kMw5IzTVbd79tB3rpzetFKV+I5xom
+tE8GjdkGanqGugtWkjBfq3mLqHf2JhxqMzoHXdwCsn/iCzlOAa/Bkwl3oitaj0Xmlz/avTsAZduQaXfddYBsKtuGr03e/joFNYTF/GwrhPFBgjqh/eQSLm4y6eBETFhGCp/jpSks3W7yVFNmWlVJDerHRBp1DpfCT6BB/jNHh2C7D3ML5+rlJZaRVs9VgnrSc5IGnq+qehISRLdzqJPLJdTFKvT/aweB1AHp0jCw46TlBhGhzyGd4lML7yYEWgm6IGiIBsewe1kaYsZcP+LrAd5KaB8mmhFCGskEiloExzI7BVFaTp/kCPUh2dTzjxECdexI2e4j6dtppcUlyPulLFrRL8h17mNnjeSlHBxWCSQ7d3nrYtig2uCqALqcg/OxSN55UXErM4SjruRR4VOdtMyFKwHrzwQbei1uiGdbL/jARoxNSVnkc26u60vN5at3kYkoL9V/mgCcGDeXRwLI7VAQt5BimsXHK7/hOmdL5SN4f/njNNAUIiTd7HuVBo3u
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T01:27:40.0559003+00:00",
+  "generatedAt": "2026-12-19T01:57:45.2740516+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,87 +3258,39 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1146",
+      "latestTag": "community-1147",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488671856",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488688539",
           "name": "Tizen Community",
-          "tag_name": "community-1146",
-          "published_at": "2026-12-19T01:27:00Z",
+          "tag_name": "community-1147",
+          "published_at": "2026-12-19T01:57:04Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Auger.wgt",
-              "size": 1923502,
-              "digest": "sha256:92647b349fbd954752f6bf0da064ba2aba1d470d98e0d0b12d424428a75519e3",
-              "package_version": "0.32.5",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "8.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Lumora-TV.wgt",
-              "size": 3497254,
-              "digest": "sha256:915860eccd5cf23fd3ee0c82ee4d7499ab2e294d2346d235e49f9fc739a5afb7",
-              "package_version": "5.2.2",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "size": 4911075,
-              "digest": "sha256:5655200aaef82d03a3db4398fbbac17c3f1d22e46305766a1eb861bf13094d53",
-              "package_version": "1.3.6",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Moonlight-AC3-fidoboy.wgt",
-              "size": 4911043,
-              "digest": "sha256:f5affcd83b9c5cf891f546240ffb9265bea1a2540531fcf84049b4956e93f585",
-              "package_version": "1.3.6",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Reelo.wgt",
-              "size": 13956166,
-              "digest": "sha256:6027b90b9ec40c67595b84138fb2abe11b7e4f0b0167f76307a2a8869b6ac925",
-              "package_version": "0.17.59",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/Abrar.wgt",
-              "size": 9662388,
-              "digest": "sha256:7d1996a182a219cf27380ed4ee6c0003d1835b084ee870d39d7a8ab3d5da3a41",
-              "package_version": "1.0.78",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/Abrar.wgt",
+              "size": 9663024,
+              "digest": "sha256:2370faf856c515b7bee59dbfd5e30a5180be47838e477535c14cf784814ea8a9",
+              "package_version": "1.0.79",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/KMTV.wgt",
+              "size": 697048,
+              "digest": "sha256:fbe03d2e2d31589330012b454218b8e172b047df14cc22630caab0b22f8ae119",
+              "package_version": "1.0.267",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3555,6 +3507,18 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Auger.wgt",
+              "size": 1923502,
+              "digest": "sha256:92647b349fbd954752f6bf0da064ba2aba1d470d98e0d0b12d424428a75519e3",
+              "package_version": "0.32.5",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "8.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -4226,18 +4190,6 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1137/KMTV.wgt",
-              "size": 697055,
-              "digest": "sha256:4a61303b6278579f26767826767ded67a22db1472675decd5e152ab9ae5cacea",
-              "package_version": "1.0.265",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4358,6 +4310,18 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
             },
             {
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Lumora-TV.wgt",
+              "size": 3497254,
+              "digest": "sha256:915860eccd5cf23fd3ee0c82ee4d7499ab2e294d2346d235e49f9fc739a5afb7",
+              "package_version": "5.2.2",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
+            },
+            {
               "name": "MakkaIPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
               "size": 353560,
@@ -4428,6 +4392,30 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257.png",
               "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "size": 4911075,
+              "digest": "sha256:5655200aaef82d03a3db4398fbbac17c3f1d22e46305766a1eb861bf13094d53",
+              "package_version": "1.3.6",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Moonlight-AC3-fidoboy.wgt",
+              "size": 4911043,
+              "digest": "sha256:f5affcd83b9c5cf891f546240ffb9265bea1a2540531fcf84049b4956e93f585",
+              "package_version": "1.3.6",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
             },
             {
               "name": "Moonlight-Chrome-NoGame.wgt",
@@ -4900,6 +4888,18 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Reelo.wgt",
+              "size": 13956166,
+              "digest": "sha256:6027b90b9ec40c67595b84138fb2abe11b7e4f0b0167f76307a2a8869b6ac925",
+              "package_version": "0.17.59",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -6110,7 +6110,7 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/catalog.json"
         }
       ],
       "catalog": {
@@ -6149,14 +6149,14 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.78",
+            "version": "1.0.79",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/Abrar.wgt",
-            "size": 9662388,
-            "sha256": "7d1996a182a219cf27380ed4ee6c0003d1835b084ee870d39d7a8ab3d5da3a41",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/Abrar.wgt",
+            "size": 9663024,
+            "sha256": "2370faf856c515b7bee59dbfd5e30a5180be47838e477535c14cf784814ea8a9",
             "flags": [
               "self-updating"
             ]
@@ -7720,14 +7720,14 @@ goSfZUJl8qyHGSYGVxjey5eQdycOnED3g7p2Y+oFnB0qcA19+Y3o8JiC40ADCMoQ5nrHeBBwZCsfEAah
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.265",
+            "version": "1.0.267",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1137/KMTV.wgt",
-            "size": 697055,
-            "sha256": "4a61303b6278579f26767826767ded67a22db1472675decd5e152ab9ae5cacea",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/KMTV.wgt",
+            "size": 697048,
+            "sha256": "fbe03d2e2d31589330012b454218b8e172b047df14cc22630caab0b22f8ae119",
             "flags": [
               "closed-source",
               "self-updating"
