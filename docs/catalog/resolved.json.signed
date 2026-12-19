@@ -1,7 +1,7 @@
-DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuSreH1FnKCrXeRLBKRMVxUxMI1pJtoSqzbbEpHXd2o8qTccsK6F8eFzi4uH7wjRCbkekoz8ZqeGn836PO4FiqYgOvH4h8OR97z6VXCZ+5tMGAsXKwOzRH28Jml7WSYer79+by5UseIx5Yd5i7ZTXDnlJGv0TNLkWDYqKgA119M5PEkTnsnuxxLL9G1eupzRAg58jmOv6s/5ike74/7G/XbIdRP99wQ+MNRdM9VpI07Hzbh+8gHWjCyXCPnU2acHsPiN48DOKFwKaUoxrwEwdV55/VvA3rZm+AbXtX8xedsreMdYpaZutuxXfWxRAaY0cEHGdY/tCu1XFaGAhG1AL3QPGvzZISB2YfiiEImVZ9VcNNCAvPk56bWJp8PboesqfKdCU4NFWjyap2vUTj3AbXixLhhbfGRX8TPrNqR6nZObA3Gu3nX
+GSydxMUWfjBYSpYJs/AFhi64gk3WKxKDT1x8q1KJtXO+t1G4Q+3kQNOzShk+Yz9wuYu37Pne1znjzMpNO9iaVBcFev38mLolkBepiJeoNtcW1/UY0/r7b+etBhfQqN+cj3VNbO1f4H+q5G1T2/+PULftkDGgflEuCsDPm96RThJaoAIEjfS3kSCfV5mUJJvXhNLMxA1uKk10om+grm4olsigb1a360ZZINAdFT9KuWxAP3KMx48jq1pzC+ckAufqYZVkvHb19TRFb94mx+nNhIodzDnmnUsXXQ1u3U+TccH5AriQe3+5fIUaNUQ/VK8icdad+1fKCHdlskvGyXTdFprnVLWGgEa8q4FB93KNutoTvPPEbsvOi6GW79tr5qrV6EfFlVE671ZHdYTs2MOTFVhLz9jHR70VVzvfPyFO7kv51EKM8ejzkKTeZdt9ueiZUv5FJyw9hyuA09Oik8IbZb0gWO+j97ZBIHEMZm8ns8xax8UakXJF8YrBfe8xVj0t
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T18:34:52.5672991+00:00",
+  "generatedAt": "2026-12-19T21:57:43.8995732+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,51 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1159",
+      "latestTag": "community-1161",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489341956",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489483505",
           "name": "Tizen Community",
-          "tag_name": "community-1159",
-          "published_at": "2026-12-19T18:34:12Z",
+          "tag_name": "community-1161",
+          "published_at": "2026-12-19T21:57:05Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Twitch-Old-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/Twitch-Old-Tizen.wgt",
-              "size": 430142,
-              "digest": "sha256:f95984d0e2b7d79274e02b192fb75cc8a4dfebef271c6024654c28dcbf60161d",
-              "package_version": "4.1.9",
-              "app_id": "OldTzn405T.SmartTV",
-              "package_id": "OldTzn405T",
+              "name": "highdrift.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/highdrift.wgt",
+              "size": 341162,
+              "digest": "sha256:d20e8f1661e16bd2544d751adf751c1e119c82272d0058b6e4acc9dad53a7f6d",
+              "package_version": "0.2.3",
+              "app_id": "HghDrift01.Highdrift",
+              "package_id": "HghDrift01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
+              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+            },
+            {
+              "name": "Nyx.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/Nyx.wgt",
+              "size": 129014,
+              "digest": "sha256:cd479bbee591c0b84d154a14ac07f4c482618a154a1cd0ef389752afc31d9c09",
+              "package_version": "1.14.0",
+              "app_id": "NyxTvApp01.Nyx",
+              "package_id": "NyxTvApp01",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8.png",
-              "icon_digest": "sha256:3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8"
+              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
+              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
+            },
+            {
+              "name": "ReCaption.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/ReCaption.wgt",
+              "size": 287472,
+              "digest": "sha256:dd4fdf1e6eec46608af93ee03662f5ec2e65c2a1b6d989e07bcb5a00b3ebc0af",
+              "package_version": "1.7.15",
+              "app_id": "ReCaption1.ReCaption",
+              "package_id": "ReCaption1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
+              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
             },
             {
               "name": "Abrar.wgt",
@@ -4009,18 +4033,6 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
             },
             {
-              "name": "highdrift.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/highdrift.wgt",
-              "size": 340934,
-              "digest": "sha256:18024e32968dae64c7ca81dae37d171e2df5016f0c439a4dd314fededebc9f6a",
-              "package_version": "0.2.1",
-              "app_id": "HghDrift01.Highdrift",
-              "package_id": "HghDrift01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
-              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
-            },
-            {
               "name": "HyperTizen.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/HyperTizen.tpk",
               "size": 6216432,
@@ -4650,18 +4662,6 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
               "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
-              "name": "Nyx.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
-              "size": 128143,
-              "digest": "sha256:d57872904d5e7dd4f514fea368c83e239a14d022000dc1c27e9e271f1f3a8cf3",
-              "package_version": "1.13.3",
-              "app_id": "NyxTvApp01.Nyx",
-              "package_id": "NyxTvApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
-              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
-            },
-            {
               "name": "OmarchyTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1031/OmarchyTV.wgt",
               "size": 12676034,
@@ -4876,18 +4876,6 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44.png",
               "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
-            },
-            {
-              "name": "ReCaption.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1128/ReCaption.wgt",
-              "size": 287339,
-              "digest": "sha256:b7c5b783fe703f64c9171468730f92661dbd9ee95a59cc3cb33bc67480f42cc0",
-              "package_version": "1.7.14",
-              "app_id": "ReCaption1.ReCaption",
-              "package_id": "ReCaption1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
-              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
             },
             {
               "name": "reel-samsung-tv.wgt",
@@ -5898,6 +5886,18 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
               "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
             },
             {
+              "name": "Twitch-Old-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/Twitch-Old-Tizen.wgt",
+              "size": 430142,
+              "digest": "sha256:f95984d0e2b7d79274e02b192fb75cc8a4dfebef271c6024654c28dcbf60161d",
+              "package_version": "4.1.9",
+              "app_id": "OldTzn405T.SmartTV",
+              "package_id": "OldTzn405T",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8.png",
+              "icon_digest": "sha256:3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8"
+            },
+            {
               "name": "UltimatiumTube-Tizen50.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1102/UltimatiumTube-Tizen50.wgt",
               "size": 2160566,
@@ -6134,7 +6134,7 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/catalog.json"
         }
       ],
       "catalog": {
@@ -7453,14 +7453,14 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
             "variant": "highdrift",
             "repo": "maniac75/highdrift",
             "host": "github",
-            "version": "0.2.1",
+            "version": "0.2.3",
             "app_id": "HghDrift01.Highdrift",
             "package_id": "HghDrift01",
             "required_version": "3.0",
             "added": "2026-12-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1119/highdrift.wgt",
-            "size": 340934,
-            "sha256": "18024e32968dae64c7ca81dae37d171e2df5016f0c439a4dd314fededebc9f6a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/highdrift.wgt",
+            "size": 341162,
+            "sha256": "d20e8f1661e16bd2544d751adf751c1e119c82272d0058b6e4acc9dad53a7f6d",
             "cert_level": "partner"
           },
           {
@@ -8490,14 +8490,14 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
             "variant": "Nyx",
             "repo": "victorreinor/nyx-tv",
             "host": "github",
-            "version": "1.13.3",
+            "version": "1.14.0",
             "app_id": "NyxTvApp01.Nyx",
             "package_id": "NyxTvApp01",
             "required_version": "2.3",
             "added": "2026-11-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1056/Nyx.wgt",
-            "size": 128143,
-            "sha256": "d57872904d5e7dd4f514fea368c83e239a14d022000dc1c27e9e271f1f3a8cf3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/Nyx.wgt",
+            "size": 129014,
+            "sha256": "cd479bbee591c0b84d154a14ac07f4c482618a154a1cd0ef389752afc31d9c09",
             "flags": [
               "self-updating"
             ]
@@ -8877,14 +8877,14 @@ DvixkTMtBIW8Q/nW2WEvod/8S2cc0mNQqvYprOWiyqIKPxuePqWFmFmbdeiYlIHmGwxoobMx7PJ/cYuS
             "variant": "ReCaption",
             "repo": "ReCaptionAS/recaption-tv",
             "host": "github",
-            "version": "1.7.14",
+            "version": "1.7.15",
             "app_id": "ReCaption1.ReCaption",
             "package_id": "ReCaption1",
             "required_version": "2.3",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1128/ReCaption.wgt",
-            "size": 287339,
-            "sha256": "b7c5b783fe703f64c9171468730f92661dbd9ee95a59cc3cb33bc67480f42cc0"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/ReCaption.wgt",
+            "size": 287472,
+            "sha256": "dd4fdf1e6eec46608af93ee03662f5ec2e65c2a1b6d989e07bcb5a00b3ebc0af"
           },
           {
             "file": "reel-samsung-tv.wgt",
