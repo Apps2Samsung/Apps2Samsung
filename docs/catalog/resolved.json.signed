@@ -1,7 +1,7 @@
-gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejgxp8EhY5UWH+oytFrcdqR4GNVzKHWuyi4HIwloT3v46ea+57Oj6GDGXw9L/rEWyZzRIMTBH/vqsyot7f2hc3a7VpF69ceF98QBmInNu4p6hZD/krxMsV3h25KoWw5irR8vrM4CnrHnnFPjhML5if+HRJlJThJGUlnISMtyu+DLH4mIQ+rK2wHHuiSUKFYDFMvpbTNTuFzshyKnEt0N7IV2SyASt4j7cLOuaoO9wu2CZbBHjrxMnk3NIaBXRRPQhbDaZK6GM775TfinpZyJ3du9befsMMXfsghDGr3lfNIrNU43jd+bI4C4jl3K0megcVwoMxTY50jlVCiT0ZLUPwGkfno1oWm6CbiVSOixA7BejePtKls7tZwXyLUuodE++Ub4WhmVjnbaVdVnKMsckaejcVccqBiMgkxB8XQgRcsXffSGpfU
+uHsLkFNwb16RSSjDf4Qp1m9HkcC0nj2eki2mt0XWRQ1wSXUZ4Ta3lodjH2q5pmYezUsV9m2f3gV9xDmBCTw+EId/77rGNoHTglAveu6Y0AvP3L1klc7HYqXYja06cavaxHpzInq88W9IIEntDRp0tG74tq7pwm5c+jaWWxXD1dolpiWaGhg1p47CYDB8UyUB0h5KM+9ZvEVI7S+/TO1GCr+7oYtl98hkTnRIqqIb35892RAiIMVkCrSjQK+fDTXMeFXjla+Hlf7cqlNL5RjyLm+S0wXB9HpGVE+gVT6g8CvICST96PX//snL+DcGwnHdqjDSB6S6a60b2bVchOv+jrlVPyI7EhchTUeeR0uCia7wPkCib1NVvCYEMK11M0GmTydHPk0ServbyvCBJ7s+1ITyIIExmE6K4i1ddp6QJagQjQFzsZEj0PZEEkw438P69WMIUho7NLW48qoxuIfWWlgd60QTnMcMPdq3w7MDS8JJ86ztd9IfYpY+BOkA1oHL
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T06:52:36.9173124+00:00",
+  "generatedAt": "2026-12-19T07:58:41.4954938+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,51 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1150",
+      "latestTag": "community-1151",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488853223",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488891638",
           "name": "Tizen Community",
-          "tag_name": "community-1150",
-          "published_at": "2026-12-19T06:51:43Z",
+          "tag_name": "community-1151",
+          "published_at": "2026-12-19T07:58:03Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "TizenTubeCobalt.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeCobalt.wgt",
-              "size": 632082,
-              "digest": "sha256:aa6e3a35d6af88e7000fc8b5b5965996f70d66e925b88ed979e5577650a66215",
-              "package_version": "2.4.1",
-              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
-              "package_id": "xvvl3S1TT1",
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/AirTizen.wgt",
+              "size": 3587400,
+              "digest": "sha256:0da11679cf99541980ffc303b9ec9fd98a68df00a1ec8d9c93e5ff1a5b02f95d",
+              "package_version": "2.4.2",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e.png",
-              "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
-              "name": "TizenTubeOld.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeOld.wgt",
-              "size": 631986,
-              "digest": "sha256:2f815e8f7d74bdf621658b5fc88831a128c10035355eee2f1f494b4b5394df3e",
-              "package_version": "2.4.1",
-              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
-              "package_id": "xvvl3S1TT1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e.png",
-              "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/Pley.wgt",
+              "size": 533615,
+              "digest": "sha256:d49fb199a61a1bc08ffabeb6171c3e74f0a86e16998874eaf63841b3dd8b86de",
+              "package_version": "0.1.25",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "Tizen24MediaPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/Tizen24MediaPlayer.wgt",
+              "size": 432236,
+              "digest": "sha256:4530af05706f7497fa9488abbc39748b22d74593f148ccf93bc760038b439ef0",
+              "package_version": "0.9.7",
+              "app_id": "Tzn24MedPl.Player",
+              "package_id": "Tzn24MedPl",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/b8fe14d4c59770c2737a58bc3b639360924a6ba1b0629fd3b43f1a66c5a630df.png",
+              "icon_digest": "sha256:b8fe14d4c59770c2737a58bc3b639360924a6ba1b0629fd3b43f1a66c5a630df"
             },
             {
               "name": "Abrar.wgt",
@@ -3351,18 +3363,6 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
-            },
-            {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/AirTizen.wgt",
-              "size": 3577725,
-              "digest": "sha256:8f94523f143dc071c327320b44413bd28be3231ce625c07568c5431a07c549bf",
-              "package_version": "2.4.0",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -4842,18 +4842,6 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1124/Pley.wgt",
-              "size": 533616,
-              "digest": "sha256:7687d63cf065ce696527020585f02b87b26e7d7abf192e8e8e77b9f980a67535",
-              "package_version": "0.1.25",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5598,18 +5586,6 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
               "icon_digest": "sha256:bb9949c00853ff320fce9a736bda63e8fafd40e7cf09e99f17ef630fc3a1a59d"
             },
             {
-              "name": "Tizen24MediaPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Tizen24MediaPlayer.wgt",
-              "size": 431824,
-              "digest": "sha256:6cb3ebce96a621b90ace9563a2ae344791a574e80c981a8ff91a765c5ebdbce3",
-              "package_version": "0.9.6",
-              "app_id": "Tzn24MedPl.Player",
-              "package_id": "Tzn24MedPl",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/b8fe14d4c59770c2737a58bc3b639360924a6ba1b0629fd3b43f1a66c5a630df.png",
-              "icon_digest": "sha256:b8fe14d4c59770c2737a58bc3b639360924a6ba1b0629fd3b43f1a66c5a630df"
-            },
-            {
               "name": "Tizen5YouTube-tizen-5.0.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen5YouTube-tizen-5.0.wgt",
               "size": 612436,
@@ -5716,6 +5692,30 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
               "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
+            },
+            {
+              "name": "TizenTubeCobalt.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeCobalt.wgt",
+              "size": 632082,
+              "digest": "sha256:aa6e3a35d6af88e7000fc8b5b5965996f70d66e925b88ed979e5577650a66215",
+              "package_version": "2.4.1",
+              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+              "package_id": "xvvl3S1TT1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e.png",
+              "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
+            },
+            {
+              "name": "TizenTubeOld.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeOld.wgt",
+              "size": 631986,
+              "digest": "sha256:2f815e8f7d74bdf621658b5fc88831a128c10035355eee2f1f494b4b5394df3e",
+              "package_version": "2.4.1",
+              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+              "package_id": "xvvl3S1TT1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e.png",
+              "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
             },
             {
               "name": "TizenTubeX.wgt",
@@ -6134,7 +6134,7 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/catalog.json"
         }
       ],
       "catalog": {
@@ -6267,14 +6267,14 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "2.4.0",
+            "version": "2.4.2",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "3.0",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1145/AirTizen.wgt",
-            "size": 3577725,
-            "sha256": "8f94523f143dc071c327320b44413bd28be3231ce625c07568c5431a07c549bf"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/AirTizen.wgt",
+            "size": 3587400,
+            "sha256": "0da11679cf99541980ffc303b9ec9fd98a68df00a1ec8d9c93e5ff1a5b02f95d"
           },
           {
             "file": "AmbientTV.wgt",
@@ -8809,9 +8809,9 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1124/Pley.wgt",
-            "size": 533616,
-            "sha256": "7687d63cf065ce696527020585f02b87b26e7d7abf192e8e8e77b9f980a67535"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/Pley.wgt",
+            "size": 533615,
+            "sha256": "d49fb199a61a1bc08ffabeb6171c3e74f0a86e16998874eaf63841b3dd8b86de"
           },
           {
             "file": "Prairie.tpk",
@@ -10053,14 +10053,14 @@ gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejg
             "variant": "Tizen24MediaPlayer",
             "repo": "numbereleven-a/Tizen2.4-Media-Player",
             "host": "github",
-            "version": "0.9.6",
+            "version": "0.9.7",
             "app_id": "Tzn24MedPl.Player",
             "package_id": "Tzn24MedPl",
             "required_version": "2.4",
             "added": "2026-11-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Tizen24MediaPlayer.wgt",
-            "size": 431824,
-            "sha256": "6cb3ebce96a621b90ace9563a2ae344791a574e80c981a8ff91a765c5ebdbce3"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1151/Tizen24MediaPlayer.wgt",
+            "size": 432236,
+            "sha256": "4530af05706f7497fa9488abbc39748b22d74593f148ccf93bc760038b439ef0"
           },
           {
             "file": "Tizen5YouTube-tizen-5.0.wgt",
