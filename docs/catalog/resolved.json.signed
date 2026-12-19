@@ -1,7 +1,7 @@
-Gzb4TfP6UWT3JXhkRpkjE3dJNeSAIQLeg9sBNJlfYthRimHYmjPsL43eTYlx3GSLmgnppoO2q0Zn1HfugdMQ6wvM+X03C6N+iA1CLRU1NihDmaSd4ZPujYU7ZrZacm34g0QW+4J3CMszNxWlV8XBqV6apAiY/2GIFRT8/b67GLjmlwlAFZyeaeqo/60o+ifHuYOp/edSIC5jpnL43eOiOFISSYR3Y2Q0lry8nXLB4XTW8MXQE2e5ktWbBI+AHrrn2dpfZWa9ylm6bIpMY6/9SfqMyew5T127jjfL9JA1yKd3IMZtJ6sQu3fxIj/VquLAOlUzOwT5qb3hWN1h7pTXqMWwqnfbRlqdvLGJzp1K8b4ZI51sHyri3n56LxxaHv6yKUO4Oh0JusADpS5dV5jSDZEkvRCcR2C5LYRLyPnCH1exb5/xNxO/Y+XqsHB/JwspFgPPOihJnPxTtDytFMPa7mG+4fi6U8+c+IjLorW5FTcDrB0tjv32AIQGJFmc5PJZ
+gsHOTMND2Drhv7kCLsN65fxwaC/WMco5xxakUKFB+xT1lnvMR1qZr2948FO2aYIXdb9Hdiwq4hjSOejgxp8EhY5UWH+oytFrcdqR4GNVzKHWuyi4HIwloT3v46ea+57Oj6GDGXw9L/rEWyZzRIMTBH/vqsyot7f2hc3a7VpF69ceF98QBmInNu4p6hZD/krxMsV3h25KoWw5irR8vrM4CnrHnnFPjhML5if+HRJlJThJGUlnISMtyu+DLH4mIQ+rK2wHHuiSUKFYDFMvpbTNTuFzshyKnEt0N7IV2SyASt4j7cLOuaoO9wu2CZbBHjrxMnk3NIaBXRRPQhbDaZK6GM775TfinpZyJ3du9befsMMXfsghDGr3lfNIrNU43jd+bI4C4jl3K0megcVwoMxTY50jlVCiT0ZLUPwGkfno1oWm6CbiVSOixA7BejePtKls7tZwXyLUuodE++Ub4WhmVjnbaVdVnKMsckaejcVccqBiMgkxB8XQgRcsXffSGpfU
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T05:57:35.7298294+00:00",
+  "generatedAt": "2026-12-19T06:52:36.9173124+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,40 @@ Gzb4TfP6UWT3JXhkRpkjE3dJNeSAIQLeg9sBNJlfYthRimHYmjPsL43eTYlx3GSLmgnppoO2q0Zn1Hfu
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1149",
+      "latestTag": "community-1150",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488821505",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488853223",
           "name": "Tizen Community",
-          "tag_name": "community-1149",
-          "published_at": "2026-12-19T05:56:44Z",
+          "tag_name": "community-1150",
+          "published_at": "2026-12-19T06:51:43Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "TizenTubeCobalt.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeCobalt.wgt",
+              "size": 632082,
+              "digest": "sha256:aa6e3a35d6af88e7000fc8b5b5965996f70d66e925b88ed979e5577650a66215",
+              "package_version": "2.4.1",
+              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+              "package_id": "xvvl3S1TT1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e.png",
+              "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
+            },
+            {
+              "name": "TizenTubeOld.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeOld.wgt",
+              "size": 631986,
+              "digest": "sha256:2f815e8f7d74bdf621658b5fc88831a128c10035355eee2f1f494b4b5394df3e",
+              "package_version": "2.4.1",
+              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+              "package_id": "xvvl3S1TT1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e.png",
+              "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
@@ -3279,18 +3303,6 @@ Gzb4TfP6UWT3JXhkRpkjE3dJNeSAIQLeg9sBNJlfYthRimHYmjPsL43eTYlx3GSLmgnppoO2q0Zn1Hfu
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Auger.wgt",
-              "size": 1927153,
-              "digest": "sha256:6eff328cc522554a7e366921b26d23f9862469c5725f18bc22bc8fbedf9de292",
-              "package_version": "0.33.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "8.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3507,6 +3519,18 @@ Gzb4TfP6UWT3JXhkRpkjE3dJNeSAIQLeg9sBNJlfYthRimHYmjPsL43eTYlx3GSLmgnppoO2q0Zn1Hfu
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Auger.wgt",
+              "size": 1927153,
+              "digest": "sha256:6eff328cc522554a7e366921b26d23f9862469c5725f18bc22bc8fbedf9de292",
+              "package_version": "0.33.0",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "8.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -6110,7 +6134,7 @@ Gzb4TfP6UWT3JXhkRpkjE3dJNeSAIQLeg9sBNJlfYthRimHYmjPsL43eTYlx3GSLmgnppoO2q0Zn1Hfu
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/catalog.json"
         }
       ],
       "catalog": {
@@ -10255,6 +10279,48 @@ Gzb4TfP6UWT3JXhkRpkjE3dJNeSAIQLeg9sBNJlfYthRimHYmjPsL43eTYlx3GSLmgnppoO2q0Zn1Hfu
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/TizenTube-old-tizen.wgt",
             "size": 1032238,
             "sha256": "ada11e540727875cb72cea3a4218688859bc11129d91ab23c2170c64146c478f"
+          },
+          {
+            "file": "TizenTubeCobalt.wgt",
+            "name": "tube (TizenTube fork)",
+            "description": "Maintained fork of TizenTube: YouTube without ads, with SponsorBlock, update notices and 47 interface languages. Credits and GPL-3.0 license of the original kept.",
+            "category": "streaming",
+            "group": "TizenTube",
+            "variant": "whoisjayd \u00B7 Tizen 6\u002B",
+            "repo": "whoisjayd/TizenTube",
+            "host": "github",
+            "version": "2.4.1",
+            "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+            "package_id": "xvvl3S1TT1",
+            "required_version": "3.0",
+            "added": "2026-12-19",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeCobalt.wgt",
+            "size": 632082,
+            "sha256": "aa6e3a35d6af88e7000fc8b5b5965996f70d66e925b88ed979e5577650a66215",
+            "flags": [
+              "self-updating"
+            ]
+          },
+          {
+            "file": "TizenTubeOld.wgt",
+            "name": "tube (TizenTube fork)",
+            "description": "Maintained fork of TizenTube: YouTube without ads, with SponsorBlock, update notices and 47 interface languages. Credits and GPL-3.0 license of the original kept.",
+            "category": "streaming",
+            "group": "TizenTube",
+            "variant": "whoisjayd \u00B7 Tizen 3 to 5.5",
+            "repo": "whoisjayd/TizenTube",
+            "host": "github",
+            "version": "2.4.1",
+            "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+            "package_id": "xvvl3S1TT1",
+            "required_version": "3.0",
+            "added": "2026-12-19",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeOld.wgt",
+            "size": 631986,
+            "sha256": "2f815e8f7d74bdf621658b5fc88831a128c10035355eee2f1f494b4b5394df3e",
+            "flags": [
+              "self-updating"
+            ]
           },
           {
             "file": "TizenTubeX.wgt",
