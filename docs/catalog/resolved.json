@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T11:57:59.3756033+00:00",
+  "generatedAt": "2026-12-19T13:58:07.702081+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,34 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1154",
+      "latestTag": "community-1155",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489047632",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489131413",
           "name": "Tizen Community",
-          "tag_name": "community-1154",
-          "published_at": "2026-12-19T11:57:19Z",
+          "tag_name": "community-1155",
+          "published_at": "2026-12-19T13:57:10Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/AirTizen.wgt",
+              "size": 3596261,
+              "digest": "sha256:92a535358d1c11c4ce531661d26c0fae76c4aa2f96f7cb4666c72b7b040b16d8",
+              "package_version": "2.5.2",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
+            },
+            {
               "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Auger.wgt",
-              "size": 3311316,
-              "digest": "sha256:0abed3d60dc5a5449be8d2130cc06655238020575cf12447e254822912b9df21",
-              "package_version": "0.34.1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/Auger.wgt",
+              "size": 3311303,
+              "digest": "sha256:6f2729f458b847702fc9c1590848d88e60a45534ae239fabb1edda417660b8cd",
+              "package_version": "1.0.0",
               "app_id": "AugerTv001.Auger",
               "package_id": "AugerTv001",
               "required_version": "5.0",
@@ -3280,28 +3292,52 @@
               "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Lumora-TV.wgt",
-              "size": 3497494,
-              "digest": "sha256:e0e87e5b61d8a883bdbb3fd2dd3d49d0925673003908ae48a45e8dfd5179c1fc",
-              "package_version": "5.2.3",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/KMTV.wgt",
+              "size": 694606,
+              "digest": "sha256:501d1371b34dcbbdad658ff78a092bd19506bcd887a47d9b91db891d15486461",
+              "package_version": "1.0.272",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
               "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "pelagica-tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/pelagica-tizen.wgt",
+              "size": 2854934,
+              "digest": "sha256:927c2d8911b76e51eb946c55a79171fb23cb8d8528293452cd9d26fb7e403071",
+              "package_version": "4.19.0",
+              "app_id": "Pel4g1c4Ap.pelagica",
+              "package_id": "Pel4g1c4Ap",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35.png",
+              "icon_digest": "sha256:2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35"
             },
             {
               "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/SalahLauncher.wgt",
-              "size": 27932137,
-              "digest": "sha256:289fa2d475e84f4b9c8ed0b8361fa8de9ee4dbd9b6fb019fc20fd9c5f0c68ce9",
-              "package_version": "8.9.156",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/SalahLauncher.wgt",
+              "size": 27971363,
+              "digest": "sha256:b4cdf0e9e6d39e5948ad1b08e2fca7275131d4fd3b6fbba4b540b201df8d2712",
+              "package_version": "8.9.164",
               "app_id": "APLMusalla.Home",
               "package_id": "APLMusalla",
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
               "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "VortixTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/VortixTV.wgt",
+              "size": 2069829,
+              "digest": "sha256:8ddb1ad24354b17b5242446a45a2857ca2aca979fa1f003fedd9288be30af457",
+              "package_version": "2.2.9",
+              "app_id": "vortixtvv2.VortixTV",
+              "package_id": "vortixtvv2",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
+              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
             },
             {
               "name": "Abrar.wgt",
@@ -3362,18 +3398,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
-            },
-            {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/AirTizen.wgt",
-              "size": 3588211,
-              "digest": "sha256:884a3f385153d47569ee62b887622d9b28d0a1d7f6718c164622f6fd092ad8cd",
-              "package_version": "2.4.4",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -4201,18 +4225,6 @@
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/KMTV.wgt",
-              "size": 697048,
-              "digest": "sha256:fbe03d2e2d31589330012b454218b8e172b047df14cc22630caab0b22f8ae119",
-              "package_version": "1.0.267",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4331,6 +4343,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd.png",
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
+            },
+            {
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Lumora-TV.wgt",
+              "size": 3497494,
+              "digest": "sha256:e0e87e5b61d8a883bdbb3fd2dd3d49d0925673003908ae48a45e8dfd5179c1fc",
+              "package_version": "5.2.3",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
             },
             {
               "name": "MakkaIPTV.wgt",
@@ -4767,18 +4791,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/782e92712fa0f5f07b4c8cce58a69e796ff53a5ba5980f5543548fe4f9f4588a.png",
               "icon_digest": "sha256:782e92712fa0f5f07b4c8cce58a69e796ff53a5ba5980f5543548fe4f9f4588a"
-            },
-            {
-              "name": "pelagica-tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/pelagica-tizen.wgt",
-              "size": 2851575,
-              "digest": "sha256:8cb1b0bdba91f52c32feb3369bc199f3e1160bb346327bcb8a46c96dbcaac092",
-              "package_version": "4.18.0",
-              "app_id": "Pel4g1c4Ap.pelagica",
-              "package_id": "Pel4g1c4Ap",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35.png",
-              "icon_digest": "sha256:2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35"
             },
             {
               "name": "Phlix.wgt",
@@ -6029,18 +6041,6 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "VortixTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1102/VortixTV.wgt",
-              "size": 2063748,
-              "digest": "sha256:7a93af07100ba128158f3281523cd153305120051eee0ca0a214273097b05053",
-              "package_version": "2.2.8",
-              "app_id": "vortixtvv2.VortixTV",
-              "package_id": "vortixtvv2",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
-              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
-            },
-            {
               "name": "Wall.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Wall.wgt",
               "size": 9543,
@@ -6133,7 +6133,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/catalog.json"
         }
       ],
       "catalog": {
@@ -6266,14 +6266,14 @@
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "2.4.4",
+            "version": "2.5.2",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "3.0",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/AirTizen.wgt",
-            "size": 3588211,
-            "sha256": "884a3f385153d47569ee62b887622d9b28d0a1d7f6718c164622f6fd092ad8cd"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/AirTizen.wgt",
+            "size": 3596261,
+            "sha256": "92a535358d1c11c4ce531661d26c0fae76c4aa2f96f7cb4666c72b7b040b16d8"
           },
           {
             "file": "AmbientTV.wgt",
@@ -6617,14 +6617,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "0.34.1",
+            "version": "1.0.0",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Auger.wgt",
-            "size": 3311316,
-            "sha256": "0abed3d60dc5a5449be8d2130cc06655238020575cf12447e254822912b9df21"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/Auger.wgt",
+            "size": 3311303,
+            "sha256": "6f2729f458b847702fc9c1590848d88e60a45534ae239fabb1edda417660b8cd"
           },
           {
             "file": "Baobab.wgt",
@@ -7743,14 +7743,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.267",
+            "version": "1.0.272",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/KMTV.wgt",
-            "size": 697048,
-            "sha256": "fbe03d2e2d31589330012b454218b8e172b047df14cc22630caab0b22f8ae119",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/KMTV.wgt",
+            "size": 694606,
+            "sha256": "501d1371b34dcbbdad658ff78a092bd19506bcd887a47d9b91db891d15486461",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8715,14 +8715,14 @@
             "variant": "pelagica-tizen",
             "repo": "PelagicaApp/pelagica",
             "host": "github",
-            "version": "4.18.0",
+            "version": "4.19.0",
             "app_id": "Pel4g1c4Ap.pelagica",
             "package_id": "Pel4g1c4Ap",
             "required_version": "6.5",
             "added": "2026-08-18",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1072/pelagica-tizen.wgt",
-            "size": 2851575,
-            "sha256": "8cb1b0bdba91f52c32feb3369bc199f3e1160bb346327bcb8a46c96dbcaac092"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/pelagica-tizen.wgt",
+            "size": 2854934,
+            "sha256": "927c2d8911b76e51eb946c55a79171fb23cb8d8528293452cd9d26fb7e403071"
           },
           {
             "file": "Phlix.wgt",
@@ -9262,14 +9262,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.156",
+            "version": "8.9.164",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/SalahLauncher.wgt",
-            "size": 27932137,
-            "sha256": "289fa2d475e84f4b9c8ed0b8361fa8de9ee4dbd9b6fb019fc20fd9c5f0c68ce9"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/SalahLauncher.wgt",
+            "size": 27971363,
+            "sha256": "b4cdf0e9e6d39e5948ad1b08e2fca7275131d4fd3b6fbba4b540b201df8d2712"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -10884,14 +10884,14 @@
             "variant": "VortixTV",
             "repo": "Rusty24h/VortixTV",
             "host": "github",
-            "version": "2.2.8",
+            "version": "2.2.9",
             "app_id": "vortixtvv2.VortixTV",
             "package_id": "vortixtvv2",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1102/VortixTV.wgt",
-            "size": 2063748,
-            "sha256": "7a93af07100ba128158f3281523cd153305120051eee0ca0a214273097b05053",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/VortixTV.wgt",
+            "size": 2069829,
+            "sha256": "8ddb1ad24354b17b5242446a45a2857ca2aca979fa1f003fedd9288be30af457",
             "cert_level": "partner"
           },
           {
