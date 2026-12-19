@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T03:58:56.8952374+00:00",
+  "generatedAt": "2026-12-19T05:57:35.7298294+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1148",
+      "latestTag": "community-1149",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488757184",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488821505",
           "name": "Tizen Community",
-          "tag_name": "community-1148",
-          "published_at": "2026-12-19T03:57:59Z",
+          "tag_name": "community-1149",
+          "published_at": "2026-12-19T05:56:44Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1148/Abrar.wgt",
-              "size": 9661743,
-              "digest": "sha256:9ad567f6ff1c0e5f0f8002b54803bb73d0edc9cdf3a66bab343af51f7f9ed74a",
-              "package_version": "1.0.80",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
+              "size": 9662079,
+              "digest": "sha256:7e9de1dd6307a14e1140a3f45346f4cd14272ac9aab314a8c0be44b689b78e58",
+              "package_version": "1.0.81",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Auger.wgt",
+              "size": 1927153,
+              "digest": "sha256:6eff328cc522554a7e366921b26d23f9862469c5725f18bc22bc8fbedf9de292",
+              "package_version": "0.33.0",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "8.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3494,18 +3506,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Auger.wgt",
-              "size": 1923502,
-              "digest": "sha256:92647b349fbd954752f6bf0da064ba2aba1d470d98e0d0b12d424428a75519e3",
-              "package_version": "0.32.5",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "8.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -6109,7 +6109,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1148/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/catalog.json"
         }
       ],
       "catalog": {
@@ -6148,14 +6148,14 @@
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.80",
+            "version": "1.0.81",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1148/Abrar.wgt",
-            "size": 9661743,
-            "sha256": "9ad567f6ff1c0e5f0f8002b54803bb73d0edc9cdf3a66bab343af51f7f9ed74a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
+            "size": 9662079,
+            "sha256": "7e9de1dd6307a14e1140a3f45346f4cd14272ac9aab314a8c0be44b689b78e58",
             "flags": [
               "self-updating"
             ]
@@ -6593,14 +6593,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "0.32.5",
+            "version": "0.33.0",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "8.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Auger.wgt",
-            "size": 1923502,
-            "sha256": "92647b349fbd954752f6bf0da064ba2aba1d470d98e0d0b12d424428a75519e3"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Auger.wgt",
+            "size": 1927153,
+            "sha256": "6eff328cc522554a7e366921b26d23f9862469c5725f18bc22bc8fbedf9de292"
           },
           {
             "file": "Baobab.wgt",
