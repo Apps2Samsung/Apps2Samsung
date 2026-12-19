@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T23:12:07.6682466+00:00",
+  "generatedAt": "2026-12-19T23:58:32.9819064+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1162",
+      "latestTag": "community-1163",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489531915",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489558984",
           "name": "Tizen Community",
-          "tag_name": "community-1162",
-          "published_at": "2026-12-19T23:11:27Z",
+          "tag_name": "community-1163",
+          "published_at": "2026-12-19T23:57:44Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "ChiakiForSamsungTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1162/ChiakiForSamsungTV.wgt",
-              "size": 2789517,
-              "digest": "sha256:80b7bdadaec2c07ef31192f67820e9f7bf5ea89f549ef323124476a2afeba3cd",
-              "package_version": "0.6.0",
-              "app_id": "ChIaKiTiZ1.ChiakiTizen",
-              "package_id": "ChIaKiTiZ1",
+              "name": "Mdluex-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1163/Mdluex-IPTV.wgt",
+              "size": 702913,
+              "digest": "sha256:eef4541d01947e3d09374b5053670aee442f4b86c626c0dd64fb328eae302e98",
+              "package_version": "1.6.12",
+              "app_id": "MdlxIPTV01.MdluexIPTV",
+              "package_id": "MdlxIPTV01",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
-              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
-            },
-            {
-              "name": "Nyx.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1162/Nyx.wgt",
-              "size": 129198,
-              "digest": "sha256:791af44abd5ee2eaf0301dbef01a867071878a569c91d54bd552b05d9056d511",
-              "package_version": "1.15.0",
-              "app_id": "NyxTvApp01.Nyx",
-              "package_id": "NyxTvApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
-              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
+              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
+              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
             },
             {
               "name": "Abrar.wgt",
@@ -3636,6 +3624,18 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de.png",
               "icon_digest": "sha256:c3e51e9536d6d2debf3a4d53343ff226552c39eb6246e494088219328839c6de"
+            },
+            {
+              "name": "ChiakiForSamsungTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1162/ChiakiForSamsungTV.wgt",
+              "size": 2789517,
+              "digest": "sha256:80b7bdadaec2c07ef31192f67820e9f7bf5ea89f549ef323124476a2afeba3cd",
+              "package_version": "0.6.0",
+              "app_id": "ChIaKiTiZ1.ChiakiTizen",
+              "package_id": "ChIaKiTiZ1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
+              "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
               "name": "Chouette-TV.wgt",
@@ -4345,18 +4345,6 @@
               "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
             },
             {
-              "name": "Mdluex-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
-              "size": 685890,
-              "digest": "sha256:25fd927a208cdd44ce7cffdab488335834540d48ba358daea7ed0fd5b4413097",
-              "package_version": "1.6.11",
-              "app_id": "MdlxIPTV01.MdluexIPTV",
-              "package_id": "MdlxIPTV01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
-              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
-            },
-            {
               "name": "Megatron.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
               "size": 515809,
@@ -4647,6 +4635,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
               "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
+              "name": "Nyx.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1162/Nyx.wgt",
+              "size": 129198,
+              "digest": "sha256:791af44abd5ee2eaf0301dbef01a867071878a569c91d54bd552b05d9056d511",
+              "package_version": "1.15.0",
+              "app_id": "NyxTvApp01.Nyx",
+              "package_id": "NyxTvApp01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
+              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
             },
             {
               "name": "OmarchyTV.wgt",
@@ -6139,7 +6139,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1162/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1163/catalog.json"
         }
       ],
       "catalog": {
@@ -8000,14 +8000,14 @@
             "variant": "Mdluex-IPTV",
             "repo": "mdluex/mdluex-iptv",
             "host": "github",
-            "version": "1.6.11",
+            "version": "1.6.12",
             "app_id": "MdlxIPTV01.MdluexIPTV",
             "package_id": "MdlxIPTV01",
             "required_version": "2.3",
             "added": "2026-11-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1060/Mdluex-IPTV.wgt",
-            "size": 685890,
-            "sha256": "25fd927a208cdd44ce7cffdab488335834540d48ba358daea7ed0fd5b4413097",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1163/Mdluex-IPTV.wgt",
+            "size": 702913,
+            "sha256": "eef4541d01947e3d09374b5053670aee442f4b86c626c0dd64fb328eae302e98",
             "preview_image": "https://mdluex.github.io/mdluex-iptv/screens/home.png"
           },
           {
