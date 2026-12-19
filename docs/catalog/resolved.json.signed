@@ -1,7 +1,7 @@
-tE8GjdkGanqGugtWkjBfq3mLqHf2JhxqMzoHXdwCsn/iCzlOAa/Bkwl3oitaj0Xmlz/avTsAZduQaXfddYBsKtuGr03e/joFNYTF/GwrhPFBgjqh/eQSLm4y6eBETFhGCp/jpSks3W7yVFNmWlVJDerHRBp1DpfCT6BB/jNHh2C7D3ML5+rlJZaRVs9VgnrSc5IGnq+qehISRLdzqJPLJdTFKvT/aweB1AHp0jCw46TlBhGhzyGd4lML7yYEWgm6IGiIBsewe1kaYsZcP+LrAd5KaB8mmhFCGskEiloExzI7BVFaTp/kCPUh2dTzjxECdexI2e4j6dtppcUlyPulLFrRL8h17mNnjeSlHBxWCSQ7d3nrYtig2uCqALqcg/OxSN55UXErM4SjruRR4VOdtMyFKwHrzwQbei1uiGdbL/jARoxNSVnkc26u60vN5at3kYkoL9V/mgCcGDeXRwLI7VAQt5BimsXHK7/hOmdL5SN4f/njNNAUIiTd7HuVBo3u
+T9iPlwg4C9jbvweY8df5+fk4ANzaj4Q8HWiTRz4HoTFGa2VJZtrIL+A5m1TM+hCemv1c7DJ8Byt23L363peToyWbc012gnmsfRd+KVo55v/Cj1l+dQTKr8dvMWsLtRT+blpwNn+08kCnqdjVu64xwda845rbuB8vRnQJ2+PDd7SG/LGmHAjHSbzgwnjbG/qfltOy474+vwgjZ/ymwpiDrPYOmWn57bbbeKW1WlskGHy7g4SwvjYIABWmN0bPauIuTnJ5bRRkG2CwdwSaye8xhrPiy7QU2f2CdpJuAmJSriOwl4uQY930QA5nQVj09qWRVdoN0uHSIRxAhlQJANWwyrJFsC5lH2YoyRKmFsFRXBoPSFX8DPo2msC16nH7N+EX1JS8U12HeXjoRUxEeAjw0bS2Yw0mkoFXsNC84/iJbwTqtzk98D7In1zeY+0WDjp6EMRn4fL/RMODPJOzUhfmVu7cNo7cgg9peU7oMaXcL0/9CMOpn63IqiBJQpoO7P+2
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T01:57:45.2740516+00:00",
+  "generatedAt": "2026-12-19T03:58:56.8952374+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,27 @@ tE8GjdkGanqGugtWkjBfq3mLqHf2JhxqMzoHXdwCsn/iCzlOAa/Bkwl3oitaj0Xmlz/avTsAZduQaXfd
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1147",
+      "latestTag": "community-1148",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488688539",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488757184",
           "name": "Tizen Community",
-          "tag_name": "community-1147",
-          "published_at": "2026-12-19T01:57:04Z",
+          "tag_name": "community-1148",
+          "published_at": "2026-12-19T03:57:59Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/Abrar.wgt",
-              "size": 9663024,
-              "digest": "sha256:2370faf856c515b7bee59dbfd5e30a5180be47838e477535c14cf784814ea8a9",
-              "package_version": "1.0.79",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1148/Abrar.wgt",
+              "size": 9661743,
+              "digest": "sha256:9ad567f6ff1c0e5f0f8002b54803bb73d0edc9cdf3a66bab343af51f7f9ed74a",
+              "package_version": "1.0.80",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/KMTV.wgt",
-              "size": 697048,
-              "digest": "sha256:fbe03d2e2d31589330012b454218b8e172b047df14cc22630caab0b22f8ae119",
-              "package_version": "1.0.267",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4188,6 +4176,18 @@ tE8GjdkGanqGugtWkjBfq3mLqHf2JhxqMzoHXdwCsn/iCzlOAa/Bkwl3oitaj0Xmlz/avTsAZduQaXfd
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/KMTV.wgt",
+              "size": 697048,
+              "digest": "sha256:fbe03d2e2d31589330012b454218b8e172b047df14cc22630caab0b22f8ae119",
+              "package_version": "1.0.267",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -6110,7 +6110,7 @@ tE8GjdkGanqGugtWkjBfq3mLqHf2JhxqMzoHXdwCsn/iCzlOAa/Bkwl3oitaj0Xmlz/avTsAZduQaXfd
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1148/catalog.json"
         }
       ],
       "catalog": {
@@ -6149,14 +6149,14 @@ tE8GjdkGanqGugtWkjBfq3mLqHf2JhxqMzoHXdwCsn/iCzlOAa/Bkwl3oitaj0Xmlz/avTsAZduQaXfd
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.79",
+            "version": "1.0.80",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1147/Abrar.wgt",
-            "size": 9663024,
-            "sha256": "2370faf856c515b7bee59dbfd5e30a5180be47838e477535c14cf784814ea8a9",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1148/Abrar.wgt",
+            "size": 9661743,
+            "sha256": "9ad567f6ff1c0e5f0f8002b54803bb73d0edc9cdf3a66bab343af51f7f9ed74a",
             "flags": [
               "self-updating"
             ]
