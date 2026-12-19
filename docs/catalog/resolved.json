@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T14:20:57.5889883+00:00",
+  "generatedAt": "2026-12-19T15:57:38.6871524+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1156",
+      "latestTag": "community-1157",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489148662",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489223444",
           "name": "Tizen Community",
-          "tag_name": "community-1156",
-          "published_at": "2026-12-19T14:20:20Z",
+          "tag_name": "community-1157",
+          "published_at": "2026-12-19T15:57:09Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1156/AirTizen.wgt",
-              "size": 3596214,
-              "digest": "sha256:8b27a95fb2d46c950f7cf143db538f80d4e261af63e0378b526b825bab22647d",
-              "package_version": "2.5.3",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/Auger.wgt",
+              "size": 3311599,
+              "digest": "sha256:e60671fb8bc107f09f0849658c07901d9dd27406dc31f2228542b3a9b08390a9",
+              "package_version": "1.0.1",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1156/SalahLauncher.wgt",
-              "size": 27967671,
-              "digest": "sha256:e2d40d046ef989ba8c10aa3e9c3073726c44a7386aaa3357890f167f7a584295",
-              "package_version": "8.9.167",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/SalahLauncher.wgt",
+              "size": 27917222,
+              "digest": "sha256:d34ca715c3e3f39548aedbedad02f62ea763ce87872e0bd5a8895869e6830de7",
+              "package_version": "8.9.147",
               "app_id": "APLMusalla.Home",
               "package_id": "APLMusalla",
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
               "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "TizenTube-old-tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/TizenTube-old-tizen.wgt",
+              "size": 1032401,
+              "digest": "sha256:31e0fdb77783c5a58be0c9e10c1f10e800cc85b2262479993a98f7e9de0eba81",
+              "package_version": "2.5.6",
+              "app_id": "TTIconT029.IconTest",
+              "package_id": "TTIconT029",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
+              "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
             },
             {
               "name": "Abrar.wgt",
@@ -3350,6 +3362,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
+            },
+            {
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1156/AirTizen.wgt",
+              "size": 3596214,
+              "digest": "sha256:8b27a95fb2d46c950f7cf143db538f80d4e261af63e0378b526b825bab22647d",
+              "package_version": "2.5.3",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -3506,18 +3530,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/Auger.wgt",
-              "size": 3311303,
-              "digest": "sha256:6f2729f458b847702fc9c1590848d88e60a45534ae239fabb1edda417660b8cd",
-              "package_version": "1.0.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -5681,18 +5693,6 @@
               "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
-              "name": "TizenTube-old-tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/TizenTube-old-tizen.wgt",
-              "size": 1032238,
-              "digest": "sha256:ada11e540727875cb72cea3a4218688859bc11129d91ab23c2170c64146c478f",
-              "package_version": "2.5.5",
-              "app_id": "TTIconT029.IconTest",
-              "package_id": "TTIconT029",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
-              "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
-            },
-            {
               "name": "TizenTubeCobalt.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1150/TizenTubeCobalt.wgt",
               "size": 632082,
@@ -6133,7 +6133,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1156/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/catalog.json"
         }
       ],
       "catalog": {
@@ -6617,14 +6617,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/Auger.wgt",
-            "size": 3311303,
-            "sha256": "6f2729f458b847702fc9c1590848d88e60a45534ae239fabb1edda417660b8cd"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/Auger.wgt",
+            "size": 3311599,
+            "sha256": "e60671fb8bc107f09f0849658c07901d9dd27406dc31f2228542b3a9b08390a9"
           },
           {
             "file": "Baobab.wgt",
@@ -9262,14 +9262,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.167",
+            "version": "8.9.147",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1156/SalahLauncher.wgt",
-            "size": 27967671,
-            "sha256": "e2d40d046ef989ba8c10aa3e9c3073726c44a7386aaa3357890f167f7a584295"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/SalahLauncher.wgt",
+            "size": 27917222,
+            "sha256": "d34ca715c3e3f39548aedbedad02f62ea763ce87872e0bd5a8895869e6830de7"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -10270,14 +10270,14 @@
             "variant": "numbereleven-a \u00B7 Old Tizen (2.4 and 3.0)",
             "repo": "numbereleven-a/TizenTube-old-tizen",
             "host": "github",
-            "version": "2.5.5",
+            "version": "2.5.6",
             "app_id": "TTIconT029.IconTest",
             "package_id": "TTIconT029",
             "required_version": "2.4",
             "added": "2026-10-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/TizenTube-old-tizen.wgt",
-            "size": 1032238,
-            "sha256": "ada11e540727875cb72cea3a4218688859bc11129d91ab23c2170c64146c478f"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/TizenTube-old-tizen.wgt",
+            "size": 1032401,
+            "sha256": "31e0fdb77783c5a58be0c9e10c1f10e800cc85b2262479993a98f7e9de0eba81"
           },
           {
             "file": "TizenTubeCobalt.wgt",
