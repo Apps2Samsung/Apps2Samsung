@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T17:58:27.8925676+00:00",
+  "generatedAt": "2026-12-19T18:34:52.5672991+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,75 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1158",
+      "latestTag": "community-1159",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489315081",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489341956",
           "name": "Tizen Community",
-          "tag_name": "community-1158",
-          "published_at": "2026-12-19T17:57:49Z",
+          "tag_name": "community-1159",
+          "published_at": "2026-12-19T18:34:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/EasyPlay-Tizen.wgt",
-              "size": 916683,
-              "digest": "sha256:ed5a0e20e48d4a422c8a57aa808baba9847193ca5aecc441d91dfdafdf361714",
-              "package_version": "3.9.6",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Nour-TV.wgt",
-              "size": 566649,
-              "digest": "sha256:759a5d82739c75b0cc30f05c0117ea5db4befcb3ffd7fb41b708be2d17239a82",
-              "package_version": "1.13.11",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Reelo.wgt",
-              "size": 13957865,
-              "digest": "sha256:b1d509f6a9b0b24ada42386d395ed199a25702bc8d8fbdaab97611e441d1e8e8",
-              "package_version": "0.17.60",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
+              "name": "Twitch-Old-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/Twitch-Old-Tizen.wgt",
+              "size": 430142,
+              "digest": "sha256:f95984d0e2b7d79274e02b192fb75cc8a4dfebef271c6024654c28dcbf60161d",
+              "package_version": "4.1.9",
+              "app_id": "OldTzn405T.SmartTV",
+              "package_id": "OldTzn405T",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/StremioK.wgt",
-              "size": 3642298,
-              "digest": "sha256:3237092a6be387312be587f75cf4508d95c8036de6b009e1938a39d9d61ed75b",
-              "package_version": "2.4.27",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
-              "name": "Televis.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Televis.wgt",
-              "size": 3531766,
-              "digest": "sha256:7051f16958624856c2dd427da27e56f7139b23207c508f0167f0e13fd4fc8ef6",
-              "package_version": "2.3.1",
-              "app_id": "TELEVIS02A.televis",
-              "package_id": "TELEVIS02A",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
-              "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
+              "icon": "https://apps2samsung.com/catalog/icons/3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8.png",
+              "icon_digest": "sha256:3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8"
             },
             {
               "name": "Abrar.wgt",
@@ -3840,6 +3792,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
+            },
+            {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/EasyPlay-Tizen.wgt",
+              "size": 916683,
+              "digest": "sha256:ed5a0e20e48d4a422c8a57aa808baba9847193ca5aecc441d91dfdafdf361714",
+              "package_version": "3.9.6",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -4601,6 +4565,18 @@
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
             },
             {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Nour-TV.wgt",
+              "size": 566649,
+              "digest": "sha256:759a5d82739c75b0cc30f05c0117ea5db4befcb3ffd7fb41b708be2d17239a82",
+              "package_version": "1.13.11",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
               "name": "Nuvio-Legacy-tizen4.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
               "size": 37478878,
@@ -4923,6 +4899,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Reelo.wgt",
+              "size": 13957865,
+              "digest": "sha256:b1d509f6a9b0b24ada42386d395ed199a25702bc8d8fbdaab97611e441d1e8e8",
+              "package_version": "0.17.60",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5441,6 +5429,18 @@
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/StremioK.wgt",
+              "size": 3642298,
+              "digest": "sha256:3237092a6be387312be587f75cf4508d95c8036de6b009e1938a39d9d61ed75b",
+              "package_version": "2.4.27",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -5487,6 +5487,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
               "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
+            },
+            {
+              "name": "Televis.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Televis.wgt",
+              "size": 3531766,
+              "digest": "sha256:7051f16958624856c2dd427da27e56f7139b23207c508f0167f0e13fd4fc8ef6",
+              "package_version": "2.3.1",
+              "app_id": "TELEVIS02A.televis",
+              "package_id": "TELEVIS02A",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
+              "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
               "name": "Tessel-Lite.wgt",
@@ -5885,18 +5897,6 @@
               "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
             },
             {
-              "name": "Twitch-Old-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Twitch-Old-Tizen.wgt",
-              "size": 433425,
-              "digest": "sha256:b8daceafa9e70f438a4d6d8bc84b6e19cdf88875d8fe99abd060440dacd4e69c",
-              "package_version": "4.1.8",
-              "app_id": "OldTzn405T.SmartTV",
-              "package_id": "OldTzn405T",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8.png",
-              "icon_digest": "sha256:3528a93d1c38c1528e168bf810c0f05e3ba01d4c813ced5aa527865916e7fde8"
-            },
-            {
               "name": "UltimatiumTube-Tizen50.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1102/UltimatiumTube-Tizen50.wgt",
               "size": 2160566,
@@ -6133,7 +6133,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/catalog.json"
         }
       ],
       "catalog": {
@@ -10600,14 +10600,14 @@
             "variant": "Twitch-Old-Tizen",
             "repo": "numbereleven-a/smarttv-twitch-old-tizen",
             "host": "github",
-            "version": "4.1.8",
+            "version": "4.1.9",
             "app_id": "OldTzn405T.SmartTV",
             "package_id": "OldTzn405T",
             "required_version": "2.3",
             "added": "2026-10-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/Twitch-Old-Tizen.wgt",
-            "size": 433425,
-            "sha256": "b8daceafa9e70f438a4d6d8bc84b6e19cdf88875d8fe99abd060440dacd4e69c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/Twitch-Old-Tizen.wgt",
+            "size": 430142,
+            "sha256": "f95984d0e2b7d79274e02b192fb75cc8a4dfebef271c6024654c28dcbf60161d",
             "preview_image": "https://iili.io/fsvUNu2.md.gif"
           },
           {
