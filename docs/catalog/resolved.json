@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T09:59:13.9425646+00:00",
+  "generatedAt": "2026-12-19T11:57:59.3756033+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,87 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1153",
+      "latestTag": "community-1154",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/488968516",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489047632",
           "name": "Tizen Community",
-          "tag_name": "community-1153",
-          "published_at": "2026-12-19T09:58:29Z",
+          "tag_name": "community-1154",
+          "published_at": "2026-12-19T11:57:19Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/AirTizen.wgt",
-              "size": 3588211,
-              "digest": "sha256:884a3f385153d47569ee62b887622d9b28d0a1d7f6718c164622f6fd092ad8cd",
-              "package_version": "2.4.4",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Auger.wgt",
+              "size": 3311316,
+              "digest": "sha256:0abed3d60dc5a5449be8d2130cc06655238020575cf12447e254822912b9df21",
+              "package_version": "0.34.1",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/Pley-native.tpk",
-              "size": 2086149,
-              "digest": "sha256:312f96b51cdb2856ab24ca875e222e868dcfff3d3bc54ccebc7897061690db22",
-              "package_version": "0.1.24",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/Pley.wgt",
-              "size": 533616,
-              "digest": "sha256:c8a6d1946f8499f4ffac2f18a6e718537ff2892da6ce94fefabc41c7f68beff4",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Lumora-TV.wgt",
+              "size": 3497494,
+              "digest": "sha256:e0e87e5b61d8a883bdbb3fd2dd3d49d0925673003908ae48a45e8dfd5179c1fc",
+              "package_version": "5.2.3",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
             },
             {
               "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/SalahLauncher.wgt",
-              "size": 27919482,
-              "digest": "sha256:da39e6f53c3fe0ddcbb8220c7424d6d2ae26bf4f589e032eb8baedc80df6384d",
-              "package_version": "8.9.150",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/SalahLauncher.wgt",
+              "size": 27932137,
+              "digest": "sha256:289fa2d475e84f4b9c8ed0b8361fa8de9ee4dbd9b6fb019fc20fd9c5f0c68ce9",
+              "package_version": "8.9.156",
               "app_id": "APLMusalla.Home",
               "package_id": "APLMusalla",
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
               "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/sard-samsung.wgt",
-              "size": 728336,
-              "digest": "sha256:e3113cf827700f56e249e3e684af7b4450d877205e06ecf757a583701557d43c",
-              "package_version": "0.2.18",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
-            },
-            {
-              "name": "TizenTube-2.4-Native.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/TizenTube-2.4-Native.wgt",
-              "size": 918405,
-              "digest": "sha256:8289ca7e336485df60fc9ceadaf43155e154c01036f850c652707a00d45e695d",
-              "package_version": "1.0.17",
-              "app_id": "TznLegacy1.TV",
-              "package_id": "TznLegacy1",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
-              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
               "name": "Abrar.wgt",
@@ -3398,6 +3362,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
+            },
+            {
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/AirTizen.wgt",
+              "size": 3588211,
+              "digest": "sha256:884a3f385153d47569ee62b887622d9b28d0a1d7f6718c164622f6fd092ad8cd",
+              "package_version": "2.4.4",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -3554,18 +3530,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Auger.wgt",
-              "size": 1927153,
-              "digest": "sha256:6eff328cc522554a7e366921b26d23f9862469c5725f18bc22bc8fbedf9de292",
-              "package_version": "0.33.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "8.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -4369,18 +4333,6 @@
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
             },
             {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Lumora-TV.wgt",
-              "size": 3497254,
-              "digest": "sha256:915860eccd5cf23fd3ee0c82ee4d7499ab2e294d2346d235e49f9fc739a5afb7",
-              "package_version": "5.2.2",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
-            },
-            {
               "name": "MakkaIPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
               "size": 353560,
@@ -4865,6 +4817,30 @@
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
             },
             {
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/Pley-native.tpk",
+              "size": 2086149,
+              "digest": "sha256:312f96b51cdb2856ab24ca875e222e868dcfff3d3bc54ccebc7897061690db22",
+              "package_version": "0.1.24",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/Pley.wgt",
+              "size": 533616,
+              "digest": "sha256:c8a6d1946f8499f4ffac2f18a6e718537ff2892da6ce94fefabc41c7f68beff4",
+              "package_version": "0.1.26",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5163,6 +5139,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
+            },
+            {
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/sard-samsung.wgt",
+              "size": 728336,
+              "digest": "sha256:e3113cf827700f56e249e3e684af7b4450d877205e06ecf757a583701557d43c",
+              "package_version": "0.2.18",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "ScummVM-no-games.wgt",
@@ -5681,6 +5669,18 @@
               "icon_digest": "sha256:bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666"
             },
             {
+              "name": "TizenTube-2.4-Native.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/TizenTube-2.4-Native.wgt",
+              "size": 918405,
+              "digest": "sha256:8289ca7e336485df60fc9ceadaf43155e154c01036f850c652707a00d45e695d",
+              "package_version": "1.0.17",
+              "app_id": "TznLegacy1.TV",
+              "package_id": "TznLegacy1",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
+              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
+            },
+            {
               "name": "TizenTube-old-tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1037/TizenTube-old-tizen.wgt",
               "size": 1032238,
@@ -6133,7 +6133,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/catalog.json"
         }
       ],
       "catalog": {
@@ -6617,14 +6617,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "0.33.0",
+            "version": "0.34.1",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
-            "required_version": "8.0",
+            "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Auger.wgt",
-            "size": 1927153,
-            "sha256": "6eff328cc522554a7e366921b26d23f9862469c5725f18bc22bc8fbedf9de292"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Auger.wgt",
+            "size": 3311316,
+            "sha256": "0abed3d60dc5a5449be8d2130cc06655238020575cf12447e254822912b9df21"
           },
           {
             "file": "Baobab.wgt",
@@ -7947,14 +7947,14 @@
             "variant": "Lumora-TV",
             "repo": "mejri02/Lumora-TV_iptv_tizen",
             "host": "github",
-            "version": "5.2.2",
+            "version": "5.2.3",
             "app_id": "LumoraTV12.Lumora",
             "package_id": "LumoraTV12",
             "required_version": "5.0",
             "added": "2026-11-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1146/Lumora-TV.wgt",
-            "size": 3497254,
-            "sha256": "915860eccd5cf23fd3ee0c82ee4d7499ab2e294d2346d235e49f9fc739a5afb7"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Lumora-TV.wgt",
+            "size": 3497494,
+            "sha256": "e0e87e5b61d8a883bdbb3fd2dd3d49d0925673003908ae48a45e8dfd5179c1fc"
           },
           {
             "file": "MakkaIPTV.wgt",
@@ -9262,14 +9262,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.150",
+            "version": "8.9.156",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/SalahLauncher.wgt",
-            "size": 27919482,
-            "sha256": "da39e6f53c3fe0ddcbb8220c7424d6d2ae26bf4f589e032eb8baedc80df6384d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/SalahLauncher.wgt",
+            "size": 27932137,
+            "sha256": "289fa2d475e84f4b9c8ed0b8361fa8de9ee4dbd9b6fb019fc20fd9c5f0c68ce9"
           },
           {
             "file": "SamSUCKS.wgt",
