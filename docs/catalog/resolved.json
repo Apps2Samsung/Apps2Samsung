@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:58:17.3410582+00:00",
+  "generatedAt": "2026-12-20T11:58:38.4728684+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,51 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1172",
+      "latestTag": "community-1173",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489893530",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489979758",
           "name": "Tizen Community",
-          "tag_name": "community-1172",
-          "published_at": "2026-12-20T09:56:51Z",
+          "tag_name": "community-1173",
+          "published_at": "2026-12-20T11:58:02Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel-Lite.wgt",
-              "size": 96129,
-              "digest": "sha256:82c84e8453fbce7265fdbc22a7f765dafd1c208c4d725d87b9d7ae30d8006b57",
-              "package_version": "1.1.1",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
+              "name": "CameraPip.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/CameraPip.wgt",
+              "size": 42781,
+              "digest": "sha256:e8a2550452850636475bc458fce5a21ee00ecadbac0651fd4a1882465433e180",
+              "package_version": "1.0.0",
+              "app_id": "CamPip0001.CameraPip",
+              "package_id": "CamPip0001",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+              "icon": "https://apps2samsung.com/catalog/icons/72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24.png",
+              "icon_digest": "sha256:72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24"
             },
             {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel.wgt",
-              "size": 5690502,
-              "digest": "sha256:42080dabf90b1c24533611aa8b5dd162ef392b5dfcb789f7d3bc76884d519548",
-              "package_version": "1.58.1",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+              "name": "Copenhagen-Weather.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/Copenhagen-Weather.wgt",
+              "size": 42097,
+              "digest": "sha256:01f88e43edcba896d0a6dc4da6ea60b65f503529526446a825ed8f965bad2f76",
+              "package_version": "1.0.0",
+              "app_id": "WxCph00001.CopenhagenWeather",
+              "package_id": "WxCph00001",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
+              "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
             },
             {
-              "name": "TizenTube-2.4-Native.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/TizenTube-2.4-Native.wgt",
-              "size": 922011,
-              "digest": "sha256:e328c2cec0fa99a2d833bdaac174e4ab24952c5ad177490392a95441d19d3ea9",
-              "package_version": "1.0.19",
-              "app_id": "TznLegacy1.TV",
-              "package_id": "TznLegacy1",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
-              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
+              "name": "TvFin.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/TvFin.wgt",
+              "size": 67853,
+              "digest": "sha256:e119d17630edb7b5f2047b1bd709bef1daed1167240859a605a288edecb1beb5",
+              "package_version": "1.17.1",
+              "app_id": "TvFinPlay1.TvFin",
+              "package_id": "TvFinPlay1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
+              "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
             },
             {
               "name": "Abrar.wgt",
@@ -3626,18 +3626,6 @@
               "icon_digest": "sha256:73a51d38becd5ebe9c389c47762e970c329c1c4aca0bff480a88a4c5de17436e"
             },
             {
-              "name": "CameraPip.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/CameraPip.wgt",
-              "size": 42491,
-              "digest": "sha256:3a597bf8a881cd0e53d2ed1f2d017b5a71cde7e6ee191976312f5f513dfab9ee",
-              "package_version": "1.0.0",
-              "app_id": "CamPip0001.CameraPip",
-              "package_id": "CamPip0001",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24.png",
-              "icon_digest": "sha256:72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24"
-            },
-            {
               "name": "Chiaki-Tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Chiaki-Tizen.wgt",
               "size": 1846734,
@@ -3672,18 +3660,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
               "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
-            },
-            {
-              "name": "Copenhagen-Weather.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Copenhagen-Weather.wgt",
-              "size": 42097,
-              "digest": "sha256:547536c5e07b52717bbbd06ea8aa97f1de0fe6e56fc9c50139a746ed06f69d0b",
-              "package_version": "1.0.0",
-              "app_id": "WxCph00001.CopenhagenWeather",
-              "package_id": "WxCph00001",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
-              "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
             },
             {
               "name": "CouchTV.wgt",
@@ -5549,6 +5525,30 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel-Lite.wgt",
+              "size": 96129,
+              "digest": "sha256:82c84e8453fbce7265fdbc22a7f765dafd1c208c4d725d87b9d7ae30d8006b57",
+              "package_version": "1.1.1",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel.wgt",
+              "size": 5690502,
+              "digest": "sha256:42080dabf90b1c24533611aa8b5dd162ef392b5dfcb789f7d3bc76884d519548",
+              "package_version": "1.58.1",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -5703,6 +5703,18 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666.png",
               "icon_digest": "sha256:bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666"
+            },
+            {
+              "name": "TizenTube-2.4-Native.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/TizenTube-2.4-Native.wgt",
+              "size": 922011,
+              "digest": "sha256:e328c2cec0fa99a2d833bdaac174e4ab24952c5ad177490392a95441d19d3ea9",
+              "package_version": "1.0.19",
+              "app_id": "TznLegacy1.TV",
+              "package_id": "TznLegacy1",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
+              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
               "name": "TizenTube-old-tizen.wgt",
@@ -5895,18 +5907,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438.png",
               "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
-            },
-            {
-              "name": "TvFin.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1141/TvFin.wgt",
-              "size": 67592,
-              "digest": "sha256:0cce81148e1888372e46a85b6c18318a4eaa909bab17e60dc2b2248a5706bcf4",
-              "package_version": "1.17.0",
-              "app_id": "TvFinPlay1.TvFin",
-              "package_id": "TvFinPlay1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
-              "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
             },
             {
               "name": "Twitch-Old-Tizen.wgt",
@@ -6163,7 +6163,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/catalog.json"
         }
       ],
       "catalog": {
@@ -6837,9 +6837,9 @@
             "package_id": "CamPip0001",
             "required_version": "2.3",
             "added": "2026-10-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/CameraPip.wgt",
-            "size": 42491,
-            "sha256": "3a597bf8a881cd0e53d2ed1f2d017b5a71cde7e6ee191976312f5f513dfab9ee"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/CameraPip.wgt",
+            "size": 42781,
+            "sha256": "e8a2550452850636475bc458fce5a21ee00ecadbac0651fd4a1882465433e180"
           },
           {
             "file": "Chiaki-Tizen.wgt",
@@ -6916,9 +6916,9 @@
             "package_id": "WxCph00001",
             "required_version": "6.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Copenhagen-Weather.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/Copenhagen-Weather.wgt",
             "size": 42097,
-            "sha256": "547536c5e07b52717bbbd06ea8aa97f1de0fe6e56fc9c50139a746ed06f69d0b"
+            "sha256": "01f88e43edcba896d0a6dc4da6ea60b65f503529526446a825ed8f965bad2f76"
           },
           {
             "file": "CouchTV.wgt",
@@ -10660,14 +10660,14 @@
             "variant": "TvFin",
             "repo": "Tntdruid/TvFin",
             "host": "github",
-            "version": "1.17.0",
+            "version": "1.17.1",
             "app_id": "TvFinPlay1.TvFin",
             "package_id": "TvFinPlay1",
             "required_version": "2.3",
             "added": "2026-12-18",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1141/TvFin.wgt",
-            "size": 67592,
-            "sha256": "0cce81148e1888372e46a85b6c18318a4eaa909bab17e60dc2b2248a5706bcf4",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/TvFin.wgt",
+            "size": 67853,
+            "sha256": "e119d17630edb7b5f2047b1bd709bef1daed1167240859a605a288edecb1beb5",
             "preview_image": "https://raw.githubusercontent.com/Tntdruid/TvFin/main/docs/screenshots/home.png"
           },
           {
