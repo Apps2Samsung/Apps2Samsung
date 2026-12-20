@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:35:56.2901002+00:00",
+  "generatedAt": "2026-12-20T13:58:30.4549314+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1174",
+      "latestTag": "community-1175",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490007490",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490071266",
           "name": "Tizen Community",
-          "tag_name": "community-1174",
-          "published_at": "2026-12-20T12:34:46Z",
+          "tag_name": "community-1175",
+          "published_at": "2026-12-20T13:57:51Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Copenhagen-Weather.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/Copenhagen-Weather.wgt",
-              "size": 42097,
-              "digest": "sha256:f1a7fdf0b28e71c4dc2f7d0a6b81b8991a9fea540dd932cfa3fbeb5cb76e915b",
-              "package_version": "1.0.0",
-              "app_id": "WxCph00001.CopenhagenWeather",
-              "package_id": "WxCph00001",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
-              "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+              "name": "AquaPlay-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/AquaPlay-IPTV.wgt",
+              "size": 2887417,
+              "digest": "sha256:4b03c96242712103c115771dbbf06711d97be484f7106d2efdc2c4c0b6e7db47",
+              "package_version": "1.0.58",
+              "app_id": "AquaPlay02.AquaPlay",
+              "package_id": "AquaPlay02",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9.png",
+              "icon_digest": "sha256:0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9"
             },
             {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/sard-samsung.wgt",
-              "size": 751147,
-              "digest": "sha256:27eeb80a0fe8fa80853c8940aa8b51c832932a32cb9d266c27a80d3b94af4f96",
-              "package_version": "0.3.0",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+              "name": "Chouette-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/Chouette-TV.wgt",
+              "size": 553789,
+              "digest": "sha256:4882910ba5ce2e96f1076569ee438d083dd316ed0aa8d97d675b338bc520f8f5",
+              "package_version": "1.1.2",
+              "app_id": "ChouetteTV.iptv",
+              "package_id": "ChouetteTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
+              "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/KMTV.wgt",
+              "size": 695215,
+              "digest": "sha256:346e73b92d9fc6ee9fd495598e4e7c8519a06fb8e8659fb2337bfbf691d1d26e",
+              "package_version": "1.0.274",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "TizenTube-2.4-Native.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/TizenTube-2.4-Native.wgt",
+              "size": 922779,
+              "digest": "sha256:5c64226e666ce9eec6b99467e85d843a6476244389a5dca9da6bab8561412bdf",
+              "package_version": "1.0.20",
+              "app_id": "TznLegacy1.TV",
+              "package_id": "TznLegacy1",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
+              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
               "name": "Abrar.wgt",
@@ -3458,18 +3482,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/b762cf293ec202c37c7bc9d95f3a8c7e2854e37d66a8c3f9c532d779ee49d278.png",
               "icon_digest": "sha256:b762cf293ec202c37c7bc9d95f3a8c7e2854e37d66a8c3f9c532d779ee49d278"
-            },
-            {
-              "name": "AquaPlay-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/AquaPlay-IPTV.wgt",
-              "size": 2735346,
-              "digest": "sha256:9caf7643fbfc067f93912f727fadc9a486226d64f6cc4d6e6e2c8eb7d21707e9",
-              "package_version": "1.0.57",
-              "app_id": "AquaPlay02.AquaPlay",
-              "package_id": "AquaPlay02",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9.png",
-              "icon_digest": "sha256:0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9"
             },
             {
               "name": "Arn0Launcher.wgt",
@@ -3650,16 +3662,16 @@
               "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
             },
             {
-              "name": "Chouette-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1138/Chouette-TV.wgt",
-              "size": 554022,
-              "digest": "sha256:1f2f3ee5c984f644b49d70124593a5292e45810f5be30afbd0d8cba6ee436b0a",
-              "package_version": "1.1.1",
-              "app_id": "ChouetteTV.iptv",
-              "package_id": "ChouetteTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
-              "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
+              "name": "Copenhagen-Weather.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/Copenhagen-Weather.wgt",
+              "size": 42097,
+              "digest": "sha256:f1a7fdf0b28e71c4dc2f7d0a6b81b8991a9fea540dd932cfa3fbeb5cb76e915b",
+              "package_version": "1.0.0",
+              "app_id": "WxCph00001.CopenhagenWeather",
+              "package_id": "WxCph00001",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
+              "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
             },
             {
               "name": "CouchTV.wgt",
@@ -4187,18 +4199,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/KMTV.wgt",
-              "size": 694606,
-              "digest": "sha256:501d1371b34dcbbdad658ff78a092bd19506bcd887a47d9b91db891d15486461",
-              "package_version": "1.0.272",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -5177,6 +5177,18 @@
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/sard-samsung.wgt",
+              "size": 751147,
+              "digest": "sha256:27eeb80a0fe8fa80853c8940aa8b51c832932a32cb9d266c27a80d3b94af4f96",
+              "package_version": "0.3.0",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+            },
+            {
               "name": "ScummVM-no-games.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/ScummVM-no-games.wgt",
               "size": 29283811,
@@ -5693,18 +5705,6 @@
               "icon_digest": "sha256:bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666"
             },
             {
-              "name": "TizenTube-2.4-Native.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/TizenTube-2.4-Native.wgt",
-              "size": 922011,
-              "digest": "sha256:e328c2cec0fa99a2d833bdaac174e4ab24952c5ad177490392a95441d19d3ea9",
-              "package_version": "1.0.19",
-              "app_id": "TznLegacy1.TV",
-              "package_id": "TznLegacy1",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
-              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
-            },
-            {
               "name": "TizenTube-old-tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1157/TizenTube-old-tizen.wgt",
               "size": 1032401,
@@ -6163,7 +6163,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/catalog.json"
         }
       ],
       "catalog": {
@@ -6555,14 +6555,14 @@
             "variant": "AquaPlay-IPTV",
             "repo": "AquaPlayIPTV/aquaplay-samsung",
             "host": "github",
-            "version": "1.0.57",
+            "version": "1.0.58",
             "app_id": "AquaPlay02.AquaPlay",
             "package_id": "AquaPlay02",
             "required_version": "3.0",
             "added": "2026-10-02",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/AquaPlay-IPTV.wgt",
-            "size": 2735346,
-            "sha256": "9caf7643fbfc067f93912f727fadc9a486226d64f6cc4d6e6e2c8eb7d21707e9",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/AquaPlay-IPTV.wgt",
+            "size": 2887417,
+            "sha256": "4b03c96242712103c115771dbbf06711d97be484f7106d2efdc2c4c0b6e7db47",
             "flags": [
               "closed-source",
               "self-updating"
@@ -6894,14 +6894,14 @@
             "variant": "Chouette-TV",
             "repo": "ipaifix/chouette-tv",
             "host": "github",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "app_id": "ChouetteTV.iptv",
             "package_id": "ChouetteTV",
             "required_version": "2.3",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1138/Chouette-TV.wgt",
-            "size": 554022,
-            "sha256": "1f2f3ee5c984f644b49d70124593a5292e45810f5be30afbd0d8cba6ee436b0a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/Chouette-TV.wgt",
+            "size": 553789,
+            "sha256": "4882910ba5ce2e96f1076569ee438d083dd316ed0aa8d97d675b338bc520f8f5"
           },
           {
             "file": "Copenhagen-Weather.wgt",
@@ -7783,14 +7783,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.272",
+            "version": "1.0.274",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1155/KMTV.wgt",
-            "size": 694606,
-            "sha256": "501d1371b34dcbbdad658ff78a092bd19506bcd887a47d9b91db891d15486461",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/KMTV.wgt",
+            "size": 695215,
+            "sha256": "346e73b92d9fc6ee9fd495598e4e7c8519a06fb8e8659fb2337bfbf691d1d26e",
             "flags": [
               "closed-source",
               "self-updating"
@@ -10331,14 +10331,14 @@
             "variant": "TizenTube-2.4-Native",
             "repo": "numbereleven-a/TizenTube-2.4-Native",
             "host": "github",
-            "version": "1.0.19",
+            "version": "1.0.20",
             "app_id": "TznLegacy1.TV",
             "package_id": "TznLegacy1",
             "required_version": "2.4",
             "added": "2026-11-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/TizenTube-2.4-Native.wgt",
-            "size": 922011,
-            "sha256": "e328c2cec0fa99a2d833bdaac174e4ab24952c5ad177490392a95441d19d3ea9"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1175/TizenTube-2.4-Native.wgt",
+            "size": 922779,
+            "sha256": "5c64226e666ce9eec6b99467e85d843a6476244389a5dca9da6bab8561412bdf"
           },
           {
             "file": "TizenTube-old-tizen.wgt",
