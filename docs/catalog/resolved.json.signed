@@ -1,7 +1,7 @@
-WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR/b4D2a7W8Sh+1cyEmg36awZuesBjxuL9qGlKDHqADIJYsHqNZPlHHI2c7FWDzjhf5INApned6vkqvtctadVRMgORQk0LQFPNPLR/DXHLd2fDz2//YttZwZ7/1VlovioIbDoSxUZrYhNwCa1E/ZYlcLq4pky2TkZThv7c+7tg1i2UKamRALcnMUTDjho6x1a5kWJPLh821ZIAFlS92yEYYLLjwTtFPwZjmxklP9+iDdQ5mXlrWvFLwJStIA1FG9MUEb6/cd5Ucl0Wa1WDjUSW46ve1jpdBcDvZXTvikctJwwHUq3J6WULTKHY2qXrRho/TYGpg8/npDkisg+swAMC1pJByQ12aq9o0NTCjJigCmrvW28tVRVAbpKWA/d82fA9472MjUokX1D0W36E6q0RUP9KMgaWw9M4jyYbPTF2Ms7G7fq3
+hg+4Ni6sWmYoD/6GBNLC8lUKapfD1piZdLTz1MmUp1UMCxHeXAiD5efmbRwWO+vHampfECO3ZF9yrY/xeNsBAe2tSdhpsJF41RNTb7ie/+5itpw3FV2tEAyjHJeaNCHEwgDd9iUe4vJmlw0H1TdtjAPkX6RhFeVgoys9BbHB214HjzJMFOg+6Udkhc5ma+ivrV4LmhABuMPN+xjScyVaaYym6NN+JKufFxbwOoafKPPaXfZ0DnlRGrHNDpG8SlqcQ2m9rnhmXasXn/Bi1DPBPeQ0GtKU3xWU5L7YeYHVpwRbHtoDoVTe2zON6v9NDDWTXgN8A5ux0Q8omS3K2z/Pl3cTERX45eP9oRFI72pscLWNd7Y5Gsnt8z727Umxj4pO0EWRJaX4+5qPYwA0+AjUvp1m/iZNAYM66F8YhYsQOAsY/K9sCYMb2s05wYg9YZd8pCwGMXMJLrRcKWJcxtysVoe8XWF+gDIpEgLDoRtnaAWwPlacWXkfDwrkK9B9mN7N
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:58:38.4728684+00:00",
+  "generatedAt": "2026-12-20T12:35:56.2901002+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,33 +3258,21 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1173",
+      "latestTag": "community-1174",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489979758",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490007490",
           "name": "Tizen Community",
-          "tag_name": "community-1173",
-          "published_at": "2026-12-20T11:58:02Z",
+          "tag_name": "community-1174",
+          "published_at": "2026-12-20T12:34:46Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CameraPip.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/CameraPip.wgt",
-              "size": 42781,
-              "digest": "sha256:e8a2550452850636475bc458fce5a21ee00ecadbac0651fd4a1882465433e180",
-              "package_version": "1.0.0",
-              "app_id": "CamPip0001.CameraPip",
-              "package_id": "CamPip0001",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24.png",
-              "icon_digest": "sha256:72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24"
-            },
-            {
               "name": "Copenhagen-Weather.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/Copenhagen-Weather.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/Copenhagen-Weather.wgt",
               "size": 42097,
-              "digest": "sha256:01f88e43edcba896d0a6dc4da6ea60b65f503529526446a825ed8f965bad2f76",
+              "digest": "sha256:f1a7fdf0b28e71c4dc2f7d0a6b81b8991a9fea540dd932cfa3fbeb5cb76e915b",
               "package_version": "1.0.0",
               "app_id": "WxCph00001.CopenhagenWeather",
               "package_id": "WxCph00001",
@@ -3293,16 +3281,16 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
             },
             {
-              "name": "TvFin.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/TvFin.wgt",
-              "size": 67853,
-              "digest": "sha256:e119d17630edb7b5f2047b1bd709bef1daed1167240859a605a288edecb1beb5",
-              "package_version": "1.17.1",
-              "app_id": "TvFinPlay1.TvFin",
-              "package_id": "TvFinPlay1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
-              "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/sard-samsung.wgt",
+              "size": 751147,
+              "digest": "sha256:27eeb80a0fe8fa80853c8940aa8b51c832932a32cb9d266c27a80d3b94af4f96",
+              "package_version": "0.3.0",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "Abrar.wgt",
@@ -3625,6 +3613,18 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/73a51d38becd5ebe9c389c47762e970c329c1c4aca0bff480a88a4c5de17436e.png",
               "icon_digest": "sha256:73a51d38becd5ebe9c389c47762e970c329c1c4aca0bff480a88a4c5de17436e"
+            },
+            {
+              "name": "CameraPip.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/CameraPip.wgt",
+              "size": 42781,
+              "digest": "sha256:e8a2550452850636475bc458fce5a21ee00ecadbac0651fd4a1882465433e180",
+              "package_version": "1.0.0",
+              "app_id": "CamPip0001.CameraPip",
+              "package_id": "CamPip0001",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24.png",
+              "icon_digest": "sha256:72c8f11623e5159ca11c28f20a147f59392282ea61c9d1dd035e08d7ab723f24"
             },
             {
               "name": "Chiaki-Tizen.wgt",
@@ -5178,18 +5178,6 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/sard-samsung.wgt",
-              "size": 728336,
-              "digest": "sha256:e3113cf827700f56e249e3e684af7b4450d877205e06ecf757a583701557d43c",
-              "package_version": "0.2.18",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
-            },
-            {
               "name": "ScummVM-no-games.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/ScummVM-no-games.wgt",
               "size": 29283811,
@@ -5910,6 +5898,18 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
               "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
             },
             {
+              "name": "TvFin.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/TvFin.wgt",
+              "size": 67853,
+              "digest": "sha256:e119d17630edb7b5f2047b1bd709bef1daed1167240859a605a288edecb1beb5",
+              "package_version": "1.17.1",
+              "app_id": "TvFinPlay1.TvFin",
+              "package_id": "TvFinPlay1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
+              "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
+            },
+            {
               "name": "Twitch-Old-Tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/Twitch-Old-Tizen.wgt",
               "size": 430142,
@@ -6164,7 +6164,7 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/catalog.json"
         }
       ],
       "catalog": {
@@ -6917,9 +6917,9 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
             "package_id": "WxCph00001",
             "required_version": "6.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1173/Copenhagen-Weather.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/Copenhagen-Weather.wgt",
             "size": 42097,
-            "sha256": "01f88e43edcba896d0a6dc4da6ea60b65f503529526446a825ed8f965bad2f76"
+            "sha256": "f1a7fdf0b28e71c4dc2f7d0a6b81b8991a9fea540dd932cfa3fbeb5cb76e915b"
           },
           {
             "file": "CouchTV.wgt",
@@ -9395,14 +9395,14 @@ WkR0dsJ7JPJ8k5LsO8DQGQYKWX9n0sqCAdJMnMbTJDmXtYY2G9GhhZJ7+VZn2Xqqfam6xhRTw1hVYxyR
             "variant": "sard-samsung",
             "repo": "d7ooye/sard-samsung",
             "host": "github",
-            "version": "0.2.18",
+            "version": "0.3.0",
             "app_id": "SardTv7Sm1.SARD",
             "package_id": "SardTv7Sm1",
             "required_version": "3.0",
             "added": "2026-11-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/sard-samsung.wgt",
-            "size": 728336,
-            "sha256": "e3113cf827700f56e249e3e684af7b4450d877205e06ecf757a583701557d43c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/sard-samsung.wgt",
+            "size": 751147,
+            "sha256": "27eeb80a0fe8fa80853c8940aa8b51c832932a32cb9d266c27a80d3b94af4f96",
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
