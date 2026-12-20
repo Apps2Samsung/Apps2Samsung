@@ -1,7 +1,7 @@
-IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfqKH68Pu+c4MJO1/jnQiCFlagfOtVCh4GHkKSVvNvMuRVENYJWb41Py9Pwkc/YBfdajFYGztktm7iBNi/7k6osXv4euSusYDtGCTou1vzabpM7MHyH71Bj4NFVZKAeBOT/2UwIqAVHBYl+ygIEYrK/+H2rdnszbizulKMdTx01CUjZjVxBhNvmgK2BX2DjJ1yHGDtazzkq+KNO5pSGDxiAXChaUKrUk9wZcoT6BgmarJUipK0D2+uzbpAFxnfqAmvqAq2TsrZB6hpyQ4RLj2WbzOLON1gbkpN6eNn6cs+QG2iNgYkqHxabDLTiv+vzAV7UZjIJqUjRmSY4UxBl5dTiR7vcW2iCnkFm6/K1SNkqx2YmpEY0DsoqfqLb8P9y4oDUTznl8XZJ8DuLhQ16qqXoNDa718TKCe5ngVgTiDSFcRfOp3U9
+Fv/fjI3XzDm9i0f/NFFGbCHH7BaicPCnraaDIqrkyl7C0kGMYMwsw/wDKvyXWDh+b5flQuG3kJN9U9hPqlvd5rYc58NHo+W/KKX5VyOE5JE/3haRp4rGlwSldxoQbmzcFfIK/HaT2etGMoI5BzsvKsArpj6eRhVCXoE/XfQAqD5iX3KlEG5hEDegl1b7jxteCAsJQR2/gb1qNAEyHGvpZ6LHyjEPsOYdJGgXEZaXMgDdZh3LX6DEmnt3sVHLmXY0OaCIALdfhcafhEESSGGdC6TA4S6gdbMB3yvVSul4nLEHiO2ES9WoKl7CVSikIIQU3n0k9yrEt8x7rfg8JshhEiLBcJcM/S5R7h5drjV2F09HFRAqUiL6ozWyy2nLF1L24JHpVUZb9GiqjTVPWfvNpKA9vX+J8tIj3Uw/eqBZlsdE55BnY3H0ujuKMADXROdI0kUBcG3JI5cy/R+ukFqYjr1TZb8QVnr9NGq+CEY5kNFzGdpYE5DO23J6Jk4LuFcW
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T07:03:52.5659493+00:00",
+  "generatedAt": "2026-12-20T07:07:03.3039087+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,27 @@ IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfq
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1168",
+      "latestTag": "community-1169",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489784930",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489786646",
           "name": "Tizen Community",
-          "tag_name": "community-1168",
-          "published_at": "2026-12-20T07:03:07Z",
+          "tag_name": "community-1169",
+          "published_at": "2026-12-20T07:06:21Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "MaccaTV-2.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1168/MaccaTV-2.wgt",
-              "size": 212806,
-              "digest": "sha256:165b2abe4a4224f9ae833e4403c654f3e4387b2988cc737d0dcc2208ab944df4",
-              "package_version": "1.3.0",
-              "app_id": "MaccaTV001.MaccaTV",
-              "package_id": "MaccaTV001",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
-              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
+              "name": "TizenTubeX.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1169/TizenTubeX.wgt",
+              "size": 1830935,
+              "digest": "sha256:90c8e8cd1547ae23edb8542cd35d395185a6e55cb5f4fad38a3441122766ce2d",
+              "package_version": "2.0.0",
+              "app_id": "ttx2K8m4R9.TizenTubeX",
+              "package_id": "ttx2K8m4R9",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e.png",
+              "icon_digest": "sha256:c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e"
             },
             {
               "name": "Abrar.wgt",
@@ -4332,6 +4332,18 @@ IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfq
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
               "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
+            },
+            {
+              "name": "MaccaTV-2.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1168/MaccaTV-2.wgt",
+              "size": 212806,
+              "digest": "sha256:165b2abe4a4224f9ae833e4403c654f3e4387b2988cc737d0dcc2208ab944df4",
+              "package_version": "1.3.0",
+              "app_id": "MaccaTV001.MaccaTV",
+              "package_id": "MaccaTV001",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
+              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
             },
             {
               "name": "MakkaIPTV.wgt",
@@ -5730,18 +5742,6 @@ IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfq
               "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
             },
             {
-              "name": "TizenTubeX.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1166/TizenTubeX.wgt",
-              "size": 1830935,
-              "digest": "sha256:90c8e8cd1547ae23edb8542cd35d395185a6e55cb5f4fad38a3441122766ce2d",
-              "package_version": "2.0.0",
-              "app_id": "ttx2K8m4R9.TizenTubeX",
-              "package_id": "ttx2K8m4R9",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e.png",
-              "icon_digest": "sha256:c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e"
-            },
-            {
               "name": "TizenUtility.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenUtility.wgt",
               "size": 14497,
@@ -6152,7 +6152,7 @@ IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfq
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1168/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1169/catalog.json"
         }
       ],
       "catalog": {
@@ -10373,10 +10373,9 @@ IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfq
           {
             "file": "TizenTubeX.wgt",
             "name": "TizenTubeX",
-            "description": "Ad-free, SponsorBlock-powered YouTube for Samsung Tizen TVs (fork of TizenTube) with DeArrow, 4K HDR playback controls and a self-contained Cobalt launcher.",
+            "description": "YouTube without ads or sponsor segments for Samsung TVs, with hardware 4K HDR playback. A fork of TizenTube that installs beside the stock YouTube app, keeps the native YouTube TV interface and signs in with your usual QR code.",
             "category": "streaming",
-            "group": "TizenTube",
-            "variant": "REFFIXX \u00B7 TizenTubeX",
+            "variant": "TizenTubeX",
             "repo": "REFFIXX/TizenTubeX",
             "host": "github",
             "version": "2.0.0",
@@ -10384,7 +10383,7 @@ IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfq
             "package_id": "ttx2K8m4R9",
             "required_version": "3.0",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1166/TizenTubeX.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1169/TizenTubeX.wgt",
             "size": 1830935,
             "sha256": "90c8e8cd1547ae23edb8542cd35d395185a6e55cb5f4fad38a3441122766ce2d"
           },
