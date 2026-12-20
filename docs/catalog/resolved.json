@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:32:55.9433252+00:00",
+  "generatedAt": "2026-12-20T09:58:17.3410582+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,31 +3257,19 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1171",
+      "latestTag": "community-1172",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489815630",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489893530",
           "name": "Tizen Community",
-          "tag_name": "community-1171",
-          "published_at": "2026-12-20T07:57:12Z",
+          "tag_name": "community-1172",
+          "published_at": "2026-12-20T09:56:51Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Telegram-Videos.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/Telegram-Videos.wgt",
-              "size": 2030747,
-              "digest": "sha256:439ceb4ad508d71a59663b6a246b5289f9d137eec8aaccac1cb61dafe1e7774e",
-              "package_version": "1.3.2",
-              "app_id": "TgTvVideo0.TgVideo",
-              "package_id": "TgTvVideo0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
-              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
-            },
-            {
               "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel-Lite.wgt",
               "size": 96129,
               "digest": "sha256:82c84e8453fbce7265fdbc22a7f765dafd1c208c4d725d87b9d7ae30d8006b57",
               "package_version": "1.1.1",
@@ -3293,15 +3281,27 @@
             },
             {
               "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/Tessel.wgt",
-              "size": 5690259,
-              "digest": "sha256:01b7c2f484847784dec560c8c412a635e175c91fccc7bf91f4c0a607688d40b0",
-              "package_version": "1.58.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel.wgt",
+              "size": 5690502,
+              "digest": "sha256:42080dabf90b1c24533611aa8b5dd162ef392b5dfcb789f7d3bc76884d519548",
+              "package_version": "1.58.1",
               "app_id": "madebypatk.vlcweb",
               "package_id": "madebypatk",
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
               "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "TizenTube-2.4-Native.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/TizenTube-2.4-Native.wgt",
+              "size": 922011,
+              "digest": "sha256:e328c2cec0fa99a2d833bdaac174e4ab24952c5ad177490392a95441d19d3ea9",
+              "package_version": "1.0.19",
+              "app_id": "TznLegacy1.TV",
+              "package_id": "TznLegacy1",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
+              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
               "name": "Abrar.wgt",
@@ -5525,6 +5525,18 @@
               "icon_digest": "sha256:3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5"
             },
             {
+              "name": "Telegram-Videos.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/Telegram-Videos.wgt",
+              "size": 2030747,
+              "digest": "sha256:439ceb4ad508d71a59663b6a246b5289f9d137eec8aaccac1cb61dafe1e7774e",
+              "package_version": "1.3.2",
+              "app_id": "TgTvVideo0.TgVideo",
+              "package_id": "TgTvVideo0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
+              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
+            },
+            {
               "name": "Televis.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Televis.wgt",
               "size": 3531766,
@@ -5691,18 +5703,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666.png",
               "icon_digest": "sha256:bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666"
-            },
-            {
-              "name": "TizenTube-2.4-Native.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/TizenTube-2.4-Native.wgt",
-              "size": 918405,
-              "digest": "sha256:8289ca7e336485df60fc9ceadaf43155e154c01036f850c652707a00d45e695d",
-              "package_version": "1.0.17",
-              "app_id": "TznLegacy1.TV",
-              "package_id": "TznLegacy1",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
-              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
               "name": "TizenTube-old-tizen.wgt",
@@ -6163,7 +6163,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/catalog.json"
         }
       ],
       "catalog": {
@@ -10003,7 +10003,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel-Lite.wgt",
             "size": 96129,
             "sha256": "82c84e8453fbce7265fdbc22a7f765dafd1c208c4d725d87b9d7ae30d8006b57",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -10017,14 +10017,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.58.0",
+            "version": "1.58.1",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1171/Tessel.wgt",
-            "size": 5690259,
-            "sha256": "01b7c2f484847784dec560c8c412a635e175c91fccc7bf91f4c0a607688d40b0",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/Tessel.wgt",
+            "size": 5690502,
+            "sha256": "42080dabf90b1c24533611aa8b5dd162ef392b5dfcb789f7d3bc76884d519548",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
@@ -10331,14 +10331,14 @@
             "variant": "TizenTube-2.4-Native",
             "repo": "numbereleven-a/TizenTube-2.4-Native",
             "host": "github",
-            "version": "1.0.17",
+            "version": "1.0.19",
             "app_id": "TznLegacy1.TV",
             "package_id": "TznLegacy1",
             "required_version": "2.4",
             "added": "2026-11-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/TizenTube-2.4-Native.wgt",
-            "size": 918405,
-            "sha256": "8289ca7e336485df60fc9ceadaf43155e154c01036f850c652707a00d45e695d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1172/TizenTube-2.4-Native.wgt",
+            "size": 922011,
+            "sha256": "e328c2cec0fa99a2d833bdaac174e4ab24952c5ad177490392a95441d19d3ea9"
           },
           {
             "file": "TizenTube-old-tizen.wgt",
