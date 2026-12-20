@@ -1,7 +1,7 @@
-aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpyyDmKZeOgj8kUNqIKxFJKqcGRkrgfi0OkrUtgb/BU2GmcL9y240eSIM9U7aNanv3exEkGglQ4k4N9bhF3PxB2pbYL4Lfvmhfd/BjfGfrSffMdhRUnmAdR49PSSzPMit4MthwMyaSkFtRT3Ny3eGuhzVKMVFpJs5HIQfiw7bGAUFw8WxYgAw7xvxKlIsp/iWD+/DiZlyl5Lm3DCE9wT5T0LL3NkeOtQAV+8foyj9NDnHm6Tfs9QNQBdNHIObSqWE7vDJTSvYoLwJt+AN4KWUvNNnDbqW70dbo+o/ypmTr7Im9psW/qy/O0c1qmBOr88cK9ALaDkNEFbGElosGg0jOUZR3uN4LJ5siSh76yv7MQv4c1cI03Q/4KU4sMj0hENq1RI0UXYe9BeTjEvGz1sM0x28iJDrHWobuVRgRT3yHuX18YV9/J
+NsniJoQ4UXe9/L+UoCRqEUcmj/jc8rbLiVQ8xkqNWdf2Ga+T0tzEuNoOLfGJVBpeXHc8bkr5DwreNWHRgK3guR2zDvVdq9gUYWqspYQ6J6Asf+yPSBlBNJhjsdsX23ftLq5EC5AaoHWjuMaqg68M+VZVLfPfViCZQm16righ9ZhA9Kvo+Wk5NSdjODNMzNvpa+I4nd1OY9eKknA19PVuN40yDmGUJNxBufb27cF3WZKlUiMxA+R1j2jEkwbrkosVv0kdsPLyiUgZqnVo/A9LNTmloe+wKA/I1t1tBIiPXubq4dZUgIKf4OvMGUi40dB1EycDtQxMIEhDs+Cjt4BCLBjH0ofFtEWeDrKmlhSSCqLWZxgv50ecWIgCA1d7TJhsnb5B64iA7+1u12PU1arr4LGV0lN3Wb5bZMRW0jnboxbgPgfBwSvj35NeVjyx1oPTEgC04X0rKox68ZUpJumUdPbsiFMSd5YeFeDtf1RwBeEhi/gtoqAkCU1keE2YDIGV
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T01:57:52.3229941+00:00",
+  "generatedAt": "2026-12-20T03:57:32.9664434+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,51 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1164",
+      "latestTag": "community-1165",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489624129",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489687361",
           "name": "Tizen Community",
-          "tag_name": "community-1164",
-          "published_at": "2026-12-20T01:57:09Z",
+          "tag_name": "community-1165",
+          "published_at": "2026-12-20T03:56:58Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Lumora-TV.wgt",
+              "size": 3505567,
+              "digest": "sha256:b5dc74847d624ad2f7868037f5301ef93c5142cb0cdb1ed504f1313e5ec3e760",
+              "package_version": "5.2.4",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
+            },
+            {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1164/Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Pley.wgt",
               "size": 533616,
-              "digest": "sha256:557c26472a26adbe3f74aeb38beb3f39f8fc71f6c807b250bb7b2e114a8de6ce",
+              "digest": "sha256:c66edcde067c77012855fbdebe4ab9de46e6bb75465fa6f93aa146fbd77a88ee",
               "package_version": "0.1.26",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "Telegram-Videos.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Telegram-Videos.wgt",
+              "size": 2016663,
+              "digest": "sha256:1ea820b26e50de9cf74046fb7e3d267e8c7fc1c11331ff786bd1fb94ec04267b",
+              "package_version": "1.3.0",
+              "app_id": "TgTvVideo0.TgVideo",
+              "package_id": "TgTvVideo0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
+              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
             },
             {
               "name": "Abrar.wgt",
@@ -4320,18 +4344,6 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd.png",
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
-            },
-            {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Lumora-TV.wgt",
-              "size": 3497494,
-              "digest": "sha256:e0e87e5b61d8a883bdbb3fd2dd3d49d0925673003908ae48a45e8dfd5179c1fc",
-              "package_version": "5.2.3",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
             },
             {
               "name": "MakkaIPTV.wgt",
@@ -5466,18 +5478,6 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
               "icon_digest": "sha256:3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5"
             },
             {
-              "name": "Telegram-Videos.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1135/Telegram-Videos.wgt",
-              "size": 2009537,
-              "digest": "sha256:f4e025413441d5874dd38cc65cdc841289223e695463adb3eeab94119ffc2bd1",
-              "package_version": "1.2.22",
-              "app_id": "TgTvVideo0.TgVideo",
-              "package_id": "TgTvVideo0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
-              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
-            },
-            {
               "name": "Televis.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1158/Televis.wgt",
               "size": 3531766,
@@ -6140,7 +6140,7 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1164/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/catalog.json"
         }
       ],
       "catalog": {
@@ -7964,14 +7964,14 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
             "variant": "Lumora-TV",
             "repo": "mejri02/Lumora-TV_iptv_tizen",
             "host": "github",
-            "version": "5.2.3",
+            "version": "5.2.4",
             "app_id": "LumoraTV12.Lumora",
             "package_id": "LumoraTV12",
             "required_version": "5.0",
             "added": "2026-11-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1154/Lumora-TV.wgt",
-            "size": 3497494,
-            "sha256": "e0e87e5b61d8a883bdbb3fd2dd3d49d0925673003908ae48a45e8dfd5179c1fc"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Lumora-TV.wgt",
+            "size": 3505567,
+            "sha256": "b5dc74847d624ad2f7868037f5301ef93c5142cb0cdb1ed504f1313e5ec3e760"
           },
           {
             "file": "MakkaIPTV.wgt",
@@ -8825,9 +8825,9 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1164/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Pley.wgt",
             "size": 533616,
-            "sha256": "557c26472a26adbe3f74aeb38beb3f39f8fc71f6c807b250bb7b2e114a8de6ce"
+            "sha256": "c66edcde067c77012855fbdebe4ab9de46e6bb75465fa6f93aa146fbd77a88ee"
           },
           {
             "file": "Prairie.tpk",
@@ -9894,14 +9894,14 @@ aFvCVCRDjtJ7fLH88PbXnq2fSP5++8A1BpO+7xkfqB7zh7o5aGf4bvXO4TJjQP2hmsSsO2NVdHhLGqpy
             "variant": "Telegram-Videos",
             "repo": "titlog/telegram-tizen",
             "host": "github",
-            "version": "1.2.22",
+            "version": "1.3.0",
             "app_id": "TgTvVideo0.TgVideo",
             "package_id": "TgTvVideo0",
             "required_version": "5.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1135/Telegram-Videos.wgt",
-            "size": 2009537,
-            "sha256": "f4e025413441d5874dd38cc65cdc841289223e695463adb3eeab94119ffc2bd1",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Telegram-Videos.wgt",
+            "size": 2016663,
+            "sha256": "1ea820b26e50de9cf74046fb7e3d267e8c7fc1c11331ff786bd1fb94ec04267b",
             "flags": [
               "self-updating"
             ]
