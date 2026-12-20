@@ -1,7 +1,7 @@
-GoEIdkiXytDNwiRkX7Q9YbZ3se6nyjNDhvibvZom0aRuuWYaLE/LFd7nzO9p+R8+yC/phCE0/x94EWgqgR81Kl3h+26R5eEa4b9aM0byG4y2JtN2bchGotMWgEQi/oCblcIDDg3rJ3eWBZGKViHQQa859j6i3MsQoOuzUJD+Caf+yO4FUHrCiplknQX06EG1QW4svIS5LXbPt0UxMk1FeIan+gVZTzT+N6KN/Ow9Br51IVzSW4vTWrIYrTCYEzVs7hU9A1RMdqFr6emcy5OnjBfooFkfxgPCNeZKc1ASVmWKOXW8uREhEwNTAC0NJY+UO/HwiaOxFDcovZTjtpUMWD9FZvEr8Hy4cd6LWgXz3ejbUmHKWAT6VoUdiktwmZFFyDlVGs6xQaLd7Cb8YAz7czumShrUIIJaJQw9k2I4sBKUtHAdnrAu/eMuBkKmVUAeLsuauLZbT48QA07UT0CVXv4Cg3wKYqII2JJjJukv/vukqyUXoewBZLZIx4bg1FJg
+IRF7JlcXoceppJk3kntU5dCLV8HfN6bBMUGFA5xwJvpXCN8L+ia3+l3RPJHoEHrFS42Jvw8TFhCELcfqKH68Pu+c4MJO1/jnQiCFlagfOtVCh4GHkKSVvNvMuRVENYJWb41Py9Pwkc/YBfdajFYGztktm7iBNi/7k6osXv4euSusYDtGCTou1vzabpM7MHyH71Bj4NFVZKAeBOT/2UwIqAVHBYl+ygIEYrK/+H2rdnszbizulKMdTx01CUjZjVxBhNvmgK2BX2DjJ1yHGDtazzkq+KNO5pSGDxiAXChaUKrUk9wZcoT6BgmarJUipK0D2+uzbpAFxnfqAmvqAq2TsrZB6hpyQ4RLj2WbzOLON1gbkpN6eNn6cs+QG2iNgYkqHxabDLTiv+vzAV7UZjIJqUjRmSY4UxBl5dTiR7vcW2iCnkFm6/K1SNkqx2YmpEY0DsoqfqLb8P9y4oDUTznl8XZJ8DuLhQ16qqXoNDa718TKCe5ngVgTiDSFcRfOp3U9
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T05:58:04.4065996+00:00",
+  "generatedAt": "2026-12-20T07:03:52.5659493+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,27 @@ GoEIdkiXytDNwiRkX7Q9YbZ3se6nyjNDhvibvZom0aRuuWYaLE/LFd7nzO9p+R8+yC/phCE0/x94EWgq
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1167",
+      "latestTag": "community-1168",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489749772",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/489784930",
           "name": "Tizen Community",
-          "tag_name": "community-1167",
-          "published_at": "2026-12-20T05:57:19Z",
+          "tag_name": "community-1168",
+          "published_at": "2026-12-20T07:03:07Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1167/Pley.wgt",
-              "size": 533616,
-              "digest": "sha256:8eb907ea3d7d881578d8e23570d42e37549360a9d7de055197bd444e75ef1111",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "MaccaTV-2.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1168/MaccaTV-2.wgt",
+              "size": 212806,
+              "digest": "sha256:165b2abe4a4224f9ae833e4403c654f3e4387b2988cc737d0dcc2208ab944df4",
+              "package_version": "1.3.0",
+              "app_id": "MaccaTV001.MaccaTV",
+              "package_id": "MaccaTV001",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
+              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
             },
             {
               "name": "Abrar.wgt",
@@ -4830,6 +4830,18 @@ GoEIdkiXytDNwiRkX7Q9YbZ3se6nyjNDhvibvZom0aRuuWYaLE/LFd7nzO9p+R8+yC/phCE0/x94EWgq
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1167/Pley.wgt",
+              "size": 533616,
+              "digest": "sha256:8eb907ea3d7d881578d8e23570d42e37549360a9d7de055197bd444e75ef1111",
+              "package_version": "0.1.26",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -6140,7 +6152,7 @@ GoEIdkiXytDNwiRkX7Q9YbZ3se6nyjNDhvibvZom0aRuuWYaLE/LFd7nzO9p+R8+yC/phCE0/x94EWgq
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1167/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1168/catalog.json"
         }
       ],
       "catalog": {
@@ -7972,6 +7984,26 @@ GoEIdkiXytDNwiRkX7Q9YbZ3se6nyjNDhvibvZom0aRuuWYaLE/LFd7nzO9p+R8+yC/phCE0/x94EWgq
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1165/Lumora-TV.wgt",
             "size": 3505567,
             "sha256": "b5dc74847d624ad2f7868037f5301ef93c5142cb0cdb1ed504f1313e5ec3e760"
+          },
+          {
+            "file": "MaccaTV-2.wgt",
+            "name": "MaccaTv",
+            "description": "Arabic-first player for Samsung Tizen TVs: sign in with your own server details for live channels, movies and series, with resume playback and a Quran section.",
+            "category": "iptv",
+            "variant": "MaccaTV-2",
+            "repo": "mosabrymo88-oss/macca-tv",
+            "host": "github",
+            "version": "1.3.0",
+            "app_id": "MaccaTV001.MaccaTV",
+            "package_id": "MaccaTV001",
+            "required_version": "2.3",
+            "added": "2026-12-20",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1168/MaccaTV-2.wgt",
+            "size": 212806,
+            "sha256": "165b2abe4a4224f9ae833e4403c654f3e4387b2988cc737d0dcc2208ab944df4",
+            "flags": [
+              "closed-source"
+            ]
           },
           {
             "file": "MakkaIPTV.wgt",
