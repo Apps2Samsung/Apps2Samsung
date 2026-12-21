@@ -1,7 +1,7 @@
-rvtaDPxOgltTQw5si9fKjyRQgF/UsX03PyQCCFPgime6qgHCFpFu3x1nyGrANlCfoVtERyKle5zbKFQfK4zEus3sqTGARwBOvXuAxXjKC6773W3VgXy4lXB/7uLyK0/e6sYFdViFHt3gc9/p+bbnNuDjdLh9lHEZrBdeHpHzcGeE4z/JPhF42RaciHa6Qwex3A1+IkfD6fjQgFlKjr9zUwnP7Az3n+I0m/cq/2pwTR6gG39RLPTvwoYMd/bMghvhR2f8grB83n4XDq7oD91wx1dXe9fuOpMpaIbFw3+gAXd4ZIlIwSig2kirBZUwLfaoCNxH3C+YeNvZQ32GLd4askXD9hoXa1pgVvNoZ7kqmVzoEjOMscwPb5AHJiEndHo89Ejthz6WPzlATnxilrbb+8y6oYKA0XhD82lGIeXwEfgcNtMx2rXwsfXu7t4ADO4Z9nnyKcDbbG5AqB0i7/sSjrKeIf8xZIjlF33WRohn1LDWQ6BNSoso7Wg/T9t2OGSx
+gY+hNrVsUIetFW7VcIChqK/5hPuSQSIj89QrHB+vFEyS+QR+CN9ky+VCWqEnGupc3NIBFIwIZxiyPt9qUe2sbhB+MVhOOvpYsGRCItOIa3CGkIl1S1oYyq2M45hjmWcbNKC/WO58V03Y7KzC9SiqToD+ArcAqHk8BoMV0gher0UFpAhzVGbTIC3ekj9JpV+wr8F6060+yjbnsPINZDOgIxGBa525vjioxXcdYsoiQj5DsTVEsfkC72LNTS9XpDOEqVhOCBM0ZIYdF/xxa3puX/VEcK64aFdlIkB48tyf0KolOt0FQd3EPpnPoWF/b2FCgS7Twj0C6Prt2firNESb/HTmJ+rDdM0PigXSujt0hf0fmABPZaqusMsMZKahxYnu1uI4eQ60rGyaQ7XYcLyu6BGlGFZu2HYzAQAwnr9aIZeNSyeYrLRI8mWroX57+r5Wt4+k+vP0Jxnq3e7spvDuy3m03L7kSyqnf0M9Vhns4YU4Fyrrk1sahoDzw+nX83Vr
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T09:59:13.0867583+00:00",
+  "generatedAt": "2026-12-21T11:59:08.0049653+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,39 @@ rvtaDPxOgltTQw5si9fKjyRQgF/UsX03PyQCCFPgime6qgHCFpFu3x1nyGrANlCfoVtERyKle5zbKFQf
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1189",
+      "latestTag": "community-1190",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490999513",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491140035",
           "name": "Tizen Community",
-          "tag_name": "community-1189",
-          "published_at": "2026-12-21T09:58:27Z",
+          "tag_name": "community-1190",
+          "published_at": "2026-12-21T11:58:28Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1189/MonoServer.wgt",
-              "size": 1519760,
-              "digest": "sha256:01b597daf4f99efcefc9e4fbeb7648c7525d60732880c73b1eb4a442568af610",
-              "package_version": "2.0.12",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/MonoServer.wgt",
+              "size": 5442657,
+              "digest": "sha256:ed472d995804999225ec436b9b2476c31534574644f5c51048e6e42d6f11e2fb",
+              "package_version": "2.0.13",
               "app_id": "TorrServr1.TorrServer",
               "package_id": "TorrServr1",
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
               "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/NuvioTV-Official.wgt",
+              "size": 18010110,
+              "digest": "sha256:8a97e1f1f20f36f92e1e16095a77cd9d3493f9262b486ad70ad0377fbf3fba9c",
+              "package_version": "1.7.0",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "Abrar.wgt",
@@ -4660,18 +4672,6 @@ rvtaDPxOgltTQw5si9fKjyRQgF/UsX03PyQCCFPgime6qgHCFpFu3x1nyGrANlCfoVtERyKle5zbKFQf
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/NuvioTV-Official.wgt",
-              "size": 17993932,
-              "digest": "sha256:a6a523ab3e66330df479466349618b5696e3e8cf260bb0fabdf5e4f41890b0da",
-              "package_version": "1.6.5",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "Nyx.wgt",
@@ -6176,7 +6176,7 @@ rvtaDPxOgltTQw5si9fKjyRQgF/UsX03PyQCCFPgime6qgHCFpFu3x1nyGrANlCfoVtERyKle5zbKFQf
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1189/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/catalog.json"
         }
       ],
       "catalog": {
@@ -8158,14 +8158,14 @@ rvtaDPxOgltTQw5si9fKjyRQgF/UsX03PyQCCFPgime6qgHCFpFu3x1nyGrANlCfoVtERyKle5zbKFQf
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.12",
+            "version": "2.0.13",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1189/MonoServer.wgt",
-            "size": 1519760,
-            "sha256": "01b597daf4f99efcefc9e4fbeb7648c7525d60732880c73b1eb4a442568af610"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/MonoServer.wgt",
+            "size": 5442657,
+            "sha256": "ed472d995804999225ec436b9b2476c31534574644f5c51048e6e42d6f11e2fb"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -8586,14 +8586,14 @@ rvtaDPxOgltTQw5si9fKjyRQgF/UsX03PyQCCFPgime6qgHCFpFu3x1nyGrANlCfoVtERyKle5zbKFQf
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.6.5",
+            "version": "1.7.0",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/NuvioTV-Official.wgt",
-            "size": 17993932,
-            "sha256": "a6a523ab3e66330df479466349618b5696e3e8cf260bb0fabdf5e4f41890b0da"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/NuvioTV-Official.wgt",
+            "size": 18010110,
+            "sha256": "8a97e1f1f20f36f92e1e16095a77cd9d3493f9262b486ad70ad0377fbf3fba9c"
           },
           {
             "file": "Nyx.wgt",
