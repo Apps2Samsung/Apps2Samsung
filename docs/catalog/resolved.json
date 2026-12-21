@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:35:55.2793734+00:00",
+  "generatedAt": "2026-12-21T18:05:09.3649408+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1196",
+      "latestTag": "community-1197",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491591790",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491601115",
           "name": "Tizen Community",
-          "tag_name": "community-1196",
-          "published_at": "2026-12-21T17:35:16Z",
+          "tag_name": "community-1197",
+          "published_at": "2026-12-21T17:42:22Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/APLTV.wgt",
-              "size": 2332965,
-              "digest": "sha256:aa6c3ac4ea18ce14073d0a16c28c472169b0b2bbf17c1f1e94d397c3a452211e",
-              "package_version": "2.4.2",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1197/youtube-mod-rust.wgt",
+              "size": 53193,
+              "digest": "sha256:ea04a7361bdab80e75d5dbb598077e82b13822854c982a663f599256d7f6a6b8",
+              "package_version": "2.3.10",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "Abrar.wgt",
@@ -3422,6 +3422,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
               "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/APLTV.wgt",
+              "size": 2332965,
+              "digest": "sha256:aa6c3ac4ea18ce14073d0a16c28c472169b0b2bbf17c1f1e94d397c3a452211e",
+              "package_version": "2.4.2",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
+              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -6211,7 +6223,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1197/catalog.json"
         }
       ],
       "catalog": {
@@ -11192,6 +11204,24 @@
             "flags": [
               "self-updating"
             ]
+          },
+          {
+            "file": "youtube-mod-rust.wgt",
+            "name": "YouTube Mod Rust",
+            "description": "Ad-free YouTube TV for Samsung Tizen 6.5\u002B TVs with SponsorBlock, ad blocking, an on-TV settings menu (quality, subtitles, speed, sleep timer) and a clean watch overlay, built as a Rust/WASM loader (Chromium 80\u002B).",
+            "category": "streaming",
+            "variant": "youtube-mod-rust",
+            "repo": "arifstia/youtube-mod-rust",
+            "host": "github",
+            "version": "2.3.10",
+            "app_id": "AyYTRust01.YouTubeModRust",
+            "package_id": "AyYTRust01",
+            "required_version": "6.5",
+            "added": "2026-12-21",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1197/youtube-mod-rust.wgt",
+            "size": 53193,
+            "sha256": "ea04a7361bdab80e75d5dbb598077e82b13822854c982a663f599256d7f6a6b8",
+            "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
             "file": "Zencast.tpk",
