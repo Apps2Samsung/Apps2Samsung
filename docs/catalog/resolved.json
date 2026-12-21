@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T13:58:00.82645+00:00",
+  "generatedAt": "2026-12-21T15:44:42.1615598+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,46 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1191",
+      "latestTag": "community-1192",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491296852",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491445014",
           "name": "Tizen Community",
-          "tag_name": "community-1191",
-          "published_at": "2026-12-21T13:57:21Z",
+          "tag_name": "community-1192",
+          "published_at": "2026-12-21T15:43:48Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "APLLauncher-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/APLLauncher-Tizen6.wgt",
+              "size": 8907592,
+              "digest": "sha256:d82aa815311eb506bdcaf76fd34449e6aaf3a6e2e63650c3eed6f1bac4304ce6",
+              "package_version": "1.4.0",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
+              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
+              "name": "APLLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/APLLauncher.wgt",
+              "size": 9209120,
+              "digest": "sha256:e94c1b9d7ff3bbd8a6241a537180bdc1c068f47e0ca6eeca6be066ab297abbd0",
+              "package_version": "1.4.0",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
+              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
+            },
+            {
               "name": "Mdluex-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1191/Mdluex-IPTV.wgt",
-              "size": 706898,
-              "digest": "sha256:fa11df4de45611883d994bf272bc12a75a6d195a17ea5cb105835bf02b98040a",
-              "package_version": "1.6.13",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/Mdluex-IPTV.wgt",
+              "size": 760641,
+              "digest": "sha256:b0f1ca0a1002c5fef3e8ec1faced7e39085ace82209c7000f6bdf1e7bafafbc0",
+              "package_version": "1.6.14",
               "app_id": "MdlxIPTV01.MdluexIPTV",
               "package_id": "MdlxIPTV01",
               "required_version": "2.3",
@@ -3280,16 +3304,16 @@
               "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
             },
             {
-              "name": "SamsungTizenLocalAgent.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1191/SamsungTizenLocalAgent.wgt",
-              "size": 1216122,
-              "digest": "sha256:2033f1a6dc05f213e09c0c46bfba59ef6e77f05d8553815280739aea27da19cc",
-              "package_version": "0.6.1",
-              "app_id": "stlAgent01.SamsungTizenLocalAgent",
-              "package_id": "stlAgent01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
-              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/Reelo.wgt",
+              "size": 13975505,
+              "digest": "sha256:1cfc0d2582b83bf6e0c6e6856b174b3261fa4afb9dc0098557413aa2ebb00d6b",
+              "package_version": "0.17.62",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Abrar.wgt",
@@ -3410,30 +3434,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7.png",
               "icon_digest": "sha256:d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7"
-            },
-            {
-              "name": "APLLauncher-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1181/APLLauncher-Tizen6.wgt",
-              "size": 8905492,
-              "digest": "sha256:f91352a4235ecfe695e33ba90eb62ee348e335e6cb40451ab37981f454e6a6ba",
-              "package_version": "1.3.16",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
-              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
-            },
-            {
-              "name": "APLLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1181/APLLauncher.wgt",
-              "size": 9207023,
-              "digest": "sha256:f8cb658a6995fcce0e85c97a856471a3a22acff640fb22481df78d8209c17cc5",
-              "package_version": "1.3.16",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
-              "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
             },
             {
               "name": "APLTV.wgt",
@@ -4937,18 +4937,6 @@
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
             },
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1176/Reelo.wgt",
-              "size": 13959068,
-              "digest": "sha256:0db2c8b2e89ce64bcbfecae8fa24b086759c78df5b0ce4377303c9caf77ad8c3",
-              "package_version": "0.17.61",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
               "name": "Reiverr.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Reiverr.wgt",
               "size": 3827364,
@@ -5175,6 +5163,18 @@
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733.png",
               "icon_digest": "sha256:27951c27e2c98d496f5de70cef943ba972adb19f34570991d44ffedfc43b4733"
+            },
+            {
+              "name": "SamsungTizenLocalAgent.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1191/SamsungTizenLocalAgent.wgt",
+              "size": 1216122,
+              "digest": "sha256:2033f1a6dc05f213e09c0c46bfba59ef6e77f05d8553815280739aea27da19cc",
+              "package_version": "0.6.1",
+              "app_id": "stlAgent01.SamsungTizenLocalAgent",
+              "package_id": "stlAgent01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
+              "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
             },
             {
               "name": "sard-samsung.wgt",
@@ -6175,7 +6175,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1191/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/catalog.json"
         }
       ],
       "catalog": {
@@ -6397,14 +6397,14 @@
             "variant": "Tizen 6 (launcher alone)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "1.3.16",
+            "version": "1.4.0",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1181/APLLauncher-Tizen6.wgt",
-            "size": 8905492,
-            "sha256": "f91352a4235ecfe695e33ba90eb62ee348e335e6cb40451ab37981f454e6a6ba",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/APLLauncher-Tizen6.wgt",
+            "size": 8907592,
+            "sha256": "d82aa815311eb506bdcaf76fd34449e6aaf3a6e2e63650c3eed6f1bac4304ce6",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -6455,14 +6455,14 @@
             "variant": "Tizen 7 and newer (full package)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "1.3.16",
+            "version": "1.4.0",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1181/APLLauncher.wgt",
-            "size": 9207023,
-            "sha256": "f8cb658a6995fcce0e85c97a856471a3a22acff640fb22481df78d8209c17cc5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/APLLauncher.wgt",
+            "size": 9209120,
+            "sha256": "e94c1b9d7ff3bbd8a6241a537180bdc1c068f47e0ca6eeca6be066ab297abbd0",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -8078,14 +8078,14 @@
             "variant": "Mdluex-IPTV",
             "repo": "mdluex/mdluex-iptv",
             "host": "github",
-            "version": "1.6.13",
+            "version": "1.6.14",
             "app_id": "MdlxIPTV01.MdluexIPTV",
             "package_id": "MdlxIPTV01",
             "required_version": "2.3",
             "added": "2026-11-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1191/Mdluex-IPTV.wgt",
-            "size": 706898,
-            "sha256": "fa11df4de45611883d994bf272bc12a75a6d195a17ea5cb105835bf02b98040a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/Mdluex-IPTV.wgt",
+            "size": 760641,
+            "sha256": "b0f1ca0a1002c5fef3e8ec1faced7e39085ace82209c7000f6bdf1e7bafafbc0",
             "preview_image": "https://mdluex.github.io/mdluex-iptv/screens/home.png"
           },
           {
@@ -9024,14 +9024,14 @@
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.61",
+            "version": "0.17.62",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1176/Reelo.wgt",
-            "size": 13959068,
-            "sha256": "0db2c8b2e89ce64bcbfecae8fa24b086759c78df5b0ce4377303c9caf77ad8c3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/Reelo.wgt",
+            "size": 13975505,
+            "sha256": "1cfc0d2582b83bf6e0c6e6856b174b3261fa4afb9dc0098557413aa2ebb00d6b",
             "flags": [
               "closed-source"
             ]
