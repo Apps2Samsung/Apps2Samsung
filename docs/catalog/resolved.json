@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:41:04.6149515+00:00",
+  "generatedAt": "2026-12-21T07:58:15.8260582+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,64 +3257,16 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1185",
+      "latestTag": "community-1188",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490752720",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490869324",
           "name": "Tizen Community",
-          "tag_name": "community-1185",
-          "published_at": "2026-12-21T05:40:25Z",
+          "tag_name": "community-1188",
+          "published_at": "2026-12-21T07:57:28Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "BroTV-Tizen5.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/BroTV-Tizen5.wgt",
-              "size": 394898,
-              "digest": "sha256:0c4a80258baefc21077dbfed3dda7df754790b517f188d5b8ff19a81b6394c65",
-              "package_version": "1.1.0",
-              "app_id": "CrossHrzn5.BroTV",
-              "package_id": "CrossHrzn5",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
-              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
-            },
-            {
-              "name": "BroTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/BroTV.wgt",
-              "size": 388201,
-              "digest": "sha256:33f1834c25b1d00dc2528bf80e99b054934e16b21deb207d898cbd18bc8a46d3",
-              "package_version": "1.1.0",
-              "app_id": "CrossHoriz.BroTV",
-              "package_id": "CrossHoriz",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
-              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/Tessel-Lite.wgt",
-              "size": 111160,
-              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
-              "package_version": "1.1.2",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/Tessel.wgt",
-              "size": 5713896,
-              "digest": "sha256:3dff17d35176e78dd9897cb704c9267d38b914cd56aaccad2047571dfdc7cfbe",
-              "package_version": "1.58.4",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
@@ -3612,6 +3564,30 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c.png",
               "icon_digest": "sha256:b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c"
+            },
+            {
+              "name": "BroTV-Tizen5.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/BroTV-Tizen5.wgt",
+              "size": 394898,
+              "digest": "sha256:0c4a80258baefc21077dbfed3dda7df754790b517f188d5b8ff19a81b6394c65",
+              "package_version": "1.1.0",
+              "app_id": "CrossHrzn5.BroTV",
+              "package_id": "CrossHrzn5",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
+              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
+            },
+            {
+              "name": "BroTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/BroTV.wgt",
+              "size": 388201,
+              "digest": "sha256:33f1834c25b1d00dc2528bf80e99b054934e16b21deb207d898cbd18bc8a46d3",
+              "package_version": "1.1.0",
+              "app_id": "CrossHoriz.BroTV",
+              "package_id": "CrossHoriz",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
+              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
             },
             {
               "name": "CalmBook.wgt",
@@ -5549,6 +5525,30 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/Tessel-Lite.wgt",
+              "size": 111160,
+              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
+              "package_version": "1.1.2",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/Tessel.wgt",
+              "size": 5713896,
+              "digest": "sha256:3dff17d35176e78dd9897cb704c9267d38b914cd56aaccad2047571dfdc7cfbe",
+              "package_version": "1.58.4",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -6175,7 +6175,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1185/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1188/catalog.json"
         }
       ],
       "catalog": {
