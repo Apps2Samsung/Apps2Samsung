@@ -53,7 +53,7 @@ jobs:
           done
           echo "ok=true" >> "$GITHUB_OUTPUT"
 
-      - uses: getplumber/plumber@v0.7.37
+      - uses: getplumber/plumber@v0.7.38
         if: steps.available.outputs.ok == 'true'
         with:
           # Code scanning upload needs security-events write, which PRs
