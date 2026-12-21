@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:36:06.8092719+00:00",
+  "generatedAt": "2026-12-21T01:57:14.8213699+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1182",
+      "latestTag": "community-1183",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490546597",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490599292",
           "name": "Tizen Community",
-          "tag_name": "community-1182",
-          "published_at": "2026-12-21T00:35:21Z",
+          "tag_name": "community-1183",
+          "published_at": "2026-12-21T01:56:47Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1182/CouchTV.wgt",
-              "size": 33626462,
-              "digest": "sha256:214c013366333cafce130e21be71e79ac7c716de2241afb2fb3908dd5c2dc3fb",
-              "package_version": "0.13.39",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1183/APLTV.wgt",
+              "size": 2218204,
+              "digest": "sha256:251405ddf0b8e7b3ba4388fad813ebc6c8dffb86cbe0936552f71a987739214b",
+              "package_version": "2.4.1",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
+              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "Abrar.wgt",
@@ -3422,18 +3422,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
               "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1181/APLTV.wgt",
-              "size": 2215649,
-              "digest": "sha256:66e8afbc32b5f16ea116ee9e9c2b1617095080ca337bb9a855b63a722ecc1c5b",
-              "package_version": "2.4.0",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -3660,6 +3648,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1182/CouchTV.wgt",
+              "size": 33626462,
+              "digest": "sha256:214c013366333cafce130e21be71e79ac7c716de2241afb2fb3908dd5c2dc3fb",
+              "package_version": "0.13.39",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -6163,7 +6163,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1182/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1183/catalog.json"
         }
       ],
       "catalog": {
@@ -6500,14 +6500,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1181/APLTV.wgt",
-            "size": 2215649,
-            "sha256": "66e8afbc32b5f16ea116ee9e9c2b1617095080ca337bb9a855b63a722ecc1c5b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1183/APLTV.wgt",
+            "size": 2218204,
+            "sha256": "251405ddf0b8e7b3ba4388fad813ebc6c8dffb86cbe0936552f71a987739214b",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
