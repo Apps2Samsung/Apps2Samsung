@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T07:58:15.8260582+00:00",
+  "generatedAt": "2026-12-21T09:59:13.0867583+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,16 +3257,28 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1188",
+      "latestTag": "community-1189",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490869324",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/490999513",
           "name": "Tizen Community",
-          "tag_name": "community-1188",
-          "published_at": "2026-12-21T07:57:28Z",
+          "tag_name": "community-1189",
+          "published_at": "2026-12-21T09:58:27Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1189/MonoServer.wgt",
+              "size": 1519760,
+              "digest": "sha256:01b597daf4f99efcefc9e4fbeb7648c7525d60732880c73b1eb4a442568af610",
+              "package_version": "2.0.12",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
@@ -4391,18 +4403,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1135/MonoServer.wgt",
-              "size": 1511996,
-              "digest": "sha256:720cc76d396618faff6a32316044a386d9643f9ec3aec1ee76b93be261fd4369",
-              "package_version": "2.0.11",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -6175,7 +6175,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1188/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1189/catalog.json"
         }
       ],
       "catalog": {
@@ -8157,14 +8157,14 @@
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.11",
+            "version": "2.0.12",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1135/MonoServer.wgt",
-            "size": 1511996,
-            "sha256": "720cc76d396618faff6a32316044a386d9643f9ec3aec1ee76b93be261fd4369"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1189/MonoServer.wgt",
+            "size": 1519760,
+            "sha256": "01b597daf4f99efcefc9e4fbeb7648c7525d60732880c73b1eb4a442568af610"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
