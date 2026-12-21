@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:31:32.8861171+00:00",
+  "generatedAt": "2026-12-21T17:35:55.2793734+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1195",
+      "latestTag": "community-1196",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491586040",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491591790",
           "name": "Tizen Community",
-          "tag_name": "community-1195",
-          "published_at": "2026-12-21T17:31:00Z",
+          "tag_name": "community-1196",
+          "published_at": "2026-12-21T17:35:16Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "TizenAmbilightZen.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1195/TizenAmbilightZen.tpk",
-              "size": 487453,
-              "digest": "sha256:bf09fc670bf82b195eea8115c39bc7cb2b878740f78ffa560f7b87a0c04250c2",
-              "package_version": "1.2.2",
-              "app_id": "dev.ninjaduck90.TizenAmbilightZen",
-              "package_id": "dev.ninjaduck90.TizenAmbilightZen",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2.png",
-              "icon_digest": "sha256:531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2"
-            },
-            {
-              "name": "TizenAmbilightZenSettings.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1195/TizenAmbilightZenSettings.tpk",
-              "size": 182789,
-              "digest": "sha256:a66d17403a348db01a95e9d5aa7afcf2b37f4fbfa471bff046e2b45e8af030f9",
-              "package_version": "1.2.2",
-              "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
-              "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
-              "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/APLTV.wgt",
+              "size": 2332965,
+              "digest": "sha256:aa6c3ac4ea18ce14073d0a16c28c472169b0b2bbf17c1f1e94d397c3a452211e",
+              "package_version": "2.4.2",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
+              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "Abrar.wgt",
@@ -3434,18 +3422,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
               "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1183/APLTV.wgt",
-              "size": 2218204,
-              "digest": "sha256:251405ddf0b8e7b3ba4388fad813ebc6c8dffb86cbe0936552f71a987739214b",
-              "package_version": "2.4.1",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -5669,6 +5645,30 @@
               "icon_digest": "sha256:d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a"
             },
             {
+              "name": "TizenAmbilightZen.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1195/TizenAmbilightZen.tpk",
+              "size": 487453,
+              "digest": "sha256:bf09fc670bf82b195eea8115c39bc7cb2b878740f78ffa560f7b87a0c04250c2",
+              "package_version": "1.2.2",
+              "app_id": "dev.ninjaduck90.TizenAmbilightZen",
+              "package_id": "dev.ninjaduck90.TizenAmbilightZen",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2.png",
+              "icon_digest": "sha256:531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2"
+            },
+            {
+              "name": "TizenAmbilightZenSettings.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1195/TizenAmbilightZenSettings.tpk",
+              "size": 182789,
+              "digest": "sha256:a66d17403a348db01a95e9d5aa7afcf2b37f4fbfa471bff046e2b45e8af030f9",
+              "package_version": "1.2.2",
+              "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
+              "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
+              "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
+            },
+            {
               "name": "TizenBrew.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenBrew.wgt",
               "size": 914982,
@@ -6211,7 +6211,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1195/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/catalog.json"
         }
       ],
       "catalog": {
@@ -6548,14 +6548,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.1",
+            "version": "2.4.2",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1183/APLTV.wgt",
-            "size": 2218204,
-            "sha256": "251405ddf0b8e7b3ba4388fad813ebc6c8dffb86cbe0936552f71a987739214b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/APLTV.wgt",
+            "size": 2332965,
+            "sha256": "aa6c3ac4ea18ce14073d0a16c28c472169b0b2bbf17c1f1e94d397c3a452211e",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
