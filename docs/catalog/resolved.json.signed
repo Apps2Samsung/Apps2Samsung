@@ -1,7 +1,7 @@
-EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXvQVEP9gD9VSi3Ac5hNZYon+3AHBak6H/0SruLMtqr+7EvvPHM3TzTL/slm0SKCcaTuyr9mGiiER0+qP8E0/C1q1WEI2N22RNumv6MNbuhptp83yNYPlEek7nUFe24Hfm0MN8sBupweypHn7WHfiEesiv+X4ht/56Haa3KNUdjq7H8NWkL3po1ZwU8ts+7JHhgVKFjDg3m3ssbC4k/4DRtoD+l1C+tu+f0EYa32mXWmShfDTlZs2EPk8Le7MWLiIJpRsTqmynb/8btJ4VgyjAPvnsOKxApFTIMeSN7iL/J1Hf5M/UDTMEGpVkfz4J/+GIdXG//6G2pgkKuE5knOuTmdlnkNwQYQaTc5u6Cts4cf0YyLChXIozroJpAZC32/XVn9cnhiN32lyLcChr6oOdL+WGdv3lMBeE9gCsK+RCaTDRmInQ3
+buFEq6B6GWBaiKxaLJ61Du8d2ENoFKmDWACzIYvlg/SuBXQi26plIESjbmoKNe1HshaZP3obxrujIGZvOc2hvPa4dQDNHVgo5qlVgyydjE+YqQsJ8lmDBnF2rswLmwGlJu4aqv6nu4Os2eHCClYGfWHR/HNBih2pMQ2jGxGjCUE0mF+cz79ndJbGiJ2FHqbXMJbH2csOH4JpkQHwmv7D5Y3dtjXM/hrPGNVfbphDSoPLA6pAsLPr2J1i8vc7L2n91lsVqxQJnVExcS/3dcwJpmAeMyP7wiKiQro8+JL28ko5Ww250/N6pBGKLBm44j3bpzJiWlRjdEUyBhAWfnXJL34FtSVJrRqDVQ0+nQr8K9spaDAPE16YHW8nW6ZPQcjQ1VgQMb+FXE5bY29oeXBdvereS9MpSm0Ce/3mi1FNtGCsbQIIU3orPYjzXmItHyydBaefFGzcT9Ua0PzBvzEJs4aVAEaWGrKby5NXOGuPKyePzmQT82zzvUKyuylzakm7
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T21:03:42.0767338+00:00",
+  "generatedAt": "2026-12-21T21:59:09.5087302+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,87 +3258,63 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1199",
+      "latestTag": "community-1200",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491765888",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491917810",
           "name": "Tizen Community",
-          "tag_name": "community-1199",
-          "published_at": "2026-12-21T19:57:31Z",
+          "tag_name": "community-1200",
+          "published_at": "2026-12-21T21:58:24Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "highdrift.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/highdrift.wgt",
-              "size": 342849,
-              "digest": "sha256:d22e507dcc8dfd8e505e25e932742bc6c81ab6155105ceec6221edf17c657665",
-              "package_version": "0.2.4",
-              "app_id": "HghDrift01.Highdrift",
-              "package_id": "HghDrift01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
-              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/APLTV.wgt",
+              "size": 2127848,
+              "digest": "sha256:33a93056c984767380f0833d3df04155ab3e93b611755e86180de3e060a80882",
+              "package_version": "2.4.3",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/KMTV.wgt",
-              "size": 695414,
-              "digest": "sha256:afd203d5df1227394f167d44b25fce2d4d2801d27a3b4e614e8abff2dfd44c48",
-              "package_version": "1.0.284",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
-              "name": "TizenAmbilightZen.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/TizenAmbilightZen.tpk",
-              "size": 487984,
-              "digest": "sha256:03123cc414fd2db5d690fb9730fd4ecdc5a6d11e2337f4fea1cb8fe4525038ac",
-              "package_version": "1.2.4",
-              "app_id": "dev.ninjaduck90.TizenAmbilightZen",
-              "package_id": "dev.ninjaduck90.TizenAmbilightZen",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2.png",
-              "icon_digest": "sha256:531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2"
-            },
-            {
-              "name": "TizenAmbilightZenSettings.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/TizenAmbilightZenSettings.tpk",
-              "size": 183889,
-              "digest": "sha256:7239b1aefabd325030a698b7509ee4da261c39451329cb80847ecd997ad4ef82",
-              "package_version": "1.2.4",
-              "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
-              "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
-              "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
-            },
-            {
-              "name": "VortixTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/VortixTV.wgt",
-              "size": 2135141,
-              "digest": "sha256:12ccafede83f02a3fb3105adfb536ffcffbc2fd09217bd23139f59b96d3e9033",
-              "package_version": "2.3.0",
-              "app_id": "vortixtvv2.VortixTV",
-              "package_id": "vortixtvv2",
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/Pley.wgt",
+              "size": 533482,
+              "digest": "sha256:87e93557976b99486ae70a0c84e870b355ef95ac30909fb2807c980739224383",
+              "package_version": "0.1.26",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
-              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/youtube-mod-rust.wgt",
-              "size": 56831,
-              "digest": "sha256:aad6973549e065f8fc8b1b2d3c6e044a850e286ab72c2aec6934d9a15fd3eebb",
-              "package_version": "2.4.0",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/SalahLauncher.wgt",
+              "size": 27937334,
+              "digest": "sha256:23dcca470f245cfd3c0ecf483133f48c2892b4d5d028c4a99cc2b8c3eb4bb835",
+              "package_version": "8.9.188",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
               "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "SpectrePlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/SpectrePlayer.wgt",
+              "size": 8038554,
+              "digest": "sha256:e0048674531671cf6cb6aabef9ff6f3552a6ec50d79926b83dcd9779b2e95f46",
+              "package_version": "0.1.16",
+              "app_id": "DStrTV2026.DreamStarTV",
+              "package_id": "DStrTV2026",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
+              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
             },
             {
               "name": "Abrar.wgt",
@@ -3483,18 +3459,6 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c.png",
               "icon_digest": "sha256:3949782338f3d4571f79ac42d872ae7b52cae0107edd06b73f2ebf050acfcc5c"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/APLTV.wgt",
-              "size": 2332965,
-              "digest": "sha256:aa6c3ac4ea18ce14073d0a16c28c472169b0b2bbf17c1f1e94d397c3a452211e",
-              "package_version": "2.4.2",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9.png",
-              "icon_digest": "sha256:e8c9908062ffe5b499eb0d487892a7c3f22cf6c9165f59ad1166aa0c584ac3d9"
             },
             {
               "name": "AppManager.wgt",
@@ -4081,6 +4045,18 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
             },
             {
+              "name": "highdrift.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/highdrift.wgt",
+              "size": 342849,
+              "digest": "sha256:d22e507dcc8dfd8e505e25e932742bc6c81ab6155105ceec6221edf17c657665",
+              "package_version": "0.2.4",
+              "app_id": "HghDrift01.Highdrift",
+              "package_id": "HghDrift01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
+              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+            },
+            {
               "name": "HyperTizen.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/HyperTizen.tpk",
               "size": 6216432,
@@ -4248,6 +4224,18 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/KMTV.wgt",
+              "size": 695414,
+              "digest": "sha256:afd203d5df1227394f167d44b25fce2d4d2801d27a3b4e614e8abff2dfd44c48",
+              "package_version": "1.0.284",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -4902,18 +4890,6 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1184/Pley.wgt",
-              "size": 533616,
-              "digest": "sha256:7547b78777d291f726eb257f6f4e931f6a423523922a0a611e24df18f95a59ea",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5190,18 +5166,6 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1177/SalahLauncher.wgt",
-              "size": 27916559,
-              "digest": "sha256:f28764e27d42173b087653b8ec8c7f4846551872a3641532ff3a6f710c79efff",
-              "package_version": "8.9.181",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
               "name": "SamSUCKS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SamSUCKS.wgt",
               "size": 606291,
@@ -5392,18 +5356,6 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/9d6912cef0647c1f0f1c4104f2d082f7ec9c677f26d13bdc42f991d02ce109fb.png",
               "icon_digest": "sha256:9d6912cef0647c1f0f1c4104f2d082f7ec9c677f26d13bdc42f991d02ce109fb"
-            },
-            {
-              "name": "SpectrePlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1179/SpectrePlayer.wgt",
-              "size": 8032114,
-              "digest": "sha256:1924dd5eb2c48a7a63668e35ceb9e1b71db203f7e2c9297758d29c87928c74db",
-              "package_version": "0.1.15",
-              "app_id": "DStrTV2026.DreamStarTV",
-              "package_id": "DStrTV2026",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c.png",
-              "icon_digest": "sha256:4654d6c2b484d7e58b5668d7bf042e8ca3867f68637c27cff3bf9d6b4aabdf6c"
             },
             {
               "name": "Spelunkr.wgt",
@@ -5692,6 +5644,30 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a.png",
               "icon_digest": "sha256:d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a"
+            },
+            {
+              "name": "TizenAmbilightZen.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/TizenAmbilightZen.tpk",
+              "size": 487984,
+              "digest": "sha256:03123cc414fd2db5d690fb9730fd4ecdc5a6d11e2337f4fea1cb8fe4525038ac",
+              "package_version": "1.2.4",
+              "app_id": "dev.ninjaduck90.TizenAmbilightZen",
+              "package_id": "dev.ninjaduck90.TizenAmbilightZen",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2.png",
+              "icon_digest": "sha256:531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2"
+            },
+            {
+              "name": "TizenAmbilightZenSettings.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/TizenAmbilightZenSettings.tpk",
+              "size": 183889,
+              "digest": "sha256:7239b1aefabd325030a698b7509ee4da261c39451329cb80847ecd997ad4ef82",
+              "package_version": "1.2.4",
+              "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
+              "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
+              "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
             },
             {
               "name": "TizenBrew.wgt",
@@ -6126,6 +6102,18 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "VortixTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/VortixTV.wgt",
+              "size": 2135141,
+              "digest": "sha256:12ccafede83f02a3fb3105adfb536ffcffbc2fd09217bd23139f59b96d3e9033",
+              "package_version": "2.3.0",
+              "app_id": "vortixtvv2.VortixTV",
+              "package_id": "vortixtvv2",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
+              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
+            },
+            {
               "name": "Wall.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Wall.wgt",
               "size": 9543,
@@ -6186,6 +6174,18 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/youtube-mod-rust.wgt",
+              "size": 56831,
+              "digest": "sha256:aad6973549e065f8fc8b1b2d3c6e044a850e286ab72c2aec6934d9a15fd3eebb",
+              "package_version": "2.4.0",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6224,7 +6224,7 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/catalog.json"
         }
       ],
       "catalog": {
@@ -6561,14 +6561,14 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.2",
+            "version": "2.4.3",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1196/APLTV.wgt",
-            "size": 2332965,
-            "sha256": "aa6c3ac4ea18ce14073d0a16c28c472169b0b2bbf17c1f1e94d397c3a452211e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/APLTV.wgt",
+            "size": 2127848,
+            "sha256": "33a93056c984767380f0833d3df04155ab3e93b611755e86180de3e060a80882",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8970,9 +8970,9 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1184/Pley.wgt",
-            "size": 533616,
-            "sha256": "7547b78777d291f726eb257f6f4e931f6a423523922a0a611e24df18f95a59ea"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/Pley.wgt",
+            "size": 533482,
+            "sha256": "87e93557976b99486ae70a0c84e870b355ef95ac30909fb2807c980739224383"
           },
           {
             "file": "Prairie.tpk",
@@ -9424,14 +9424,14 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.181",
+            "version": "8.9.188",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1177/SalahLauncher.wgt",
-            "size": 27916559,
-            "sha256": "f28764e27d42173b087653b8ec8c7f4846551872a3641532ff3a6f710c79efff"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/SalahLauncher.wgt",
+            "size": 27937334,
+            "sha256": "23dcca470f245cfd3c0ecf483133f48c2892b4d5d028c4a99cc2b8c3eb4bb835"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -9809,14 +9809,14 @@ EBgpRjXO7w2thhrCYPNfNo+O4XJZyW1+Zs6ntDcVYAtHnp86U7/zY2opeDUqjkO836QHHzf2Sb9j7NXv
             "variant": "SpectrePlayer",
             "repo": "mamidag/spectre-player-downloads",
             "host": "github",
-            "version": "0.1.15",
+            "version": "0.1.16",
             "app_id": "DStrTV2026.DreamStarTV",
             "package_id": "DStrTV2026",
             "required_version": "5.5",
             "added": "2026-12-14",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1179/SpectrePlayer.wgt",
-            "size": 8032114,
-            "sha256": "1924dd5eb2c48a7a63668e35ceb9e1b71db203f7e2c9297758d29c87928c74db",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1200/SpectrePlayer.wgt",
+            "size": 8038554,
+            "sha256": "e0048674531671cf6cb6aabef9ff6f3552a6ec50d79926b83dcd9779b2e95f46",
             "flags": [
               "closed-source"
             ]
