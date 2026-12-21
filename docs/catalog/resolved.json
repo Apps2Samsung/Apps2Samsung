@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T23:09:14.3525152+00:00",
+  "generatedAt": "2026-12-21T23:58:45.3152186+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,46 +3257,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1201",
+      "latestTag": "community-1202",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/491987913",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492031759",
           "name": "Tizen Community",
-          "tag_name": "community-1201",
-          "published_at": "2026-12-21T23:08:25Z",
+          "tag_name": "community-1202",
+          "published_at": "2026-12-21T23:58:13Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLLauncher-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher-Tizen6.wgt",
-              "size": 8932127,
-              "digest": "sha256:be433cfe6119ca6e3c2135c3b46796a6e902466d6486b4a923ab852bce9c1a80",
-              "package_version": "1.4.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher.wgt",
-              "size": 9233692,
-              "digest": "sha256:fc9b58097f49d0d555a9a8daf984fb8a299493754141816ae335494714273d04",
-              "package_version": "1.4.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
               "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLTV.wgt",
-              "size": 2134504,
-              "digest": "sha256:68b215a44905152f5cc7eb660454fea091bf14e185761a2c22831190e69ca61a",
-              "package_version": "2.4.4",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/APLTV.wgt",
+              "size": 2161472,
+              "digest": "sha256:24736306c515036d5c73704733d8dadb64f86dc2eddfe2117df3c6d4cca9439a",
+              "package_version": "2.4.5",
               "app_id": "APLTVMedia.TV",
               "package_id": "APLTVMedia",
               "required_version": "6.0",
@@ -3304,16 +3280,28 @@
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
-              "name": "Vibelight.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/Vibelight.tpk",
-              "size": 850793,
-              "digest": "sha256:69915772eec42be69c96a845b190584c722bdd26c1f5aad35086df2215e19308",
-              "package_version": "1.3.0",
-              "app_id": "org.openstreamco.moonlighttpk",
-              "package_id": "org.openstreamco.moonlighttpk",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2.png",
-              "icon_digest": "sha256:cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2"
+              "name": "MoonlightWebRTC-NoGameMode.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/MoonlightWebRTC-NoGameMode.wgt",
+              "size": 193378,
+              "digest": "sha256:687b58eb6ecbf6e55ab33d91d05c07a6777f8d28ce2e745ba5b2264f83cd5619",
+              "package_version": "2.4.1",
+              "app_id": "MlWrtcTst1.MoonlightWebRTCTest",
+              "package_id": "MlWrtcTst1",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "MoonlightWebRTC.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/MoonlightWebRTC.wgt",
+              "size": 193413,
+              "digest": "sha256:3f3d22116f42151a442f51a90f4c916c4bb001345330303d16f453331a99ccd9",
+              "package_version": "2.4.1",
+              "app_id": "MlWrtcTst1.MoonlightWebRTCTest",
+              "package_id": "MlWrtcTst1",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
             },
             {
               "name": "Abrar.wgt",
@@ -3434,6 +3422,30 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7.png",
               "icon_digest": "sha256:d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7"
+            },
+            {
+              "name": "APLLauncher-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher-Tizen6.wgt",
+              "size": 8932127,
+              "digest": "sha256:be433cfe6119ca6e3c2135c3b46796a6e902466d6486b4a923ab852bce9c1a80",
+              "package_version": "1.4.1",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher.wgt",
+              "size": 9233692,
+              "digest": "sha256:fc9b58097f49d0d555a9a8daf984fb8a299493754141816ae335494714273d04",
+              "package_version": "1.4.1",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
             },
             {
               "name": "AppManager.wgt",
@@ -4527,30 +4539,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5.png",
               "icon_digest": "sha256:d0c24946fdcabd0e7f0ec0e83a95ea714fb8f8c5268013983161280b3ecbc6f5"
-            },
-            {
-              "name": "MoonlightWebRTC-NoGameMode.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/MoonlightWebRTC-NoGameMode.wgt",
-              "size": 192800,
-              "digest": "sha256:359a4119dd42e4ae59dc1eb0d4fd521ff7c4aa07d74e3d15cffeb5a1ed8a00cf",
-              "package_version": "2.4.0",
-              "app_id": "MlWrtcTst1.MoonlightWebRTCTest",
-              "package_id": "MlWrtcTst1",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "MoonlightWebRTC.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/MoonlightWebRTC.wgt",
-              "size": 192836,
-              "digest": "sha256:0fef3531609a2ab7328ace1b0f68c880d8b037b8e566a792cf7c7c6449fb5f1c",
-              "package_version": "2.4.0",
-              "app_id": "MlWrtcTst1.MoonlightWebRTCTest",
-              "package_id": "MlWrtcTst1",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
             },
             {
               "name": "n7player.wgt",
@@ -6089,6 +6077,18 @@
               "icon_digest": "sha256:6369c7a67ef706a3f0d3e3312a766c3a2e5106b3dc05aa77ee1ea8b62f98881a"
             },
             {
+              "name": "Vibelight.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/Vibelight.tpk",
+              "size": 850793,
+              "digest": "sha256:69915772eec42be69c96a845b190584c722bdd26c1f5aad35086df2215e19308",
+              "package_version": "1.3.0",
+              "app_id": "org.openstreamco.moonlighttpk",
+              "package_id": "org.openstreamco.moonlighttpk",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2.png",
+              "icon_digest": "sha256:cd091c097c787b130abdac871174ec657ac0059b56334f45f9fa477c31f83bb2"
+            },
+            {
               "name": "VideoPlayer.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VideoPlayer.wgt",
               "size": 61404893,
@@ -6223,7 +6223,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/catalog.json"
         }
       ],
       "catalog": {
@@ -6560,14 +6560,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.4",
+            "version": "2.4.5",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLTV.wgt",
-            "size": 2134504,
-            "sha256": "68b215a44905152f5cc7eb660454fea091bf14e185761a2c22831190e69ca61a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/APLTV.wgt",
+            "size": 2161472,
+            "sha256": "24736306c515036d5c73704733d8dadb64f86dc2eddfe2117df3c6d4cca9439a",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8411,14 +8411,14 @@
             "variant": "No Game Mode",
             "repo": "OpenstreamCo/Monlight-Tizen-WebRtc-Client",
             "host": "github",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "app_id": "MlWrtcTst1.MoonlightWebRTCTest",
             "package_id": "MlWrtcTst1",
             "required_version": "5.5",
             "added": "2026-12-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/MoonlightWebRTC-NoGameMode.wgt",
-            "size": 192800,
-            "sha256": "359a4119dd42e4ae59dc1eb0d4fd521ff7c4aa07d74e3d15cffeb5a1ed8a00cf",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/MoonlightWebRTC-NoGameMode.wgt",
+            "size": 193378,
+            "sha256": "687b58eb6ecbf6e55ab33d91d05c07a6777f8d28ce2e745ba5b2264f83cd5619",
             "preview_image": "https://raw.githubusercontent.com/OpenstreamCo/Monlight-Tizen-WebRtc-Client/master/docs/images/apps.png"
           },
           {
@@ -8430,14 +8430,14 @@
             "variant": "Game Mode",
             "repo": "OpenstreamCo/Monlight-Tizen-WebRtc-Client",
             "host": "github",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "app_id": "MlWrtcTst1.MoonlightWebRTCTest",
             "package_id": "MlWrtcTst1",
             "required_version": "5.5",
             "added": "2026-12-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/MoonlightWebRTC.wgt",
-            "size": 192836,
-            "sha256": "0fef3531609a2ab7328ace1b0f68c880d8b037b8e566a792cf7c7c6449fb5f1c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1202/MoonlightWebRTC.wgt",
+            "size": 193413,
+            "sha256": "3f3d22116f42151a442f51a90f4c916c4bb001345330303d16f453331a99ccd9",
             "preview_image": "https://raw.githubusercontent.com/OpenstreamCo/Monlight-Tizen-WebRtc-Client/master/docs/images/apps.png"
           },
           {
