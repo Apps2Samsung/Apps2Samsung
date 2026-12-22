@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T01:58:25.9266554+00:00",
+  "generatedAt": "2026-12-22T03:57:22.5253166+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1203",
+      "latestTag": "community-1204",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492130178",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492227896",
           "name": "Tizen Community",
-          "tag_name": "community-1203",
-          "published_at": "2026-12-22T01:57:27Z",
+          "tag_name": "community-1204",
+          "published_at": "2026-12-22T03:56:49Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/APLTV.wgt",
-              "size": 2169341,
-              "digest": "sha256:0da162a2edca8f5bd59e98837b2b7801ec6373f8bf81b50f84e3ac08bfbb7e77",
-              "package_version": "2.4.6",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/Pley.wgt",
-              "size": 533482,
-              "digest": "sha256:3fc684a528d5edb00bfc544f65e5bccbd006c060e6156bf1927e9e0bb6ac4cbc",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1204/youtube-mod-rust.wgt",
+              "size": 59266,
+              "digest": "sha256:f1a89e2a647bc7bb5ec78f4365e3cdbe357685c05f0308c38d8f8238c8a4c333",
+              "package_version": "2.4.4",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "Abrar.wgt",
@@ -3434,6 +3422,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/APLTV.wgt",
+              "size": 2169341,
+              "digest": "sha256:0da162a2edca8f5bd59e98837b2b7801ec6373f8bf81b50f84e3ac08bfbb7e77",
+              "package_version": "2.4.6",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -4865,6 +4865,18 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/Pley.wgt",
+              "size": 533482,
+              "digest": "sha256:3fc684a528d5edb00bfc544f65e5bccbd006c060e6156bf1927e9e0bb6ac4cbc",
+              "package_version": "0.1.26",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -6173,18 +6185,6 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/youtube-mod-rust.wgt",
-              "size": 56831,
-              "digest": "sha256:aad6973549e065f8fc8b1b2d3c6e044a850e286ab72c2aec6934d9a15fd3eebb",
-              "package_version": "2.4.0",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
-            },
-            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6223,7 +6223,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1204/catalog.json"
         }
       ],
       "catalog": {
@@ -11213,14 +11213,14 @@
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.4.0",
+            "version": "2.4.4",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
             "required_version": "6.5",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/youtube-mod-rust.wgt",
-            "size": 56831,
-            "sha256": "aad6973549e065f8fc8b1b2d3c6e044a850e286ab72c2aec6934d9a15fd3eebb",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1204/youtube-mod-rust.wgt",
+            "size": 59266,
+            "sha256": "f1a89e2a647bc7bb5ec78f4365e3cdbe357685c05f0308c38d8f8238c8a4c333",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
