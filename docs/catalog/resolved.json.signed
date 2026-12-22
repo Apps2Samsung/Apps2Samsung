@@ -1,7 +1,7 @@
-EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0jzxcAdsyRGfcWhWippLZ4VMfw0h2BXO5jli4TOXFlt5lLHdGmpsSR+1sA6ALtV7LOqLh6ifGIyAmEkKumslBFWJxQlQVaDenKovtJvLBrM/5Ks5OpYEadmTz/blwYecn46ug8Zmfi4GT47nNDnlSlDT+YkHlYJim77+0RTbKvKw9x1Gb68dz19leW8acvI8O0w3TJsiXHhEs9aJ6ILg7xeTvtb1Rs0Fot5eKgG8l1wEj40u7JYion0q9g3xbKrAEONovVeOE+jRvKqLefpUWCQXlTgZcWxyDKHLWet94IPYps7/ob7/EQNSLjtNCEF1uUTdZb/cp2S/dHTpZHCf2UZp+NJM7xgqtZ8fGusVGPf2QMDPNm4gClv7Z2DOZwz6hRarkSZMH6I/s9U7tVfliZh8+iJro6WKAE1pe09LkNMgo+R/r
+VaFkJQ0oIQnfn31Dzo6FByny58vVgAnq2zG8G8WIndg0j63KUJnVs8/wm8OMsXkhnEGeNBMq7zGMHcSNfRX1eiFf7bCRe1AAHQQUekHo3TmBRAbbb6to1UEPTtzeaxlFWxPW7RhjYSEpTp6Qfu/zyA0PF/XjF+KMCyXMppzZ89f0doGCn4HzwuEj0OxGCjeXb14pNzipOGBaelxKXpRRlHnkfe2HVJnjlrIFu/78jzYnZYBUOjs/3w4twCxj7Q8FhnnqSrBF+VtVqWFzPxKAZ8ztpxhDXPyss3W0l+e+CP3G/2g1dkTb/uS+l0lhWq+igpeCvfotRpzqSVRzT1s5DlR3sw0XhCGZaCxV679ic64D2Px2Ajiz6l8AXHf8xtx9G34v/LSxw0aGmWNwpGOpUHWS1Ob7xOGLvAA9roZJzzC/Updf50oDXq4ZY/NR3O9jCrls8DQwFIh3+DBZjKKRDNX9MPM8SowbM7Xm2C7fikA8GGiXPYiHoq+RnseMn2Uj
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:53:21.0453392+00:00",
+  "generatedAt": "2026-12-22T07:57:54.2171235+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,39 @@ EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1211",
+      "latestTag": "community-1212",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492376422",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492442257",
           "name": "Tizen Community",
-          "tag_name": "community-1211",
-          "published_at": "2026-12-22T06:52:24Z",
+          "tag_name": "community-1212",
+          "published_at": "2026-12-22T07:57:15Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/Pley.wgt",
-              "size": 533485,
-              "digest": "sha256:18993209906a4cf8a49b034e48c06d98ba252c330bd9c9e832f03aa1b7fa8596",
-              "package_version": "0.1.27",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/Pley-native.tpk",
+              "size": 2087562,
+              "digest": "sha256:bf6fa80f068771fa86b3ba185632a7d030215daf5652426224f6ef66e3fd5e78",
+              "package_version": "0.1.25",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "TV-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/TV-IPTV.wgt",
+              "size": 155662,
+              "digest": "sha256:8025a9f47bac956eebcecbc4ec948b7e6b11f929f7d926f74b211c2de6bba6f0",
+              "package_version": "2.3.1",
+              "app_id": "TvIptv2026.tvapp",
+              "package_id": "TvIptv2026",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2.png",
+              "icon_digest": "sha256:688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2"
             },
             {
               "name": "Abrar.wgt",
@@ -4890,16 +4902,16 @@ EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
             },
             {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/Pley-native.tpk",
-              "size": 2086149,
-              "digest": "sha256:312f96b51cdb2856ab24ca875e222e868dcfff3d3bc54ccebc7897061690db22",
-              "package_version": "0.1.24",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/Pley.wgt",
+              "size": 533485,
+              "digest": "sha256:18993209906a4cf8a49b034e48c06d98ba252c330bd9c9e832f03aa1b7fa8596",
+              "package_version": "0.1.27",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -5922,18 +5934,6 @@ EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0
               "icon_digest": "sha256:876c087ba79c1e8ef51a9d75bfb410fea69a1e86990eddd7037be84a1fd196c4"
             },
             {
-              "name": "TV-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1194/TV-IPTV.wgt",
-              "size": 397760,
-              "digest": "sha256:b5b125e0f79d9c14197661dd12f7de0220766bddf16038e081bdec1470397a86",
-              "package_version": "2.2.1",
-              "app_id": "TvIptv2026.tvapp",
-              "package_id": "TvIptv2026",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/fb01fe2d1ff4e2aaf42a7ed18bf46bfa74d737cc92a615a21f7e9bc946f6d2d1.png",
-              "icon_digest": "sha256:fb01fe2d1ff4e2aaf42a7ed18bf46bfa74d737cc92a615a21f7e9bc946f6d2d1"
-            },
-            {
               "name": "TV-Lock.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/TV-Lock.wgt",
               "size": 46994,
@@ -6260,7 +6260,7 @@ EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/catalog.json"
         }
       ],
       "catalog": {
@@ -9040,14 +9040,14 @@ EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0
             "variant": "Native (Tizen 9)",
             "repo": "pley-media-server/pley",
             "host": "github",
-            "version": "0.1.24",
+            "version": "0.1.25",
             "app_id": "app.pley.tizen",
             "package_id": "app.pley.tizen",
             "required_version": "9.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1153/Pley-native.tpk",
-            "size": 2086149,
-            "sha256": "312f96b51cdb2856ab24ca875e222e868dcfff3d3bc54ccebc7897061690db22"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/Pley-native.tpk",
+            "size": 2087562,
+            "sha256": "bf6fa80f068771fa86b3ba185632a7d030215daf5652426224f6ef66e3fd5e78"
           },
           {
             "file": "Pley.wgt",
@@ -10800,14 +10800,14 @@ EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0
             "variant": "TV-IPTV",
             "repo": "arifstia/tv-iptv",
             "host": "github",
-            "version": "2.2.1",
+            "version": "2.3.1",
             "app_id": "TvIptv2026.tvapp",
             "package_id": "TvIptv2026",
-            "required_version": "2.4",
+            "required_version": "5.5",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1194/TV-IPTV.wgt",
-            "size": 397760,
-            "sha256": "b5b125e0f79d9c14197661dd12f7de0220766bddf16038e081bdec1470397a86",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/TV-IPTV.wgt",
+            "size": 155662,
+            "sha256": "8025a9f47bac956eebcecbc4ec948b7e6b11f929f7d926f74b211c2de6bba6f0",
             "preview_image": "https://raw.githubusercontent.com/arifstia/tv-iptv/master/docs/screenshots/en/home.jpg"
           },
           {
