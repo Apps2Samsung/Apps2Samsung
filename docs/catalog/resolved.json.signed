@@ -1,7 +1,7 @@
-KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpLbQTUkhjtbjjoGe1cj7CBkuEn5jAGGIoknhgndwbHWXgp++4oIzOP+4pCry/gNv7XQBmViAOyPwBnmHEy7LTlqWk10cvTcUAGNLZVyyfSkAMMvTmRyo65R8v8Nrjlv8G1F/V1h+6qg5QGgQ74NL+OYVJtNfP7yVpjEhRtGsw3AcJzhswdkB92i4a6SYYZkG+Bl3ooly4mvujf95tPv4L9B2LIaXJpSsn6PM7xHhy7/0HVX1Q26e/32UrvSWeenZjgRhvBdgIll4+ugqjRG4LqMsxqjiY3dBct0oq9tgNQBeVnbfBVM0NQazm3RmYPUTYTtsWXDJxaDx8j2Hk0PJ+vmU6vtW9ORc3RTBXFWvcXBXACLrNRrKYlM6pfxZSkJ+PDe/RIANisPSDViHYogYmEVVgsswG0mCLVdqHOkR8hnZOF9+VP
+dwWtMev8NepaLfTf3BZf5xU38m1miz9XGjwykIdw/BjJmVvE3pUXsV7AbnVyyr37G907uqp+gfoF9tASJvrUx9LNjNo2gBq3OwemSuP6IE7Ko8WGcsXfqpQNseesIgBM/VPl862wuii6H1pUOz4UvqM2r3+DOGMrsMrqZvvsKyGkCa+519Sjuc8lCcm7NzI3lK6vI4ucKIpJe1DEnLJm8F8Lw4J6L9tOKt3Lc64K1LfQ6cbzGID3VXh/vzlGmktrqVxT3qj9gtQ6vxlGPEcXwDFSRgNIxJrYNoPp3kiaCTDqZKFSEj4yYbiGVCfQ6UAOqzoK9kgridEwehJx/r1EMqouHJT0jrpBtvgWmeKwMUfQyAxcj24hzgraC2/d5WIcSmsK+Tmz0orloU8J6PO3HIrXQYqMfCb6uonyZGjsD+TtUYLBLfMrP/a2qFdndPkRaRSddPj3ZzPwepWaxicFYJCkx5EDEqV7xxNKEA6hf8qQYpVxBw2w5nAlNm9msdNa
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T13:58:22.7579527+00:00",
+  "generatedAt": "2026-12-22T15:59:55.7919378+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,75 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1216",
+      "latestTag": "community-1217",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492933812",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493122188",
           "name": "Tizen Community",
-          "tag_name": "community-1216",
-          "published_at": "2026-12-22T13:57:38Z",
+          "tag_name": "community-1217",
+          "published_at": "2026-12-22T15:59:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1216/APLTV.wgt",
-              "size": 2205090,
-              "digest": "sha256:0a61fc118b5d11b6d94a6c0a7347425bda30d9b7935aa81544fac28e9982d4f3",
-              "package_version": "2.4.8",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/APLTV.wgt",
+              "size": 2220535,
+              "digest": "sha256:f26927cfb72010aadd41e255a52be035283f8ea0849f690cf601c3d36ca768da",
+              "package_version": "2.4.9",
               "app_id": "APLTVMedia.TV",
               "package_id": "APLTVMedia",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/KMTV.wgt",
+              "size": 695658,
+              "digest": "sha256:e474a95142244eecf9c9cad0fd96378298258726a19802a8a2072969e54f84c1",
+              "package_version": "1.0.286",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/MonoServer.wgt",
+              "size": 5226274,
+              "digest": "sha256:e586eb1de277edde8d8e7d2595b1e174295b1f05a3e857f68771c50c19f30e2c",
+              "package_version": "2.0.16",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/SalahLauncher.wgt",
+              "size": 27947334,
+              "digest": "sha256:05b1779c395b0671c0a147c18bdaf8c18500c568fbaeb78e7a93214f3579ae33",
+              "package_version": "8.9.192",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/Vetro.wgt",
+              "size": 2223636,
+              "digest": "sha256:31e0cc1576e99b222a4581d6e11fcbe1188f86abf48273a0a65c792e0dbcaf35",
+              "package_version": "0.7.7",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
             },
             {
               "name": "Abrar.wgt",
@@ -4214,18 +4262,6 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/KMTV.wgt",
-              "size": 695414,
-              "digest": "sha256:afd203d5df1227394f167d44b25fce2d4d2801d27a3b4e614e8abff2dfd44c48",
-              "package_version": "1.0.284",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4428,18 +4464,6 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/MonoServer.wgt",
-              "size": 5458347,
-              "digest": "sha256:9ca043d0449401eb732d6b2625f213efdb7bd3e3deaffc86030bbb7cc87e2021",
-              "package_version": "2.0.14",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -5176,18 +5200,6 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/SalahLauncher.wgt",
-              "size": 27946266,
-              "digest": "sha256:db953de979206c14ab665cc198241bc68cfd941131e1117d88517465b3b71f34",
-              "package_version": "8.9.191",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -6102,18 +6114,6 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/Vetro.wgt",
-              "size": 1201355,
-              "digest": "sha256:a49f6c11baeebd11c2df34b4213b94afd252d2f43abb2bffd70e4b12cc599584",
-              "package_version": "0.7.6",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
-            },
-            {
               "name": "VexonTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VexonTV.wgt",
               "size": 5814163,
@@ -6272,7 +6272,7 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1216/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/catalog.json"
         }
       ],
       "catalog": {
@@ -6627,14 +6627,14 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.8",
+            "version": "2.4.9",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1216/APLTV.wgt",
-            "size": 2205090,
-            "sha256": "0a61fc118b5d11b6d94a6c0a7347425bda30d9b7935aa81544fac28e9982d4f3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/APLTV.wgt",
+            "size": 2220535,
+            "sha256": "f26927cfb72010aadd41e255a52be035283f8ea0849f690cf601c3d36ca768da",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -7949,14 +7949,14 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.284",
+            "version": "1.0.286",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/KMTV.wgt",
-            "size": 695414,
-            "sha256": "afd203d5df1227394f167d44b25fce2d4d2801d27a3b4e614e8abff2dfd44c48",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/KMTV.wgt",
+            "size": 695658,
+            "sha256": "e474a95142244eecf9c9cad0fd96378298258726a19802a8a2072969e54f84c1",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8311,14 +8311,14 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.14",
+            "version": "2.0.16",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/MonoServer.wgt",
-            "size": 5458347,
-            "sha256": "9ca043d0449401eb732d6b2625f213efdb7bd3e3deaffc86030bbb7cc87e2021"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/MonoServer.wgt",
+            "size": 5226274,
+            "sha256": "e586eb1de277edde8d8e7d2595b1e174295b1f05a3e857f68771c50c19f30e2c"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -9529,14 +9529,14 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.191",
+            "version": "8.9.192",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/SalahLauncher.wgt",
-            "size": 27946266,
-            "sha256": "db953de979206c14ab665cc198241bc68cfd941131e1117d88517465b3b71f34"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/SalahLauncher.wgt",
+            "size": 27947334,
+            "sha256": "05b1779c395b0671c0a147c18bdaf8c18500c568fbaeb78e7a93214f3579ae33"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -11102,14 +11102,14 @@ KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpL
             "variant": "Vetro",
             "repo": "andrearicci93/vetro",
             "host": "github",
-            "version": "0.7.6",
+            "version": "0.7.7",
             "app_id": "vetrotvapp.app",
             "package_id": "vetrotvapp",
             "required_version": "3.0",
             "added": "2026-10-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1057/Vetro.wgt",
-            "size": 1201355,
-            "sha256": "a49f6c11baeebd11c2df34b4213b94afd252d2f43abb2bffd70e4b12cc599584",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/Vetro.wgt",
+            "size": 2223636,
+            "sha256": "31e0cc1576e99b222a4581d6e11fcbe1188f86abf48273a0a65c792e0dbcaf35",
             "user_settings": {
               "help_url": "https://github.com/andrearicci93/vetro/blob/main/app/docs/INSTALLATION.md",
               "file": "",
