@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:52:01.6080091+00:00",
+  "generatedAt": "2026-12-22T18:08:13.8128094+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,40 +3257,16 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1220",
+      "latestTag": "community-1222",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493281325",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493302606",
           "name": "Tizen Community",
-          "tag_name": "community-1220",
-          "published_at": "2026-12-22T17:51:22Z",
+          "tag_name": "community-1222",
+          "published_at": "2026-12-22T18:07:29Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "VetroPhysmapPersist.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
-              "size": 1614220,
-              "digest": "sha256:9675e6b648256a88ca143fd5547ddf46ad9de53313cd152e9e6ee7e7679d76e0",
-              "package_version": "2.12.32",
-              "app_id": "org.vetro.physmap",
-              "package_id": "org.vetro.physmap",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa.png",
-              "icon_digest": "sha256:2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa"
-            },
-            {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/youtube-mod-rust.wgt",
-              "size": 41183,
-              "digest": "sha256:ebcec682505dd62146308e56456dfda48197993cf5d54a3724a772dd9a4a5ca3",
-              "package_version": "2.4.7",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
-            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
@@ -6149,6 +6125,18 @@
               "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
             },
             {
+              "name": "VetroPhysmapPersist.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
+              "size": 1614220,
+              "digest": "sha256:9675e6b648256a88ca143fd5547ddf46ad9de53313cd152e9e6ee7e7679d76e0",
+              "package_version": "2.12.32",
+              "app_id": "org.vetro.physmap",
+              "package_id": "org.vetro.physmap",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa.png",
+              "icon_digest": "sha256:2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa"
+            },
+            {
               "name": "VexonTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/VexonTV.wgt",
               "size": 5814163,
@@ -6257,6 +6245,18 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/youtube-mod-rust.wgt",
+              "size": 41183,
+              "digest": "sha256:ebcec682505dd62146308e56456dfda48197993cf5d54a3724a772dd9a4a5ca3",
+              "package_version": "2.4.7",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6295,7 +6295,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1222/catalog.json"
         }
       ],
       "catalog": {
@@ -11137,10 +11137,10 @@
           {
             "file": "Vetro.wgt",
             "name": "Vetro",
-            "description": "TV management dashboard with root integration: app inventory, controls and diagnostics in your browser. After install, set Developer Mode Host PC IP to 127.0.0.1 and restart.",
+            "description": "Vetro is a browser dashboard for Samsung TVs running Tizen 6.0 or later. View installed apps and download diagnostics. Some controls require root access. After install, set Developer Mode Host PC IP to 127.0.0.1 and restart.",
             "category": "tools",
             "group": "Vetro",
-            "variant": "Vetro app (WGT)",
+            "variant": "Main app (WGT)",
             "repo": "andrearicci93/vetro",
             "host": "github",
             "version": "0.7.7",
