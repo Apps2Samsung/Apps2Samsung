@@ -1,7 +1,7 @@
-lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U2A11bvhm7tIASBPdHqAzuiqRVdqXfYGNAO9oGpo5ptOm3fnDWyCHoII+n04/Q8A4MPORsadpIjEbQotU+iZ1cDy/g84611V4EwbS3LsiH11/qQAb3mYesaRdy/gOx788YtatglT3NYfZpHWh6G+ocgey+CRRSToIQRzxs0qDV0wekAZcBuB6tEKtAbi7PNpYrOIKhvNFVi/jd386YXk+tjkRe2jx4GibOEVaAW4jd+oiOm32j3Vta7Ox7kBu8UR3gkpj75CNdKSAFP5i+TUHpLQfY4VwKNeJcSR6G+gZ2YyojYhhD1XbGVrNQ0Tzo4WvtUkGyP8zmhuD7NVI/5Z5gkxTpMuQXSFOV9Lz7e3udLwRGN3PffsEMifyHnEKtXkfTnE02MbivN1qg8oReL2A5iFG9MO9bsMW/eGBFEuQBtWiH0wr
+PeG32y8SAeaKj5Gbn8sldOHrSHiVdoO3bF/jM+ZQS1MFVK4ZtjqVdbFokshfT7Oi4noCKcqM4iPf9MHsDblvXfxJHI6JeKtQEv/SH2kpJoE0dpEJZ0WsEFIc7YD5TCNhgVDWwndgxmyjo7D85Ws+MEEJCeMbaG/CFS5IwXEPUHWaWWIRg1w4/3ky+OS3rWH/mZBnym+Kt4q7pzW9UxkKQmoJcbTqAwGTVkbnWqpXXBG72r2ekOIMswzJ/3N+nS+1OZx1j41gBepoVf2HdRjmfePAR/iFPmqoXxLdnD98MkbP6Vu3IpaBax5g9bzYQmI/R8rSEkdVkfifU+PgNcEGesX38c8U0jOyAJqcyrWGU+zlQQ4ecfohJBFgyA6cxol3Yz40Z6o02jqtcsPbS/WkVy4KXqzBIBmc2ReypbsSdNdLLwVJJzZJFlcX5lH1X+AhXSGbb92m/LPBNkrWqeyeXf7jcyj+d6vZsdEwh0mHPrCUXmFWHM133r6SHT12y4Jq
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:03:55.0815881+00:00",
+  "generatedAt": "2026-12-22T19:59:11.4903982+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,40 @@ lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1222",
+      "latestTag": "community-1223",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493302606",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493449008",
           "name": "Tizen Community",
-          "tag_name": "community-1222",
-          "published_at": "2026-12-22T18:07:29Z",
+          "tag_name": "community-1223",
+          "published_at": "2026-12-22T19:58:23Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "Arn0Plus.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1223/Arn0Plus.wgt",
+              "size": 5178941,
+              "digest": "sha256:fa948193fe7afe9623fc57b6cb910aedd67a90bc707ebadbc62489f028164ac4",
+              "package_version": "0.10.0",
+              "app_id": "Arn0Lnchr0.Launcher",
+              "package_id": "Arn0Lnchr0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
+              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
+            },
+            {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1223/Vetro.wgt",
+              "size": 2224410,
+              "digest": "sha256:082190de1c18777f1fee70fbcad1e19ed244acc01a36560d0a203a93c89e88a9",
+              "package_version": "0.7.8",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1149/Abrar.wgt",
@@ -3471,18 +3495,6 @@ lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec.png",
               "icon_digest": "sha256:8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec"
-            },
-            {
-              "name": "Arn0Plus.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/Arn0Plus.wgt",
-              "size": 5167906,
-              "digest": "sha256:db9a6e3fdc55f3dc1abcfcde263a8061c2432e09db364a68c8ec9c9161d23c14",
-              "package_version": "0.9.21",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
-              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AthanTV.wgt",
@@ -6114,18 +6126,6 @@ lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/Vetro.wgt",
-              "size": 2223636,
-              "digest": "sha256:31e0cc1576e99b222a4581d6e11fcbe1188f86abf48273a0a65c792e0dbcaf35",
-              "package_version": "0.7.7",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
-            },
-            {
               "name": "VetroPhysmapPersist.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
               "size": 1614220,
@@ -6296,7 +6296,7 @@ lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1222/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1223/catalog.json"
         }
       ],
       "catalog": {
@@ -6746,14 +6746,14 @@ lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U
             "variant": "dx616b \u00B7 Arn0\u002B",
             "repo": "dx616b/arn0-tv",
             "host": "github",
-            "version": "0.9.21",
+            "version": "0.10.0",
             "app_id": "Arn0Lnchr0.Launcher",
             "package_id": "Arn0Lnchr0",
             "required_version": "3.0",
             "added": "2026-11-20",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/Arn0Plus.wgt",
-            "size": 5167906,
-            "sha256": "db9a6e3fdc55f3dc1abcfcde263a8061c2432e09db364a68c8ec9c9161d23c14"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1223/Arn0Plus.wgt",
+            "size": 5178941,
+            "sha256": "fa948193fe7afe9623fc57b6cb910aedd67a90bc707ebadbc62489f028164ac4"
           },
           {
             "file": "AthanTV.wgt",
@@ -11144,14 +11144,14 @@ lBVQinkm1DajDg1CUAa0qk0dnopb30AqBXuD/7tcLTfXq8ea7ffE8uLHUf+AEbF/9s26F9r6DBJxhK4U
             "variant": "Main app (WGT)",
             "repo": "andrearicci93/vetro",
             "host": "github",
-            "version": "0.7.7",
+            "version": "0.7.8",
             "app_id": "vetrotvapp.app",
             "package_id": "vetrotvapp",
-            "required_version": "3.0",
+            "required_version": "6.0",
             "added": "2026-10-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/Vetro.wgt",
-            "size": 2223636,
-            "sha256": "31e0cc1576e99b222a4581d6e11fcbe1188f86abf48273a0a65c792e0dbcaf35",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1223/Vetro.wgt",
+            "size": 2224410,
+            "sha256": "082190de1c18777f1fee70fbcad1e19ed244acc01a36560d0a203a93c89e88a9",
             "user_settings": {
               "help_url": "https://github.com/andrearicci93/vetro/blob/main/app/docs/INSTALLATION.md",
               "file": "",
