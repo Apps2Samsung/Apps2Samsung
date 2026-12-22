@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T05:58:27.4485763+00:00",
+  "generatedAt": "2026-12-22T06:25:13.0852263+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,33 +3257,33 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1205",
+      "latestTag": "community-1206",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492326536",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492350368",
           "name": "Tizen Community",
-          "tag_name": "community-1205",
-          "published_at": "2026-12-22T05:57:41Z",
+          "tag_name": "community-1206",
+          "published_at": "2026-12-22T06:24:34Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "FreeMyTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/FreeMyTV.wgt",
-              "size": 1607920,
-              "digest": "sha256:6e59a36e3cdb4db62a5cb23b580b6f8789c38af17dd94a037d8e327811b5f26a",
-              "package_version": "2.1.0",
-              "app_id": "FreeMyTVio.FreeMyTV",
-              "package_id": "FreeMyTVio",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769.png",
-              "icon_digest": "sha256:e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769"
+              "name": "AeroTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/AeroTizen.wgt",
+              "size": 3415616,
+              "digest": "sha256:1acc233b2533cc81d74d957a9ab51316a878ab2b1da3655007019d4a072ab8f5",
+              "package_version": "3.7.0",
+              "app_id": "DclHome001.Home",
+              "package_id": "DclHome001",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
+              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
             },
             {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/Pley.wgt",
-              "size": 533486,
-              "digest": "sha256:e60c700186f1c65ebee88859fbe7c10a51c2113b86aabfd4b1a62291cc37e1dc",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/Pley.wgt",
+              "size": 533485,
+              "digest": "sha256:533163c4ed1bd2b25e6a91cfeeef93506e62821299a7a932fac55e338da3e74f",
               "package_version": "0.1.26",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -3946,6 +3946,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77.png",
               "icon_digest": "sha256:cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77"
+            },
+            {
+              "name": "FreeMyTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/FreeMyTV.wgt",
+              "size": 1607920,
+              "digest": "sha256:6e59a36e3cdb4db62a5cb23b580b6f8789c38af17dd94a037d8e327811b5f26a",
+              "package_version": "2.1.0",
+              "app_id": "FreeMyTVio.FreeMyTV",
+              "package_id": "FreeMyTVio",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769.png",
+              "icon_digest": "sha256:e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769"
             },
             {
               "name": "FreeSerf.wgt",
@@ -6223,7 +6235,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/catalog.json"
         }
       ],
       "catalog": {
@@ -6290,6 +6302,24 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AerialScreensaver.wgt",
             "size": 5356619,
             "sha256": "ad94cd6e15b6fd10b253752287a3249fab4dcec71b4540db205b6c5db9d2fe1e"
+          },
+          {
+            "file": "AeroTizen.wgt",
+            "name": "AeroTizen",
+            "description": "Ad-free home screen for Samsung TVs (Tizen 5.0\u002B): your apps, HDMI inputs, Continue Watching, clock and weather in one place.",
+            "category": "home",
+            "variant": "AeroTizen",
+            "repo": "helalaou/AeroTizen",
+            "host": "github",
+            "version": "3.7.0",
+            "app_id": "DclHome001.Home",
+            "package_id": "DclHome001",
+            "required_version": "2.4",
+            "added": "2026-12-22",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/AeroTizen.wgt",
+            "size": 3415616,
+            "sha256": "1acc233b2533cc81d74d957a9ab51316a878ab2b1da3655007019d4a072ab8f5",
+            "preview_image": "https://raw.githubusercontent.com/helalaou/AeroTizen/main/docs/screenshots/home.png"
           },
           {
             "file": "AIOStreams-Official.wgt",
@@ -8969,9 +8999,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/Pley.wgt",
-            "size": 533486,
-            "sha256": "e60c700186f1c65ebee88859fbe7c10a51c2113b86aabfd4b1a62291cc37e1dc"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/Pley.wgt",
+            "size": 533485,
+            "sha256": "533163c4ed1bd2b25e6a91cfeeef93506e62821299a7a932fac55e338da3e74f"
           },
           {
             "file": "Prairie.tpk",
