@@ -1,7 +1,7 @@
-YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i0v83+stVFV2u7xW9hmdSrLgQ0WJqkR0NaD306bFu9D5TCgEOISaBPnkLkXEEjlf0IRE4re1/6eu+rRhlqwdAdqIGl3Ow02BG2KNT5guu8Zsu2lZOjh7d0qxxfh/5oNWWqUW8w+EJ81l4XQhK3A1hjt+gnx4pkHU8Z0hS54kLfTlVO9i6AEgZjWR/+RrGzM0rlN/B7QN+hxMlsgDOByXmPDORWJkt7qFKEfSdIbDQ8uWewoLMd/1C/W+Tcg9VNDZSMXZjYVBKS7rXiq/2PR4NnYpJPrKj2tSXxMFis5dPn0/uG6KGMzhUJUR0y9zauSOBmOWUtZWRxFMwqNvwkeZaXj9e1/KxJXPOXEtOz/7lyim3gUE+Z48XBVdp6c0na/HjzPF0EB125iAQ3Jn6HwWRSdz58yKPBSOHj5K51O7a2bw1VvZ/
+MUNJVizogw2NEenBnyc6reyT+b11++pV3w8z4dujaH3AJD7MOc3U5+qrVCx5G5WEdXQkLJxAcT6jHUa8t92pEtXj19X0i+u//iOad84zGCDoxvVfSkIxgms+RgSCnAvKoHCcxLl/aJ10CBOr30XC/sjRyOWT+uW7ziX3BR/J23kNgPE96KE3H5IhpoASxVRo8JbgZRXnpkSkHlW847kkvvbSzUDuFd8J/JVSZu2KeRo9wBGKWPIPzs8kRl87jKZRv/I8nZiN5n1YXyPqQs63tZSs2dpCCJIMKxtyzp/qoCI8CHGgq4j5L78ma5V1B/t5AFX7aBEi4zwl7WuWofO/aH17pgMHdlsMYxWfPn7gnB79ZMlln+3jEOdS97tzhLW4dsOs5L9pQy1SsejuTITFKxkk9lAfsUdSO15wRjwtxjBVwAzkTNiuk3Afwihtu29wd3uHMCCHljzEgGvAPZEIWoPqoSjxzhL9q+W9EZGAsU8Qomml2SmdHlsJFk8bXVWL
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T03:57:22.5253166+00:00",
+  "generatedAt": "2026-12-22T05:58:27.4485763+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,39 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1204",
+      "latestTag": "community-1205",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492227896",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492326536",
           "name": "Tizen Community",
-          "tag_name": "community-1204",
-          "published_at": "2026-12-22T03:56:49Z",
+          "tag_name": "community-1205",
+          "published_at": "2026-12-22T05:57:41Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1204/youtube-mod-rust.wgt",
-              "size": 59266,
-              "digest": "sha256:f1a89e2a647bc7bb5ec78f4365e3cdbe357685c05f0308c38d8f8238c8a4c333",
-              "package_version": "2.4.4",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+              "name": "FreeMyTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/FreeMyTV.wgt",
+              "size": 1607920,
+              "digest": "sha256:6e59a36e3cdb4db62a5cb23b580b6f8789c38af17dd94a037d8e327811b5f26a",
+              "package_version": "2.1.0",
+              "app_id": "FreeMyTVio.FreeMyTV",
+              "package_id": "FreeMyTVio",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769.png",
+              "icon_digest": "sha256:e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/Pley.wgt",
+              "size": 533486,
+              "digest": "sha256:e60c700186f1c65ebee88859fbe7c10a51c2113b86aabfd4b1a62291cc37e1dc",
+              "package_version": "0.1.26",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Abrar.wgt",
@@ -3935,18 +3947,6 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77.png",
               "icon_digest": "sha256:cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77"
-            },
-            {
-              "name": "FreeMyTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FreeMyTV.wgt",
-              "size": 1592946,
-              "digest": "sha256:d419f925504cd1c374334f2aa2eabc93852c9d7bc7ace5600f1ab759e18830cb",
-              "package_version": "2.0.0",
-              "app_id": "FreeMyTVio.FreeMyTV",
-              "package_id": "FreeMyTVio",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769.png",
-              "icon_digest": "sha256:e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769"
             },
             {
               "name": "FreeSerf.wgt",
@@ -4864,18 +4864,6 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/Pley.wgt",
-              "size": 533482,
-              "digest": "sha256:3fc684a528d5edb00bfc544f65e5bccbd006c060e6156bf1927e9e0bb6ac4cbc",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6186,6 +6174,18 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1204/youtube-mod-rust.wgt",
+              "size": 59266,
+              "digest": "sha256:f1a89e2a647bc7bb5ec78f4365e3cdbe357685c05f0308c38d8f8238c8a4c333",
+              "package_version": "2.4.4",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6224,7 +6224,7 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1204/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/catalog.json"
         }
       ],
       "catalog": {
@@ -7428,14 +7428,14 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
             "variant": "FreeMyTV",
             "repo": "simbasjungles/free-my-tv",
             "host": "github",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "app_id": "FreeMyTVio.FreeMyTV",
             "package_id": "FreeMyTVio",
             "required_version": "2.3",
             "added": "2026-10-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FreeMyTV.wgt",
-            "size": 1592946,
-            "sha256": "d419f925504cd1c374334f2aa2eabc93852c9d7bc7ace5600f1ab759e18830cb"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/FreeMyTV.wgt",
+            "size": 1607920,
+            "sha256": "6e59a36e3cdb4db62a5cb23b580b6f8789c38af17dd94a037d8e327811b5f26a"
           },
           {
             "file": "FreeSerf.wgt",
@@ -8970,9 +8970,9 @@ YU7LagV+VsXUBrB/fZYQt2gGzmZGct0PM7smqK/6l0Je/SQXNAIwQXBtVhZNtxr86EB/ZbKGV97e861i
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/Pley.wgt",
-            "size": 533482,
-            "sha256": "3fc684a528d5edb00bfc544f65e5bccbd006c060e6156bf1927e9e0bb6ac4cbc"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1205/Pley.wgt",
+            "size": 533486,
+            "sha256": "e60c700186f1c65ebee88859fbe7c10a51c2113b86aabfd4b1a62291cc37e1dc"
           },
           {
             "file": "Prairie.tpk",
