@@ -1,7 +1,7 @@
-Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZB0p0+r64ENL9IoXXK7XDzsWkMJgvn35ysRQ4K8nBPddnAJ1qHErHaa9xDjgWC2pOO5lDUiNUCXprbyUt9yeiUzqhUilFH8IZUV2oVwTQPV1crEZg1wIiR95tEhrJFZWk3VLgou58cD3OuoS9BZ/zttT9EaazDFIGoV7LViZknex7UiO9bPETwKYF4JX+xhcU0/EPDHwyuHA8V355SawsC4dKv9q3zgp1dHzoJmNCiyXs8BPtnrVtqmyZeoHVZ4fF4RC3KaU0Hf97zBg1PhoIX6ZeJsNHmnuQnq4Ud12t9RmsWpEBSyKOaFKC/c5rWM5vbCG7lpgZoA7A1KoWeZxxHSiYPh7brfdJ9PZb1UuF9GLFrJzxJ8HYCMv1HUK1+j+CcgcTnEk0zW0VSCA4E2i5X1FuM9eyyfgm4MjGyABhP+cxeLSz
+nYq9sEw5JukHAV5xm+Meo4fvCEOANEGqt4FleAyqGoc1Z47A+EumfPCB05naHwcj1MJzj8F/s9L3/zNZOu3WGKxaO13hS2KVKX28IumXfELV9o3e6G09lcWkR4E6ReJi+v+uNfnpVbbmARZ4VkCfw3a6RZ+AxJVpVGpV3VptG76aLpXi/nTxVcwN+2e+tnEsiyUs+I7t6Bc8qlJ7caZyOIw48V3rklyR1Gf2EIRurLqYo3ddUaz2U0jzJ29RAnUu93YO9xfRbDexMbKVasWRpBOej2UwNlU1TPUPIPPhKQ7Mjv0t67VHRxdF+FVLQ9JyT/t47w06aPa+v/0vTtvd8nBLZXvWRCtcDI2Q6SckxnqGe+sPmhd1lkR78/JG1pPAFMTtg7e4+pF/uRpAErUDc53ytkScME+NT1xkZcHxiAXZ1jVyX9286Megj3Mi8frc5QPYcDEX5FazVFA4IjslDgLFRIML1CKgvuhMSdo2X4fV5T5Hyv4J8Qrxs9brlb8Z
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:30:17.5624325+00:00",
+  "generatedAt": "2026-12-22T06:35:44.3822972+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,19 +3258,31 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1207",
+      "latestTag": "community-1208",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492355136",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492359939",
           "name": "Tizen Community",
-          "tag_name": "community-1207",
-          "published_at": "2026-12-22T06:29:45Z",
+          "tag_name": "community-1208",
+          "published_at": "2026-12-22T06:34:56Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "MakkaIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTV.wgt",
+              "size": 353560,
+              "digest": "sha256:c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
+              "package_version": "4.0.0",
+              "app_id": "MakkaIPTV0.MakkaIPTV",
+              "package_id": "MakkaIPTV0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
+              "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
+            },
+            {
               "name": "MakkaIPTVPro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1207/MakkaIPTVPro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTVPro.wgt",
               "size": 540330,
               "digest": "sha256:9e1767890b41b7d6fd84f98ce4c1a2938062e3419e911c51aef5b3a6403a82ab",
               "package_version": "1.0.0",
@@ -4368,18 +4380,6 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
               "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
-            },
-            {
-              "name": "MakkaIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
-              "size": 353560,
-              "digest": "sha256:c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
-              "package_version": "4.0.0",
-              "app_id": "MakkaIPTV0.MakkaIPTV",
-              "package_id": "MakkaIPTV0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
-              "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
             },
             {
               "name": "Mdluex-IPTV.wgt",
@@ -6248,7 +6248,7 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1207/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/catalog.json"
         }
       ],
       "catalog": {
@@ -8146,7 +8146,8 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
             "name": "MAKKA IPTV",
             "description": "Xtream IPTV player in Arabic and English: live TV, movies and series from your own subscription, added on the TV or from your phone by QR code, plus Quran recitations. No channels included.",
             "category": "iptv",
-            "variant": "MakkaIPTV",
+            "group": "Makka IPTV",
+            "variant": "Classic",
             "repo": "alibasha1212/moka1212",
             "host": "github",
             "version": "4.0.0",
@@ -8154,7 +8155,7 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
             "package_id": "MakkaIPTV0",
             "required_version": "3.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTV.wgt",
             "size": 353560,
             "sha256": "c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
             "flags": [
@@ -8166,7 +8167,8 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
             "name": "Makka IPTV Pro",
             "description": "Arabic Xtream IPTV player for Samsung Tizen TVs: live TV, movies, series and Quran recitations from 40 reciters with verse-synced highlighting, search, day and night themes, and subscription editing on the TV. No channels included.",
             "category": "iptv",
-            "variant": "MakkaIPTVPro",
+            "group": "Makka IPTV",
+            "variant": "Pro",
             "repo": "alibasha1212/makka-iptv-pro-tizen",
             "host": "github",
             "version": "1.0.0",
@@ -8174,7 +8176,7 @@ Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZ
             "package_id": "MakkaIPTVp",
             "required_version": "2.3",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1207/MakkaIPTVPro.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTVPro.wgt",
             "size": 540330,
             "sha256": "9e1767890b41b7d6fd84f98ce4c1a2938062e3419e911c51aef5b3a6403a82ab",
             "flags": [
