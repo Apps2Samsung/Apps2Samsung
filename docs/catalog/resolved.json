@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:04:08.9894601+00:00",
+  "generatedAt": "2026-12-22T17:39:50.2066221+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1218",
+      "latestTag": "community-1219",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493130695",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493264121",
           "name": "Tizen Community",
-          "tag_name": "community-1218",
-          "published_at": "2026-12-22T16:04:17Z",
+          "tag_name": "community-1219",
+          "published_at": "2026-12-22T17:38:49Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1218/CouchTV.wgt",
-              "size": 33629094,
-              "digest": "sha256:689fcbe8885f4d2e81247c8cee9718cf06563b0acd9fbeabf4385fa9db6bfd25",
-              "package_version": "0.13.41",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+              "name": "Couchly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Couchly.tpk",
+              "size": 36959647,
+              "digest": "sha256:43c81c8303ab68e0c5343ce98a905fdb05ca22a8e8980b2579193350bf590067",
+              "package_version": "1.0.0",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "10.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Pley.wgt",
+              "size": 533485,
+              "digest": "sha256:66cec63d47af5e35b98df99c11484c03c449e512d1e39b651e770b6880f33af4",
+              "package_version": "0.1.27",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/youtube-mod-rust.wgt",
+              "size": 40184,
+              "digest": "sha256:7b218a03a5271ccc511e9dda8f75c2f63da9c3667c5aedb74130c7797edfd5ec",
+              "package_version": "2.4.6",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "Abrar.wgt",
@@ -3684,6 +3708,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1218/CouchTV.wgt",
+              "size": 33629094,
+              "digest": "sha256:689fcbe8885f4d2e81247c8cee9718cf06563b0acd9fbeabf4385fa9db6bfd25",
+              "package_version": "0.13.41",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -4887,18 +4923,6 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/Pley.wgt",
-              "size": 533485,
-              "digest": "sha256:18993209906a4cf8a49b034e48c06d98ba252c330bd9c9e832f03aa1b7fa8596",
-              "package_version": "0.1.27",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6221,18 +6245,6 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/youtube-mod-rust.wgt",
-              "size": 62999,
-              "digest": "sha256:c9b1a76e1f8f15e4bfa6e1c9b7c6eb11bfc015cb7c7778492b19600439c1d507",
-              "package_version": "2.4.5",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
-            },
-            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6271,7 +6283,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1218/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/catalog.json"
         }
       ],
       "catalog": {
@@ -7067,6 +7079,23 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/Copenhagen-Weather.wgt",
             "size": 42097,
             "sha256": "f1a7fdf0b28e71c4dc2f7d0a6b81b8991a9fea540dd932cfa3fbeb5cb76e915b"
+          },
+          {
+            "file": "Couchly.tpk",
+            "name": "Couchly",
+            "description": "Plex, Jellyfin and Emby client for Samsung Tizen TVs, built with Flutter (native .tpk). Based on Plezy: multi-server, HDR, Dolby Atmos passthrough, photos and USB downloads.",
+            "category": "media",
+            "variant": "Couchly",
+            "repo": "Anostraca/couchly",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "io.github.anostraca.couchly",
+            "package_id": "io.github.anostraca.couchly",
+            "required_version": "10.0",
+            "added": "2026-12-22",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Couchly.tpk",
+            "size": 36959647,
+            "sha256": "43c81c8303ab68e0c5343ce98a905fdb05ca22a8e8980b2579193350bf590067"
           },
           {
             "file": "CouchTV.wgt",
@@ -9074,9 +9103,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Pley.wgt",
             "size": 533485,
-            "sha256": "18993209906a4cf8a49b034e48c06d98ba252c330bd9c9e832f03aa1b7fa8596"
+            "sha256": "66cec63d47af5e35b98df99c11484c03c449e512d1e39b651e770b6880f33af4"
           },
           {
             "file": "Prairie.tpk",
@@ -11337,14 +11366,14 @@
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.4.5",
+            "version": "2.4.6",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
-            "required_version": "6.5",
+            "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/youtube-mod-rust.wgt",
-            "size": 62999,
-            "sha256": "c9b1a76e1f8f15e4bfa6e1c9b7c6eb11bfc015cb7c7778492b19600439c1d507",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/youtube-mod-rust.wgt",
+            "size": 40184,
+            "sha256": "7b218a03a5271ccc511e9dda8f75c2f63da9c3667c5aedb74130c7797edfd5ec",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
