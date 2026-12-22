@@ -1,7 +1,7 @@
-sFLWCPBn7QBJYbs+aIceN7P3JC+lPc+KhMCpbXSVZjlWvDfFOgXhZsgQ4Yate7crQBJg43bc1qoouSWahHqsoHLypn5sFZIaIFuj9q149e2a6w/Ba9IDJAAz7WTfXpaqlTuYloxCNRuXbdGE0QrpW665wHYgEDlKY++1JrkQchriZHPP+Eiz3NWp5DJ39eaeAlKEaILzrZOVvT1inzQ5hSwNEPMmJ4uAKpLQ4NN30S9IpAqlTe6A4ttFmv4TSVB7aX7zusv06o33N0Mv1thdMG386l+90MIJxaM3g+71N38bGuzFDPGEWdKiOX6Pj86ngosgi3lvh7ljt28QYMdNJNIHplokp2GaAAp1vegVgBu/fd3CxdOLlyI5YkMyjgLFZqZ3bDsSFzMT0evwc0eBNjo2qXxO3I63M+nPX+SlOLm/K47dfPvH/CjbpVY1AsJSPgXXvmGgIS/UgpvlInHas5YogQY2SFanTbEijmVWbZlA81rad2SkgRxlI/4FL1lU
+EzixqSQfh7zk6cmfEeeAOA2fZk55y8S7Y+g6EA0KuCPjnTNaxt4Pwv0MNqtZrWuMV1m3wvJcMbBfzOD0jzxcAdsyRGfcWhWippLZ4VMfw0h2BXO5jli4TOXFlt5lLHdGmpsSR+1sA6ALtV7LOqLh6ifGIyAmEkKumslBFWJxQlQVaDenKovtJvLBrM/5Ks5OpYEadmTz/blwYecn46ug8Zmfi4GT47nNDnlSlDT+YkHlYJim77+0RTbKvKw9x1Gb68dz19leW8acvI8O0w3TJsiXHhEs9aJ6ILg7xeTvtb1Rs0Fot5eKgG8l1wEj40u7JYion0q9g3xbKrAEONovVeOE+jRvKqLefpUWCQXlTgZcWxyDKHLWet94IPYps7/ob7/EQNSLjtNCEF1uUTdZb/cp2S/dHTpZHCf2UZp+NJM7xgqtZ8fGusVGPf2QMDPNm4gClv7Z2DOZwz6hRarkSZMH6I/s9U7tVfliZh8+iJro6WKAE1pe09LkNMgo+R/r
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:39:54.2090249+00:00",
+  "generatedAt": "2026-12-22T06:53:21.0453392+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,33 +3258,21 @@ sFLWCPBn7QBJYbs+aIceN7P3JC+lPc+KhMCpbXSVZjlWvDfFOgXhZsgQ4Yate7crQBJg43bc1qoouSWa
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1210",
+      "latestTag": "community-1211",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492364618",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492376422",
           "name": "Tizen Community",
-          "tag_name": "community-1210",
-          "published_at": "2026-12-22T06:39:53Z",
+          "tag_name": "community-1211",
+          "published_at": "2026-12-22T06:52:24Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "HLSStreamPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/HLSStreamPlayer.wgt",
-              "size": 288435,
-              "digest": "sha256:e0befc4d0ba784eeb04c0915d4ede160d572076282e34b15154af42c929d4dd4",
-              "package_version": "1.2.1",
-              "app_id": "HLSStrmPly.HLSStreamPlayer",
-              "package_id": "HLSStrmPly",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220.png",
-              "icon_digest": "sha256:cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220"
-            },
-            {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/Pley.wgt",
               "size": 533485,
-              "digest": "sha256:4995a414be40cb6f1d272f7a04946249fcae06e154190a91c4e1018bfa56f1ea",
+              "digest": "sha256:18993209906a4cf8a49b034e48c06d98ba252c330bd9c9e832f03aa1b7fa8596",
               "package_version": "0.1.27",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -4055,6 +4043,18 @@ sFLWCPBn7QBJYbs+aIceN7P3JC+lPc+KhMCpbXSVZjlWvDfFOgXhZsgQ4Yate7crQBJg43bc1qoouSWa
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
               "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+            },
+            {
+              "name": "HLSStreamPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/HLSStreamPlayer.wgt",
+              "size": 288435,
+              "digest": "sha256:e0befc4d0ba784eeb04c0915d4ede160d572076282e34b15154af42c929d4dd4",
+              "package_version": "1.2.1",
+              "app_id": "HLSStrmPly.HLSStreamPlayer",
+              "package_id": "HLSStrmPly",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220.png",
+              "icon_digest": "sha256:cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220"
             },
             {
               "name": "HyperTizen.tpk",
@@ -6260,7 +6260,7 @@ sFLWCPBn7QBJYbs+aIceN7P3JC+lPc+KhMCpbXSVZjlWvDfFOgXhZsgQ4Yate7crQBJg43bc1qoouSWa
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/catalog.json"
         }
       ],
       "catalog": {
@@ -9063,9 +9063,9 @@ sFLWCPBn7QBJYbs+aIceN7P3JC+lPc+KhMCpbXSVZjlWvDfFOgXhZsgQ4Yate7crQBJg43bc1qoouSWa
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1211/Pley.wgt",
             "size": 533485,
-            "sha256": "4995a414be40cb6f1d272f7a04946249fcae06e154190a91c4e1018bfa56f1ea"
+            "sha256": "18993209906a4cf8a49b034e48c06d98ba252c330bd9c9e832f03aa1b7fa8596"
           },
           {
             "file": "Prairie.tpk",
