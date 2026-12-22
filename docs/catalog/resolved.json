@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:58:17.8256568+00:00",
+  "generatedAt": "2026-12-22T12:00:56.8480581+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1213",
+      "latestTag": "community-1214",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492587688",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492761773",
           "name": "Tizen Community",
-          "tag_name": "community-1213",
-          "published_at": "2026-12-22T09:57:38Z",
+          "tag_name": "community-1214",
+          "published_at": "2026-12-22T12:00:16Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Arn0Plus.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/Arn0Plus.wgt",
-              "size": 5167906,
-              "digest": "sha256:db9a6e3fdc55f3dc1abcfcde263a8061c2432e09db364a68c8ec9c9161d23c14",
-              "package_version": "0.9.21",
-              "app_id": "Arn0Lnchr0.Launcher",
-              "package_id": "Arn0Lnchr0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
-              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
+              "name": "APLLauncher-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLLauncher-Tizen6.wgt",
+              "size": 8936360,
+              "digest": "sha256:ad3a0b45728dfd3e2a31c6ec60852fedb38049c41e5cafbe1e7114288fd04e19",
+              "package_version": "1.4.2",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/youtube-mod-rust.wgt",
-              "size": 62999,
-              "digest": "sha256:c9b1a76e1f8f15e4bfa6e1c9b7c6eb11bfc015cb7c7778492b19600439c1d507",
-              "package_version": "2.4.5",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+              "name": "APLLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLLauncher.wgt",
+              "size": 9237927,
+              "digest": "sha256:61a4ab092d9f53b90f97941caf9ca90edab68aa93dca0cf62c6a68c07e87f44b",
+              "package_version": "1.4.2",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLTV.wgt",
+              "size": 2200473,
+              "digest": "sha256:b6ecca76befdc54c8a33884e47c8032e48f0000bfecc1b71de5434b81ea37ffd",
+              "package_version": "2.4.7",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/MonoServer.wgt",
+              "size": 5458347,
+              "digest": "sha256:9ca043d0449401eb732d6b2625f213efdb7bd3e3deaffc86030bbb7cc87e2021",
+              "package_version": "2.0.14",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Abrar.wgt",
@@ -3424,42 +3448,6 @@
               "icon_digest": "sha256:d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7"
             },
             {
-              "name": "APLLauncher-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher-Tizen6.wgt",
-              "size": 8932127,
-              "digest": "sha256:be433cfe6119ca6e3c2135c3b46796a6e902466d6486b4a923ab852bce9c1a80",
-              "package_version": "1.4.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher.wgt",
-              "size": 9233692,
-              "digest": "sha256:fc9b58097f49d0d555a9a8daf984fb8a299493754141816ae335494714273d04",
-              "package_version": "1.4.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/APLTV.wgt",
-              "size": 2169341,
-              "digest": "sha256:0da162a2edca8f5bd59e98837b2b7801ec6373f8bf81b50f84e3ac08bfbb7e77",
-              "package_version": "2.4.6",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
-            },
-            {
               "name": "AppManager.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/AppManager.wgt",
               "size": 12004,
@@ -3494,6 +3482,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec.png",
               "icon_digest": "sha256:8d346dda1997eeedb2112f57d6e07281fc25829113444c9dc3bed9c3cbb232ec"
+            },
+            {
+              "name": "Arn0Plus.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/Arn0Plus.wgt",
+              "size": 5167906,
+              "digest": "sha256:db9a6e3fdc55f3dc1abcfcde263a8061c2432e09db364a68c8ec9c9161d23c14",
+              "package_version": "0.9.21",
+              "app_id": "Arn0Lnchr0.Launcher",
+              "package_id": "Arn0Lnchr0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0.png",
+              "icon_digest": "sha256:82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0"
             },
             {
               "name": "AthanTV.wgt",
@@ -4439,18 +4439,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/MonoServer.wgt",
-              "size": 5442657,
-              "digest": "sha256:ed472d995804999225ec436b9b2476c31534574644f5c51048e6e42d6f11e2fb",
-              "package_version": "2.0.13",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -6221,6 +6209,18 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/youtube-mod-rust.wgt",
+              "size": 62999,
+              "digest": "sha256:c9b1a76e1f8f15e4bfa6e1c9b7c6eb11bfc015cb7c7778492b19600439c1d507",
+              "package_version": "2.4.5",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6259,7 +6259,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1213/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/catalog.json"
         }
       ],
       "catalog": {
@@ -6499,14 +6499,14 @@
             "variant": "Tizen 6 (launcher alone)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "1.4.1",
+            "version": "1.4.2",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher-Tizen6.wgt",
-            "size": 8932127,
-            "sha256": "be433cfe6119ca6e3c2135c3b46796a6e902466d6486b4a923ab852bce9c1a80",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLLauncher-Tizen6.wgt",
+            "size": 8936360,
+            "sha256": "ad3a0b45728dfd3e2a31c6ec60852fedb38049c41e5cafbe1e7114288fd04e19",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -6557,14 +6557,14 @@
             "variant": "Tizen 7 and newer (full package)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "1.4.1",
+            "version": "1.4.2",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/APLLauncher.wgt",
-            "size": 9233692,
-            "sha256": "fc9b58097f49d0d555a9a8daf984fb8a299493754141816ae335494714273d04",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLLauncher.wgt",
+            "size": 9237927,
+            "sha256": "61a4ab092d9f53b90f97941caf9ca90edab68aa93dca0cf62c6a68c07e87f44b",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -6614,14 +6614,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.6",
+            "version": "2.4.7",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1203/APLTV.wgt",
-            "size": 2169341,
-            "sha256": "0da162a2edca8f5bd59e98837b2b7801ec6373f8bf81b50f84e3ac08bfbb7e77",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLTV.wgt",
+            "size": 2200473,
+            "sha256": "b6ecca76befdc54c8a33884e47c8032e48f0000bfecc1b71de5434b81ea37ffd",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8298,14 +8298,14 @@
             "variant": "MonoServer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.13",
+            "version": "2.0.14",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1190/MonoServer.wgt",
-            "size": 5442657,
-            "sha256": "ed472d995804999225ec436b9b2476c31534574644f5c51048e6e42d6f11e2fb"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/MonoServer.wgt",
+            "size": 5458347,
+            "sha256": "9ca043d0449401eb732d6b2625f213efdb7bd3e3deaffc86030bbb7cc87e2021"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
