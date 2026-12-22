@@ -1,7 +1,7 @@
-fT/eguwd9pSf+DVHFGCRvCltQsGFnN2xw8BWsIrscqvtN19LCQ2RzvqQhNz/BfIgPy/j8JcEp670oDG9or4keTH7YJ1ebew2t4uT68P80DE9ivaM9lxPJNX1eEG5WYiJtcDg3O88rq7+LPii3r3gyko/zxPG966a3I5x6Zm+2OhpZ1Z7l8ZQiLEjE4jPbz9RbM7YnrqJptVZ40JbSXVKB8Q12PVd87plYX3XJY1l+DByo2a7BFDqc8ERM/B7LMW9Dqs86U8qBlQHuMwiZBejtjdxeOzrHGR3QhP0BUN7m2g2PsNDRPLxBtMGr3CHwdahiMFLWnlinORetCuLF2Hf6P42N9dQxK+ZIYIcX4TdZD2w7JYRT4DaqkeF5myc9mKLjVHeqZMU1ScARC9nHyHljJzisxEyC2MN+jY28H2XzW685O+NFz8lrrvET9bYpkB8dJrPZCXylDP5xHp0S/0wCD9lnhqQvK2LMGdlhb9YybSjiW4LwNy7cNL0paE11x1d
+Pc+Sl59Zj08qBBVrrn3/i1tGUd5o4lsE6FL5WLx9k5zW7AmB6M2welwAhR/QkOVVhT0ak58TxxdAfrxZB0p0+r64ENL9IoXXK7XDzsWkMJgvn35ysRQ4K8nBPddnAJ1qHErHaa9xDjgWC2pOO5lDUiNUCXprbyUt9yeiUzqhUilFH8IZUV2oVwTQPV1crEZg1wIiR95tEhrJFZWk3VLgou58cD3OuoS9BZ/zttT9EaazDFIGoV7LViZknex7UiO9bPETwKYF4JX+xhcU0/EPDHwyuHA8V355SawsC4dKv9q3zgp1dHzoJmNCiyXs8BPtnrVtqmyZeoHVZ4fF4RC3KaU0Hf97zBg1PhoIX6ZeJsNHmnuQnq4Ud12t9RmsWpEBSyKOaFKC/c5rWM5vbCG7lpgZoA7A1KoWeZxxHSiYPh7brfdJ9PZb1UuF9GLFrJzxJ8HYCMv1HUK1+j+CcgcTnEk0zW0VSCA4E2i5X1FuM9eyyfgm4MjGyABhP+cxeLSz
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:25:13.0852263+00:00",
+  "generatedAt": "2026-12-22T06:30:17.5624325+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,27 @@ fT/eguwd9pSf+DVHFGCRvCltQsGFnN2xw8BWsIrscqvtN19LCQ2RzvqQhNz/BfIgPy/j8JcEp670oDG9
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1206",
+      "latestTag": "community-1207",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492350368",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492355136",
           "name": "Tizen Community",
-          "tag_name": "community-1206",
-          "published_at": "2026-12-22T06:24:34Z",
+          "tag_name": "community-1207",
+          "published_at": "2026-12-22T06:29:45Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AeroTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/AeroTizen.wgt",
-              "size": 3415616,
-              "digest": "sha256:1acc233b2533cc81d74d957a9ab51316a878ab2b1da3655007019d4a072ab8f5",
-              "package_version": "3.7.0",
-              "app_id": "DclHome001.Home",
-              "package_id": "DclHome001",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
-              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/Pley.wgt",
-              "size": 533485,
-              "digest": "sha256:533163c4ed1bd2b25e6a91cfeeef93506e62821299a7a932fac55e338da3e74f",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "MakkaIPTVPro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1207/MakkaIPTVPro.wgt",
+              "size": 540330,
+              "digest": "sha256:9e1767890b41b7d6fd84f98ce4c1a2938062e3419e911c51aef5b3a6403a82ab",
+              "package_version": "1.0.0",
+              "app_id": "MakkaIPTVp.MakkaPro",
+              "package_id": "MakkaIPTVp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/7570223fe31387149bc2d61faba420ddb41b9daee79ee6eb4fca5b72070eab52.png",
+              "icon_digest": "sha256:7570223fe31387149bc2d61faba420ddb41b9daee79ee6eb4fca5b72070eab52"
             },
             {
               "name": "Abrar.wgt",
@@ -3315,6 +3303,18 @@ fT/eguwd9pSf+DVHFGCRvCltQsGFnN2xw8BWsIrscqvtN19LCQ2RzvqQhNz/BfIgPy/j8JcEp670oDG9
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72.png",
               "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
+            },
+            {
+              "name": "AeroTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/AeroTizen.wgt",
+              "size": 3415616,
+              "digest": "sha256:1acc233b2533cc81d74d957a9ab51316a878ab2b1da3655007019d4a072ab8f5",
+              "package_version": "3.7.0",
+              "app_id": "DclHome001.Home",
+              "package_id": "DclHome001",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
+              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
             },
             {
               "name": "AIOStreams-Official.wgt",
@@ -4878,6 +4878,18 @@ fT/eguwd9pSf+DVHFGCRvCltQsGFnN2xw8BWsIrscqvtN19LCQ2RzvqQhNz/BfIgPy/j8JcEp670oDG9
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/Pley.wgt",
+              "size": 533485,
+              "digest": "sha256:533163c4ed1bd2b25e6a91cfeeef93506e62821299a7a932fac55e338da3e74f",
+              "package_version": "0.1.26",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -6236,7 +6248,7 @@ fT/eguwd9pSf+DVHFGCRvCltQsGFnN2xw8BWsIrscqvtN19LCQ2RzvqQhNz/BfIgPy/j8JcEp670oDG9
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1207/catalog.json"
         }
       ],
       "catalog": {
@@ -8145,6 +8157,26 @@ fT/eguwd9pSf+DVHFGCRvCltQsGFnN2xw8BWsIrscqvtN19LCQ2RzvqQhNz/BfIgPy/j8JcEp670oDG9
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1081/MakkaIPTV.wgt",
             "size": 353560,
             "sha256": "c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
+            "flags": [
+              "closed-source"
+            ]
+          },
+          {
+            "file": "MakkaIPTVPro.wgt",
+            "name": "Makka IPTV Pro",
+            "description": "Arabic Xtream IPTV player for Samsung Tizen TVs: live TV, movies, series and Quran recitations from 40 reciters with verse-synced highlighting, search, day and night themes, and subscription editing on the TV. No channels included.",
+            "category": "iptv",
+            "variant": "MakkaIPTVPro",
+            "repo": "alibasha1212/makka-iptv-pro-tizen",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "MakkaIPTVp.MakkaPro",
+            "package_id": "MakkaIPTVp",
+            "required_version": "2.3",
+            "added": "2026-12-22",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1207/MakkaIPTVPro.wgt",
+            "size": 540330,
+            "sha256": "9e1767890b41b7d6fd84f98ce4c1a2938062e3419e911c51aef5b3a6403a82ab",
             "flags": [
               "closed-source"
             ]
