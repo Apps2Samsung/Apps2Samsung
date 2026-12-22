@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:35:44.3822972+00:00",
+  "generatedAt": "2026-12-22T06:39:54.2090249+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1208",
+      "latestTag": "community-1210",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492359939",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492364618",
           "name": "Tizen Community",
-          "tag_name": "community-1208",
-          "published_at": "2026-12-22T06:34:56Z",
+          "tag_name": "community-1210",
+          "published_at": "2026-12-22T06:39:53Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "MakkaIPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTV.wgt",
-              "size": 353560,
-              "digest": "sha256:c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
-              "package_version": "4.0.0",
-              "app_id": "MakkaIPTV0.MakkaIPTV",
-              "package_id": "MakkaIPTV0",
+              "name": "HLSStreamPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/HLSStreamPlayer.wgt",
+              "size": 288435,
+              "digest": "sha256:e0befc4d0ba784eeb04c0915d4ede160d572076282e34b15154af42c929d4dd4",
+              "package_version": "1.2.1",
+              "app_id": "HLSStrmPly.HLSStreamPlayer",
+              "package_id": "HLSStrmPly",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
-              "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
+              "icon": "https://apps2samsung.com/catalog/icons/cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220.png",
+              "icon_digest": "sha256:cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220"
             },
             {
-              "name": "MakkaIPTVPro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTVPro.wgt",
-              "size": 540330,
-              "digest": "sha256:9e1767890b41b7d6fd84f98ce4c1a2938062e3419e911c51aef5b3a6403a82ab",
-              "package_version": "1.0.0",
-              "app_id": "MakkaIPTVp.MakkaPro",
-              "package_id": "MakkaIPTVp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/7570223fe31387149bc2d61faba420ddb41b9daee79ee6eb4fca5b72070eab52.png",
-              "icon_digest": "sha256:7570223fe31387149bc2d61faba420ddb41b9daee79ee6eb4fca5b72070eab52"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/Pley.wgt",
+              "size": 533485,
+              "digest": "sha256:4995a414be40cb6f1d272f7a04946249fcae06e154190a91c4e1018bfa56f1ea",
+              "package_version": "0.1.27",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Abrar.wgt",
@@ -4381,6 +4381,30 @@
               "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
             },
             {
+              "name": "MakkaIPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTV.wgt",
+              "size": 353560,
+              "digest": "sha256:c566546cb7b4a9b954dc1080b575bea409870746293cab46fe40d9c92006ac51",
+              "package_version": "4.0.0",
+              "app_id": "MakkaIPTV0.MakkaIPTV",
+              "package_id": "MakkaIPTV0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
+              "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
+            },
+            {
+              "name": "MakkaIPTVPro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/MakkaIPTVPro.wgt",
+              "size": 540330,
+              "digest": "sha256:9e1767890b41b7d6fd84f98ce4c1a2938062e3419e911c51aef5b3a6403a82ab",
+              "package_version": "1.0.0",
+              "app_id": "MakkaIPTVp.MakkaPro",
+              "package_id": "MakkaIPTVp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/7570223fe31387149bc2d61faba420ddb41b9daee79ee6eb4fca5b72070eab52.png",
+              "icon_digest": "sha256:7570223fe31387149bc2d61faba420ddb41b9daee79ee6eb4fca5b72070eab52"
+            },
+            {
               "name": "Mdluex-IPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1194/Mdluex-IPTV.wgt",
               "size": 764981,
@@ -4875,18 +4899,6 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/Pley.wgt",
-              "size": 533485,
-              "digest": "sha256:533163c4ed1bd2b25e6a91cfeeef93506e62821299a7a932fac55e338da3e74f",
-              "package_version": "0.1.26",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6247,7 +6259,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1208/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/catalog.json"
         }
       ],
       "catalog": {
@@ -7625,6 +7637,23 @@
             "size": 342849,
             "sha256": "d22e507dcc8dfd8e505e25e932742bc6c81ab6155105ceec6221edf17c657665",
             "cert_level": "partner"
+          },
+          {
+            "file": "HLSStreamPlayer.wgt",
+            "name": "HLS Stream Player",
+            "description": "Free, open-source player for your own HLS / M3U playlists and Xtream Codes accounts, with Live TV, Movies and Series",
+            "category": "iptv",
+            "variant": "HLSStreamPlayer",
+            "repo": "yavuzKomecoglu/hls-stream-player",
+            "host": "github",
+            "version": "1.2.1",
+            "app_id": "HLSStrmPly.HLSStreamPlayer",
+            "package_id": "HLSStrmPly",
+            "required_version": "3.0",
+            "added": "2026-12-22",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/HLSStreamPlayer.wgt",
+            "size": 288435,
+            "sha256": "e0befc4d0ba784eeb04c0915d4ede160d572076282e34b15154af42c929d4dd4"
           },
           {
             "file": "HyperTizen.tpk",
@@ -9028,14 +9057,14 @@
             "variant": "Web app (Tizen 4.0\u002B)",
             "repo": "pley-media-server/pley",
             "host": "github",
-            "version": "0.1.26",
+            "version": "0.1.27",
             "app_id": "PleyTizen1.pley",
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1206/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/Pley.wgt",
             "size": 533485,
-            "sha256": "533163c4ed1bd2b25e6a91cfeeef93506e62821299a7a932fac55e338da3e74f"
+            "sha256": "4995a414be40cb6f1d272f7a04946249fcae06e154190a91c4e1018bfa56f1ea"
           },
           {
             "file": "Prairie.tpk",
@@ -11137,7 +11166,8 @@
             "added": "2026-12-08",
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1201/Vibelight.tpk",
             "size": 850793,
-            "sha256": "69915772eec42be69c96a845b190584c722bdd26c1f5aad35086df2215e19308"
+            "sha256": "69915772eec42be69c96a845b190584c722bdd26c1f5aad35086df2215e19308",
+            "preview_image": "https://raw.githubusercontent.com/OpenstreamCo/Vibelight-for-Tizen/main/docs/images/home.png"
           },
           {
             "file": "VideoPlayer.wgt",
