@@ -1,7 +1,7 @@
-Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzfDvtMhpYaqOT6KiWorNQHvaNykrRj9EkaiPijtljXELBMorudO6zqn+wfP/CFqbdN11KjxTa80fr79ScdqlL4f7KyMHylW+fECGmA6tvXIRD6O8kBPoZ4K60FcqUy0VRXei0mgu39MuI/R/5zhXF/c+RKZ8J+NTZMMA+RmAKvHx0dJewt8a5uyMaY2oMofs2b07IkgvgwvLXhO9hmEZQhTUMXn62+y9l+qpPZIZactAXSnyIrTt6xDS3HngMLiXxBsamBdd33lnuHrnOaPqvVd/sOhw+H1igBf6zV5XEMKVnm8JmMcztUbQj4dfhhWaDyt/vZTPOVL+VSmSU6L0RWbzIKOoABJthJMyzPplnp607fr1CMdyCAIHdS4z28QQK86vdoMtCJ9LRo7FdwnxmtivJ2+vGQJo6978ThSj/pPTzfkigV
+HVNuycliG7zXLqWn7yca6sMJhDYgwDX+CbiVwhT+aPd7ZPYr9T0pBlR7VTYEsdYcgLSIXwyd/Ah5LhmywYx1b4CuwxcS+f5tqTGEZS1MrH0b87csajukruqtOxm8XV/84VYY3JLXO4nO4yGYP3srCJeRsenrNI/JISefZxd3xGznhvz4zzHLWjiddd8VRUYsnRtWYt4DJDTgKlXVSK5wLKCbWXzxj9pR2BL2JgZrrxvNB5xtlZAIC7r+MUPJCKKcDeXikiqQk8+mliRPx4gS9oo+GIpDy9FufhbfJwRUkMuTbZGGVLb3905lOoKjsN2qWM2xmFoh7MelhJajZ5fV32TT+NQx8v7QhKLV38WuYUOr+uuCc7gJjInCqpsvtWoHVqBZXVL+C4oooczaOOClUUybzSw1rzj3VetGDlbQysDdyx6Uj+N7l5Jhs/muf4pDxPN3ONhQ62CZ46mjJh8z8XqYSE6uO0p192yz6eDjgLAS22RIZ4MpuSGcFJudEFHT
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:39:50.2066221+00:00",
+  "generatedAt": "2026-12-22T17:52:01.6080091+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,46 +3258,34 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1219",
+      "latestTag": "community-1220",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493264121",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493281325",
           "name": "Tizen Community",
-          "tag_name": "community-1219",
-          "published_at": "2026-12-22T17:38:49Z",
+          "tag_name": "community-1220",
+          "published_at": "2026-12-22T17:51:22Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Couchly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Couchly.tpk",
-              "size": 36959647,
-              "digest": "sha256:43c81c8303ab68e0c5343ce98a905fdb05ca22a8e8980b2579193350bf590067",
-              "package_version": "1.0.0",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "10.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Pley.wgt",
-              "size": 533485,
-              "digest": "sha256:66cec63d47af5e35b98df99c11484c03c449e512d1e39b651e770b6880f33af4",
-              "package_version": "0.1.27",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "VetroPhysmapPersist.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
+              "size": 1614220,
+              "digest": "sha256:9675e6b648256a88ca143fd5547ddf46ad9de53313cd152e9e6ee7e7679d76e0",
+              "package_version": "2.12.32",
+              "app_id": "org.vetro.physmap",
+              "package_id": "org.vetro.physmap",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa.png",
+              "icon_digest": "sha256:2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa"
             },
             {
               "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/youtube-mod-rust.wgt",
-              "size": 40184,
-              "digest": "sha256:7b218a03a5271ccc511e9dda8f75c2f63da9c3667c5aedb74130c7797edfd5ec",
-              "package_version": "2.4.6",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/youtube-mod-rust.wgt",
+              "size": 41183,
+              "digest": "sha256:ebcec682505dd62146308e56456dfda48197993cf5d54a3724a772dd9a4a5ca3",
+              "package_version": "2.4.7",
               "app_id": "AyYTRust01.YouTubeModRust",
               "package_id": "AyYTRust01",
               "required_version": "5.0",
@@ -3709,6 +3697,18 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "Couchly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Couchly.tpk",
+              "size": 36959647,
+              "digest": "sha256:43c81c8303ab68e0c5343ce98a905fdb05ca22a8e8980b2579193350bf590067",
+              "package_version": "1.0.0",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "10.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
               "name": "CouchTV.wgt",
@@ -4924,6 +4924,18 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/Pley.wgt",
+              "size": 533485,
+              "digest": "sha256:66cec63d47af5e35b98df99c11484c03c449e512d1e39b651e770b6880f33af4",
+              "package_version": "0.1.27",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -6284,7 +6296,7 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/catalog.json"
         }
       ],
       "catalog": {
@@ -11128,7 +11140,8 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
             "name": "Vetro",
             "description": "TV management dashboard with root integration: app inventory, controls and diagnostics in your browser. After install, set Developer Mode Host PC IP to 127.0.0.1 and restart.",
             "category": "tools",
-            "variant": "Vetro",
+            "group": "Vetro",
+            "variant": "Vetro app (WGT)",
             "repo": "andrearicci93/vetro",
             "host": "github",
             "version": "0.7.7",
@@ -11183,7 +11196,8 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
                   "disallow": [
                     8001,
                     8002,
-                    26101
+                    26101,
+                    26202
                   ],
                   "isNumber": true
                 }
@@ -11192,6 +11206,27 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
             "flags": [
               "root",
               "self-updating"
+            ]
+          },
+          {
+            "file": "VetroPhysmapPersist.tpk",
+            "name": "Vetro Root Companion",
+            "description": "Root agent (org.vetro.physmap) for Vetro on 1722/1740 firmware where the SDB root route is closed. Install only when the Vetro dashboard asks for it, open it once, then set Developer Mode Host PC IP to 127.0.0.1 and restart the TV.",
+            "category": "tools",
+            "group": "Vetro",
+            "variant": "Root Companion (TPK)",
+            "repo": "andrearicci93/vetro",
+            "host": "github",
+            "version": "2.12.32",
+            "app_id": "org.vetro.physmap",
+            "package_id": "org.vetro.physmap",
+            "required_version": "3.0",
+            "added": "2026-12-22",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
+            "size": 1614220,
+            "sha256": "9675e6b648256a88ca143fd5547ddf46ad9de53313cd152e9e6ee7e7679d76e0",
+            "flags": [
+              "root"
             ]
           },
           {
@@ -11367,14 +11402,14 @@ Gvs93hLQb0+cgT8+fU5pOhUReAQhExVeEdNzdQc8BOQ5+Dye9y41CcoSW3VsjtYjMTgHWd2U41zRuSzf
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.4.6",
+            "version": "2.4.7",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
             "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1219/youtube-mod-rust.wgt",
-            "size": 40184,
-            "sha256": "7b218a03a5271ccc511e9dda8f75c2f63da9c3667c5aedb74130c7797edfd5ec",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/youtube-mod-rust.wgt",
+            "size": 41183,
+            "sha256": "ebcec682505dd62146308e56456dfda48197993cf5d54a3724a772dd9a4a5ca3",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
