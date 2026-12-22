@@ -1,7 +1,7 @@
-Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k1LAZ6ix2fWIFtNXjsreExV4MjDULQRUHXMN8kXHOtBOZX9sFxdPddEhIIAkziTurNf9O5pvfaUHggwtqIygj1eDs21BYILjXgN/9ZvDyA7UBCsZwS1ihXVPK0yiMgucIgrKdENu2CAbpeutH8imNYJc5nDhpmSMaJ5pcxnZkikTxUgD0Gl0mQ2/FdXfHnztDTiXyLqWiCsZwMcPOtBQjVnRxiAfmhDcEu7Ri76fjZxnY1XAHZwrYnC4QWVQGH37KlPKvjzvcJ7uzsM3l2DOgdzzl35lSYccBkVC9nnxbFXWO+kSMKTHKEOnZ2adnyi28AnAeHIGy1wQZpfSNQFWGJYZA3JEV6wC3vPYUNVXsdkZMw7Ctv8uIu6isWoS8wEFjuT6rF6Zpynt+hkCOYOoYROIUwxih7SQAWAwuidN1e/wyTRQJ
+KqNevN+fp7vXIgSQHyPr8SCdTq5BF3FLP31YuOGpCMMxjSdpW0v1YI5SOQU9sC4yn4Q+DjBHegVAPnpLbQTUkhjtbjjoGe1cj7CBkuEn5jAGGIoknhgndwbHWXgp++4oIzOP+4pCry/gNv7XQBmViAOyPwBnmHEy7LTlqWk10cvTcUAGNLZVyyfSkAMMvTmRyo65R8v8Nrjlv8G1F/V1h+6qg5QGgQ74NL+OYVJtNfP7yVpjEhRtGsw3AcJzhswdkB92i4a6SYYZkG+Bl3ooly4mvujf95tPv4L9B2LIaXJpSsn6PM7xHhy7/0HVX1Q26e/32UrvSWeenZjgRhvBdgIll4+ugqjRG4LqMsxqjiY3dBct0oq9tgNQBeVnbfBVM0NQazm3RmYPUTYTtsWXDJxaDx8j2Hk0PJ+vmU6vtW9ORc3RTBXFWvcXBXACLrNRrKYlM6pfxZSkJ+PDe/RIANisPSDViHYogYmEVVgsswG0mCLVdqHOkR8hnZOF9+VP
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:58:29.5026841+00:00",
+  "generatedAt": "2026-12-22T13:58:22.7579527+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,51 +3258,27 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1215",
+      "latestTag": "community-1216",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492845923",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/492933812",
           "name": "Tizen Community",
-          "tag_name": "community-1215",
-          "published_at": "2026-12-22T12:57:52Z",
+          "tag_name": "community-1216",
+          "published_at": "2026-12-22T13:57:38Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/SalahLauncher.wgt",
-              "size": 27946266,
-              "digest": "sha256:db953de979206c14ab665cc198241bc68cfd941131e1117d88517465b3b71f34",
-              "package_version": "8.9.191",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
-              "name": "ScreamClock.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/ScreamClock.wgt",
-              "size": 1632131,
-              "digest": "sha256:fcf3aa196e14ef3246b93341fa4ad51448e637182dee973b326596348b1bb2fb",
-              "package_version": "1.4.0",
-              "app_id": "ScrmClock1.ScreamClock",
-              "package_id": "ScrmClock1",
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1216/APLTV.wgt",
+              "size": 2205090,
+              "digest": "sha256:0a61fc118b5d11b6d94a6c0a7347425bda30d9b7935aa81544fac28e9982d4f3",
+              "package_version": "2.4.8",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
               "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/2f520d3b7c02d2e744d075f1dbc2c9fb73ba748b79627f5d45c988d4ad764523.png",
-              "icon_digest": "sha256:2f520d3b7c02d2e744d075f1dbc2c9fb73ba748b79627f5d45c988d4ad764523"
-            },
-            {
-              "name": "Telegram-Videos.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/Telegram-Videos.wgt",
-              "size": 2037879,
-              "digest": "sha256:bcb0efda918ed8d6a40c2136b02f9acf2bd062cd4942a3eedf6d55dac9e15d2b",
-              "package_version": "1.3.5",
-              "app_id": "TgTvVideo0.TgVideo",
-              "package_id": "TgTvVideo0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
-              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "Abrar.wgt",
@@ -3459,18 +3435,6 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLTV.wgt",
-              "size": 2200473,
-              "digest": "sha256:b6ecca76befdc54c8a33884e47c8032e48f0000bfecc1b71de5434b81ea37ffd",
-              "package_version": "2.4.7",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -5214,6 +5178,18 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/SalahLauncher.wgt",
+              "size": 27946266,
+              "digest": "sha256:db953de979206c14ab665cc198241bc68cfd941131e1117d88517465b3b71f34",
+              "package_version": "8.9.191",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
               "name": "SamSUCKS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SamSUCKS.wgt",
               "size": 606291,
@@ -5248,6 +5224,18 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
               "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
+            },
+            {
+              "name": "ScreamClock.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/ScreamClock.wgt",
+              "size": 1632131,
+              "digest": "sha256:fcf3aa196e14ef3246b93341fa4ad51448e637182dee973b326596348b1bb2fb",
+              "package_version": "1.4.0",
+              "app_id": "ScrmClock1.ScreamClock",
+              "package_id": "ScrmClock1",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/2f520d3b7c02d2e744d075f1dbc2c9fb73ba748b79627f5d45c988d4ad764523.png",
+              "icon_digest": "sha256:2f520d3b7c02d2e744d075f1dbc2c9fb73ba748b79627f5d45c988d4ad764523"
             },
             {
               "name": "ScummVM-no-games.wgt",
@@ -5560,6 +5548,18 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
               "required_version": "8.0",
               "icon": "https://apps2samsung.com/catalog/icons/3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5.png",
               "icon_digest": "sha256:3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5"
+            },
+            {
+              "name": "Telegram-Videos.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/Telegram-Videos.wgt",
+              "size": 2037879,
+              "digest": "sha256:bcb0efda918ed8d6a40c2136b02f9acf2bd062cd4942a3eedf6d55dac9e15d2b",
+              "package_version": "1.3.5",
+              "app_id": "TgTvVideo0.TgVideo",
+              "package_id": "TgTvVideo0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
+              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
             },
             {
               "name": "Televis.wgt",
@@ -6272,7 +6272,7 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1215/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1216/catalog.json"
         }
       ],
       "catalog": {
@@ -6627,14 +6627,14 @@ Cmf+zmZKBkNAiIWunuW9kA6C4787bEhhrSlmILP1juYEhm44yt+9kxmYSEKzx1lCqtlBGZXDmml0TC3k
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.4.7",
+            "version": "2.4.8",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1214/APLTV.wgt",
-            "size": 2200473,
-            "sha256": "b6ecca76befdc54c8a33884e47c8032e48f0000bfecc1b71de5434b81ea37ffd",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1216/APLTV.wgt",
+            "size": 2205090,
+            "sha256": "0a61fc118b5d11b6d94a6c0a7347425bda30d9b7935aa81544fac28e9982d4f3",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
