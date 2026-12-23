@@ -59,6 +59,28 @@ namespace Apps2Samsung.Views
             };
             DataContextChanged += (_, _) => TellWidth();
 
+            // A category's page ("Show all") starts at its top; "Show less" returns to where the list was.
+            var catalogOffset = default(Avalonia.Vector);
+            MainWindowViewModel? watched = null;
+            void OnVmChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+            {
+                if (e.PropertyName != nameof(MainWindowViewModel.IsCategoryOpen) || sender is not MainWindowViewModel vm)
+                    return;
+                if (vm.IsCategoryOpen)
+                    catalogOffset = InstallScroll.Offset;
+                var target = vm.IsCategoryOpen ? default : catalogOffset;
+                // After the list is rebuilt and laid out: the old offset means nothing before that.
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => InstallScroll.Offset = target, Avalonia.Threading.DispatcherPriority.Background);
+            }
+            DataContextChanged += (_, _) =>
+            {
+                if (watched is not null)
+                    watched.PropertyChanged -= OnVmChanged;
+                watched = DataContext as MainWindowViewModel;
+                if (watched is not null)
+                    watched.PropertyChanged += OnVmChanged;
+            };
+
             // While the Remote section is up the keyboard is the remote: tunnel, so the arrows and
             // Enter reach the TV before a focused sidebar or toolbar button takes them.
             AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
