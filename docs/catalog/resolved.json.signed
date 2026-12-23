@@ -1,7 +1,7 @@
-T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch9Yt4ZXJ8W+xpwn8jnmG0lek3OUcbwS14Ygnw5lTPTPcU/86/HVIsrOkyAxFM7X/NELJW4kxxjvuQFwHADNrXQDVDr4GXfHugqDRNyWG4gM+1rBXBb+KiSyJjD5lvriUp4nE1iOnQRv4RUvr0j7IUzHJZgeoPfcVieL/IW9+/M1u6cMc8Y5dXCNoZ8bdfirdTpK/fhjj2Cj6tNa/Hi0cnGFQJAK501Xk/eKsSJvNI4b08jh3lxx/6TnAFelllEFQpgF5QP7tZM37m/LQoAfrtZPCPCTDL2oCwrBrUbpOhtuQjZHiUT5PaDOaFdoXQQsfoghrCaI8f7/cCWACezUiz+LiYszoL9ac4l+RPeN6BlIWyJfUaGPKu/aOVdjRG+NKH2tC0Y6CQgfiDxkxt82n9nECOV8Ze/SHBl0lFyFrkjVup76r3
+R+0F0ma5+q63Tc6LE4WYIbNQ77a7zX+XXODVd+TOwrXXhiZJvsxiZlxCwlSnoDnGgxq4aJ9r3+vLHeORrGQU59Im6Atil+1V1p+RN0YKgPIdQksu9hH2mZ2lNUeSdDIlZw8XDENCZ1dsxRUcAUe5SR64NIma5v+pLhXN3bx1V6KyZD2dlrq0eP1FRCjJesYoVIJpR4CLKKhIeAja1VHzngoJVhu8skSNS9AUOfRVZKxfaD+lLBHco4yDPOuLyJVI4uZ+u0HbeWVJf/G6YqN8t3LuKvzEoRcighjymDkWarl5clAZFZN0NelfeTv3gJamsXCH36TvYZgEZ6FAIpoMrss3WfFb7NqSaouldoTi8Xmu7BsULSWbkMcyvJCtppa6PKplGjdKJuNVlX2F+lnb/8DJg2xsfd7EImkVxiaZO4b4JTTEqitvOWXQ+3ccItz/+C1Ecv2FJlCAU1uwpKCPmC8Pj4fHODMY2Vh1uvQj+5VaLmv47nZEYWWXXo78qmMr
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T05:58:08.4454462+00:00",
+  "generatedAt": "2026-12-23T06:02:31.6617924+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,51 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1231",
+      "latestTag": "community-1232",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494085623",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494089458",
           "name": "Tizen Community",
-          "tag_name": "community-1231",
-          "published_at": "2026-12-23T05:57:29Z",
+          "tag_name": "community-1232",
+          "published_at": "2026-12-23T06:01:50Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1231/Pley.wgt",
-              "size": 538007,
-              "digest": "sha256:38cb1c3bb8cc41763c3ce307df94dc454068446b35626a3f6e7cb3c960952085",
-              "package_version": "0.1.27",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "MonoServer-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/MonoServer-Tizen6.wgt",
+              "size": 15272608,
+              "digest": "sha256:e65f55994f3037f25f741aa336582109d99c46a7c0e9a2effdb14022ef11c525",
+              "package_version": "2.0.16",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1231/SalahLauncher.wgt",
-              "size": 28292828,
-              "digest": "sha256:4104782a4ad3ac46ec4d865c6cdf6ea68c750dc71a25ba14ab682baba19dc416",
-              "package_version": "8.9.252",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/MonoServer.wgt",
+              "size": 5226274,
+              "digest": "sha256:e586eb1de277edde8d8e7d2595b1e174295b1f05a3e857f68771c50c19f30e2c",
+              "package_version": "2.0.16",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "TorrStream.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/TorrStream.wgt",
+              "size": 297391,
+              "digest": "sha256:8f60af72717e362def4bb68fde1e036d8d90342079ffbdec8e2c9310e0008d0c",
+              "package_version": "1.2.0",
+              "app_id": "TorrStrm01.TorrStream",
+              "package_id": "TorrStrm01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/a00e81df468d8f1e5c421dc8006bb2f25f66f53217cc8489fb9dff7d904357a3.png",
+              "icon_digest": "sha256:a00e81df468d8f1e5c421dc8006bb2f25f66f53217cc8489fb9dff7d904357a3"
             },
             {
               "name": "Abrar.wgt",
@@ -4466,18 +4478,6 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
             },
             {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/MonoServer.wgt",
-              "size": 5226274,
-              "digest": "sha256:e586eb1de277edde8d8e7d2595b1e174295b1f05a3e857f68771c50c19f30e2c",
-              "package_version": "2.0.16",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
               "name": "Moonfin-Lica-Fork.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Moonfin-Lica-Fork.wgt",
               "size": 15125659,
@@ -4926,6 +4926,18 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1231/Pley.wgt",
+              "size": 538007,
+              "digest": "sha256:38cb1c3bb8cc41763c3ce307df94dc454068446b35626a3f6e7cb3c960952085",
+              "package_version": "0.1.27",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5200,6 +5212,18 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1231/SalahLauncher.wgt",
+              "size": 28292828,
+              "digest": "sha256:4104782a4ad3ac46ec4d865c6cdf6ea68c750dc71a25ba14ab682baba19dc416",
+              "package_version": "8.9.252",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -5874,30 +5898,6 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
               "icon_digest": "sha256:67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94"
             },
             {
-              "name": "TorrStream-ffprobe.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TorrStream-ffprobe.wgt",
-              "size": 19306139,
-              "digest": "sha256:8a9423f4a53f4a3690e9dca1ece2964cbbe50f178048e0311db1a1398eae0137",
-              "package_version": "1.2.0",
-              "app_id": "TorrFfprb1.Ffprobe",
-              "package_id": "TorrFfprb1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/eee8f4c039f1ecc6e372bf3fc98c9c32efeb408130c24c3dc4e94b12f24b36ed.png",
-              "icon_digest": "sha256:eee8f4c039f1ecc6e372bf3fc98c9c32efeb408130c24c3dc4e94b12f24b36ed"
-            },
-            {
-              "name": "TorrStream.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TorrStream.wgt",
-              "size": 297391,
-              "digest": "sha256:8f60af72717e362def4bb68fde1e036d8d90342079ffbdec8e2c9310e0008d0c",
-              "package_version": "1.2.0",
-              "app_id": "TorrStrm01.TorrStream",
-              "package_id": "TorrStrm01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/a00e81df468d8f1e5c421dc8006bb2f25f66f53217cc8489fb9dff7d904357a3.png",
-              "icon_digest": "sha256:a00e81df468d8f1e5c421dc8006bb2f25f66f53217cc8489fb9dff7d904357a3"
-            },
-            {
               "name": "TorrStreaming.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TorrStreaming.wgt",
               "size": 21655759,
@@ -6308,7 +6308,7 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1231/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/catalog.json"
         }
       ],
       "catalog": {
@@ -8357,11 +8357,12 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
             }
           },
           {
-            "file": "MonoServer.wgt",
+            "file": "MonoServer-Tizen6.wgt",
             "name": "MonoServer",
-            "description": "TorrServer rewritten in C# (MonoTorrent) that runs as a background service on the TV itself, including Tizen 5.5 where the official TorrServer cannot start. TorrServer MatriX API on port 8090, with a small status launcher.",
+            "description": "TorrServer-compatible torrent streaming server written in Rust (rqbit) that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Two packages: one for Tizen 4.0 to 5.5, one for Tizen 6 and newer.",
             "category": "tools",
-            "variant": "MonoServer",
+            "group": "MonoServer",
+            "variant": "Tizen 6 and newer",
             "repo": "cash94/MonoServer",
             "host": "github",
             "version": "2.0.16",
@@ -8369,7 +8370,25 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/MonoServer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/MonoServer-Tizen6.wgt",
+            "size": 15272608,
+            "sha256": "e65f55994f3037f25f741aa336582109d99c46a7c0e9a2effdb14022ef11c525"
+          },
+          {
+            "file": "MonoServer.wgt",
+            "name": "MonoServer",
+            "description": "TorrServer-compatible torrent streaming server written in Rust (rqbit) that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Two packages: one for Tizen 4.0 to 5.5, one for Tizen 6 and newer.",
+            "category": "tools",
+            "group": "MonoServer",
+            "variant": "Tizen 4.0 to 5.5",
+            "repo": "cash94/MonoServer",
+            "host": "github",
+            "version": "2.0.16",
+            "app_id": "TorrServr1.TorrServer",
+            "package_id": "TorrServr1",
+            "required_version": "2.3",
+            "added": "2026-10-28",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/MonoServer.wgt",
             "size": 5226274,
             "sha256": "e586eb1de277edde8d8e7d2595b1e174295b1f05a3e857f68771c50c19f30e2c"
           },
@@ -10753,32 +10772,10 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
             "sha256": "2f5a0d9eca16d285bd154637267ac5be7c6fc9a8400e57677ac14bcf094b9ad1"
           },
           {
-            "file": "TorrStream-ffprobe.wgt",
-            "name": "TorrStream",
-            "description": "Movies and TV shows through TorrServer, with TMDB catalogs and audio and subtitle track names read on the TV. Works with a TorrServer on your network or MonoServer on the TV itself.",
-            "category": "streaming",
-            "group": "TorrStream",
-            "variant": "ffprobe add-on (Tizen 6\u002B)",
-            "repo": "cash94/TorrStream-Tizen",
-            "host": "github",
-            "version": "1.2.0",
-            "app_id": "TorrFfprb1.Ffprobe",
-            "package_id": "TorrFfprb1",
-            "required_version": "2.3",
-            "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TorrStream-ffprobe.wgt",
-            "size": 19306139,
-            "sha256": "8a9423f4a53f4a3690e9dca1ece2964cbbe50f178048e0311db1a1398eae0137",
-            "flags": [
-              "self-updating"
-            ]
-          },
-          {
             "file": "TorrStream.wgt",
             "name": "TorrStream",
             "description": "Movies and TV shows through TorrServer, with TMDB catalogs and audio and subtitle track names read on the TV. Works with a TorrServer on your network or MonoServer on the TV itself.",
             "category": "streaming",
-            "group": "TorrStream",
             "variant": "TorrStream",
             "repo": "cash94/TorrStream-Tizen",
             "host": "github",
@@ -10787,7 +10784,7 @@ T1XSYOJTewMcL1JtPhe3Aey7mzIhxBYFfea9VR05ED9jUeiJb6oRiW0fwDZNbp48tphddAIxlUkDW1ch
             "package_id": "TorrStrm01",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TorrStream.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1232/TorrStream.wgt",
             "size": 297391,
             "sha256": "8f60af72717e362def4bb68fde1e036d8d90342079ffbdec8e2c9310e0008d0c",
             "flags": [
