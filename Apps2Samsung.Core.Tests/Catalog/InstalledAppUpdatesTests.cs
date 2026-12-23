@@ -372,7 +372,29 @@ public class InstalledJellyfinUpdatesTests
         Assert.Equal("whoisjayd · Tizen 6+", match.VariantName);
         // The group's own icon is the other repository's; the row must not take it.
         Assert.Same(old, CatalogIcons.IconAssetOf(match.Release));
-        Assert.Null(CatalogIcons.IconAssetOf(match.Release, match.Asset));
+        Assert.Null(CatalogIcons.IconAssetOfInstalled(match.Release, match.Asset));
+        // With its own icon, as the catalog has it today, that is the one.
+        fork.Icon = "https://apps2samsung.com/catalog/icons/" + new string('f', 64) + ".png";
+        fork.IconDigest = "sha256:" + new string('f', 64);
+        Assert.Same(fork, CatalogIcons.IconAssetOfInstalled(match.Release, match.Asset));
+    }
+
+    // An app on the TV shows the icon of the file it has, in a group or not: here a build that is
+    // not the app's default and has an icon of its own.
+    [Fact]
+    public void AnInstalledFilesOwnIcon_WinsOverTheAppsDefault()
+    {
+        Asset WithIcon(string name, char c) => new()
+        {
+            FileName = name,
+            Icon = "https://apps2samsung.com/catalog/icons/" + new string(c, 64) + ".png", IconDigest = "sha256:" + new string(c, 64),
+        };
+        var main = WithIcon("Jellyfin.wgt", 'a');
+        var other = WithIcon("Jellyfin-intros.wgt", 'b');
+        var release = new GitHubRelease { Name = "App", Assets = new List<Asset> { main, other } };
+
+        Assert.Same(main, CatalogIcons.IconAssetOf(release, other));
+        Assert.Same(other, CatalogIcons.IconAssetOfInstalled(release, other));
     }
 
     // #1252, the cause: the original and the community group of its forks are both named

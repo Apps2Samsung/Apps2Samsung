@@ -76,6 +76,15 @@ namespace Apps2Samsung.Catalog
         }
 
         /// <summary>
+        /// The asset whose icon stands for an app that is on a TV (#1252): the icon of the file the
+        /// TV has, whether or not the catalog folds that file into a group. A group only keeps
+        /// forks together in the list; it has no icon of its own to lend. Without an icon on the
+        /// file itself, the rules of <see cref="IconAssetOf(GitHubRelease?, Asset?)"/> apply.
+        /// </summary>
+        public static Asset? IconAssetOfInstalled(GitHubRelease? release, Asset? asset) =>
+            Hex(asset) is not null ? asset : IconAssetOf(release, asset);
+
+        /// <summary>
         /// The lower-case hex SHA-256 an asset's icon fields name, or null when the asset has no icon
         /// or the fields are not what the snapshot writes (an https URL and <c>sha256:&lt;64 hex&gt;</c>).
         /// </summary>
@@ -94,6 +103,9 @@ namespace Apps2Samsung.Catalog
 
         /// <summary>The local file for the icon of one file of the release (<see cref="IconAssetOf(GitHubRelease?, Asset?)"/>), or null.</summary>
         public Task<string?> PathForAsync(GitHubRelease? release, Asset? asset) => PathForAsync(IconAssetOf(release, asset));
+
+        /// <summary>The local file for the icon of an app on a TV (<see cref="IconAssetOfInstalled"/>), or null.</summary>
+        public Task<string?> PathForInstalledAsync(GitHubRelease? release, Asset? asset) => PathForAsync(IconAssetOfInstalled(release, asset));
 
         /// <summary>
         /// The local file for an asset's icon, or null: no icon, a malformed field, a download that

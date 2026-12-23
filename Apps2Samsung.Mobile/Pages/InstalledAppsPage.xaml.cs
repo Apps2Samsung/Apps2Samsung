@@ -106,7 +106,7 @@ public partial class InstalledAppsPage : ContentPage
 			return;
 		var paths = await Task.WhenAll(wanted.Select(async x =>
 		{
-			try { return (x.index, path: await _icons.PathForAsync(x.match!.Release, x.match.Asset)); }
+			try { return (x.index, path: await _icons.PathForInstalledAsync(x.match!.Release, x.match.Asset)); }
 			catch (Exception ex)
 			{
 				System.Diagnostics.Trace.WriteLine($"[installed] catalog icon for {x.match!.Release.Name}: {ex.Message}");

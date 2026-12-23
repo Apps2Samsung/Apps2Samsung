@@ -272,8 +272,8 @@ namespace Apps2Samsung.ViewModels
                 
                 // Start loading bitmaps in the background. An app that came from the catalog takes the
                 // catalog's icon (#1000): the store-icon list only knows store apps, so Jellyfin,
-                // TizenTube and the community apps drew their letter. The icon is the matched file's,
-                // never that of another repository in its group (#1252).
+                // TizenTube and the community apps drew their letter. The icon is the matched file's
+                // own, grouped or not; a group has none to lend (#1252).
                 var matches = new System.Collections.Generic.Dictionary<string, Apps2Samsung.Catalog.CatalogMatch>(_matches, StringComparer.OrdinalIgnoreCase);
                 _ = Task.Run(async () =>
                 {
@@ -283,7 +283,7 @@ namespace Apps2Samsung.ViewModels
                         {
                             try
                             {
-                                if (await _icons.PathForAsync(m.Release, m.Asset) is { } path && Apps2Samsung.Helpers.CatalogIconBitmaps.For(path) is { } bitmap)
+                                if (await _icons.PathForInstalledAsync(m.Release, m.Asset) is { } path && Apps2Samsung.Helpers.CatalogIconBitmaps.For(path) is { } bitmap)
                                 {
                                     vm.IconBitmap = bitmap;
                                     continue;
