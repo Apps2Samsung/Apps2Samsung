@@ -59,7 +59,7 @@ namespace Apps2Samsung.Views
             };
             DataContextChanged += (_, _) => TellWidth();
 
-            // A category's page ("Show all") starts at its top; "Catalog" returns to where the list was.
+            // A category's page ("Show all") starts at its top; "Show less" returns to where the list was.
             var catalogOffset = default(Avalonia.Vector);
             MainWindowViewModel? watched = null;
             void OnVmChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

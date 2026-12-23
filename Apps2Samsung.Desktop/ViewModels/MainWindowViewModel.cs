@@ -265,7 +265,7 @@ namespace Apps2Samsung.ViewModels
             RebuildCatalogRows(fromSearch: true);
         }
 
-        /// <summary>The category page's "Catalog" button: back to the groups.</summary>
+        /// <summary>The category page's "Show less" button: back to the groups.</summary>
         [RelayCommand]
         private void CloseCategory() => ShowCategory(null);
 
