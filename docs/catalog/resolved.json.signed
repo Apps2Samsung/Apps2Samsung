@@ -1,7 +1,7 @@
-abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6UzwRrN2JEVBSwSV8kGn/xv7uB/PsbLS1hIlzZ5zWhYBhOPbkgPXPjiLF5QmCdi3Enys7093KRoHlp0fjaRKEWp/tyK1c2OVQmkNfq13Po/ubjGAs8nc+NwX1JNNiTN3IOFSfLL0RkmKj/VjEI//Ql8BAuL8YvjIzi6W5aH196MFAakHIex6bNzDMxpGf8gl29uF4fHGNutBkoATKvrtTEklkuRoKoxWpmLwTv/4KeYxsY3+hsMfhLajnMFjNpFKDr3kaSb8qeLEHVIK+3QPr79svn/MAChUVzWL3qq3CHa4YkJKZtnfo82Uwjo1q7ITcy/mjErmkzjDjIdGhWedB3PTND352YhYMvHmM5qAR5qLrY83fGr+QJFm051LkjykrYMtWswVJ9rVnjnSjPnf8JFUA27im3cz1ugGUU+Bds6FGL6y5/w
+PGC7KMP3luJj5eKlZf6JM8FL5rYLd2uJsudZdoSk+5N7q7NynGDaakUrXJFq9f+5fHAnvt/Ogaj3h0j3nNS93ggKi/QpARQk9jHo/0jBMRmRfVux0WB6Avj2J5yGfpyQ8kIPk405+NTt0n7Oh0YKvrxit7StcB1T8Ho/1stCykylAXwCW8nI4RQOjrQL980z0stW0Olb4o0EWbvvhqE6fM/JJWgSMI4iO2JMQvyX48liGSffrwHB99apBtPDSRvfayUASSq3Obsb0dPoIDPx+U5govY8kVLsMFsKWBRsE+Nz1gH/Mdp4d806UknvTgjWT1R4gx8D4fJZgQNR8NQaLIh+P478U1IEyZAT+ZOmuZ9oSz6OoiWt5ZGhIbJqJ0sybnTB66w6bTvX2UFLItmN/N+u45tjyBuzlVj7Ntl23swr7Gkmh24QNP6HF2sE+hxdFBKoIqLXuN8M/0kXW2+NCAyvpKKFN65sqQzhp6vyqy6U3uZKKwVmS9NOaiZ9ySaY
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T05:05:08.1179221+00:00",
+  "generatedAt": "2026-12-23T05:33:20.8369972+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,33 +3258,21 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1229",
+      "latestTag": "community-1230",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493984266",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494064050",
           "name": "Tizen Community",
-          "tag_name": "community-1229",
-          "published_at": "2026-12-23T03:57:40Z",
+          "tag_name": "community-1230",
+          "published_at": "2026-12-23T05:32:38Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "JellyLean.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/JellyLean.wgt",
-              "size": 613900,
-              "digest": "sha256:61d2a317d01a506bdb4bae4634bca1a66897e010b7da44cfd18835ebdf7a8364",
-              "package_version": "1.0.16",
-              "app_id": "jflean0001.JellyfinLean",
-              "package_id": "jflean0001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
-              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
-            },
-            {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/Pley.wgt",
-              "size": 533485,
-              "digest": "sha256:7616ef3a3fa4ae42b18c8cdfca87a5c3c76756f771bb9acd4454437c43a9e5cb",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/Pley.wgt",
+              "size": 538008,
+              "digest": "sha256:7ad5fa8f651161f7f40064db8a8b683b7bc375e753e783b681a49d618bde1df8",
               "package_version": "0.1.27",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -3293,28 +3281,40 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/StremioK.wgt",
-              "size": 3749892,
-              "digest": "sha256:dc0dcb4501b236410b3d1e731fc56b3b54a1e57bf82201a1f89900abd6dc0418",
-              "package_version": "2.4.28",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/Reelo.wgt",
+              "size": 13979958,
+              "digest": "sha256:29a698720c5c87b67c0a15a9194509f725ebf5c2fe4711237f76761174ccd20b",
+              "package_version": "0.17.63",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/youtube-mod-rust.wgt",
-              "size": 44001,
-              "digest": "sha256:db641199da2f40c108826b1ae93abce44a1d2ed82b8af92aa870de5f2b552db7",
-              "package_version": "2.4.8",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/SalahLauncher.wgt",
+              "size": 28289322,
+              "digest": "sha256:9d229b5b35000c6d1610e8644786f27eb62ab0de1d2f39b0a2d532087427c2bb",
+              "package_version": "8.9.248",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "STBAir.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/STBAir.wgt",
+              "size": 9228516,
+              "digest": "sha256:997e5bf51b4973acef15f907af0479ec3db9eb5c8c9d7d93e8aa94690031dcee",
+              "package_version": "3.5.9",
+              "app_id": "stbair0001.STBAir",
+              "package_id": "stbair0001",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/743614b319cb28a86349144073e6040dd8352269268c56f5380330d186c81fb1.png",
+              "icon_digest": "sha256:743614b319cb28a86349144073e6040dd8352269268c56f5380330d186c81fb1"
             },
             {
               "name": "Abrar.wgt",
@@ -4202,6 +4202,18 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "web_version": "12.2.0"
             },
             {
+              "name": "JellyLean.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/JellyLean.wgt",
+              "size": 613900,
+              "digest": "sha256:61d2a317d01a506bdb4bae4634bca1a66897e010b7da44cfd18835ebdf7a8364",
+              "package_version": "1.0.16",
+              "app_id": "jflean0001.JellyfinLean",
+              "package_id": "jflean0001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
+              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
+            },
+            {
               "name": "Kick.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/Kick.wgt",
               "size": 2263305,
@@ -4998,18 +5010,6 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
             },
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/Reelo.wgt",
-              "size": 13975505,
-              "digest": "sha256:1cfc0d2582b83bf6e0c6e6856b174b3261fa4afb9dc0098557413aa2ebb00d6b",
-              "package_version": "0.17.62",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
               "name": "Reiverr.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Reiverr.wgt",
               "size": 3827364,
@@ -5212,18 +5212,6 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1228/SalahLauncher.wgt",
-              "size": 27951771,
-              "digest": "sha256:0f846517299d36848f45b99760a90894e207eaf051081f242a054a91939f9ed4",
-              "package_version": "8.9.215",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -5536,6 +5524,18 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/StremioK.wgt",
+              "size": 3749892,
+              "digest": "sha256:dc0dcb4501b236410b3d1e731fc56b3b54a1e57bf82201a1f89900abd6dc0418",
+              "package_version": "2.4.28",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -6258,6 +6258,18 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/youtube-mod-rust.wgt",
+              "size": 44001,
+              "digest": "sha256:db641199da2f40c108826b1ae93abce44a1d2ed82b8af92aa870de5f2b552db7",
+              "package_version": "2.4.8",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6296,7 +6308,7 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/catalog.json"
         }
       ],
       "catalog": {
@@ -9116,9 +9128,9 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1229/Pley.wgt",
-            "size": 533485,
-            "sha256": "7616ef3a3fa4ae42b18c8cdfca87a5c3c76756f771bb9acd4454437c43a9e5cb"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/Pley.wgt",
+            "size": 538008,
+            "sha256": "7ad5fa8f651161f7f40064db8a8b683b7bc375e753e783b681a49d618bde1df8"
           },
           {
             "file": "Prairie.tpk",
@@ -9219,14 +9231,14 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.62",
+            "version": "0.17.63",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1192/Reelo.wgt",
-            "size": 13975505,
-            "sha256": "1cfc0d2582b83bf6e0c6e6856b174b3261fa4afb9dc0098557413aa2ebb00d6b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/Reelo.wgt",
+            "size": 13979958,
+            "sha256": "29a698720c5c87b67c0a15a9194509f725ebf5c2fe4711237f76761174ccd20b",
             "flags": [
               "closed-source"
             ]
@@ -9570,14 +9582,14 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.215",
+            "version": "8.9.248",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1228/SalahLauncher.wgt",
-            "size": 27951771,
-            "sha256": "0f846517299d36848f45b99760a90894e207eaf051081f242a054a91939f9ed4"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/SalahLauncher.wgt",
+            "size": 28289322,
+            "sha256": "9d229b5b35000c6d1610e8644786f27eb62ab0de1d2f39b0a2d532087427c2bb"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -10037,6 +10049,27 @@ abb4y8JzTLzqooqWBNcLivWLgTOAHRbXBXF7Ihy6/fVIyHiht7KGy/DxpoTcfhI+mwQjNQbKc5YSy6Uz
             "size": 314390,
             "sha256": "0548034a29ccd7759d5b31de9c75d59f8256ad8b3db58ac7a76bd3ded0c47909",
             "adult": true
+          },
+          {
+            "file": "STBAir.wgt",
+            "name": "STBAir",
+            "description": "IPTV player for Samsung TVs running Tizen 5.5 or later. Add your own Stalker portal, Xtream account or M3U playlist to watch live TV, movies and series. Starts empty. A paid license is required after a 7-day free trial.",
+            "category": "iptv",
+            "variant": "STBAir",
+            "repo": "cbchotaliya-source/STBAir-Samsung-App2Samsung",
+            "host": "github",
+            "version": "3.5.9",
+            "app_id": "stbair0001.STBAir",
+            "package_id": "stbair0001",
+            "required_version": "5.5",
+            "added": "2026-12-23",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1230/STBAir.wgt",
+            "size": 9228516,
+            "sha256": "997e5bf51b4973acef15f907af0479ec3db9eb5c8c9d7d93e8aa94690031dcee",
+            "flags": [
+              "closed-source",
+              "paid"
+            ]
           },
           {
             "file": "StreamixTV.wgt",
