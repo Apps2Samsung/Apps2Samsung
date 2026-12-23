@@ -1,7 +1,7 @@
-ANz/+ub1rSGOONWRPbxIUBZdpW7eSP4uKt9Zuef39p+KhWN3Mpy/9qrWS4XMS789iv9M+UhHh/lDdH6CXFVLTou27TTommBnZV70Fg2PdYJcY5d4rH2yPVYL8S+sLgzVatM/vX+gha7wiAJfRLwPzLRyWpQxsWH/gtW986rPtrll1ZbAvezyKLPQ/NKw2h1FXJ6p1Zl1sWq+ACHmlMN5Z0ZKMQfBf2ZjsOYF/cS9G6WSZeS4hNJYQw1ZLPkBrVCYPkZ7WKSUoV4W/ivntYYg3okg3MwqU+AqYDMfl3nuxmLtpu5Tw4ufrXVVDl5C12/CXGUdFrBckb7lZgsiPRbY6D9mBMbykjtyUTfh+Gkedl0hfpbnvNf+Zxc2JokTU7craX+gvkHbRYUHg1PgyI2qJrE50mcxmASXO5osaUJ7qIPw5KXf50zdkKDwkX0t2qhs0fhSyRHVm6QoOpJb5IgK8iF8MSQLL6qcHBFR1yS6gqU6nAvUpB7ny1vn0o0fwNR6
+cp2pe5yYGl/LeTwofWykdU5IQCW4wR17X7m5mX6HCi6IPvaaTFq5DRcJwc1xbXtAB+9XICjFdDJPEHv+wXmpzHjii9/zaqFbinadM6hlC/PlkJaDWIAAVAzhwOKSnmGQ1iOKOobVbHHSsr6zDe4kgxTwSYNxuv19YjoMm+oZcoHySboniLq4trKoIkuQ71FS7zL/lipOx0TtWfwhEi1S8qoAt6oTPxVva3ydqKdaILzGhxwD0lM9IFCdvNVh6U9Lqd1KGZ87rzak1oYwuW4O/9+7bs/00BVtrTGkltA0VJwx8ekW6DbEx1ZnJmT/6B97fAxIz2AVP5E+wbZu4k/Rjpw49jbwQDHmoWqjmYmsNq4PVTWKaN2ploDmCUErefkyYH+a7eNMNNlHoQrIXr//FWTDJvBIBzV7i64gQfRQhed6wCBaaXJsuc0Ju3hLJY7hOmUuv7zv6YpKyRSk2dgPa+d+ATgterWPxokdRtMzVGrcRsX59Ge8uc/8msL1cHZh
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:58:17.6935403+00:00",
+  "generatedAt": "2026-12-23T12:47:12.9928478+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,28 @@ ANz/+ub1rSGOONWRPbxIUBZdpW7eSP4uKt9Zuef39p+KhWN3Mpy/9qrWS4XMS789iv9M+UhHh/lDdH6C
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1237",
+      "latestTag": "community-1238",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494510258",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494573129",
           "name": "Tizen Community",
-          "tag_name": "community-1237",
-          "published_at": "2026-12-23T11:57:30Z",
+          "tag_name": "community-1238",
+          "published_at": "2026-12-23T12:46:28Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "HourlyArt.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1238/HourlyArt.wgt",
+              "size": 1104935,
+              "digest": "sha256:441ba49c7eb0a6d14516a907571ca1249df508ebead72ffc2a12097a4b2fa6fb",
+              "package_version": "1.2.0",
+              "app_id": "HrlyArt4K0.HourlyArt",
+              "package_id": "HrlyArt4K0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/538fe1e2a39d04e2c2b3ab7ceb754352cdf35da2c2e003321d7572e25a1580eb.png",
+              "icon_digest": "sha256:538fe1e2a39d04e2c2b3ab7ceb754352cdf35da2c2e003321d7572e25a1580eb"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/Abrar.wgt",
@@ -3279,18 +3291,6 @@ ANz/+ub1rSGOONWRPbxIUBZdpW7eSP4uKt9Zuef39p+KhWN3Mpy/9qrWS4XMS789iv9M+UhHh/lDdH6C
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/CouchTV.wgt",
-              "size": 33630061,
-              "digest": "sha256:cc9d6361db8788a02c8b9e4032ec3d55cb27c2adf46b75b31e9ea8ebdc98290d",
-              "package_version": "0.13.43",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3697,6 +3697,18 @@ ANz/+ub1rSGOONWRPbxIUBZdpW7eSP4uKt9Zuef39p+KhWN3Mpy/9qrWS4XMS789iv9M+UhHh/lDdH6C
               "required_version": "10.0",
               "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/CouchTV.wgt",
+              "size": 33630061,
+              "digest": "sha256:cc9d6361db8788a02c8b9e4032ec3d55cb27c2adf46b75b31e9ea8ebdc98290d",
+              "package_version": "0.13.43",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -6320,7 +6332,7 @@ ANz/+ub1rSGOONWRPbxIUBZdpW7eSP4uKt9Zuef39p+KhWN3Mpy/9qrWS4XMS789iv9M+UhHh/lDdH6C
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1238/catalog.json"
         }
       ],
       "catalog": {
@@ -7732,6 +7744,23 @@ ANz/+ub1rSGOONWRPbxIUBZdpW7eSP4uKt9Zuef39p+KhWN3Mpy/9qrWS4XMS789iv9M+UhHh/lDdH6C
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1210/HLSStreamPlayer.wgt",
             "size": 288435,
             "sha256": "e0befc4d0ba784eeb04c0915d4ede160d572076282e34b15154af42c929d4dd4"
+          },
+          {
+            "file": "HourlyArt.wgt",
+            "name": "Hourly Art",
+            "description": "A different museum artwork every hour, with a label and clock: paintings, modern art, prints and vintage posters. HD on the TV alone, or 4K with an optional Raspberry Pi helper.",
+            "category": "home",
+            "variant": "HourlyArt",
+            "repo": "JungeJ/hourly-art-tv",
+            "host": "github",
+            "version": "1.2.0",
+            "app_id": "HrlyArt4K0.HourlyArt",
+            "package_id": "HrlyArt4K0",
+            "required_version": "5.0",
+            "added": "2026-12-23",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1238/HourlyArt.wgt",
+            "size": 1104935,
+            "sha256": "441ba49c7eb0a6d14516a907571ca1249df508ebead72ffc2a12097a4b2fa6fb"
           },
           {
             "file": "HyperTizen.tpk",
