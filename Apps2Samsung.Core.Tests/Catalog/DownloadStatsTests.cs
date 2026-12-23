@@ -159,4 +159,36 @@ public class DownloadStatsTests
         Assert.DoesNotContain(CatalogGroups.Build(apps, "A", new HashSet<string>(), Localize),
             g => g.CategoryId == CatalogGroups.PopularId);
     }
+
+    [Fact]
+    public void Category_page_lists_everything_in_the_order_asked_and_searches_inside()
+    {
+        var apps = new List<GitHubRelease>
+        {
+            new() { Name = "Beta", Category = "media", Downloads = 300 },
+            new() { Name = "alpha", Category = "media", Downloads = 10 },
+            new() { Name = "Delta", Category = "media", Downloads = 900 },
+            new() { Name = "Gamma", Category = "media" },
+            new() { Name = "Other", Category = "games", Downloads = 5000 },
+        };
+
+        var byName = CatalogGroups.Category(apps, "media", null, CatalogSort.Name, Localize)!;
+        Assert.Equal(new[] { "alpha", "Beta", "Delta", "Gamma" }, byName.Rows.Select(r => r.Name));
+        Assert.Equal(4, byName.Count);
+        Assert.False(byName.CanToggle);
+
+        var byDownloads = CatalogGroups.Category(apps, "media", null, CatalogSort.Downloads, Localize)!;
+        Assert.Equal(new[] { "Delta", "Beta", "alpha", "Gamma" }, byDownloads.Rows.Select(r => r.Name));
+
+        var searched = CatalogGroups.Category(apps, "media", "ta", CatalogSort.Name, Localize)!;
+        Assert.Equal(new[] { "Beta", "Delta" }, searched.Rows.Select(r => r.Name));
+        Assert.Equal(2, searched.Count);
+
+        var popular = CatalogGroups.Category(apps, CatalogGroups.PopularId, null, CatalogGroups.DefaultSort(CatalogGroups.PopularId), Localize)!;
+        Assert.Equal(new[] { "Other", "Delta", "Beta", "alpha" }, popular.Rows.Select(r => r.Name));
+
+        Assert.Null(CatalogGroups.Category(apps, "nothing", null, CatalogSort.Name, Localize));
+        Assert.Equal(CatalogSort.Newest, CatalogGroups.DefaultSort(CatalogGroups.RecentId));
+        Assert.Equal(CatalogSort.Name, CatalogGroups.DefaultSort("media"));
+    }
 }

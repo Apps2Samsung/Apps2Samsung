@@ -162,8 +162,36 @@
 						</Button.Flyout>
 					</Button>
 				</Grid>
-				<ScrollViewer>
+				<ScrollViewer x:Name="InstallScroll">
 					<StackPanel Spacing="14" Margin="20,14,20,20">
+						<!-- A category's page ("Show all"): back to the groups, what it lists, the order. -->
+						<Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="14" IsVisible="{Binding IsCategoryOpen}">
+							<Button Classes="tool" Command="{Binding CloseCategoryCommand}">
+								<StackPanel Orientation="Horizontal" Spacing="8">
+									<PathIcon Width="8" Height="13" VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}" Data="M7,1 L1,6.5 L7,12"/>
+									<TextBlock Text="{l:Localize lblCatalog}" VerticalAlignment="Center"/>
+								</StackPanel>
+							</Button>
+							<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+								<TextBlock Text="{Binding OpenCategoryTitle}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource InkBrush}"/>
+								<TextBlock Text="{Binding OpenCategoryCount}" FontSize="15" VerticalAlignment="Bottom" Margin="0,0,0,3" Foreground="{DynamicResource MutedBrush}"/>
+							</StackPanel>
+							<Button Grid.Column="3" Classes="tool" Content="{Binding CategorySortHeader}">
+								<Button.Flyout>
+									<MenuFlyout Placement="BottomEdgeAlignedRight">
+										<MenuItem Header="{l:Localize lblSortName}" ToggleType="Radio" GroupName="categoryOrder"
+										          IsChecked="{Binding IsCategorySortName, Mode=OneWay}"
+										          Command="{Binding SortCategoryCommand}" CommandParameter="Name"/>
+										<MenuItem Header="{l:Localize lblMostDownloaded}" ToggleType="Radio" GroupName="categoryOrder"
+										          IsChecked="{Binding IsCategorySortDownloads, Mode=OneWay}"
+										          Command="{Binding SortCategoryCommand}" CommandParameter="Downloads"/>
+										<MenuItem Header="{l:Localize lblRecentlyAdded}" ToggleType="Radio" GroupName="categoryOrder"
+										          IsChecked="{Binding IsCategorySortNewest, Mode=OneWay}"
+										          Command="{Binding SortCategoryCommand}" CommandParameter="Newest"/>
+									</MenuFlyout>
+								</Button.Flyout>
+							</Button>
+						</Grid>
 						<!-- VPN / tunnel adapter warning -->
 						<Border Background="{DynamicResource WarnSoftBrush}" CornerRadius="6" Padding="12,10"
 						        BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1"
@@ -177,7 +205,8 @@
 						<!-- The TV: name, model + IP, an LED with the status line and the install bar (#755).
 						     Its actions live in the toolbar's ⋯ and the sidebar's TV picker. A TV that isn't
 						     ready yet: clicking the card opens the Developer Mode guide. -->
-						<controls:TvCard State="{Binding TvCard}" Command="{Binding OpenTvGuideCommand}" RouteLabel="{Binding TvCardRouteText}">
+						<controls:TvCard State="{Binding TvCard}" Command="{Binding OpenTvGuideCommand}" RouteLabel="{Binding TvCardRouteText}"
+						                 IsVisible="{Binding !IsCategoryOpen}">
 							<controls:TvCard.Actions>
 								<!-- the chips while the TV isn't ready: the way to the fix (TvCardStates.ActionsFor) -->
 								<ItemsControl ItemsSource="{Binding TvCardActions}" IsVisible="{Binding HasTvCardActions}">
@@ -239,19 +268,19 @@
 								<Border CornerRadius="12" Background="{DynamicResource SurfaceBrush}" Padding="16,14" IsVisible="{Binding IsCatalogEmpty}">
 									<TextBlock Text="{Binding LblNoAppMatches}" Foreground="{DynamicResource MutedBrush}"/>
 								</Border>
-								<!-- one short group per category, two across; "Show all" expands it; a search is one flat group -->
+								<!-- one short group per category, two across; "Show all" opens the category as a page of its
+								     own: that one group at full width, its apps in columns; a search is one flat group -->
 								<ItemsControl ItemsSource="{Binding CatalogGroupsView}">
 									<ItemsControl.ItemsPanel>
 										<ItemsPanelTemplate>
-											<!-- not a UniformGrid: that makes every cell as tall as the tallest group, so one
-											     expanded category pushed all the others far apart (#1222) -->
+											<!-- not a UniformGrid: that makes every cell as tall as the tallest group (#1222) -->
 											<controls:RowGridPanel Columns="{Binding $parent[ItemsControl].((viewModels:MainWindowViewModel)DataContext).CatalogColumns}"/>
 										</ItemsPanelTemplate>
 									</ItemsControl.ItemsPanel>
 									<ItemsControl.ItemTemplate>
 										<DataTemplate x:DataType="viewModels:MainWindowViewModel+CatalogGroupView">
 											<StackPanel Spacing="6" IsVisible="{Binding !IsEmpty}" Margin="0,0,14,14" VerticalAlignment="Top">
-												<Grid ColumnDefinitions="*,Auto" Margin="4,8,4,0">
+												<Grid ColumnDefinitions="*,Auto" Margin="4,8,4,0" IsVisible="{Binding HasHeader}">
 													<StackPanel Orientation="Horizontal" Spacing="6">
 														<TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
 														<TextBlock Text="{Binding Count}" FontSize="15" Foreground="{DynamicResource MutedBrush}" Opacity="0.7"/>
@@ -262,6 +291,11 @@
 												</Grid>
 												<Border CornerRadius="12" ClipToBounds="True" Background="{DynamicResource SurfaceBrush}">
 													<ItemsControl ItemsSource="{Binding Rows}">
+														<ItemsControl.ItemsPanel>
+															<ItemsPanelTemplate>
+																<controls:RowGridPanel Columns="{Binding $parent[ItemsControl;1].((viewModels:MainWindowViewModel)DataContext).CatalogRowColumns}"/>
+															</ItemsPanelTemplate>
+														</ItemsControl.ItemsPanel>
 														<ItemsControl.ItemTemplate>
 															<DataTemplate x:DataType="viewModels:MainWindowViewModel+CatalogRow">
 																<StackPanel>

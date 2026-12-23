@@ -24,6 +24,9 @@ namespace Apps2Samsung.Catalog
         public bool CanToggle => IsTruncated || IsExpanded;
     }
 
+    /// <summary>How a category's page orders its apps.</summary>
+    public enum CatalogSort { Name, Downloads, Newest }
+
     /// <summary>
     /// The catalog as short groups (#755, the Install screen): one group per category with the
     /// first few apps and a "Show all" that expands it in place, so seventy apps are a screen of
@@ -62,9 +65,7 @@ namespace Apps2Samsung.Catalog
             {
                 // The app's name or who makes it (#888): "that app by XYZ" finds XYZ's apps, also
                 // where XYZ's is one fork among the variants of a grouped app.
-                var hits = all.Where(r => r.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
-                    || (r.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
-                    || (r.HasVariants && r.Assets.Any(a => a.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false))).ToList();
+                var hits = all.Where(r => Matches(r, q)).ToList();
                 return new[] { new CatalogGroup(SearchId, localize("lblResults"), hits.Count, hits, false, true) };
             }
 
@@ -99,6 +100,50 @@ namespace Apps2Samsung.Catalog
                 groups.Add(Truncatable(id, AppCategories.DisplayName(id, localize), count, rows, expanded));
             }
             return groups;
+        }
+
+        /// <summary>A search hit: the app's name or who makes it, also where that maker's is one
+        /// fork among the variants of a grouped app (#888).</summary>
+        private static bool Matches(GitHubRelease r, string q) =>
+            r.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
+            || (r.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
+            || (r.HasVariants && r.Assets.Any(a => a.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false));
+
+        /// <summary>The order a category's page opens in: the two ranked groups keep their ranking,
+        /// a category is by name.</summary>
+        public static CatalogSort DefaultSort(string categoryId) => categoryId switch
+        {
+            PopularId => CatalogSort.Downloads,
+            RecentId => CatalogSort.Newest,
+            _ => CatalogSort.Name,
+        };
+
+        /// <summary>
+        /// One category as a page of its own (the desktop's "Show all"): every app it holds, in the
+        /// order asked for, narrowed by a search inside the category. Null when the catalog has no
+        /// such group (any more). <see cref="CatalogGroup.Count"/> is what the page lists.
+        /// </summary>
+        public static CatalogGroup? Category(
+            IReadOnlyCollection<GitHubRelease> all,
+            string categoryId,
+            string? query,
+            CatalogSort sort,
+            Func<string, string> localize)
+        {
+            var group = Build(all, null, new HashSet<string> { categoryId }, localize)
+                .FirstOrDefault(g => g.CategoryId == categoryId);
+            if (group is null)
+                return null;
+            var q = (query ?? string.Empty).Trim();
+            IEnumerable<GitHubRelease> rows = q.Length > 0 ? group.Rows.Where(r => Matches(r, q)) : group.Rows;
+            rows = sort switch
+            {
+                CatalogSort.Downloads => rows.OrderByDescending(r => r.Downloads).ThenBy(r => r.Name, StringComparer.OrdinalIgnoreCase),
+                CatalogSort.Newest => CatalogAdded.Newest(rows),
+                _ => rows.OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase),
+            };
+            var list = rows.ToList();
+            return new CatalogGroup(categoryId, group.Title, list.Count, list, false, false);
         }
 
         private static CatalogGroup Truncatable(string id, string title, int count, List<GitHubRelease> rows, ISet<string> expanded)

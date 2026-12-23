@@ -210,8 +210,75 @@ namespace Apps2Samsung.ViewModels
         [ObservableProperty]
         private string searchText = string.Empty;
         public ObservableCollection<CatalogGroupView> CatalogGroupsView { get; } = new();
-        // Categories the user expanded with "Show all".
-        private readonly HashSet<string> _expandedCategories = new();
+        // The category "Show all" opened as a page of its own; null on the grouped catalog.
+        private string? _openCategoryId;
+        private CatalogSort _categorySort;
+        private static readonly HashSet<string> NoExpandedCategories = new();
+
+        /// <summary>True while one category fills the Install screen: its header shows, the TV card
+        /// and the other groups do not.</summary>
+        public bool IsCategoryOpen => _openCategoryId is not null;
+        [ObservableProperty]
+        private string openCategoryTitle = string.Empty;
+        [ObservableProperty]
+        private string openCategoryCount = string.Empty;
+        public string CategorySortHeader => string.Format(L("lblSortBy"), L(_categorySort switch
+        {
+            CatalogSort.Downloads => "lblMostDownloaded",
+            CatalogSort.Newest => "lblRecentlyAdded",
+            _ => "lblSortName",
+        }));
+        public bool IsCategorySortName => _categorySort == CatalogSort.Name;
+        public bool IsCategorySortDownloads => _categorySort == CatalogSort.Downloads;
+        public bool IsCategorySortNewest => _categorySort == CatalogSort.Newest;
+
+        private void OnCategoryChanged()
+        {
+            OnPropertyChanged(nameof(IsCategoryOpen));
+            OnPropertyChanged(nameof(LblSearchApps));
+            OnPropertyChanged(nameof(CatalogColumns));
+            OnPropertyChanged(nameof(CatalogRowColumns));
+            OnCategorySortChanged();
+        }
+
+        private void OnCategorySortChanged()
+        {
+            OnPropertyChanged(nameof(CategorySortHeader));
+            OnPropertyChanged(nameof(IsCategorySortName));
+            OnPropertyChanged(nameof(IsCategorySortDownloads));
+            OnPropertyChanged(nameof(IsCategorySortNewest));
+        }
+
+        // Opening and closing a category empties the search field without a second rebuild.
+        private bool _skipSearchRebuild;
+
+        private void ShowCategory(string? id)
+        {
+            _openCategoryId = id;
+            if (id is not null)
+                _categorySort = CatalogGroups.DefaultSort(id);
+            _searchPause?.Cancel();
+            _skipSearchRebuild = true;
+            SearchText = string.Empty;
+            _skipSearchRebuild = false;
+            OnCategoryChanged();
+            RebuildCatalogRows(fromSearch: true);
+        }
+
+        /// <summary>The category page's "Catalog" button: back to the groups.</summary>
+        [RelayCommand]
+        private void CloseCategory() => ShowCategory(null);
+
+        /// <summary>The category page's Sort entries; the order lasts until the page closes.</summary>
+        [RelayCommand]
+        private void SortCategory(string order)
+        {
+            if (!Enum.TryParse<CatalogSort>(order, out var picked) || picked == _categorySort)
+                return;
+            _categorySort = picked;
+            OnCategorySortChanged();
+            RebuildCatalogRows(fromSearch: true);
+        }
         // The apps the user starred (#755 favorites): a group of their own at the top of the list.
         private readonly HashSet<string> _favorites = new(
             (AppSettings.Default.FavoriteApps ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
@@ -243,7 +310,9 @@ namespace Apps2Samsung.ViewModels
             ? L("lblInstallOwnFile")
             : string.Join(", ", CustomWgtPath.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(Path.GetFileName));
         public string LblYourOwnPackage => L("lblYourOwnPackage");
-        public string LblSearchApps => L("lblSearchApps");
+        public string LblSearchApps => IsCategoryOpen
+            ? string.Format(L("lblSearchInCategory"), OpenCategoryTitle)
+            : L("lblSearchApps");
         public string LblNoAppMatches => L("lblNoAppMatches");
 
         // The catalog is rebuilt once typing pauses: a rebuild lays out every matching row, and one
@@ -251,7 +320,11 @@ namespace Apps2Samsung.ViewModels
         private CancellationTokenSource? _searchPause;
         private static readonly TimeSpan SearchPause = TimeSpan.FromMilliseconds(250);
 
-        partial void OnSearchTextChanged(string value) => _ = SearchAfterPauseAsync(value);
+        partial void OnSearchTextChanged(string value)
+        {
+            if (!_skipSearchRebuild)
+                _ = SearchAfterPauseAsync(value);
+        }
 
         private async Task SearchAfterPauseAsync(string value)
         {
@@ -266,13 +339,19 @@ namespace Apps2Samsung.ViewModels
             if (pause.IsCancellationRequested)
                 return;
             OnPropertyChanged(nameof(CatalogColumns));
+            OnPropertyChanged(nameof(CatalogRowColumns));
             RebuildCatalogRows(fromSearch: true);
         }
 
         /// <summary>The groups sit two across, one on a narrow window and three on a wide one (#1125);
-        /// a search is one flat list, so it gets the full width.</summary>
-        public int CatalogColumns => !string.IsNullOrWhiteSpace(SearchText) ? 1
-            : WindowWidth < CatalogOneColumnBelow ? 1
+        /// a search is one flat list, so it gets the full width, and so does an open category.</summary>
+        public int CatalogColumns => IsCategoryOpen || !string.IsNullOrWhiteSpace(SearchText) ? 1 : ColumnsForWidth;
+
+        /// <summary>The apps inside a group: one under the other, except on a category's page, where
+        /// they fill the width the groups would have taken.</summary>
+        public int CatalogRowColumns => IsCategoryOpen ? ColumnsForWidth : 1;
+
+        private int ColumnsForWidth => WindowWidth < CatalogOneColumnBelow ? 1
             : WindowWidth >= CatalogThreeColumnsFrom ? 3 : 2;
 
         /// <summary>Below this window width two groups side by side cut most app names.</summary>
@@ -289,16 +368,19 @@ namespace Apps2Samsung.ViewModels
             {
                 if (Math.Abs(_windowWidth - value) < 0.5)
                     return;
-                var before = CatalogColumns;
+                var before = ColumnsForWidth;
                 _windowWidth = value;
-                if (CatalogColumns != before)
+                if (ColumnsForWidth != before)
+                {
                     OnPropertyChanged(nameof(CatalogColumns));
+                    OnPropertyChanged(nameof(CatalogRowColumns));
+                }
             }
         }
 
         /// <summary>A catalog group as the list shows it: title, count, its rows and the
-        /// "Show all" / "Show less" action.</summary>
-        public sealed record CatalogGroupView(CatalogGroup Group, IReadOnlyList<CatalogRow> Rows, string ToggleText)
+        /// "Show all" action. On a category's page the page header says the title instead.</summary>
+        public sealed record CatalogGroupView(CatalogGroup Group, IReadOnlyList<CatalogRow> Rows, string ToggleText, bool HasHeader = true)
         {
             public string Title => Group.Title;
             public string Count => Group.Count.ToString();
@@ -354,15 +436,12 @@ namespace Apps2Samsung.ViewModels
             public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
         }
 
-        /// <summary>"Show all" / "Show less" on a group.</summary>
+        /// <summary>"Show all" on a group: the category opens as a page of its own.</summary>
         [RelayCommand]
         private void ToggleGroup(CatalogGroupView? group)
         {
-            if (group is null)
-                return;
-            if (!_expandedCategories.Remove(group.Group.CategoryId))
-                _expandedCategories.Add(group.Group.CategoryId);
-            RebuildCatalogRows();
+            if (group is not null)
+                ShowCategory(group.Group.CategoryId);
         }
 
         private CatalogRow RowFor(GitHubRelease release)
@@ -421,13 +500,30 @@ namespace Apps2Samsung.ViewModels
                 _rowCache.Clear();
             CatalogGroupsView.Clear();
             var all = VisibleReleases.Where(r => r != CustomEntry).ToList();
-            var groups = CatalogGroups.Build(all, SearchText, _expandedCategories, L, _favorites);
+            var category = _openCategoryId is { } openId
+                ? CatalogGroups.Category(all, openId, SearchText, _categorySort, L)
+                : null;
+            // The open category left the catalog (a refresh, a setting): back to the groups.
+            if (category is null && _openCategoryId is not null)
+            {
+                _openCategoryId = null;
+                OnCategoryChanged();
+            }
+            var groups = category is not null
+                ? new[] { category }
+                : CatalogGroups.Build(all, SearchText, NoExpandedCategories, L, _favorites);
             var any = false;
             foreach (var group in groups)
             {
                 var rows = group.Rows.Select(CachedRowFor).ToList();
                 any |= rows.Count > 0;
-                CatalogGroupsView.Add(new CatalogGroupView(group, rows, L(group.IsExpanded ? "lblShowLess" : "lblShowAll")));
+                CatalogGroupsView.Add(new CatalogGroupView(group, rows, L("lblShowAll"), HasHeader: category is null));
+            }
+            if (category is not null)
+            {
+                OpenCategoryTitle = category.Title;
+                OpenCategoryCount = category.Count.ToString();
+                OnPropertyChanged(nameof(LblSearchApps));
             }
             IsCatalogEmpty = !any && !IsLoading;
             CatalogFoot = string.Format(L("lblCatalogFoot"), all.Count);
