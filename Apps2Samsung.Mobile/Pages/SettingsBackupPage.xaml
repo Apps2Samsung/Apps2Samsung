@@ -105,6 +105,11 @@
                         <Button x:Name="TvStoreLogButton" Text="{l:Localize lblGetTvStoreLog}" Style="{StaticResource SoftButton}"
                                 CornerRadius="12" Clicked="OnGetTvStoreLogClicked" />
                         <Label x:Name="TvStoreLogStatus" Style="{StaticResource RowHint}" IsVisible="False" />
+                        <!-- Whether apps2samsung.com and GitHub answer from this phone, per address family (ConnectionCheck). -->
+                        <Label Style="{StaticResource RowHint}" Text="{l:Localize hintCheckConnection}" Margin="0,6,0,0" />
+                        <Button x:Name="CheckConnectionButton" Text="{l:Localize lblCheckConnection}" Style="{StaticResource SoftButton}"
+                                CornerRadius="12" Clicked="OnCheckConnectionClicked" />
+                        <Label x:Name="ConnectionStatus" Style="{StaticResource RowHint}" IsVisible="False" />
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>

@@ -756,6 +756,40 @@ namespace Apps2Samsung.ViewModels
 
         private bool CanGetTvStoreLog() => !IsGettingTvStoreLog;
 
+        [ObservableProperty]
+        private string connectionStatus = string.Empty;
+
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(CheckConnectionCommand))]
+        private bool isCheckingConnection;
+
+        /// <summary>
+        /// Backup and diagnostics > Check connection: whether apps2samsung.com and GitHub answer from
+        /// this PC over IPv4 and over IPv6, one line per address and a verdict.
+        /// </summary>
+        [RelayCommand(CanExecute = nameof(CanCheckConnection))]
+        private async Task CheckConnection()
+        {
+            IsCheckingConnection = true;
+            ConnectionStatus = "statusCheckingConnection".Localized();
+            try
+            {
+                var results = await Apps2Samsung.Network.ConnectionCheck.RunAsync();
+                ConnectionStatus = string.Join(Environment.NewLine, Apps2Samsung.Network.ConnectionCheck.Report(results, key => key.Localized()));
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[connection] the check failed: {ex}");
+                ConnectionStatus = ex.Message;
+            }
+            finally
+            {
+                IsCheckingConnection = false;
+            }
+        }
+
+        private bool CanCheckConnection() => !IsCheckingConnection;
+
         // A folder in the file manager, a file in its default app.
         private static void OpenWithShell(string path)
         {

@@ -21,6 +21,7 @@ public static class Dispatch
         "menu" => MenuCommand.RunAsync(s, ct),
         "leftovers" or "staging" => LeftoversCommand.RunAsync(s, ct),
         "logs" or "log" => LogsCommand.RunAsync(s, ct),
+        "connection" => ConnectionCommand.RunAsync(s, ct),
         "self-update" or "selfupdate" => SelfUpdateCommand.RunAsync(s, ct),
         "login" => LoginCommand.RunAsync(s, ct),
         "logout" => LoginCommand.LogoutAsync(s),
@@ -32,7 +33,7 @@ public static class Dispatch
     {
         "scan", "tv", "catalog", "search", "apps", "installed", "install", "update", "upgrade", "sign",
         "uninstall", "remove", "launch", "open", "cert", "certificate", "tvstore", "tv-store", "sources",
-        "source", "icons", "icon", "menu", "leftovers", "staging", "logs", "log", "self-update", "selfupdate", "login", "logout", "help",
+        "source", "icons", "icon", "menu", "leftovers", "staging", "logs", "log", "connection", "self-update", "selfupdate", "login", "logout", "help",
     };
 
     /// <summary>One line for a verb that does not exist (#1128): the closest real one when there is

@@ -213,6 +213,19 @@
 							</StackPanel>
 						</Grid>
 					</Button>
+					<Border Classes="rowline"/>
+					<!-- Whether apps2samsung.com and GitHub answer from this PC, per address family (ConnectionCheck). -->
+					<Button Classes="row" Command="{Binding CheckConnectionCommand}">
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+							<fa:SymbolIcon Symbol="Globe" Width="18" Height="18" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}"/>
+							<StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+								<TextBlock Text="{l:Localize lblCheckConnection}" FontSize="14" Foreground="{DynamicResource InkBrush}"/>
+								<TextBlock Classes="hint" Text="{l:Localize hintCheckConnection}"/>
+								<TextBlock Classes="hint" Text="{Binding ConnectionStatus}" TextWrapping="Wrap"
+								           IsVisible="{Binding ConnectionStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+							</StackPanel>
+						</Grid>
+					</Button>
 				</StackPanel>
 			</Border>
 		</StackPanel>
