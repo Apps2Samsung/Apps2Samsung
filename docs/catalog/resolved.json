@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:51:09.042907+00:00",
+  "generatedAt": "2026-12-23T11:58:17.6935403+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1236",
+      "latestTag": "community-1237",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494501441",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494510258",
           "name": "Tizen Community",
-          "tag_name": "community-1236",
-          "published_at": "2026-12-23T11:50:31Z",
+          "tag_name": "community-1237",
+          "published_at": "2026-12-23T11:57:30Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "NovaV2IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1236/NovaV2IPTV.wgt",
-              "size": 246091,
-              "digest": "sha256:dd32f8c2911db9a4b577a0e64d41443f72dd3a24f2b1ffbee11bed639987e3c3",
-              "package_version": "1.0.0",
-              "app_id": "NovaV2Iptv.Nova",
-              "package_id": "NovaV2Iptv",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/f9f1a2f22feeaa09f8c7df766d8c21489971f49908d057aea1e3aebf4dabcebe.png",
-              "icon_digest": "sha256:f9f1a2f22feeaa09f8c7df766d8c21489971f49908d057aea1e3aebf4dabcebe"
-            },
-            {
               "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Abrar.wgt",
-              "size": 9669288,
-              "digest": "sha256:e46a4dc2ecd47d760622f0cf736992d286e4f72c190d951bb0ea951588a0c22b",
-              "package_version": "1.0.85",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/Abrar.wgt",
+              "size": 9669354,
+              "digest": "sha256:06c0d040ee3fce140cf8a3069c8200f89620bc909e09534e8ed8966461de8f60",
+              "package_version": "1.0.86",
               "app_id": "abrarsalah.Abrar",
               "package_id": "abrarsalah",
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/CouchTV.wgt",
+              "size": 33630061,
+              "digest": "sha256:cc9d6361db8788a02c8b9e4032ec3d55cb27c2adf46b75b31e9ea8ebdc98290d",
+              "package_version": "0.13.43",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3696,18 +3696,6 @@
               "required_version": "10.0",
               "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/CouchTV.wgt",
-              "size": 33629489,
-              "digest": "sha256:dc9442ad9119d7f50e607cd4fcb1a3c8aeb1ed60ccae755a3d4e03164d498538",
-              "package_version": "0.13.42",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -4671,6 +4659,18 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
               "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
+              "name": "NovaV2IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1236/NovaV2IPTV.wgt",
+              "size": 246091,
+              "digest": "sha256:dd32f8c2911db9a4b577a0e64d41443f72dd3a24f2b1ffbee11bed639987e3c3",
+              "package_version": "1.0.0",
+              "app_id": "NovaV2Iptv.Nova",
+              "package_id": "NovaV2Iptv",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/f9f1a2f22feeaa09f8c7df766d8c21489971f49908d057aea1e3aebf4dabcebe.png",
+              "icon_digest": "sha256:f9f1a2f22feeaa09f8c7df766d8c21489971f49908d057aea1e3aebf4dabcebe"
             },
             {
               "name": "Nuvio-Legacy-tizen4.tpk",
@@ -6319,7 +6319,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1236/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/catalog.json"
         }
       ],
       "catalog": {
@@ -6358,14 +6358,14 @@
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.85",
+            "version": "1.0.86",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Abrar.wgt",
-            "size": 9669288,
-            "sha256": "e46a4dc2ecd47d760622f0cf736992d286e4f72c190d951bb0ea951588a0c22b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/Abrar.wgt",
+            "size": 9669354,
+            "sha256": "06c0d040ee3fce140cf8a3069c8200f89620bc909e09534e8ed8966461de8f60",
             "flags": [
               "self-updating"
             ]
@@ -7141,14 +7141,14 @@
             "variant": "CouchTV",
             "repo": "Seagey/couch-tv",
             "host": "github",
-            "version": "0.13.42",
+            "version": "0.13.43",
             "app_id": "CouchTVApp.Home",
             "package_id": "CouchTVApp",
             "required_version": "2.3",
             "added": "2026-12-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/CouchTV.wgt",
-            "size": 33629489,
-            "sha256": "dc9442ad9119d7f50e607cd4fcb1a3c8aeb1ed60ccae755a3d4e03164d498538",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1237/CouchTV.wgt",
+            "size": 33630061,
+            "sha256": "cc9d6361db8788a02c8b9e4032ec3d55cb27c2adf46b75b31e9ea8ebdc98290d",
             "preview_image": "https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-night.jpg"
           },
           {
