@@ -154,11 +154,14 @@ namespace Apps2Samsung.Catalog
             // With "Show all versions" on, an app lists several releases and every one of them
             // declares the same id. Only its newest release says anything about updates; the
             // older ones would read as "a candidate that is not newer" and block the verdict.
+            // An app is its name and its repository: two catalog apps can carry one name (TizenTube
+            // itself and the community group "TizenTube" of its forks, #1252), and the older of the
+            // two is not an old release of the other.
             var newestPerApp = candidates
-                .GroupBy(c => c.Release.Name ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(c => AppKey(c.Release), StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.Max(c => PublishedAt(c.Release)), StringComparer.OrdinalIgnoreCase);
             candidates = candidates
-                .Where(c => PublishedAt(c.Release) == newestPerApp[c.Release.Name ?? string.Empty])
+                .Where(c => PublishedAt(c.Release) == newestPerApp[AppKey(c.Release)])
                 .ToList();
 
             // The variant this TV got last time (#975): that file is the one to compare with and to
@@ -192,6 +195,9 @@ namespace Apps2Samsung.Catalog
 
             return new CatalogMatch(candidates[0].Release, candidates[0].Asset, CatalogVersionState.Unknown);
         }
+
+        // What makes two catalog entries releases of one app: the same name from the same repository.
+        private static string AppKey(GitHubRelease release) => (release.Name ?? string.Empty) + "\n" + (release.SourceUrl ?? string.Empty);
 
         // The catalog files whose derived package id (PackageIdCollisions.DerivedId of their catalog
         // key) is the installed app's package, with the same application part ("Pkg.App"'s ".App").

@@ -375,6 +375,60 @@ public class InstalledJellyfinUpdatesTests
         Assert.Null(CatalogIcons.IconAssetOf(match.Release, match.Asset));
     }
 
+    // #1252, the cause: the original and the community group of its forks are both named
+    // "TizenTube" and share the application id. The group is the newer catalog entry, and it used
+    // to push the original out as if that were an old release of the same app, so a TV on the
+    // original's current version was offered the fork.
+    [Fact]
+    public void TwoCatalogAppsWithOneName_AreNotReleasesOfEachOther()
+    {
+        const string id = "xvvl3S1TT1.TizenTubeStandalone";
+        var original = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "v2.1.1", PublishedAt = "2026-09-13T18:48:04Z",
+            SourceUrl = "https://github.com/reisxd/TizenTube",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.1.1", AppId = id },
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.1.1", AppId = id },
+            },
+        };
+        var forks = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "community-1226", PublishedAt = "2026-12-19T00:00:00Z", HasVariants = true,
+            SourceUrl = "https://github.com/numbereleven-a/TizenTube-old-tizen",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 6+" },
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 3 to 5.5" },
+            },
+        };
+
+        var match = InstalledAppUpdates.Find(new InstalledApp("TizenTube", null, id, "2.1.1", "2026-11-01", true), new[] { forks, original });
+
+        Assert.Equal(CatalogVersionState.UpToDate, match!.State);
+        Assert.Same(original, match.Release);
+        Assert.Null(match.VariantName);
+    }
+
+    // "Show all versions": the older releases of one app still stand aside for its newest.
+    [Fact]
+    public void OlderReleasesOfTheSameApp_StillStandAside()
+    {
+        const string id = "xvvl3S1TT1.TizenTubeStandalone";
+        GitHubRelease Release(string version, string date) => new()
+        {
+            Name = "TizenTube", TagName = "v" + version, PublishedAt = date, SourceUrl = "https://github.com/reisxd/TizenTube",
+            Assets = new List<Asset> { new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = version, AppId = id } },
+        };
+
+        var match = InstalledAppUpdates.Find(new InstalledApp("TizenTube", null, id, "2.0.0", "2026-11-01", true),
+            new[] { Release("2.0.0", "2026-08-01T00:00:00Z"), Release("2.1.1", "2026-09-13T00:00:00Z") });
+
+        Assert.Equal(CatalogVersionState.UpdateAvailable, match!.State);
+        Assert.Equal("2.1.1", match.CatalogVersion);
+    }
+
     [Fact]
     public void AnAppWithOneFile_HasNoVariantName()
     {
