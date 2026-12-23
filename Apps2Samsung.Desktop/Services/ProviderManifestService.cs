@@ -20,14 +20,14 @@ namespace Apps2Samsung.Services
         private static readonly Uri BundledUri =
             new("avares://Apps2Samsung/Assets/third-party-apps.json");
 
-        // The remote-manifest cache. On macOS this must NOT live next to the binary: writing it into
-        // the .app bundle mutates it and breaks the code signature / TCC Local Network prompt (#498).
-        /// <summary>Where this head keeps its catalog caches (the manifest, the resolved snapshot).</summary>
-        public static readonly string CacheDirectory = OperatingSystem.IsMacOS()
-            ? Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                "Library", "Caches", "Apps2Samsung")
-            : AppSettings.FolderPath;
+        // The catalog caches. Never next to the binary on macOS or Linux: writing into the .app
+        // bundle breaks its code signature and the TCC Local Network prompt (#498), and on Linux the
+        // install directory is read-only for an AppImage (a squashfs mount) and for a .deb, .rpm or
+        // AUR install under /opt or /usr. There every cache write failed quietly, so nothing of the
+        // last good catalog was left for a launch that could not reach the network. Windows keeps
+        // them next to the binary, where existing installs have them.
+        /// <summary>Where this head keeps its catalog caches (the manifest, the resolved snapshot, download counts, repositories, icons).</summary>
+        public static readonly string CacheDirectory = Apps2Samsung.Portability.UserPaths.Cache(AppSettings.FolderPath);
 
         private static readonly string CachePath = Path.Combine(CacheDirectory, "third-party-apps.cache.json");
 
