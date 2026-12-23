@@ -1,7 +1,7 @@
-bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiWvNpwDNAau4rk9TrKG/oTjtRoDNC5cCoTvIkYWh4VkqCm0Z2Naob24NnXiinI+1PRfTO1g/NQgFGEZ4jIvYXr5Hi3ymPZ3mRVEmpoKtjAAE6yaXw5pjFyozABjQhGeaOOc+Af6nEvIXabf1pddKiJVwHfuR4tH3zdwioj91+uyFhmwfMHmREUKjjB1579p1CSYZ6NIHrcB5QCLHkzfFXVuLALYPOYf/y3y2EJIoeWzmEtHRguM8GKwydtvCBP+bp6Y8aBnMMdoJAefIi2U5SU5AFXmLnOUgth6Yy4Sq6EzA3yQ2QggMz/QS/MKPAh8sZ9F0OW0KZuVkU25j8VuDXKdVG4AxXfu7G9tpaJfFFrOHLeE3FIrcXhoicg8edGtYB3IKyCLUpSw75uSABuyovTLGUIsYzXX4mzvaN+vqIll164IeUE
+DdHeUTsy2vaHRPsSy3awcZvvRCVxcRBuHHB6g0WfOdThXFYi1OgpKEe7BXfFMVM+2PLG4k6P/ZtMLOBovY9Z62VEb9B0q0tiWgKC92SQRYfeHAeDI6Boz3+eYGH8/EaGQjpPjBB2fD6KxiykwKQxQ6Gx4HHfQOzKfcTojoXwms0CY4FURL0bRk2ugOtofDDN34HSL/4txODecD8V/Z8Qq2/I102l1BktFRa5oSMeNQiRuYnb0mu4bjKIz/oV9gweI2l+/he4FvXVBB7JFrEFPGFyfOcVNCC4S5fW9hxNKY5EHRvDYdr3yEkeC+m7Um/ZJyb3RWFd3t75RAr2/PCHY3h8w44FvkFMncXLmPQVARdrF9DKsx8LKQ6jKFZ7vv+glURJ2TeTex3EUoyNMvHhw3M0icxZrfD4EHMU09KvAvx++sXFfMH9GSC5Riq1o/CBO/XBkjVyUZZwa7vWtRSKXGoa+D0XdgpQsuViz/lxm3l/36QRCDUVSEt4O5Pm9FcX
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:43:03.7216388+00:00",
+  "generatedAt": "2026-12-23T11:51:09.042907+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,28 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1235",
+      "latestTag": "community-1236",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494491197",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494501441",
           "name": "Tizen Community",
-          "tag_name": "community-1235",
-          "published_at": "2026-12-23T11:42:27Z",
+          "tag_name": "community-1236",
+          "published_at": "2026-12-23T11:50:31Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "NovaV2IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1236/NovaV2IPTV.wgt",
+              "size": 246091,
+              "digest": "sha256:dd32f8c2911db9a4b577a0e64d41443f72dd3a24f2b1ffbee11bed639987e3c3",
+              "package_version": "1.0.0",
+              "app_id": "NovaV2Iptv.Nova",
+              "package_id": "NovaV2Iptv",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/f9f1a2f22feeaa09f8c7df766d8c21489971f49908d057aea1e3aebf4dabcebe.png",
+              "icon_digest": "sha256:f9f1a2f22feeaa09f8c7df766d8c21489971f49908d057aea1e3aebf4dabcebe"
+            },
             {
               "name": "Abrar.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Abrar.wgt",
@@ -3279,90 +3291,6 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/APLTV.wgt",
-              "size": 2996462,
-              "digest": "sha256:1771fabfc4416d3739934e9714985e90e499577d1d803dd9a8a7549d63875f88",
-              "package_version": "2.5.1",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
-            },
-            {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/CouchTV.wgt",
-              "size": 33629489,
-              "digest": "sha256:dc9442ad9119d7f50e607cd4fcb1a3c8aeb1ed60ccae755a3d4e03164d498538",
-              "package_version": "0.13.42",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/NuvioTV-Official.wgt",
-              "size": 18097500,
-              "digest": "sha256:21d2db3a70a832d4c6898d9a7276957363b94f1b54c936dde85d047402860060",
-              "package_version": "1.8.1",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/SalahLauncher.wgt",
-              "size": 29645654,
-              "digest": "sha256:6cb89c84740a6a80c1f9992f7ee0e38714baa0ad23e3418a0aff4feb22c3e28a",
-              "package_version": "8.9.264",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Tessel-Lite.wgt",
-              "size": 111160,
-              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
-              "package_version": "1.1.2",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Tessel.wgt",
-              "size": 5726726,
-              "digest": "sha256:a3767922fb8ad78a326555faba3be604cda26a66fb01f9b8a2067d566a36aff3",
-              "package_version": "1.60.1",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/youtube-mod-rust.wgt",
-              "size": 45428,
-              "digest": "sha256:140562284a86ae22b209f9f267c39c2e89eed13a12fc50616814e5e01b13bc9f",
-              "package_version": "2.4.9",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3507,6 +3435,18 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/APLTV.wgt",
+              "size": 2996462,
+              "digest": "sha256:1771fabfc4416d3739934e9714985e90e499577d1d803dd9a8a7549d63875f88",
+              "package_version": "2.5.1",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -3757,6 +3697,18 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "required_version": "10.0",
               "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/CouchTV.wgt",
+              "size": 33629489,
+              "digest": "sha256:dc9442ad9119d7f50e607cd4fcb1a3c8aeb1ed60ccae755a3d4e03164d498538",
+              "package_version": "0.13.42",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -4782,6 +4734,18 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/NuvioTV-Official.wgt",
+              "size": 18097500,
+              "digest": "sha256:21d2db3a70a832d4c6898d9a7276957363b94f1b54c936dde85d047402860060",
+              "package_version": "1.8.1",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1178/Nyx.wgt",
               "size": 132845,
@@ -5250,6 +5214,18 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/SalahLauncher.wgt",
+              "size": 29645654,
+              "digest": "sha256:6cb89c84740a6a80c1f9992f7ee0e38714baa0ad23e3418a0aff4feb22c3e28a",
+              "package_version": "8.9.264",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
               "name": "SamSUCKS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SamSUCKS.wgt",
               "size": 606291,
@@ -5644,6 +5620,30 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Tessel-Lite.wgt",
+              "size": 111160,
+              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
+              "package_version": "1.1.2",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/Tessel.wgt",
+              "size": 5726726,
+              "digest": "sha256:a3767922fb8ad78a326555faba3be604cda26a66fb01f9b8a2067d566a36aff3",
+              "package_version": "1.60.1",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Tizen-IPTV-Player.wgt",
@@ -6270,6 +6270,18 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/youtube-mod-rust.wgt",
+              "size": 45428,
+              "digest": "sha256:140562284a86ae22b209f9f267c39c2e89eed13a12fc50616814e5e01b13bc9f",
+              "package_version": "2.4.9",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6308,7 +6320,7 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1236/catalog.json"
         }
       ],
       "catalog": {
@@ -8710,6 +8722,27 @@ bE2Jy9d5bUW/RB/lgnqKckJcUuCjFw5aBqycmCM0dy7FDD9ZU8AnsofyT78YMMJ3t+n0ve/A/ljVNUiW
             "sha256": "c03a4e953b891ee8e5089f7e1572bc250c27ed06bcf0b3a1c3c5badc6697147e",
             "flags": [
               "paid"
+            ]
+          },
+          {
+            "file": "NovaV2IPTV.wgt",
+            "name": "NOVA V2 IPTV",
+            "description": "Arabic IPTV player for Samsung Tizen TVs that opens an Xtream subscription or a plain M3U playlist URL: live TV, movies and series, favourites, a last-watched list, resume and playback speed. No channels included.",
+            "category": "iptv",
+            "group": "Makka IPTV",
+            "variant": "NOVA",
+            "repo": "alibasha1212/nova-v2-iptv-tizen",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "NovaV2Iptv.Nova",
+            "package_id": "NovaV2Iptv",
+            "required_version": "2.3",
+            "added": "2026-12-23",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1236/NovaV2IPTV.wgt",
+            "size": 246091,
+            "sha256": "dd32f8c2911db9a4b577a0e64d41443f72dd3a24f2b1ffbee11bed639987e3c3",
+            "flags": [
+              "closed-source"
             ]
           },
           {
