@@ -336,4 +336,57 @@ public class InstalledJellyfinUpdatesTests
         // A record of another app carries neither field.
         Assert.DoesNotContain("webVersion", InstalledVariantStore.Set(null, new InstalledVariantRecord { TvIp = Tv, AppId = "x.y", PackageFile = "x.wgt" }));
     }
+
+    // #1252: the TizenTube group folds a fork that shares the original's application id with a
+    // build from another repository that has its own id, and only that other build has an icon.
+    [Fact]
+    public void AnUpdateFromAGroupedFork_ShowsItsVariant_AndNeverAnotherRepositorysIcon()
+    {
+        var old = new Asset
+        {
+            FileName = "TizenTube-old-tizen.wgt", PackageVersion = "2.5.7", AppId = "TTIconT029.IconTest",
+            Variant = "numbereleven-a · Old Tizen (2.4 and 3.0)", CatalogRepo = "numbereleven-a/TizenTube-old-tizen",
+            Icon = "https://apps2samsung.com/catalog/icons/" + new string('a', 64) + ".png", IconDigest = "sha256:" + new string('a', 64),
+        };
+        var fork = new Asset
+        {
+            FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.4.1", AppId = "xvvl3S1TT1.TizenTubeStandalone",
+            Variant = "whoisjayd · Tizen 6+", CatalogRepo = "whoisjayd/TizenTube",
+        };
+        var forkOld = new Asset
+        {
+            FileName = "TizenTubeOld.wgt", PackageVersion = "2.4.1", AppId = "xvvl3S1TT1.TizenTubeStandalone",
+            Variant = "whoisjayd · Tizen 3 to 5.5", CatalogRepo = "whoisjayd/TizenTube",
+        };
+        var group = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "v2.5.7", PublishedAt = "2026-12-19T00:00:00Z", HasVariants = true,
+            Assets = new List<Asset> { old, fork, forkOld },
+        };
+        var onTv = new InstalledApp("TizenTube", null, "xvvl3S1TT1.TizenTubeStandalone", "2.1.1", "2026-11-01", true);
+
+        var match = InstalledAppUpdates.Find(onTv, new[] { group });
+
+        Assert.Equal(CatalogVersionState.UpdateAvailable, match!.State);
+        Assert.Same(fork, match.Asset);
+        Assert.Equal("whoisjayd · Tizen 6+", match.VariantName);
+        // The group's own icon is the other repository's; the row must not take it.
+        Assert.Same(old, CatalogIcons.IconAssetOf(match.Release));
+        Assert.Null(CatalogIcons.IconAssetOf(match.Release, match.Asset));
+    }
+
+    [Fact]
+    public void AnAppWithOneFile_HasNoVariantName()
+    {
+        var solo = new GitHubRelease
+        {
+            Name = "Solo", TagName = "v2", PublishedAt = "2026-11-01T00:00:00Z",
+            Assets = new List<Asset> { new() { FileName = "Solo.wgt", PackageVersion = "2.0.0", AppId = "SoloApp001.Solo", Variant = "Solo" } },
+        };
+
+        var match = InstalledAppUpdates.Find(new InstalledApp("Solo", null, "SoloApp001.Solo", "1.0.0", "2026-11-01", true), new[] { solo });
+
+        Assert.Equal(CatalogVersionState.UpdateAvailable, match!.State);
+        Assert.Null(match.VariantName);
+    }
 }

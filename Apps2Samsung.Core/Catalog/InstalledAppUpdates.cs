@@ -39,6 +39,12 @@ namespace Apps2Samsung.Catalog
         public string? CatalogVersion => !string.IsNullOrWhiteSpace(Asset.WebVersion) ? Asset.WebVersion
             : OnBeta && Asset.Beta is { } beta ? beta.PackageVersion
             : Asset.PackageVersion;
+        /// <summary>
+        /// The matched file's variant label when its app folds several files (#1252), else null. A
+        /// group can hold forks by different people under one name, so a line about the catalog's
+        /// version says which of them it is about.
+        /// </summary>
+        public string? VariantName => Release.HasVariants && !string.IsNullOrWhiteSpace(Asset.Variant) ? Asset.Variant.Trim() : null;
     }
 
     /// <summary>
