@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T02:33:22.2585533+00:00",
+  "generatedAt": "2026-12-23T02:35:43.1771775+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1227",
+      "latestTag": "community-1228",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493880294",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/493914447",
           "name": "Tizen Community",
-          "tag_name": "community-1227",
-          "published_at": "2026-12-23T01:58:12Z",
+          "tag_name": "community-1228",
+          "published_at": "2026-12-23T02:35:08Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1227/Vetro.wgt",
-              "size": 2226725,
-              "digest": "sha256:cfddc0bbff93a2ba1850525ed1b5cbf2a1f1e7c9642ae576ea250ce2efa7aa07",
-              "package_version": "0.7.9",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1228/SalahLauncher.wgt",
+              "size": 27951771,
+              "digest": "sha256:0f846517299d36848f45b99760a90894e207eaf051081f242a054a91939f9ed4",
+              "package_version": "8.9.215",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "Abrar.wgt",
@@ -5201,18 +5201,6 @@
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1224/SalahLauncher.wgt",
-              "size": 27949473,
-              "digest": "sha256:20653d8463b3c87ba4bd3fb989c77ec2cb765843563e54d84b58fa8b06dd3952",
-              "package_version": "8.9.194",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
               "name": "SamSUCKS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SamSUCKS.wgt",
               "size": 606291,
@@ -6125,6 +6113,18 @@
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1227/Vetro.wgt",
+              "size": 2226725,
+              "digest": "sha256:cfddc0bbff93a2ba1850525ed1b5cbf2a1f1e7c9642ae576ea250ce2efa7aa07",
+              "package_version": "0.7.9",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
+            {
               "name": "VetroPhysmapPersist.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
               "size": 1614220,
@@ -6295,7 +6295,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1227/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1228/catalog.json"
         }
       ],
       "catalog": {
@@ -9569,14 +9569,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.194",
+            "version": "8.9.215",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1224/SalahLauncher.wgt",
-            "size": 27949473,
-            "sha256": "20653d8463b3c87ba4bd3fb989c77ec2cb765843563e54d84b58fa8b06dd3952"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1228/SalahLauncher.wgt",
+            "size": 27951771,
+            "sha256": "0f846517299d36848f45b99760a90894e207eaf051081f242a054a91939f9ed4"
           },
           {
             "file": "SamSUCKS.wgt",
