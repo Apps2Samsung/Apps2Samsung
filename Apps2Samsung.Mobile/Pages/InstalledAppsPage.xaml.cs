@@ -106,7 +106,7 @@ public partial class InstalledAppsPage : ContentPage
 			return;
 		var paths = await Task.WhenAll(wanted.Select(async x =>
 		{
-			try { return (x.index, path: await _icons.PathForAsync(x.match!.Release)); }
+			try { return (x.index, path: await _icons.PathForInstalledAsync(x.match!.Release, x.match.Asset)); }
 			catch (Exception ex)
 			{
 				System.Diagnostics.Trace.WriteLine($"[installed] catalog icon for {x.match!.Release.Name}: {ex.Message}");
@@ -346,7 +346,10 @@ public partial class InstalledAppsPage : ContentPage
 
 	private static string? CatalogLine(Apps2Samsung.Catalog.CatalogMatch match) => match.State switch
 	{
+		// A grouped app's line names the file it is about (#1252): the update can be a fork's.
+		Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable when match.VariantName is { } variant => string.Format(L10n.Get("lblCatalogUpdateAvailableVariant"), match.CatalogVersion, variant),
 		Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable => string.Format(L10n.Get("lblCatalogUpdateAvailable"), match.CatalogVersion),
+		Apps2Samsung.Catalog.CatalogVersionState.Different when match.VariantName is { } variant => string.Format(L10n.Get("lblCatalogDifferentVersionVariant"), match.CatalogVersion, variant),
 		Apps2Samsung.Catalog.CatalogVersionState.Different => string.Format(L10n.Get("lblCatalogDifferentVersion"), match.CatalogVersion),
 		Apps2Samsung.Catalog.CatalogVersionState.UpToDate => L10n.Get("lblCatalogUpToDate"),
 		// A Jellyfin this app did not install, or installed before it kept the version (#1113).

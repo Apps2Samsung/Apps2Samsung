@@ -272,7 +272,8 @@ namespace Apps2Samsung.ViewModels
                 
                 // Start loading bitmaps in the background. An app that came from the catalog takes the
                 // catalog's icon (#1000): the store-icon list only knows store apps, so Jellyfin,
-                // TizenTube and the community apps drew their letter.
+                // TizenTube and the community apps drew their letter. The icon is the matched file's
+                // own, grouped or not; a group has none to lend (#1252).
                 var matches = new System.Collections.Generic.Dictionary<string, Apps2Samsung.Catalog.CatalogMatch>(_matches, StringComparer.OrdinalIgnoreCase);
                 _ = Task.Run(async () =>
                 {
@@ -282,7 +283,7 @@ namespace Apps2Samsung.ViewModels
                         {
                             try
                             {
-                                if (await _icons.PathForAsync(m.Release) is { } path && Apps2Samsung.Helpers.CatalogIconBitmaps.For(path) is { } bitmap)
+                                if (await _icons.PathForInstalledAsync(m.Release, m.Asset) is { } path && Apps2Samsung.Helpers.CatalogIconBitmaps.For(path) is { } bitmap)
                                 {
                                     vm.IconBitmap = bitmap;
                                     continue;
@@ -327,7 +328,10 @@ namespace Apps2Samsung.ViewModels
 
         private static string? CatalogLine(Apps2Samsung.Catalog.CatalogMatch match) => match.State switch
         {
+            // A grouped app's line names the file it is about (#1252): the update can be a fork's.
+            Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable when match.VariantName is { } variant => string.Format("lblCatalogUpdateAvailableVariant".Localized(), match.CatalogVersion, variant),
             Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable => string.Format("lblCatalogUpdateAvailable".Localized(), match.CatalogVersion),
+            Apps2Samsung.Catalog.CatalogVersionState.Different when match.VariantName is { } variant => string.Format("lblCatalogDifferentVersionVariant".Localized(), match.CatalogVersion, variant),
             Apps2Samsung.Catalog.CatalogVersionState.Different => string.Format("lblCatalogDifferentVersion".Localized(), match.CatalogVersion),
             Apps2Samsung.Catalog.CatalogVersionState.UpToDate => "lblCatalogUpToDate".Localized(),
             // A Jellyfin this app did not install, or installed before it kept the version (#1113).
