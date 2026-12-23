@@ -1,7 +1,7 @@
-Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu7mTlJQoTU4ds2kMCsCisn06InEM0wnIc7ZW6iwAfroLsTd8Ug/oly2zQYPF6yCksbNyOA868b5I7iVxz5+8w+NaowqUnV2gkGguzwRVMDH3M8ObDQfDY9WvKt+JakkHyoE9zIH2q8b+f4lwEEfrRbswwwewOlefeHKLOOST0I6sIqiSwzZ/JQeK8dnAO7rs5537uAjbZ34IlYFn+KvIfJrQq3LXp6bUs59Zafu0lOmbTKuoBJgzLFWy8lmKt6iNPuWDX5MlgVhm/S5I3+B1KF7JMifY17X/uh1Q71y9D5BmqJ8NfzLEsst7/5ecEtOWum7XJqhDrZlkxWk39s/bE4BJCd3xe3UB2klAG/1YNJTwl2Lc5rANOFp3g8ribj5b7qjXuqgkAsNumqC0q3/JbpeuApUkGqIEJ5FZQtoH1KoKQyWxS
+T/sGtLK4yz3d0aZ6aOGTJjZ4x9q1Cge7sSwM44o1WI9+EzZc/kFSmlnk6LT2FBuoH7LoWQAC6pKdgb5zO7qC6Yz5KfUMl+VoZ4TZrxQObcbP/WPhB4DSHn9y0WJWvOs502iIquH9P47MLDFZTsvUJNtfPpQUpQ9a2pu4jJX9JvFXVQIeD7wAixT5rWc30vTrEWhLQnBl2+fhcP/XtynlV5ySgdkZkIU/RrOZQFDT0CKUvs10EtQGrzLLb3Tvw9aqKr+YnCuAypoyfE4liE5+dLc4qVh/lUTYM1EWInky+TZH9bvgi/BrI5jjIGUVS9ogJNKyunvRBlS/4eCCFBguHMgZtENtWs1qDq+LowGlbwBBoUr+lBrATg+8cSplE3WeMAKZB3m7sZ/pdFnnH46wPPMBUt/1gDI3wXdLKADWNSRi/SJ6GMt6XjsKib87EpQYPvjGC7SkYeS/cRHfElsNAr+Cbj9vI7CwWA+Y5m2GPvv1nQ596soFSyLWOZOIIjk8
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T17:19:34.3060171+00:00",
+  "generatedAt": "2026-12-23T17:42:54.5237543+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,76 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1241",
+      "latestTag": "community-1242",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494952168",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/494981885",
           "name": "Tizen Community",
-          "tag_name": "community-1241",
-          "published_at": "2026-12-23T17:19:00Z",
+          "tag_name": "community-1242",
+          "published_at": "2026-12-23T17:41:58Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Herald-tizen40.tpk",
+              "size": 1305057,
+              "digest": "sha256:74d67b23150713cd89104250bcd418f894ec86d4f53681fcc1f695ce1096622f",
+              "package_version": "0.4.3",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Herald.tpk",
+              "size": 1315262,
+              "digest": "sha256:9b65dc8a17706d2f663b9b26e87e0e3dfdc3dd03812d636180f534bd2be84d15",
+              "package_version": "0.4.3",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/SalahLauncher.wgt",
+              "size": 29682763,
+              "digest": "sha256:7c9592645c95e284c4e7ffe23277d98caeb710c0dccf8f25cbe942f30eb5ceba",
+              "package_version": "8.9.269",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel-Lite.wgt",
+              "size": 111160,
+              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
+              "package_version": "1.1.2",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel.wgt",
+              "size": 5728834,
+              "digest": "sha256:4bd81cee3b96b6cc27ec88768f0e686fcbd6675978dc90833b5f2a8b867a7493",
+              "package_version": "1.61.1",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
             {
               "name": "1-MakkaIPTVPro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/1-MakkaIPTVPro.wgt",
@@ -3303,30 +3363,6 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
               "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/SalahLauncher.wgt",
-              "size": 29682763,
-              "digest": "sha256:7c9592645c95e284c4e7ffe23277d98caeb710c0dccf8f25cbe942f30eb5ceba",
-              "package_version": "8.9.269",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/StremioK.wgt",
-              "size": 3752211,
-              "digest": "sha256:352b32b927e1058b003697ba2b55d19805c79a558bfa5a42975bd148c21483ab",
-              "package_version": "2.4.29",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "Abrar.wgt",
@@ -5574,6 +5610,18 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/StremioK.wgt",
+              "size": 3752211,
+              "digest": "sha256:352b32b927e1058b003697ba2b55d19805c79a558bfa5a42975bd148c21483ab",
+              "package_version": "2.4.29",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -5632,30 +5680,6 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/Tessel-Lite.wgt",
-              "size": 111160,
-              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
-              "package_version": "1.1.2",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/Tessel.wgt",
-              "size": 5728372,
-              "digest": "sha256:8255c866d68e3e87381384b0c0d9b82dbf9db47aa62da524db36fbb325b95a2a",
-              "package_version": "1.61.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Tizen-IPTV-Player.wgt",
@@ -6332,7 +6356,7 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/catalog.json"
         }
       ],
       "catalog": {
@@ -7772,6 +7796,50 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
                 }
               ]
             }
+          },
+          {
+            "file": "Herald-tizen40.tpk",
+            "name": "Herald",
+            "description": "Show smart home alerts and live cameras over your show. Free with optional TV Pro for more controls and shared replies. Samsung Tizen 4.0\u002B preview.",
+            "category": "home",
+            "group": "Herald",
+            "variant": "Tizen 4-8",
+            "repo": "iwinties/herald",
+            "host": "github",
+            "version": "0.4.3",
+            "app_id": "co.tbrkr.herald.tv",
+            "package_id": "co.tbrkr.herald",
+            "required_version": "4.0",
+            "added": "2026-12-23",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Herald-tizen40.tpk",
+            "size": 1305057,
+            "sha256": "74d67b23150713cd89104250bcd418f894ec86d4f53681fcc1f695ce1096622f",
+            "flags": [
+              "closed-source",
+              "freemium"
+            ]
+          },
+          {
+            "file": "Herald.tpk",
+            "name": "Herald",
+            "description": "Show smart home alerts and live cameras over your show. Free with optional TV Pro for more controls and shared replies. Samsung Tizen 4.0\u002B preview.",
+            "category": "home",
+            "group": "Herald",
+            "variant": "Tizen 9\u002B",
+            "repo": "iwinties/herald",
+            "host": "github",
+            "version": "0.4.3",
+            "app_id": "co.tbrkr.herald.tv",
+            "package_id": "co.tbrkr.herald",
+            "required_version": "9.0",
+            "added": "2026-12-23",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Herald.tpk",
+            "size": 1315262,
+            "sha256": "9b65dc8a17706d2f663b9b26e87e0e3dfdc3dd03812d636180f534bd2be84d15",
+            "flags": [
+              "closed-source",
+              "freemium"
+            ]
           },
           {
             "file": "highdrift.wgt",
@@ -9668,7 +9736,7 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/SalahLauncher.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/SalahLauncher.wgt",
             "size": 29682763,
             "sha256": "7c9592645c95e284c4e7ffe23277d98caeb710c0dccf8f25cbe942f30eb5ceba"
           },
@@ -10364,7 +10432,7 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel-Lite.wgt",
             "size": 111160,
             "sha256": "3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -10378,14 +10446,14 @@ Zt/173vV1yo6PvY5/SdAlcl4/FKe2w7GJV8szWNdQnjF0czVg3/SR8JadwSTzCVX1hXKP62rzjtsiVSu
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.61.0",
+            "version": "1.61.1",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/Tessel.wgt",
-            "size": 5728372,
-            "sha256": "8255c866d68e3e87381384b0c0d9b82dbf9db47aa62da524db36fbb325b95a2a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel.wgt",
+            "size": 5728834,
+            "sha256": "4bd81cee3b96b6cc27ec88768f0e686fcbd6675978dc90833b5f2a8b867a7493",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
