@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T19:11:11.8067406+00:00",
+  "generatedAt": "2026-12-23T20:00:54.4717529+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1244",
+      "latestTag": "community-1245",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495096227",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495156423",
           "name": "Tizen Community",
-          "tag_name": "community-1244",
-          "published_at": "2026-12-23T19:10:39Z",
+          "tag_name": "community-1245",
+          "published_at": "2026-12-23T20:00:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/AirTizen.wgt",
-              "size": 3769134,
-              "digest": "sha256:18460e249dddbd4f701cabe4097b6ba805f14b34cb4af638f887275f73af3db3",
-              "package_version": "2.5.5",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/AirTizen.wgt",
+              "size": 3774812,
+              "digest": "sha256:25392fa047df7008ca8d6b9ee0961f4e32284ee3b2a8b662cee0b9c3ab9aaea8",
+              "package_version": "2.5.7",
               "app_id": "AirTizen01.AirTizen",
               "package_id": "AirTizen01",
               "required_version": "3.0",
@@ -3281,10 +3281,10 @@
             },
             {
               "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/APLTV.wgt",
-              "size": 3015943,
-              "digest": "sha256:f31c174abb75af7805f5481d28fc0bbee2ff18aab4d5d3b803471b53fcd9f490",
-              "package_version": "2.5.4",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/APLTV.wgt",
+              "size": 3037438,
+              "digest": "sha256:e23f38e08278d0678ccb7a5763c7a9b027d5355ddd230262288e1778e31815ca",
+              "package_version": "2.5.5",
               "app_id": "APLTVMedia.TV",
               "package_id": "APLTVMedia",
               "required_version": "6.0",
@@ -3292,52 +3292,16 @@
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
-              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "size": 6993430,
-              "digest": "sha256:28fdfa2534d8d1047cfa0880484c7d2b2c8aecfccae03cfc052cfe0d1c56c474",
-              "package_version": "1.4.0",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy.wgt",
-              "size": 6993404,
-              "digest": "sha256:8cf2304021132a467fb26650ef58ba969a78adf649faab4bba16eddd526a08ac",
-              "package_version": "1.4.0",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Nour-TV.wgt",
-              "size": 768896,
-              "digest": "sha256:cffe94583cd62d3615e38b011909f748ba5442d25f0a46ddc4e4ea67aee97bb7",
-              "package_version": "1.13.25",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/Pley.wgt",
+              "size": 538008,
+              "digest": "sha256:b46407f869e78238cf621dc9388a661040612a6aea3296397a4089bc37511df4",
+              "package_version": "0.1.27",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/SalahLauncher.wgt",
-              "size": 29688938,
-              "digest": "sha256:3dbb34c5c5d6befef0cc87f7bb5c4145921c4013be6a7dc93922a89faa430412",
-              "package_version": "8.9.270",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4573,6 +4537,30 @@
               "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
             },
             {
+              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "size": 6993430,
+              "digest": "sha256:28fdfa2534d8d1047cfa0880484c7d2b2c8aecfccae03cfc052cfe0d1c56c474",
+              "package_version": "1.4.0",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy.wgt",
+              "size": 6993404,
+              "digest": "sha256:8cf2304021132a467fb26650ef58ba969a78adf649faab4bba16eddd526a08ac",
+              "package_version": "1.4.0",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
               "name": "Moonlight-Chrome-NoGame.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Moonlight-Chrome-NoGame.wgt",
               "size": 1291214,
@@ -4719,6 +4707,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3.png",
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
+            },
+            {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Nour-TV.wgt",
+              "size": 768896,
+              "digest": "sha256:cffe94583cd62d3615e38b011909f748ba5442d25f0a46ddc4e4ea67aee97bb7",
+              "package_version": "1.13.25",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
             },
             {
               "name": "Nuvio-Legacy-tizen4.tpk",
@@ -4971,18 +4971,6 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1233/Pley.wgt",
-              "size": 538008,
-              "digest": "sha256:c5050fe5fec55cf3da8dc9baabd06d1402bba8585183723e59ab1173d815a9a1",
-              "package_version": "0.1.27",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -5259,6 +5247,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/SalahLauncher.wgt",
+              "size": 29688938,
+              "digest": "sha256:3dbb34c5c5d6befef0cc87f7bb5c4145921c4013be6a7dc93922a89faa430412",
+              "package_version": "8.9.270",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -6355,7 +6355,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/catalog.json"
         }
       ],
       "catalog": {
@@ -6569,14 +6569,14 @@
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "2.5.5",
+            "version": "2.5.7",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "3.0",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/AirTizen.wgt",
-            "size": 3769134,
-            "sha256": "18460e249dddbd4f701cabe4097b6ba805f14b34cb4af638f887275f73af3db3"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/AirTizen.wgt",
+            "size": 3774812,
+            "sha256": "25392fa047df7008ca8d6b9ee0961f4e32284ee3b2a8b662cee0b9c3ab9aaea8"
           },
           {
             "file": "AmbientTV.wgt",
@@ -6773,14 +6773,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.5.4",
+            "version": "2.5.5",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/APLTV.wgt",
-            "size": 3015943,
-            "sha256": "f31c174abb75af7805f5481d28fc0bbee2ff18aab4d5d3b803471b53fcd9f490",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/APLTV.wgt",
+            "size": 3037438,
+            "sha256": "e23f38e08278d0678ccb7a5763c7a9b027d5355ddd230262288e1778e31815ca",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -9276,9 +9276,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1233/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1245/Pley.wgt",
             "size": 538008,
-            "sha256": "c5050fe5fec55cf3da8dc9baabd06d1402bba8585183723e59ab1173d815a9a1"
+            "sha256": "b46407f869e78238cf621dc9388a661040612a6aea3296397a4089bc37511df4"
           },
           {
             "file": "Prairie.tpk",
