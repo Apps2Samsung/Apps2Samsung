@@ -34,6 +34,7 @@ public static class Help
           login | logout               sign in to GitHub, for installing the build of a pull request; logout
                                        forgets the sign-in
           logs [show]                  where the session logs are; `logs show` prints the newest, for a bug report
+          connection                   whether apps2samsung.com and GitHub answer from here, over IPv4 and IPv6
           self-update                  replace this CLI with the newest release; --check only says whether
                                        there is one, --channel stable|beta picks which releases count
           sources [add|remove ...]     your own sources: a GitHub repository, a release, a .wgt/.tpk link or a
@@ -385,6 +386,18 @@ public static class Help
         For a single run without storing anything, pass --source <link> to `catalog` or `install`.
         """;
 
+    private const string Connection = """
+        usage: apps2samsung-cli connection [--json]
+
+        Checks whether the addresses the catalog, the update check and the downloads go to answer from
+        this device: apps2samsung.com, github.com, api.github.com and raw.githubusercontent.com. Each
+        one is looked up and a TLS connection on port 443 is opened over IPv4 and over IPv6, with six
+        seconds for each. "has no address" means the name has none of that kind: github.com and
+        api.github.com have no IPv6 address.
+
+        The result also goes into the session log. Exit code 0 when everything needed answers.
+        """;
+
     private const string Logs = """
         usage: apps2samsung-cli logs [show] [--json]
 
@@ -499,6 +512,7 @@ public static class Help
         "tvstore" or "tv-store" => TvStore,
         "leftovers" or "staging" => Leftovers,
         "logs" or "log" => Logs,
+        "connection" => Connection,
         "self-update" or "selfupdate" => SelfUpdate,
         "login" or "logout" => Login,
         _ => Usage,

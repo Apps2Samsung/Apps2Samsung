@@ -376,6 +376,29 @@ public partial class SettingsBackupPage : ContentPage
 		}
 	}
 
+	// Whether apps2samsung.com and GitHub answer from this phone over IPv4 and over IPv6: one line per
+	// address and a verdict, also written to the debug log.
+	private async void OnCheckConnectionClicked(object? sender, EventArgs e)
+	{
+		CheckConnectionButton.IsEnabled = false;
+		ConnectionStatus.Text = L10n.Get("statusCheckingConnection");
+		ConnectionStatus.IsVisible = true;
+		try
+		{
+			var results = await Task.Run(() => Apps2Samsung.Network.ConnectionCheck.RunAsync());
+			ConnectionStatus.Text = string.Join(Environment.NewLine, Apps2Samsung.Network.ConnectionCheck.Report(results, L10n.Get));
+		}
+		catch (Exception ex)
+		{
+			System.Diagnostics.Trace.WriteLine($"[connection] the check failed: {ex}");
+			ConnectionStatus.Text = ex.Message;
+		}
+		finally
+		{
+			CheckConnectionButton.IsEnabled = true;
+		}
+	}
+
 	private void ShowTvStoreLogStatus(string text)
 	{
 		TvStoreLogStatus.Text = text;
