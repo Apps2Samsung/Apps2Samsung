@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T23:07:13.1441404+00:00",
+  "generatedAt": "2026-12-24T23:57:25.8194004+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,63 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1269",
+      "latestTag": "community-1270",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496701780",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496737630",
           "name": "Tizen Community",
-          "tag_name": "community-1269",
-          "published_at": "2026-12-24T23:06:30Z",
+          "tag_name": "community-1270",
+          "published_at": "2026-12-24T23:56:44Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Auger.wgt",
-              "size": 3310983,
-              "digest": "sha256:8e2d278af1338baa799910d01363940cb41a40396123f0e8f3c0ad07ccf200f5",
-              "package_version": "1.0.2",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
-              "name": "DRSAT-PRO.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/DRSAT-PRO.wgt",
-              "size": 567493,
-              "digest": "sha256:ed5277a0eb094d9ee564d733bf077d14716a6644f0bafcf56d9e3fdc133778a3",
-              "package_version": "1.0.12",
-              "app_id": "DrsatProOf.DRSATPRO",
-              "package_id": "DrsatProOf",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c47c299ef7ac888dee5372baedb3db2b424ea1e40fba7a380f245f582f0875f3.png",
-              "icon_digest": "sha256:c47c299ef7ac888dee5372baedb3db2b424ea1e40fba7a380f245f582f0875f3"
-            },
-            {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Famcue.wgt",
-              "size": 427447,
-              "digest": "sha256:780e203f3f4e924979a901407a0aca26f25f04a5357fca64a2bad9d66d0cfd2f",
-              "package_version": "3.0.11",
-              "app_id": "FamcueV3T0.FamcueTest",
-              "package_id": "FamcueV3T0",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/StremioK.wgt",
-              "size": 3797159,
-              "digest": "sha256:89e145e28ba52c7d00a6ebc032b5d1f715f57be7b182e762ea88f5b7d674d012",
-              "package_version": "2.4.31",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+              "name": "MaccaTV-2.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1270/MaccaTV-2.wgt",
+              "size": 441106,
+              "digest": "sha256:9c761be64d9e95162f772fa9e27e3d609b161b768a43a53d3969525eee0f17db",
+              "package_version": "1.4.1",
+              "app_id": "MaccaTV001.MaccaTV",
+              "package_id": "MaccaTV001",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
+              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3590,6 +3554,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Auger.wgt",
+              "size": 3310983,
+              "digest": "sha256:8e2d278af1338baa799910d01363940cb41a40396123f0e8f3c0ad07ccf200f5",
+              "package_version": "1.0.2",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -3878,6 +3854,18 @@
               "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
             },
             {
+              "name": "DRSAT-PRO.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/DRSAT-PRO.wgt",
+              "size": 567493,
+              "digest": "sha256:ed5277a0eb094d9ee564d733bf077d14716a6644f0bafcf56d9e3fdc133778a3",
+              "package_version": "1.0.12",
+              "app_id": "DrsatProOf.DRSATPRO",
+              "package_id": "DrsatProOf",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c47c299ef7ac888dee5372baedb3db2b424ea1e40fba7a380f245f582f0875f3.png",
+              "icon_digest": "sha256:c47c299ef7ac888dee5372baedb3db2b424ea1e40fba7a380f245f582f0875f3"
+            },
+            {
               "name": "DuoBeam.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/DuoBeam.wgt",
               "size": 374723,
@@ -3934,6 +3922,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda.png",
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
+            },
+            {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Famcue.wgt",
+              "size": 427447,
+              "digest": "sha256:780e203f3f4e924979a901407a0aca26f25f04a5357fca64a2bad9d66d0cfd2f",
+              "package_version": "3.0.11",
+              "app_id": "FamcueV3T0.FamcueTest",
+              "package_id": "FamcueV3T0",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
             },
             {
               "name": "FCastReceiver.wgt",
@@ -4487,18 +4487,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
               "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
-            },
-            {
-              "name": "MaccaTV-2.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1267/MaccaTV-2.wgt",
-              "size": 440091,
-              "digest": "sha256:eaccaffb34ba90a15cff2a37996733304614a46b08bb40c0c6cd8fcabb26bdfc",
-              "package_version": "1.4.0",
-              "app_id": "MaccaTV001.MaccaTV",
-              "package_id": "MaccaTV001",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
-              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
             },
             {
               "name": "Mdluex-IPTV.wgt",
@@ -5645,6 +5633,18 @@
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/StremioK.wgt",
+              "size": 3797159,
+              "digest": "sha256:89e145e28ba52c7d00a6ebc032b5d1f715f57be7b182e762ea88f5b7d674d012",
+              "package_version": "2.4.31",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -6539,7 +6539,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1270/catalog.json"
         }
       ],
       "catalog": {
@@ -8644,14 +8644,14 @@
             "variant": "MaccaTV-2",
             "repo": "mosabrymo88-oss/macca-tv",
             "host": "github",
-            "version": "1.4.0",
+            "version": "1.4.1",
             "app_id": "MaccaTV001.MaccaTV",
             "package_id": "MaccaTV001",
             "required_version": "2.3",
             "added": "2026-12-20",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1267/MaccaTV-2.wgt",
-            "size": 440091,
-            "sha256": "eaccaffb34ba90a15cff2a37996733304614a46b08bb40c0c6cd8fcabb26bdfc",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1270/MaccaTV-2.wgt",
+            "size": 441106,
+            "sha256": "9c761be64d9e95162f772fa9e27e3d609b161b768a43a53d3969525eee0f17db",
             "flags": [
               "closed-source"
             ]
