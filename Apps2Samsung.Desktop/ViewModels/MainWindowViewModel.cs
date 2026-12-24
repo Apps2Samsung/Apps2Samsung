@@ -295,6 +295,22 @@ namespace Apps2Samsung.ViewModels
         [ObservableProperty]
         private string catalogFoot = string.Empty;
 
+        // The notice above the app list when the catalog could not be reached (#1267): what is on
+        // screen instead (the saved copy, or nothing), with "Try again" next to it.
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasCatalogNotice))]
+        private string catalogNotice = string.Empty;
+        public bool HasCatalogNotice => !string.IsNullOrEmpty(CatalogNotice);
+
+        private void ShowCatalogNotice(bool nothingLoaded)
+        {
+            if (_catalogSavedAt is { } at)
+                CatalogNotice = string.Format(L("lblCatalogNotReachedSaved"),
+                    at.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentCulture));
+            else
+                CatalogNotice = nothingLoaded ? L("lblCatalogNotReachedNone") : string.Empty;
+        }
+
         // Apps the official catalog stopped distributing (#1033): never listed, only named under a
         // search for them (S2) and flagged on the TV's installed apps.
         private List<CommunityCatalogRemoved> _removedApps = new();
@@ -530,8 +546,6 @@ namespace Apps2Samsung.ViewModels
             // A catalog in a newer format than this build knows: said under the list.
             if (CatalogSchema.Notice(L) is { } newer)
                 CatalogFoot += " " + newer;
-            if (SavedCatalogCopy.Notice(_catalogSavedAt, L) is { } savedCopy)
-                CatalogFoot += " " + savedCopy;
             RemovedSearchLines = RemovedApps.Search(SearchText, _removedApps).Select(r => RemovedApps.SearchLine(r, L)).ToList();
         }
 
@@ -2329,6 +2343,7 @@ namespace Apps2Samsung.ViewModels
                 _catalogSavedAt = SavedCatalogCopy.Oldest(savedAt);
                 if (_catalogSavedAt is { } saved)
                     Trace.WriteLine($"[Catalog] Showing the copy saved on disk, generated {saved:u}: the catalog could not be reached.");
+                ShowCatalogNotice(nothingLoaded: list.Count == 0 && providers.Count > 0);
                 RebuildCategories();
                 ApplyCategoryFilter();
                 _catalogWatcher.MarkShown();
