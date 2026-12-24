@@ -76,7 +76,8 @@ public sealed class CliServices : IAsyncDisposable
             LocalIp = options.LocalIp ?? Desktop.LocalIp,
         };
 
-        Http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        // Connections through Core's race (#1267): both address families, and a dead host known in seconds.
+        Http = new HttpClient(Apps2Samsung.Network.RacingConnect.CreateHandler()) { Timeout = TimeSpan.FromMinutes(5) };
         Http.DefaultRequestHeaders.UserAgent.ParseAdd("Apps2Samsung-CLI");
         Authorities = new AuthorityStore(CliPaths.Authorities, CliPaths.EnsureCaFiles());
 

@@ -63,6 +63,7 @@ public sealed class CatalogLoader
         // Fetched alongside the providers; never fails, at worst there are no counts.
         var stats = _downloadStats.GetAsync(ct);
 
+        _releases.StartLoad();   // every load tries each host again (#1267)
         var tasks = providers.Select(async provider =>
         {
             var take = provider.Take > 1 && !allVersions ? 1 : provider.Take;

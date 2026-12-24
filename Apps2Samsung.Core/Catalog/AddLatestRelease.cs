@@ -16,6 +16,8 @@ namespace Apps2Samsung.Helpers.Core
         private readonly HttpClient _httpClient;
         private readonly Func<string?>? _tokenProvider;
         private readonly ResolvedCatalogService? _snapshot;
+        // Hosts that just failed to connect are not asked again for a minute (#1267).
+        private readonly Apps2Samsung.Network.UnreachableHosts _unreachable = new();
 
         /// <param name="tokenProvider">
         /// Optional GitHub PAT source. The desktop leaves this null (its HttpClient handler injects
@@ -32,6 +34,12 @@ namespace Apps2Samsung.Helpers.Core
             _tokenProvider = tokenProvider;
             _snapshot = snapshot;
         }
+
+        /// <summary>
+        /// Call when a catalog load starts (#1267). A host that did not connect is skipped for the rest
+        /// of one load only: a new load, and so a press on Refresh, tries every host again.
+        /// </summary>
+        public void StartLoad() => _unreachable.Clear();
 
         /// <summary>
         /// One manifest provider's releases, plus where they came from. <paramref name="Catalog"/>
@@ -165,6 +173,15 @@ namespace Apps2Samsung.Helpers.Core
             if (UserSources.IsDirectFile(url))
                 return await GetDirectFileAsync(url, displayName);
 
+            // A host that did not connect a moment ago is not waited for again (#1267): the caller
+            // falls back on the saved catalog at once, not after another timeout per source.
+            var host = Apps2Samsung.Network.UnreachableHosts.HostOf(url);
+            if (host is not null && _unreachable.Contains(host))
+            {
+                Trace.WriteLine($"[AddLatestRelease] {url}: skipped, {host} did not connect a moment ago.");
+                return (new List<GitHubRelease>(), false);
+            }
+
             try
             {
                 using var request = BuildRequest(url);
@@ -242,6 +259,8 @@ namespace Apps2Samsung.Helpers.Core
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.WriteLine($"Failed to fetch release from {url}: {ex}");
+                if (host is not null && Apps2Samsung.Network.UnreachableHosts.IsConnectFailure(ex))
+                    _unreachable.Mark(host);
                 return (new List<GitHubRelease>(), false);
             }
         }
