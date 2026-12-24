@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T10:33:59.0086342+00:00",
+  "generatedAt": "2026-12-24T11:58:55.2025431+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,82 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1255",
+      "latestTag": "community-1256",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495924486",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496053397",
           "name": "Tizen Community",
-          "tag_name": "community-1255",
-          "published_at": "2026-12-24T09:59:43Z",
+          "tag_name": "community-1256",
+          "published_at": "2026-12-24T11:58:18Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Abrar.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/Abrar.wgt",
+              "size": 9669687,
+              "digest": "sha256:64bff680dafa9873820f0c5391f07f92c56dd630e8a92f12966b9ef550ac4ecf",
+              "package_version": "1.0.89",
+              "app_id": "abrarsalah.Abrar",
+              "package_id": "abrarsalah",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
+              "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/APLTV.wgt",
+              "size": 3162851,
+              "digest": "sha256:9a42f8065e5dba1957ac27ff42166fa8fe5bf83b940f6eefc009aae18931e433",
+              "package_version": "2.5.7",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/KMTV.wgt",
+              "size": 695657,
+              "digest": "sha256:b4b82394b18506b787f6a6fc40c3b42a05d565ae245f3b2966c11cbc97e336d7",
+              "package_version": "1.0.288",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "KROMA.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/KROMA.wgt",
+              "size": 18315395,
+              "digest": "sha256:e640842eab298a46e84c31e5420712ed7ae81fcab42d87faab943b9446fd6e83",
+              "package_version": "0.1.40",
+              "app_id": "KromaTV001.KROMA",
+              "package_id": "KromaTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540.png",
+              "icon_digest": "sha256:f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540"
+            },
+            {
+              "name": "RetroArch_dust-7.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/RetroArch_dust-7.wgt",
+              "size": 1827302,
+              "digest": "sha256:7ba3d6f4aa3d4a541263a11eabf6774c1cfc9ac3bb9cbcc73cf22a306c388b56",
+              "package_version": "0.4.0",
+              "app_id": "tqgns83xtp.RetroArch",
+              "package_id": "tqgns83xtp",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73.png",
+              "icon_digest": "sha256:03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73"
+            },
+            {
               "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1255/SalahLauncher.wgt",
-              "size": 28424514,
-              "digest": "sha256:d7c191b1e41a6baad92a167bd0c1b06d21fa17dbe0af5def1672f52b14fe8d2a",
-              "package_version": "8.9.278",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/SalahLauncher.wgt",
+              "size": 28425888,
+              "digest": "sha256:36aff9bf0680f6f04e6a084ae57a439ce02bb9fcb48aa32d5faf2f738e119802",
+              "package_version": "8.9.283",
               "app_id": "APLMusalla.Home",
               "package_id": "APLMusalla",
               "required_version": "6.5",
@@ -3314,18 +3374,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724.png",
               "icon_digest": "sha256:56877f63cdd9fed117d8dda564f4523c8fd82591c98399ef1ad9fac8a5f17724"
-            },
-            {
-              "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1240/Abrar.wgt",
-              "size": 9669576,
-              "digest": "sha256:c4e5a6955a679fd7e90aaa4811339c94a090e4b6aa30b704658e3ec94deb28fd",
-              "package_version": "1.0.88",
-              "app_id": "abrarsalah.Abrar",
-              "package_id": "abrarsalah",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
-              "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -3470,18 +3518,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/APLTV.wgt",
-              "size": 3042949,
-              "digest": "sha256:ff8d80dc83e3e356ff8933d2386558043c071051343c0b07bb18a00b708fd9b1",
-              "package_version": "2.5.6",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -4309,18 +4345,6 @@
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/KMTV.wgt",
-              "size": 695658,
-              "digest": "sha256:e474a95142244eecf9c9cad0fd96378298258726a19802a8a2072969e54f84c1",
-              "package_version": "1.0.286",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
-            },
-            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4355,18 +4379,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/da7061af04d275b104ccc5a3f972a4a3d0345b1199e5c4760d736d396e07f8c7.png",
               "icon_digest": "sha256:da7061af04d275b104ccc5a3f972a4a3d0345b1199e5c4760d736d396e07f8c7"
-            },
-            {
-              "name": "KROMA.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/KROMA.wgt",
-              "size": 17905143,
-              "digest": "sha256:8d681f6860257bd822e260d0defc6387a5151c3d35eed55d6a809d77795fde96",
-              "package_version": "0.1.39",
-              "app_id": "KromaTV001.KROMA",
-              "package_id": "KromaTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540.png",
-              "icon_digest": "sha256:f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540"
             },
             {
               "name": "Lampa.wgt",
@@ -5115,18 +5127,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/9e609881de093329d20ddba1c1f72d78c6d33be92fd1c7d3be42ca3f0ab6ffd8.png",
               "icon_digest": "sha256:9e609881de093329d20ddba1c1f72d78c6d33be92fd1c7d3be42ca3f0ab6ffd8"
-            },
-            {
-              "name": "RetroArch_dust-7.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/RetroArch_dust-7.wgt",
-              "size": 1790496,
-              "digest": "sha256:93ea0b91a34358ff61fee65e98083016d4fd4fac36aaddd3f8bb41ce0b2a7a0d",
-              "package_version": "0.3.0",
-              "app_id": "tqgns83xtp.RetroArch",
-              "package_id": "tqgns83xtp",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73.png",
-              "icon_digest": "sha256:03a0143b10ab989b32305c81bf0918189254891fbc9d0bc64839081783c50c73"
             },
             {
               "name": "RetroTV.wgt",
@@ -6367,7 +6367,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1255/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/catalog.json"
         }
       ],
       "catalog": {
@@ -6469,14 +6469,14 @@
             "variant": "Abrar",
             "repo": "abdok30303-coder/abrar",
             "host": "github",
-            "version": "1.0.88",
+            "version": "1.0.89",
             "app_id": "abrarsalah.Abrar",
             "package_id": "abrarsalah",
             "required_version": "6.0",
             "added": "2026-12-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1240/Abrar.wgt",
-            "size": 9669576,
-            "sha256": "c4e5a6955a679fd7e90aaa4811339c94a090e4b6aa30b704658e3ec94deb28fd",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/Abrar.wgt",
+            "size": 9669687,
+            "sha256": "64bff680dafa9873820f0c5391f07f92c56dd630e8a92f12966b9ef550ac4ecf",
             "flags": [
               "self-updating"
             ]
@@ -6785,14 +6785,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "2.5.6",
+            "version": "2.5.7",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/APLTV.wgt",
-            "size": 3042949,
-            "sha256": "ff8d80dc83e3e356ff8933d2386558043c071051343c0b07bb18a00b708fd9b1",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/APLTV.wgt",
+            "size": 3162851,
+            "sha256": "9a42f8065e5dba1957ac27ff42166fa8fe5bf83b940f6eefc009aae18931e433",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8185,14 +8185,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.286",
+            "version": "1.0.288",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1217/KMTV.wgt",
-            "size": 695658,
-            "sha256": "e474a95142244eecf9c9cad0fd96378298258726a19802a8a2072969e54f84c1",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/KMTV.wgt",
+            "size": 695657,
+            "sha256": "b4b82394b18506b787f6a6fc40c3b42a05d565ae245f3b2966c11cbc97e336d7",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8260,14 +8260,14 @@
             "variant": "KROMA",
             "repo": "kromatv/kroma",
             "host": "github",
-            "version": "0.1.39",
+            "version": "0.1.40",
             "app_id": "KromaTV001.KROMA",
             "package_id": "KromaTV001",
             "required_version": "3.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/KROMA.wgt",
-            "size": 17905143,
-            "sha256": "8d681f6860257bd822e260d0defc6387a5151c3d35eed55d6a809d77795fde96"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/KROMA.wgt",
+            "size": 18315395,
+            "sha256": "e640842eab298a46e84c31e5420712ed7ae81fcab42d87faab943b9446fd6e83"
           },
           {
             "file": "Lampa.wgt",
@@ -9503,14 +9503,14 @@
             "variant": "dust-7",
             "repo": "dust-7/retroarch-tizen",
             "host": "github",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "app_id": "tqgns83xtp.RetroArch",
             "package_id": "tqgns83xtp",
             "required_version": "5.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1132/RetroArch_dust-7.wgt",
-            "size": 1790496,
-            "sha256": "93ea0b91a34358ff61fee65e98083016d4fd4fac36aaddd3f8bb41ce0b2a7a0d",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/RetroArch_dust-7.wgt",
+            "size": 1827302,
+            "sha256": "7ba3d6f4aa3d4a541263a11eabf6774c1cfc9ac3bb9cbcc73cf22a306c388b56",
             "preview_image": "https://raw.githubusercontent.com/dust-7/retroarch-tizen/refs/heads/main/docs/images/main-menu.webp"
           },
           {
@@ -9742,14 +9742,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.278",
+            "version": "8.9.283",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1255/SalahLauncher.wgt",
-            "size": 28424514,
-            "sha256": "d7c191b1e41a6baad92a167bd0c1b06d21fa17dbe0af5def1672f52b14fe8d2a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/SalahLauncher.wgt",
+            "size": 28425888,
+            "sha256": "36aff9bf0680f6f04e6a084ae57a439ce02bb9fcb48aa32d5faf2f738e119802"
           },
           {
             "file": "SamSUCKS.wgt",
