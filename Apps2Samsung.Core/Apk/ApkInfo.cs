@@ -33,6 +33,37 @@ namespace Apps2Samsung.Apk
 
         /// <summary>The app has native code, and none of it for a TV's processor.</summary>
         public bool LacksTvCode => Abis.Count > 0 && !Abis.Contains(TvAbi);
+
+        /// <summary>The Android version the TizenForge runtime behaves as: Android 12.</summary>
+        public const int RuntimeSdk = 31;
+
+        /// <summary>
+        /// Why the app cannot run on a TV through the TizenForge runtime; empty when nothing read
+        /// from the APK stands in the way. The rules Android itself applies at an install: the
+        /// lowest Android version, the kind of device, the processor.
+        /// </summary>
+        public IReadOnlyList<ApkTvRefusal> TvRefusals()
+        {
+            var reasons = new List<ApkTvRefusal>();
+            if (MinSdk > RuntimeSdk)
+                reasons.Add(ApkTvRefusal.NeedsNewerAndroid);
+            if (Watch)
+                reasons.Add(ApkTvRefusal.WatchApp);
+            if (LacksTvCode)
+                reasons.Add(ApkTvRefusal.NoCodeForTheTv);
+            return reasons;
+        }
+    }
+
+    /// <summary>Why an app cannot run on a TV through the TizenForge runtime.</summary>
+    public enum ApkTvRefusal
+    {
+        /// <summary>Its lowest Android version is above the runtime's.</summary>
+        NeedsNewerAndroid,
+        /// <summary>It is made for a watch.</summary>
+        WatchApp,
+        /// <summary>It has native code, and none for a TV's processor (armeabi-v7a).</summary>
+        NoCodeForTheTv,
     }
 
     /// <summary>Why an APK could not be read.</summary>
