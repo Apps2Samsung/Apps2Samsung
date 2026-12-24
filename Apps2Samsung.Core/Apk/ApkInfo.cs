@@ -45,6 +45,8 @@ namespace Apps2Samsung.Apk
         Unsupported,
         /// <summary>A part of the file is larger than this reader accepts.</summary>
         TooLarge,
+        /// <summary>The signature is missing or wrong: the file is not what its developer signed.</summary>
+        BadSignature,
     }
 
     public sealed class ApkException : Exception
