@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:38:15.1760069+00:00",
+  "generatedAt": "2026-12-24T15:57:42.7256066+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,112 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1260",
+      "latestTag": "community-1261",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496298254",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496319754",
           "name": "Tizen Community",
-          "tag_name": "community-1260",
-          "published_at": "2026-12-24T15:37:35Z",
+          "tag_name": "community-1261",
+          "published_at": "2026-12-24T15:57:06Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/AirTizen.wgt",
-              "size": 4035943,
-              "digest": "sha256:167c31c172922c12739edf4bc76aeccfc61d7037e2a09f24f02a4bc317ce71c4",
-              "package_version": "3.0.1",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
-            },
-            {
-              "name": "Jellyfin-Bonfire.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Jellyfin-Bonfire.wgt",
-              "size": 10556831,
-              "digest": "sha256:7a019f8d3fedad36bed24fc13f23c1fb84b7b62dfdf814cde351a0c72503cd71",
-              "package_version": "0.1.0",
-              "app_id": "JellyBnfir.Jellyfin",
-              "package_id": "JellyBnfir",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b.png",
-              "icon_digest": "sha256:fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b",
-              "web_version": "12.2.0"
-            },
-            {
-              "name": "OverlayClock.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/OverlayClock.tpk",
-              "size": 19004,
-              "digest": "sha256:39615c74bd78a6181654102846eec453998157ea18a485083d0ecadaa7332043",
-              "package_version": "1.2.0",
-              "app_id": "M7ClockOv1.clock",
-              "package_id": "M7ClockOv1",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788.png",
-              "icon_digest": "sha256:4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Reelo.wgt",
-              "size": 13989226,
-              "digest": "sha256:e90a75ac918d9b83ca4f3b5261a1844adbf10bfd182d970f16731d93f57a862a",
-              "package_version": "0.17.65",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/StremioK.wgt",
-              "size": 3763905,
-              "digest": "sha256:32ebcb23d1aeab4d6705bd8c795f6a3a0a4609d3a5cc54f4ddec0289b6691a76",
-              "package_version": "2.4.30",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
-              "name": "TizenAmbilightZen.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/TizenAmbilightZen.tpk",
-              "size": 508310,
-              "digest": "sha256:d4e56842d3a312df75e8588fec4e1d0654e874ca8b2cb35e039d2b9c5711801c",
-              "package_version": "1.3.1",
-              "app_id": "dev.ninjaduck90.TizenAmbilightZen",
-              "package_id": "dev.ninjaduck90.TizenAmbilightZen",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2.png",
-              "icon_digest": "sha256:531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2"
-            },
-            {
-              "name": "TizenAmbilightZenSettings.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/TizenAmbilightZenSettings.tpk",
-              "size": 187541,
-              "digest": "sha256:e36422a5b7ecd50f57879bc0eae7f56c0a312f544158fcbc25ff4bc0baea433f",
-              "package_version": "1.3.1",
-              "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
-              "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
-              "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
-            },
-            {
-              "name": "TizenTubeButton.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/TizenTubeButton.wgt",
-              "size": 12136,
-              "digest": "sha256:a073c1558a0ed8f6f9c1b96766741fff79495d19c1f6dc48c7bf368c743b988c",
-              "package_version": "1.4.1",
-              "app_id": "YtBtnM7Srv.YouTubeButton",
-              "package_id": "YtBtnM7Srv",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/6b6571201ff94177ca84a1c2fb0f25ba58dd5355c1b5508322e14009a2b26a63.png",
-              "icon_digest": "sha256:6b6571201ff94177ca84a1c2fb0f25ba58dd5355c1b5508322e14009a2b26a63"
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1261/KMTV.wgt",
+              "size": 695660,
+              "digest": "sha256:1d4e63fcfc202fb4b1c32d24ac6cea540c6db1adf771a0c620c6266f8691f331",
+              "package_version": "1.0.294",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3471,6 +3386,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
+            },
+            {
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/AirTizen.wgt",
+              "size": 4035943,
+              "digest": "sha256:167c31c172922c12739edf4bc76aeccfc61d7037e2a09f24f02a4bc317ce71c4",
+              "package_version": "3.0.1",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -4309,6 +4236,19 @@
               "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
+              "name": "Jellyfin-Bonfire.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Jellyfin-Bonfire.wgt",
+              "size": 10556831,
+              "digest": "sha256:7a019f8d3fedad36bed24fc13f23c1fb84b7b62dfdf814cde351a0c72503cd71",
+              "package_version": "0.1.0",
+              "app_id": "JellyBnfir.Jellyfin",
+              "package_id": "JellyBnfir",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b.png",
+              "icon_digest": "sha256:fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b",
+              "web_version": "12.2.0"
+            },
+            {
               "name": "JellyLean.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1240/JellyLean.wgt",
               "size": 614407,
@@ -4379,18 +4319,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1259/KMTV.wgt",
-              "size": 695658,
-              "digest": "sha256:95b3b797f98018453bd41ba66a1bab81e43dfa7923a68689fbaa7ae168231fc2",
-              "package_version": "1.0.291",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -4961,6 +4889,18 @@
               "icon_digest": "sha256:8721a9942ed9cff17f48a4f4eb090899205b41ebbd0af8edd7b72fc9effb4c76"
             },
             {
+              "name": "OverlayClock.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/OverlayClock.tpk",
+              "size": 19004,
+              "digest": "sha256:39615c74bd78a6181654102846eec453998157ea18a485083d0ecadaa7332043",
+              "package_version": "1.2.0",
+              "app_id": "M7ClockOv1.clock",
+              "package_id": "M7ClockOv1",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788.png",
+              "icon_digest": "sha256:4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788"
+            },
+            {
               "name": "OverscanForHue.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/OverscanForHue.tpk",
               "size": 3694934,
@@ -5127,6 +5067,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Reelo.wgt",
+              "size": 13989226,
+              "digest": "sha256:e90a75ac918d9b83ca4f3b5261a1844adbf10bfd182d970f16731d93f57a862a",
+              "package_version": "0.17.65",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5669,6 +5621,18 @@
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/StremioK.wgt",
+              "size": 3763905,
+              "digest": "sha256:32ebcb23d1aeab4d6705bd8c795f6a3a0a4609d3a5cc54f4ddec0289b6691a76",
+              "package_version": "2.4.30",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -5849,6 +5813,30 @@
               "icon_digest": "sha256:d90be3099bb4f6483662f9b21d413a60dfdfd9e72461742854f7777819c78b0a"
             },
             {
+              "name": "TizenAmbilightZen.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/TizenAmbilightZen.tpk",
+              "size": 508310,
+              "digest": "sha256:d4e56842d3a312df75e8588fec4e1d0654e874ca8b2cb35e039d2b9c5711801c",
+              "package_version": "1.3.1",
+              "app_id": "dev.ninjaduck90.TizenAmbilightZen",
+              "package_id": "dev.ninjaduck90.TizenAmbilightZen",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2.png",
+              "icon_digest": "sha256:531fbb5fa60411f8192e33ddc78be174dc3a21464315e248d0d9834bf1447cc2"
+            },
+            {
+              "name": "TizenAmbilightZenSettings.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/TizenAmbilightZenSettings.tpk",
+              "size": 187541,
+              "digest": "sha256:e36422a5b7ecd50f57879bc0eae7f56c0a312f544158fcbc25ff4bc0baea433f",
+              "package_version": "1.3.1",
+              "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
+              "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
+              "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
+            },
+            {
               "name": "TizenBrew.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenBrew.wgt",
               "size": 914982,
@@ -5931,6 +5919,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
               "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
+            },
+            {
+              "name": "TizenTubeButton.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/TizenTubeButton.wgt",
+              "size": 12136,
+              "digest": "sha256:a073c1558a0ed8f6f9c1b96766741fff79495d19c1f6dc48c7bf368c743b988c",
+              "package_version": "1.4.1",
+              "app_id": "YtBtnM7Srv.YouTubeButton",
+              "package_id": "YtBtnM7Srv",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/6b6571201ff94177ca84a1c2fb0f25ba58dd5355c1b5508322e14009a2b26a63.png",
+              "icon_digest": "sha256:6b6571201ff94177ca84a1c2fb0f25ba58dd5355c1b5508322e14009a2b26a63"
             },
             {
               "name": "TizenTubeCobalt.wgt",
@@ -6415,7 +6415,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1261/catalog.json"
         }
       ],
       "catalog": {
@@ -8254,14 +8254,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.291",
+            "version": "1.0.294",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1259/KMTV.wgt",
-            "size": 695658,
-            "sha256": "95b3b797f98018453bd41ba66a1bab81e43dfa7923a68689fbaa7ae168231fc2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1261/KMTV.wgt",
+            "size": 695660,
+            "sha256": "1d4e63fcfc202fb4b1c32d24ac6cea540c6db1adf771a0c620c6266f8691f331",
             "flags": [
               "closed-source",
               "self-updating"
