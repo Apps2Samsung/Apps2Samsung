@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:57:42.7256066+00:00",
+  "generatedAt": "2026-12-24T17:23:39.3449938+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,87 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1261",
+      "latestTag": "community-1262",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496319754",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496410038",
           "name": "Tizen Community",
-          "tag_name": "community-1261",
-          "published_at": "2026-12-24T15:57:06Z",
+          "tag_name": "community-1262",
+          "published_at": "2026-12-24T17:22:53Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Crunchyroll.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Crunchyroll.wgt",
+              "size": 1200086,
+              "digest": "sha256:94cecd28fa9aaf6852f752bc9fea4c5cabeb2dad314e261e5bec868edca794b1",
+              "package_version": "1.3.2",
+              "app_id": "qXuEoRvlCp.Crunchyroll",
+              "package_id": "qXuEoRvlCp",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809.png",
+              "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
+            },
+            {
               "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1261/KMTV.wgt",
-              "size": 695660,
-              "digest": "sha256:1d4e63fcfc202fb4b1c32d24ac6cea540c6db1adf771a0c620c6266f8691f331",
-              "package_version": "1.0.294",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/KMTV.wgt",
+              "size": 695657,
+              "digest": "sha256:12f2cd7b096f1d114c6e4955bb5c58c217cdef4118d090b8158c3eaeae180edb",
+              "package_version": "1.0.299",
               "app_id": "KMTV000001.TV",
               "package_id": "KMTV000001",
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
               "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "size": 6997996,
+              "digest": "sha256:a5620a0d8b0c1cc357ac2def323af5f645a37c3f757c8e26d42e67fa05e9be91",
+              "package_version": "2.1.0",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Moonlight-AC3-fidoboy.wgt",
+              "size": 6997966,
+              "digest": "sha256:e75ba3b8b82c8c651b5997ce178202b5563a3c5a8c0c45299c2ba85d99c5a05f",
+              "package_version": "2.1.0",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Tessel-Lite.wgt",
+              "size": 111160,
+              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
+              "package_version": "1.1.2",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Tessel.wgt",
+              "size": 5740053,
+              "digest": "sha256:868c1b1d3e1e48d214441f835dcc80aff2df2de29161313937f2378eaadad269",
+              "package_version": "1.62.0",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3751,18 +3811,6 @@
               "size": 1760676,
               "digest": "sha256:f84b334f9378c42e86e5b4cbf90461c228c53a5eaa9b2487dbccd0c5b88d34b1",
               "package_version": "1.0.25",
-              "app_id": "qXuEoRvlCp.Crunchyroll",
-              "package_id": "qXuEoRvlCp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809.png",
-              "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
-            },
-            {
-              "name": "Crunchyroll.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1143/Crunchyroll.wgt",
-              "size": 1200018,
-              "digest": "sha256:d76e40ed92674e2ae3811bbe9bafe90bcc0527d20a338a8f8378702e3be9ba17",
-              "package_version": "1.3.1",
               "app_id": "qXuEoRvlCp.Crunchyroll",
               "package_id": "qXuEoRvlCp",
               "required_version": "3.0",
@@ -4547,30 +4595,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257.png",
               "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "size": 6993430,
-              "digest": "sha256:28fdfa2534d8d1047cfa0880484c7d2b2c8aecfccae03cfc052cfe0d1c56c474",
-              "package_version": "1.4.0",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy.wgt",
-              "size": 6993404,
-              "digest": "sha256:8cf2304021132a467fb26650ef58ba969a78adf649faab4bba16eddd526a08ac",
-              "package_version": "1.4.0",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
             },
             {
               "name": "Moonlight-Chrome-NoGame.wgt",
@@ -5693,30 +5717,6 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel-Lite.wgt",
-              "size": 111160,
-              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
-              "package_version": "1.1.2",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel.wgt",
-              "size": 5728834,
-              "digest": "sha256:4bd81cee3b96b6cc27ec88768f0e686fcbd6675978dc90833b5f2a8b867a7493",
-              "package_version": "1.61.1",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
               "name": "Tizen-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Tizen-IPTV-Player.wgt",
               "size": 67715,
@@ -6415,7 +6415,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1261/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/catalog.json"
         }
       ],
       "catalog": {
@@ -7337,14 +7337,14 @@
             "variant": "Original",
             "repo": "jhassan8/crunchyroll-tizen",
             "host": "github",
-            "version": "1.3.1",
+            "version": "1.3.2",
             "app_id": "qXuEoRvlCp.Crunchyroll",
             "package_id": "qXuEoRvlCp",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1143/Crunchyroll.wgt",
-            "size": 1200018,
-            "sha256": "d76e40ed92674e2ae3811bbe9bafe90bcc0527d20a338a8f8378702e3be9ba17"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Crunchyroll.wgt",
+            "size": 1200086,
+            "sha256": "94cecd28fa9aaf6852f752bc9fea4c5cabeb2dad314e261e5bec868edca794b1"
           },
           {
             "file": "DeAmbient.wgt",
@@ -8254,14 +8254,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.294",
+            "version": "1.0.299",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1261/KMTV.wgt",
-            "size": 695660,
-            "sha256": "1d4e63fcfc202fb4b1c32d24ac6cea540c6db1adf771a0c620c6266f8691f331",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/KMTV.wgt",
+            "size": 695657,
+            "sha256": "12f2cd7b096f1d114c6e4955bb5c58c217cdef4118d090b8158c3eaeae180edb",
             "flags": [
               "closed-source",
               "self-updating"
@@ -8649,14 +8649,14 @@
             "variant": "fidoboy \u00B7 Dolby (ForceGM)",
             "repo": "fidoboy/moonlight-tizen-ac3",
             "host": "github",
-            "version": "1.4.0",
+            "version": "2.1.0",
             "app_id": "MoonLightS.MoonlightWasm",
             "package_id": "MoonLightS",
             "required_version": "5.0",
             "added": "2026-10-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy-ForceGM.wgt",
-            "size": 6993430,
-            "sha256": "28fdfa2534d8d1047cfa0880484c7d2b2c8aecfccae03cfc052cfe0d1c56c474",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Moonlight-AC3-fidoboy-ForceGM.wgt",
+            "size": 6997996,
+            "sha256": "a5620a0d8b0c1cc357ac2def323af5f645a37c3f757c8e26d42e67fa05e9be91",
             "preview_image": "https://raw.githubusercontent.com/fidoboy/moonlight-tizen-ac3/master/res/moonlight-tizen-screenshot.png",
             "cert_level": "partner"
           },
@@ -8669,14 +8669,14 @@
             "variant": "fidoboy \u00B7 Enhanced \u00B7 Dolby",
             "repo": "fidoboy/moonlight-tizen-ac3",
             "host": "github",
-            "version": "1.4.0",
+            "version": "2.1.0",
             "app_id": "MoonLightS.MoonlightWasm",
             "package_id": "MoonLightS",
             "required_version": "5.0",
             "added": "2026-10-16",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Moonlight-AC3-fidoboy.wgt",
-            "size": 6993404,
-            "sha256": "8cf2304021132a467fb26650ef58ba969a78adf649faab4bba16eddd526a08ac",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Moonlight-AC3-fidoboy.wgt",
+            "size": 6997966,
+            "sha256": "e75ba3b8b82c8c651b5997ce178202b5563a3c5a8c0c45299c2ba85d99c5a05f",
             "preview_image": "https://raw.githubusercontent.com/fidoboy/moonlight-tizen-ac3/master/res/moonlight-tizen-screenshot.png",
             "cert_level": "partner"
           },
@@ -10551,7 +10551,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Tessel-Lite.wgt",
             "size": 111160,
             "sha256": "3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -10565,14 +10565,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.61.1",
+            "version": "1.62.0",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1242/Tessel.wgt",
-            "size": 5728834,
-            "sha256": "4bd81cee3b96b6cc27ec88768f0e686fcbd6675978dc90833b5f2a8b867a7493",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Tessel.wgt",
+            "size": 5740053,
+            "sha256": "868c1b1d3e1e48d214441f835dcc80aff2df2de29161313937f2378eaadad269",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
