@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T23:58:56.5840239+00:00",
+  "generatedAt": "2026-12-24T00:31:49.1515242+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,99 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1247",
+      "latestTag": "community-1248",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495400434",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495427341",
           "name": "Tizen Community",
-          "tag_name": "community-1247",
-          "published_at": "2026-12-23T23:58:15Z",
+          "tag_name": "community-1248",
+          "published_at": "2026-12-24T00:30:58Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "BroTV-Tizen5.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/BroTV-Tizen5.wgt",
-              "size": 397770,
-              "digest": "sha256:45074967696a3664da95aadc7962e6cad66e2b9a27d4d0d6e7e9fb839bec39bf",
-              "package_version": "1.1.1",
-              "app_id": "CrossHrzn5.BroTV",
-              "package_id": "CrossHrzn5",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
-              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
-            },
-            {
-              "name": "BroTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/BroTV.wgt",
-              "size": 391007,
-              "digest": "sha256:13513ed613dfd1213df9127f3224f2e880588fb72dfbfd31d4d344f8b3889685",
-              "package_version": "1.1.1",
-              "app_id": "CrossHoriz.BroTV",
-              "package_id": "CrossHoriz",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
-              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
-            },
-            {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald-tizen40.tpk",
-              "size": 1305059,
-              "digest": "sha256:0e7770629a5a7858b894abb12b9e64777a4de5b0be5d3fd290401c66b8b919de",
-              "package_version": "0.4.3",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald.tpk",
-              "size": 1315268,
-              "digest": "sha256:0eef8f94ebf8dd7d29fe305fc5db2aec169464884dbd498ad1ae1e988a85c866",
-              "package_version": "0.4.3",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1248/Pley-native.tpk",
+              "size": 2109510,
+              "digest": "sha256:782ce6c3e8fb3740be7cacc774309899c156951030436fd4b85b07f8570a8861",
+              "package_version": "0.1.26",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
               "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Pley.wgt",
-              "size": 538007,
-              "digest": "sha256:d84298140ea166405bfcf9b96a3a624067487fc70ce650a606b33b1db488c064",
-              "package_version": "0.1.28",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Reelo.wgt",
-              "size": 13981308,
-              "digest": "sha256:37fe27ad3b52af6d12d88f00070129abede77fa2dd3210476c849b64e22f581f",
-              "package_version": "0.17.64",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/SalahLauncher.wgt",
-              "size": 28421936,
-              "digest": "sha256:18b506340405446b5e563edf040c922d796587fca52fec6376c706f5a280a28e",
-              "package_version": "8.9.275",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3696,6 +3624,30 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c.png",
               "icon_digest": "sha256:b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c"
+            },
+            {
+              "name": "BroTV-Tizen5.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/BroTV-Tizen5.wgt",
+              "size": 397770,
+              "digest": "sha256:45074967696a3664da95aadc7962e6cad66e2b9a27d4d0d6e7e9fb839bec39bf",
+              "package_version": "1.1.1",
+              "app_id": "CrossHrzn5.BroTV",
+              "package_id": "CrossHrzn5",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
+              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
+            },
+            {
+              "name": "BroTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/BroTV.wgt",
+              "size": 391007,
+              "digest": "sha256:13513ed613dfd1213df9127f3224f2e880588fb72dfbfd31d4d344f8b3889685",
+              "package_version": "1.1.1",
+              "app_id": "CrossHoriz.BroTV",
+              "package_id": "CrossHoriz",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
+              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
             },
             {
               "name": "CalmBook.wgt",
@@ -4126,6 +4078,30 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
+            },
+            {
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald-tizen40.tpk",
+              "size": 1305059,
+              "digest": "sha256:0e7770629a5a7858b894abb12b9e64777a4de5b0be5d3fd290401c66b8b919de",
+              "package_version": "0.4.3",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald.tpk",
+              "size": 1315268,
+              "digest": "sha256:0eef8f94ebf8dd7d29fe305fc5db2aec169464884dbd498ad1ae1e988a85c866",
+              "package_version": "0.4.3",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
               "name": "highdrift.wgt",
@@ -4985,16 +4961,16 @@
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
             },
             {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/Pley-native.tpk",
-              "size": 2087562,
-              "digest": "sha256:bf6fa80f068771fa86b3ba185632a7d030215daf5652426224f6ef66e3fd5e78",
-              "package_version": "0.1.25",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Pley.wgt",
+              "size": 538007,
+              "digest": "sha256:d84298140ea166405bfcf9b96a3a624067487fc70ce650a606b33b1db488c064",
+              "package_version": "0.1.28",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -5055,6 +5031,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Reelo.wgt",
+              "size": 13981308,
+              "digest": "sha256:37fe27ad3b52af6d12d88f00070129abede77fa2dd3210476c849b64e22f581f",
+              "package_version": "0.17.64",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5259,6 +5247,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/SalahLauncher.wgt",
+              "size": 28421936,
+              "digest": "sha256:18b506340405446b5e563edf040c922d796587fca52fec6376c706f5a280a28e",
+              "package_version": "8.9.275",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -6355,7 +6355,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1248/catalog.json"
         }
       ],
       "catalog": {
@@ -9253,14 +9253,14 @@
             "variant": "Native (Tizen 9)",
             "repo": "pley-media-server/pley",
             "host": "github",
-            "version": "0.1.25",
+            "version": "0.1.26",
             "app_id": "app.pley.tizen",
             "package_id": "app.pley.tizen",
             "required_version": "9.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1212/Pley-native.tpk",
-            "size": 2087562,
-            "sha256": "bf6fa80f068771fa86b3ba185632a7d030215daf5652426224f6ef66e3fd5e78"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1248/Pley-native.tpk",
+            "size": 2109510,
+            "sha256": "782ce6c3e8fb3740be7cacc774309899c156951030436fd4b85b07f8570a8861"
           },
           {
             "file": "Pley.wgt",
