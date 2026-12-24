@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T03:05:27.0046942+00:00",
+  "generatedAt": "2026-12-24T03:57:46.259205+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,51 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1249",
+      "latestTag": "community-1250",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495498252",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495594707",
           "name": "Tizen Community",
-          "tag_name": "community-1249",
-          "published_at": "2026-12-24T01:58:13Z",
+          "tag_name": "community-1250",
+          "published_at": "2026-12-24T03:57:08Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/CouchTV.wgt",
-              "size": 34160511,
-              "digest": "sha256:801a46a3f8d4b567e857766f09dff85f2b75e0d0d961f2d49b697038f87ce78a",
-              "package_version": "0.13.45",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+              "name": "FrigateViewer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/FrigateViewer.wgt",
+              "size": 99648,
+              "digest": "sha256:07c5f701126eb2cc32b5cb2d994bf9818449a4cc18794f3a95bc38c055249be9",
+              "package_version": "0.1.2",
+              "app_id": "FrgtView01.FrigateViewer",
+              "package_id": "FrgtView01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8.png",
+              "icon_digest": "sha256:84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8"
             },
             {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald-tizen40.tpk",
-              "size": 1310964,
-              "digest": "sha256:5d79096e76d170dd1baab430dc21f7b766cdfd86b011a846f4c901a12da33c13",
-              "package_version": "0.5.0",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+              "name": "highdrift.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/highdrift.wgt",
+              "size": 373942,
+              "digest": "sha256:477fb979c884bb29b30c5768209cd463d402f9b4ce4fc51d99c738bbf164ea96",
+              "package_version": "1.0.0",
+              "app_id": "HghDrift01.Highdrift",
+              "package_id": "HghDrift01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
+              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
             },
             {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald.tpk",
-              "size": 1320747,
-              "digest": "sha256:24acd2891d34a1257481057d81501ad252374be0f0b9fedc052ad6a36df4351d",
-              "package_version": "0.5.0",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+              "name": "Lumen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/Lumen.wgt",
+              "size": 71677,
+              "digest": "sha256:e82ceb54f365a052c33fba68017bcc71c84f3d8b3aeeaa3c2813891525fe21c4",
+              "package_version": "0.8.1",
+              "app_id": "LumenTV001.Lumen",
+              "package_id": "LumenTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a.png",
+              "icon_digest": "sha256:5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3758,6 +3758,18 @@
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/CouchTV.wgt",
+              "size": 34160511,
+              "digest": "sha256:801a46a3f8d4b567e857766f09dff85f2b75e0d0d961f2d49b697038f87ce78a",
+              "package_version": "0.13.45",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+            },
+            {
               "name": "Crunchyroll-Custom.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Crunchyroll-Custom.wgt",
               "size": 1760676,
@@ -4032,18 +4044,6 @@
               "icon_digest": "sha256:0ffbdeb66e4792ebff37e4c2d6b6757a012ad62c74cfe6bd56c9303d64bc2fb6"
             },
             {
-              "name": "FrigateViewer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FrigateViewer.wgt",
-              "size": 97843,
-              "digest": "sha256:e60626bde3066b0b20b453e2238d8db1137ac1e78245d85df097ec6dc77d14d1",
-              "package_version": "0.1.0",
-              "app_id": "FrgtView01.FrigateViewer",
-              "package_id": "FrgtView01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8.png",
-              "icon_digest": "sha256:84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8"
-            },
-            {
               "name": "GameBoy-Emulator.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/GameBoy-Emulator.wgt",
               "size": 151207,
@@ -4092,16 +4092,28 @@
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
             },
             {
-              "name": "highdrift.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/highdrift.wgt",
-              "size": 342849,
-              "digest": "sha256:d22e507dcc8dfd8e505e25e932742bc6c81ab6155105ceec6221edf17c657665",
-              "package_version": "0.2.4",
-              "app_id": "HghDrift01.Highdrift",
-              "package_id": "HghDrift01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
-              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald-tizen40.tpk",
+              "size": 1310964,
+              "digest": "sha256:5d79096e76d170dd1baab430dc21f7b766cdfd86b011a846f4c901a12da33c13",
+              "package_version": "0.5.0",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald.tpk",
+              "size": 1320747,
+              "digest": "sha256:24acd2891d34a1257481057d81501ad252374be0f0b9fedc052ad6a36df4351d",
+              "package_version": "0.5.0",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
               "name": "HLSStreamPlayer.wgt",
@@ -4391,18 +4403,6 @@
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
               "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
-            },
-            {
-              "name": "Lumen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1025/Lumen.wgt",
-              "size": 71559,
-              "digest": "sha256:16171564462c9b02facf996455edd537ea6b26a9565ec11aabd8fa8ee2256c44",
-              "package_version": "0.7.0",
-              "app_id": "LumenTV001.Lumen",
-              "package_id": "LumenTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a.png",
-              "icon_digest": "sha256:5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a"
             },
             {
               "name": "LumenTV.wgt",
@@ -6355,7 +6355,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/catalog.json"
         }
       ],
       "catalog": {
@@ -7691,14 +7691,14 @@
             "variant": "FrigateViewer",
             "repo": "itsjustdeepred/frigate-viewer",
             "host": "github",
-            "version": "0.1.0",
+            "version": "0.1.2",
             "app_id": "FrgtView01.FrigateViewer",
             "package_id": "FrgtView01",
             "required_version": "3.0",
             "added": "2026-12-06",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FrigateViewer.wgt",
-            "size": 97843,
-            "sha256": "e60626bde3066b0b20b453e2238d8db1137ac1e78245d85df097ec6dc77d14d1",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/FrigateViewer.wgt",
+            "size": 99648,
+            "sha256": "07c5f701126eb2cc32b5cb2d994bf9818449a4cc18794f3a95bc38c055249be9",
             "preview_image": "https://raw.githubusercontent.com/itsjustdeepred/frigate-viewer/main/docs/screenshots/live.png"
           },
           {
@@ -7848,14 +7848,14 @@
             "variant": "highdrift",
             "repo": "maniac75/highdrift",
             "host": "github",
-            "version": "0.2.4",
+            "version": "1.0.0",
             "app_id": "HghDrift01.Highdrift",
             "package_id": "HghDrift01",
             "required_version": "3.0",
             "added": "2026-12-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1199/highdrift.wgt",
-            "size": 342849,
-            "sha256": "d22e507dcc8dfd8e505e25e932742bc6c81ab6155105ceec6221edf17c657665",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/highdrift.wgt",
+            "size": 373942,
+            "sha256": "477fb979c884bb29b30c5768209cd463d402f9b4ce4fc51d99c738bbf164ea96",
             "cert_level": "partner"
           },
           {
@@ -8319,14 +8319,14 @@
             "variant": "Lumen",
             "repo": "itsjustdeepred/lumen",
             "host": "github",
-            "version": "0.7.0",
+            "version": "0.8.1",
             "app_id": "LumenTV001.Lumen",
             "package_id": "LumenTV001",
             "required_version": "3.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1025/Lumen.wgt",
-            "size": 71559,
-            "sha256": "16171564462c9b02facf996455edd537ea6b26a9565ec11aabd8fa8ee2256c44",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/Lumen.wgt",
+            "size": 71677,
+            "sha256": "e82ceb54f365a052c33fba68017bcc71c84f3d8b3aeeaa3c2813891525fe21c4",
             "flags": [
               "self-updating"
             ],
