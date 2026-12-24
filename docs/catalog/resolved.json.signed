@@ -1,7 +1,7 @@
-WFfKpJYcpqeNqmtq6BZz3OtwQGpSiPqd2RA7w9gJfHahRKxn8zX/+EvfIvmWhz9OuHn5t7W2Ctni6G5Cpg+3uHkRBkrs3b3srgZVOQLnYlTxUj+2/D77H7MllRZYdKnNjd98TH+5Ey2/3+1C4EJjv0x3VOmJ6OsyFO6SaVTs0faJltT5/jZhU1F48Ld8UJ0czbcf7jdzomcz2X95/dXheUD+rJLdsBFtKCUCwPdPvAbjzLaSwBbGdSm9MAgF3WZHfnopvt+wwZMW8/jT0f7J+drLZSqnBvT6ECQZKCxEuh8AvSFTZj+1dWPhbSBjzx0W/lmP3qx9+lJSLGzcYRUtI5NHNEDKkMwVWljz3Ep3wg4VTr0q1DK14aACqbfnUmmXrSgmx/lHJRD6D3n2hWXHtQzKVb+fTgbcK7eFnv0RJC2Ya8REfxLLSuyDJcMvygf0iVA09M0+NkLn74BgvN8j1wYQR2CoKZBlLb4iNSPgfmktooIDT6zqE14T+s/QVrC1
+OKCr5p6Qx2Ihc9hVB/wzG9w/bQ6zUyTxTSFJJEvMeHuD4EcCWezNSRAcxKQ6+czCooLnwUnDzPFzgvK3irkF9kpGD9+PDSusyRF8vRzwJ9t8srbEVVm5k4QTDl04QR1sbA/otSXEcCy5eZBgMwGS5Ro5fzCCkFD1Zv/f6pK4lxBWMYeUORGcOtGBqAZY/z1rG5qaZu0kxn+CLM1e+0Y9eKQoAlPxkpw8jzrPJnlfrD2yiP+67IeBJncgve855b1pk33zcVhV1Vm/cCpXhL1ff/0hgcolPIyA8Ftcxp5N6zdt1bwzZzsVPHBlw2cMb/0wmGXLlA3rtkiRu3D8oW/stgI/VaUV+N10Vp7PPiGxjUumvG/+Ea97bmL/17jVBznLMrg+ecxUe0iq8A05RGoIetj74LRDdURahVopMqN1nLyzun4XXQloyOyaIYApGMj8MRqyRRnkT/qMmo/80JDuuuWi39ccXhzavm4VIGiHsm0IAczk687okIIFQQkC9LQ0
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:33:22.7876884+00:00",
+  "generatedAt": "2026-12-24T12:37:40.9889467+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,27 @@ WFfKpJYcpqeNqmtq6BZz3OtwQGpSiPqd2RA7w9gJfHahRKxn8zX/+EvfIvmWhz9OuHn5t7W2Ctni6G5C
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1257",
+      "latestTag": "community-1258",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496090395",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496094926",
           "name": "Tizen Community",
-          "tag_name": "community-1257",
-          "published_at": "2026-12-24T12:32:51Z",
+          "tag_name": "community-1258",
+          "published_at": "2026-12-24T12:37:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1257/AirTizen.wgt",
-              "size": 4019665,
-              "digest": "sha256:64523aad27039eb82f8e92e259c1deb01d1ef5ca270b3c72138730b8edff4517",
-              "package_version": "2.6.0",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
-            },
-            {
-              "name": "LumierTVPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1257/LumierTVPlayer.wgt",
-              "size": 1385246,
-              "digest": "sha256:f89e8834af0438822a4956d9f1c3e0689d00ace8d9299a78c8dc37ef192d624e",
-              "package_version": "1.0.5",
-              "app_id": "dkIhKH6hDw.LumierTVPlayer",
-              "package_id": "dkIhKH6hDw",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
-              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
+              "name": "Free-Player.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1258/Free-Player.wgt",
+              "size": 175050,
+              "digest": "sha256:712bc0714527404d1ac98ffee61f441975af7ab5dde77457f8bffd1164cf7c3e",
+              "package_version": "1.17.4",
+              "app_id": "FrPlayer01.FreePlayer",
+              "package_id": "FrPlayer01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/253484ac8379afad776df4585e0ea1898dbee9717427a368a98bbd3be2f9d636.png",
+              "icon_digest": "sha256:253484ac8379afad776df4585e0ea1898dbee9717427a368a98bbd3be2f9d636"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3399,6 +3387,18 @@ WFfKpJYcpqeNqmtq6BZz3OtwQGpSiPqd2RA7w9gJfHahRKxn8zX/+EvfIvmWhz9OuHn5t7W2Ctni6G5C
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
+            },
+            {
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1257/AirTizen.wgt",
+              "size": 4019665,
+              "digest": "sha256:64523aad27039eb82f8e92e259c1deb01d1ef5ca270b3c72138730b8edff4517",
+              "package_version": "2.6.0",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -4428,6 +4428,18 @@ WFfKpJYcpqeNqmtq6BZz3OtwQGpSiPqd2RA7w9gJfHahRKxn8zX/+EvfIvmWhz9OuHn5t7W2Ctni6G5C
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6.png",
               "icon_digest": "sha256:c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6"
+            },
+            {
+              "name": "LumierTVPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1257/LumierTVPlayer.wgt",
+              "size": 1385246,
+              "digest": "sha256:f89e8834af0438822a4956d9f1c3e0689d00ace8d9299a78c8dc37ef192d624e",
+              "package_version": "1.0.5",
+              "app_id": "dkIhKH6hDw.LumierTVPlayer",
+              "package_id": "dkIhKH6hDw",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
+              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
             },
             {
               "name": "Lumio-IPTV.wgt",
@@ -6380,7 +6392,7 @@ WFfKpJYcpqeNqmtq6BZz3OtwQGpSiPqd2RA7w9gJfHahRKxn8zX/+EvfIvmWhz9OuHn5t7W2Ctni6G5C
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1257/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1258/catalog.json"
         }
       ],
       "catalog": {
@@ -7673,6 +7685,27 @@ WFfKpJYcpqeNqmtq6BZz3OtwQGpSiPqd2RA7w9gJfHahRKxn8zX/+EvfIvmWhz9OuHn5t7W2Ctni6G5C
                 }
               ]
             }
+          },
+          {
+            "file": "Free-Player.wgt",
+            "name": "Free Player",
+            "description": "7-day free trial, then one-time \u20AC4.99 lifetime activation. IPTV player for Samsung Tizen TVs: add your own Xtream/M3U playlists by QR, with EPG, movies/series (TMDB), radio and 16 languages. No channels included.",
+            "category": "iptv",
+            "variant": "Free-Player",
+            "repo": "Amedeo2027/free-player",
+            "host": "github",
+            "version": "1.17.4",
+            "app_id": "FrPlayer01.FreePlayer",
+            "package_id": "FrPlayer01",
+            "required_version": "5.0",
+            "added": "2026-12-24",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1258/Free-Player.wgt",
+            "size": 175050,
+            "sha256": "712bc0714527404d1ac98ffee61f441975af7ab5dde77457f8bffd1164cf7c3e",
+            "flags": [
+              "closed-source",
+              "paid"
+            ]
           },
           {
             "file": "FreeMyTV.wgt",
