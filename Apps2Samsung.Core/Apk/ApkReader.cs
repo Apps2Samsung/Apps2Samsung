@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using System.Text;
 using static Apps2Samsung.Apk.AndroidBinary;
 
@@ -14,35 +13,28 @@ namespace Apps2Samsung.Apk
     /// app reads the same here as it does in TizenForge's own tool.
     /// </para>
     /// <para>
-    /// This reads; it does not verify. The APK's signature is checked elsewhere, and nothing read
-    /// here should be trusted before that.
+    /// This reads; it does not verify. It is internal for that reason: <see cref="ApkFile.Open"/> is
+    /// the way in, and it checks each file's signature before anything read here is used.
     /// </para>
     /// </summary>
-    public static class ApkReader
+    internal static class ApkReader
     {
-        private const long MaxManifest = 8 << 20;
+        internal const long MaxManifest = 8 << 20;
         private const long MaxResources = 64 << 20;
         private const long MaxIcon = 8 << 20;
         private const int MaxLabel = 100;
-        private const int MaxEntries = 65535;
 
         private static readonly byte[] PngSignature = { 0x89, (byte)'P', (byte)'N', (byte)'G', 0x0D, 0x0A, 0x1A, 0x0A };
 
-        /// <summary>
-        /// Reads an app from its APK files, in any order. Throws <see cref="ApkException"/> for a file
-        /// that is not a usable APK, and for parts that do not belong together.
-        /// </summary>
-        public static ApkInfo Read(params string[] apkPaths)
+        /// <summary>Reads an app from its APK files, in any order, without checking a signature. For tests.</summary>
+        internal static ApkInfo Read(params string[] apkPaths)
         {
-            if (apkPaths is null || apkPaths.Length == 0)
-                throw new ArgumentException("No APK file was given.", nameof(apkPaths));
-
             var parts = new List<Part>();
             try
             {
                 foreach (var path in apkPaths)
                     parts.Add(Part.Open(path));
-                return Read(parts);
+                return Read(parts, out _);
             }
             finally
             {
@@ -51,7 +43,7 @@ namespace Apps2Samsung.Apk
             }
         }
 
-        private static ApkInfo Read(List<Part> parts)
+        internal static ApkInfo Read(List<Part> parts, out Part theBase)
         {
             Part? basePart = null;
             var splits = new List<Part>();
@@ -66,6 +58,7 @@ namespace Apps2Samsung.Apk
             }
             if (basePart is null)
                 throw new ApkException(ApkProblem.Unsupported, "it is only a part of an app");
+            theBase = basePart;
             var manifest = basePart.Manifest;
             if (manifest.SplitRequired && splits.Count == 0)
                 throw new ApkException(ApkProblem.Unsupported, "the other parts of the app are absent");
@@ -195,45 +188,38 @@ namespace Apps2Samsung.Apk
         }
 
         /// <summary>One APK file of an app.</summary>
-        private sealed class Part : IDisposable
+        internal sealed class Part : IDisposable
         {
-            private readonly FileStream _file;
-            private readonly ZipArchive _zip;
             private AndroidResourceTable? _resources;
             private bool _resourcesRead;
 
-            private Part(FileStream file, ZipArchive zip, ApkManifest manifest)
+            private Part(ApkZip zip, ApkManifest manifest)
             {
-                _file = file;
-                _zip = zip;
+                Zip = zip;
                 Manifest = manifest;
             }
 
+            public ApkZip Zip { get; }
+
             public ApkManifest Manifest { get; }
 
-            public IEnumerable<string> EntryNames => _zip.Entries.Select(entry => entry.FullName);
+            /// <summary>Who signed this file; set once its signature is verified.</summary>
+            public ApkSigners? Signers { get; set; }
+
+            public IEnumerable<string> EntryNames => Zip.Entries.Select(entry => entry.Name);
 
             public static Part Open(string path)
             {
-                FileStream? file = null;
-                ZipArchive? zip = null;
+                var zip = ApkZip.Open(path);
                 try
                 {
-                    file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-                    zip = new ZipArchive(file, ZipArchiveMode.Read, leaveOpen: true);
-                    if (zip.Entries.Count > MaxEntries)
-                        throw new ApkException(ApkProblem.TooLarge, "the APK has too many files");
-                    var entry = zip.GetEntry("AndroidManifest.xml")
+                    var entry = zip.Find("AndroidManifest.xml")
                         ?? throw new ApkException(ApkProblem.Damaged, "it has no AndroidManifest.xml");
-                    var manifest = ApkManifest.Read(ReadEntry(entry, MaxManifest));
-                    return new Part(file, zip, manifest);
+                    return new Part(zip, ApkManifest.Read(zip.Read(entry, MaxManifest)));
                 }
-                catch (Exception e)
+                catch
                 {
-                    zip?.Dispose();
-                    file?.Dispose();
-                    if (e is InvalidDataException)
-                        throw new ApkException(ApkProblem.Damaged, "the file is not a valid APK", e);
+                    zip.Dispose();
                     throw;
                 }
             }
@@ -254,37 +240,15 @@ namespace Apps2Samsung.Apk
             {
                 try
                 {
-                    return _zip.GetEntry(name) is { } entry ? ReadEntry(entry, limit) : null;
+                    return Zip.Find(name) is { } entry && !entry.IsFolder ? Zip.Read(entry, limit) : null;
                 }
-                catch (Exception e) when (e is ApkException or InvalidDataException or IOException)
+                catch (Exception e) when (e is ApkException or IOException)
                 {
                     return null;
                 }
             }
 
-            private static byte[] ReadEntry(ZipArchiveEntry entry, long limit)
-            {
-                if (entry.Length > limit)
-                    throw new ApkException(ApkProblem.TooLarge, $"{entry.FullName} is too large");
-                using var stream = entry.Open();
-                using var buffer = new MemoryStream((int)entry.Length);
-                var chunk = new byte[81920];
-                int read;
-                while ((read = stream.Read(chunk, 0, chunk.Length)) > 0)
-                {
-                    // The size in the zip's directory is a claim: stop at the limit whatever it says.
-                    if (buffer.Length + read > limit)
-                        throw new ApkException(ApkProblem.TooLarge, $"{entry.FullName} is too large");
-                    buffer.Write(chunk, 0, read);
-                }
-                return buffer.ToArray();
-            }
-
-            public void Dispose()
-            {
-                _zip.Dispose();
-                _file.Dispose();
-            }
+            public void Dispose() => Zip.Dispose();
         }
     }
 }

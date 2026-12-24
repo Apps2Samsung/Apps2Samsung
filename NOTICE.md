@@ -127,7 +127,8 @@ is present in Apps2Samsung:
 ### Ported from TizenForge
 
 The APK reader in `Apps2Samsung.Core/Apk/` (the compiled Android manifest, the resource table,
-the rules for an app in several parts and the check of the APK signature schemes v2 and v3) is a C# port of parts of the
+the rules for an app in several parts, the strict ZIP reader and the check of the APK signature
+schemes v1, v2 and v3) is a C# port of parts of the
 [TizenForge APK wrapper](https://github.com/TizenForge/apk-wrapper), so that Apps2Samsung reads an
 Android app the way TizenForge's own tool does. The test APKs in
 `Apps2Samsung.Core.Tests/Apk/Fixtures/` are that project's test files, unchanged; they are not

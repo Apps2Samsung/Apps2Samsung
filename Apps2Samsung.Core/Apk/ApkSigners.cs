@@ -1,6 +1,6 @@
 namespace Apps2Samsung.Apk
 {
-    public enum ApkSignatureScheme { V2 = 2, V3 = 3 }
+    public enum ApkSignatureScheme { V1 = 1, V2 = 2, V3 = 3 }
 
     /// <summary>A certificate of a key rotation (scheme v3) with Android's capability flags for it.</summary>
     public sealed record ApkLineageEntry(byte[] Certificate, uint Flags);
