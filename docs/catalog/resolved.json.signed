@@ -1,7 +1,7 @@
-NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtPsGSP3ca+I5j0ppx4yckThlVPxZvzooTzC7aitTz95pticGKO1sOB5Ps6VSsXIlXTHrrt6JEJyhizWGHfKrX23Iq6mx30CKBKGEA7yzBhz4tJhTSDBo9aY+3BYtirBc2ADyDjf6GIJlUVBvNg4u3eh8ihklvd1zgDc9QUnZfiazG/5LlEFCnvm1pGwmTbkM7ATmfslwpA9IEWLTEYa8Iig5bvvEvK98LuBcwTS3XHAu4UO3A3z3+wg0PX00MemqfE1aLY/vnc4p3g7a0t4ZZ/EzbNZRP5WPCLny8iv87gq1nzale+U1AA60/gnNVf6S23w2srmcXNU23Rk8zVMiejraiE7YAm3TcOrVv0jeaGsDHXIi94twPJ6EPwtq87ULvj/daPwT+wJifSdXk79uPqEXy4zd4WVHl1cJrKPnNDF0mreloz
+WjYvRdumrpj1ZFgjaZ5LbZFhceShKH9xdtYU7AQ5waJUDHxTzgPpjY+Qxz+pP21LzjX0App246JOp9wG9sSSfPcnrQ2/Fa69GxBgj0Oeb//RJjUBCTUIMTDT5d4MLfFYpnMufmxFYYRFZLSOYmJ8hqN+AKMuCrzNxWbpUD9ri/2KxT4JxLOiH7P5r5un27l8tZRow01bTjrOzAJgyMeuEdoh3P6vnWpbloBRChpyZpuDUpvYe59VC3CSgBO3fbAulrxtSOUkYVR+MhomjVZT/0UkzPsFOc/SH4GorW2fXS5sxWqW4esyIGiWcoiX2LXPH5WMFAcjrfADppDbzns1mCQZKGSXpZl+fDxP0RYSz4By8e2dxkJmLZSfEeZgrKP136nHE12VKZXdle/+i/pHvYXdYx4Ej/1JFGtwH+XOtECahon792NtpLwYQTOEiAzKAEZgceTAq7agVZZofCXOc41xNBIpvkh+v89dlpfGKB+vn0oyzsgXU+CUx5N70E04
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T05:06:45.7149128+00:00",
+  "generatedAt": "2026-12-24T07:58:34.5197786+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,34 +3258,58 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1251",
+      "latestTag": "community-1253",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495648417",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495796630",
           "name": "Tizen Community",
-          "tag_name": "community-1251",
-          "published_at": "2026-12-24T05:05:57Z",
+          "tag_name": "community-1253",
+          "published_at": "2026-12-24T07:57:48Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AeroTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/AeroTizen.wgt",
-              "size": 3490821,
-              "digest": "sha256:04972299484fc91d467ad6673792f345a78ef84b61fd9321201939def55e7d31",
-              "package_version": "3.9.0",
-              "app_id": "DclHome001.Home",
-              "package_id": "DclHome001",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
-              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/AirTizen.wgt",
+              "size": 3842118,
+              "digest": "sha256:7f5e060f4dffc97eefcdcec6f99800ab5d057c77d822cad66e5365503759a05f",
+              "package_version": "2.5.9",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
+            },
+            {
+              "name": "MonoServer-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer-Tizen6.wgt",
+              "size": 15462751,
+              "digest": "sha256:41d0083689686379a52f4daec13e2963da2efe98c767e5eb63bc9e3f2e594a59",
+              "package_version": "2.0.18",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer.wgt",
+              "size": 5307009,
+              "digest": "sha256:dc9d5f21907bfd4676569cc09b4ef4587e806dcb836ddc9fe0559d0084715f7f",
+              "package_version": "2.0.18",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "UGREEN-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/UGREEN-TV.wgt",
-              "size": 287342,
-              "digest": "sha256:5ae0333e2b852dbfcf07dcbc08b4079b69306f7b090aef49e61414917053a148",
-              "package_version": "1.12.1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/UGREEN-TV.wgt",
+              "size": 290371,
+              "digest": "sha256:8dc33e477b0d343ae2f0189f247d8deca3a1a97f47ff30d2c9bab9973109e091",
+              "package_version": "1.12.2",
               "app_id": "LgvTvApp01.MovieCenter",
               "package_id": "LgvTvApp01",
               "required_version": "2.4",
@@ -3353,6 +3377,18 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
               "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
             },
             {
+              "name": "AeroTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/AeroTizen.wgt",
+              "size": 3490821,
+              "digest": "sha256:04972299484fc91d467ad6673792f345a78ef84b61fd9321201939def55e7d31",
+              "package_version": "3.9.0",
+              "app_id": "DclHome001.Home",
+              "package_id": "DclHome001",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
+              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
+            },
+            {
               "name": "AIOStreams-Official.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1089/AIOStreams-Official.wgt",
               "size": 8510154,
@@ -3387,18 +3423,6 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
-            },
-            {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/AirTizen.wgt",
-              "size": 3618585,
-              "digest": "sha256:a8f20160e6e82a2df89aead6d0aab7df2e35df364e0eb533758d8fcc957cf36c",
-              "package_version": "2.5.4",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -4500,30 +4524,6 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
-            },
-            {
-              "name": "MonoServer-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/MonoServer-Tizen6.wgt",
-              "size": 15441118,
-              "digest": "sha256:eba668c81d226f294a63369aca958d1d43bfe87727b159b4720408b794f0023c",
-              "package_version": "2.0.17",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/MonoServer.wgt",
-              "size": 5285971,
-              "digest": "sha256:11bfc3fe483a134409e1d6ba54ec39d2aeffcdcb8804677aeb78a8f2003bf4f0",
-              "package_version": "2.0.17",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -6368,7 +6368,7 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/catalog.json"
         }
       ],
       "catalog": {
@@ -6582,14 +6582,14 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "2.5.4",
+            "version": "2.5.9",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "3.0",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/AirTizen.wgt",
-            "size": 3618585,
-            "sha256": "a8f20160e6e82a2df89aead6d0aab7df2e35df364e0eb533758d8fcc957cf36c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/AirTizen.wgt",
+            "size": 3842118,
+            "sha256": "7f5e060f4dffc97eefcdcec6f99800ab5d057c77d822cad66e5365503759a05f"
           },
           {
             "file": "AmbientTV.wgt",
@@ -8507,14 +8507,14 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
             "variant": "Tizen 6 and newer",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.17",
+            "version": "2.0.18",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/MonoServer-Tizen6.wgt",
-            "size": 15441118,
-            "sha256": "eba668c81d226f294a63369aca958d1d43bfe87727b159b4720408b794f0023c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer-Tizen6.wgt",
+            "size": 15462751,
+            "sha256": "41d0083689686379a52f4daec13e2963da2efe98c767e5eb63bc9e3f2e594a59"
           },
           {
             "file": "MonoServer.wgt",
@@ -8525,14 +8525,14 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
             "variant": "Tizen 4.0 to 5.5",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.17",
+            "version": "2.0.18",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/MonoServer.wgt",
-            "size": 5285971,
-            "sha256": "11bfc3fe483a134409e1d6ba54ec39d2aeffcdcb8804677aeb78a8f2003bf4f0"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer.wgt",
+            "size": 5307009,
+            "sha256": "dc9d5f21907bfd4676569cc09b4ef4587e806dcb836ddc9fe0559d0084715f7f"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -11171,14 +11171,14 @@ NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtP
             "variant": "UGREEN-TV",
             "repo": "mjl371/ugreen-tv-tizen",
             "host": "github",
-            "version": "1.12.1",
+            "version": "1.12.2",
             "app_id": "LgvTvApp01.MovieCenter",
             "package_id": "LgvTvApp01",
             "required_version": "2.4",
             "added": "2026-12-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/UGREEN-TV.wgt",
-            "size": 287342,
-            "sha256": "5ae0333e2b852dbfcf07dcbc08b4079b69306f7b090aef49e61414917053a148"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/UGREEN-TV.wgt",
+            "size": 290371,
+            "sha256": "8dc33e477b0d343ae2f0189f247d8deca3a1a97f47ff30d2c9bab9973109e091"
           },
           {
             "file": "UltimatiumTube-Tizen50.wgt",
