@@ -1,7 +1,7 @@
-pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G3HfJHLiYHXi8K9Z0/0bfOnF66eZmpc5gkJj2z4WgNdIDmHM5l0TIjZXHhI+ZzTuBrJBHWGZyNhBfQoYJGrZIpQm59e4ALix3l2L807EoIYq68lpxiYoWsjr/Z4osyuo95/jlaYTX1nc60UUycHutzr8HyNqvyUQpQ8TZAPZ2wy0eJByUq3K9+qUagi7UgW4/ZUDCGVMdLQEKPCBOUz0bCOLlOiqMoOZu7tfc3bILzaOHLhR2RZcEi2MVxFYtvPuTvhV8L3xj1wUPJorL/LQnzHZ3pmBGlfrgZEC/dAEdH3GcaRSHrbu4N+30uV+vMo7pI/zrSJ/aZb4Ae+9dO+zKwCWt8+f/OWHOUjo5MbYujiUOeftDHiB7cRFM93CDdAr7ihRwW1Bfmhy+YvolncSrFYSYdoA8YBdw66s8Wkr0FUemiv4d
+NcQjCnNeMW8I4p9ch8sNrHrAAbhWnGy6k77IUswDnw0SJ2yhKAJfDvAOwoNqeV6VG1gMdI/kV5So9LtPsGSP3ca+I5j0ppx4yckThlVPxZvzooTzC7aitTz95pticGKO1sOB5Ps6VSsXIlXTHrrt6JEJyhizWGHfKrX23Iq6mx30CKBKGEA7yzBhz4tJhTSDBo9aY+3BYtirBc2ADyDjf6GIJlUVBvNg4u3eh8ihklvd1zgDc9QUnZfiazG/5LlEFCnvm1pGwmTbkM7ATmfslwpA9IEWLTEYa8Iig5bvvEvK98LuBcwTS3XHAu4UO3A3z3+wg0PX00MemqfE1aLY/vnc4p3g7a0t4ZZ/EzbNZRP5WPCLny8iv87gq1nzale+U1AA60/gnNVf6S23w2srmcXNU23Rk8zVMiejraiE7YAm3TcOrVv0jeaGsDHXIi94twPJ6EPwtq87ULvj/daPwT+wJifSdXk79uPqEXy4zd4WVHl1cJrKPnNDF0mreloz
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T05:05:29.8039089+00:00",
+  "generatedAt": "2026-12-24T05:06:45.7149128+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,51 +3258,39 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1250",
+      "latestTag": "community-1251",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495594707",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495648417",
           "name": "Tizen Community",
-          "tag_name": "community-1250",
-          "published_at": "2026-12-24T03:57:08Z",
+          "tag_name": "community-1251",
+          "published_at": "2026-12-24T05:05:57Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "FrigateViewer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/FrigateViewer.wgt",
-              "size": 99648,
-              "digest": "sha256:07c5f701126eb2cc32b5cb2d994bf9818449a4cc18794f3a95bc38c055249be9",
-              "package_version": "0.1.2",
-              "app_id": "FrgtView01.FrigateViewer",
-              "package_id": "FrgtView01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8.png",
-              "icon_digest": "sha256:84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8"
+              "name": "AeroTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/AeroTizen.wgt",
+              "size": 3490821,
+              "digest": "sha256:04972299484fc91d467ad6673792f345a78ef84b61fd9321201939def55e7d31",
+              "package_version": "3.9.0",
+              "app_id": "DclHome001.Home",
+              "package_id": "DclHome001",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
+              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
             },
             {
-              "name": "highdrift.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/highdrift.wgt",
-              "size": 373942,
-              "digest": "sha256:477fb979c884bb29b30c5768209cd463d402f9b4ce4fc51d99c738bbf164ea96",
-              "package_version": "1.0.0",
-              "app_id": "HghDrift01.Highdrift",
-              "package_id": "HghDrift01",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
-              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
-            },
-            {
-              "name": "Lumen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/Lumen.wgt",
-              "size": 71677,
-              "digest": "sha256:e82ceb54f365a052c33fba68017bcc71c84f3d8b3aeeaa3c2813891525fe21c4",
-              "package_version": "0.8.1",
-              "app_id": "LumenTV001.Lumen",
-              "package_id": "LumenTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a.png",
-              "icon_digest": "sha256:5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a"
+              "name": "UGREEN-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/UGREEN-TV.wgt",
+              "size": 287342,
+              "digest": "sha256:5ae0333e2b852dbfcf07dcbc08b4079b69306f7b090aef49e61414917053a148",
+              "package_version": "1.12.1",
+              "app_id": "LgvTvApp01.MovieCenter",
+              "package_id": "LgvTvApp01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/28baf1e0fee3beb4056fd4494bc87a2f8df958182e854964583305d0baf19dfc.png",
+              "icon_digest": "sha256:28baf1e0fee3beb4056fd4494bc87a2f8df958182e854964583305d0baf19dfc"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3363,18 +3351,6 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72.png",
               "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
-            },
-            {
-              "name": "AeroTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/AeroTizen.wgt",
-              "size": 3434892,
-              "digest": "sha256:5dc7fe28ffd929661dfdedfb13c61d236ac6d4738d4e5079ad26cddd232bba6c",
-              "package_version": "3.8.0",
-              "app_id": "DclHome001.Home",
-              "package_id": "DclHome001",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
-              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
             },
             {
               "name": "AIOStreams-Official.wgt",
@@ -4045,6 +4021,18 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
               "icon_digest": "sha256:0ffbdeb66e4792ebff37e4c2d6b6757a012ad62c74cfe6bd56c9303d64bc2fb6"
             },
             {
+              "name": "FrigateViewer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/FrigateViewer.wgt",
+              "size": 99648,
+              "digest": "sha256:07c5f701126eb2cc32b5cb2d994bf9818449a4cc18794f3a95bc38c055249be9",
+              "package_version": "0.1.2",
+              "app_id": "FrgtView01.FrigateViewer",
+              "package_id": "FrgtView01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8.png",
+              "icon_digest": "sha256:84dc75f0aa9530c7a3491a54a2e1e543319dccf10b119aafcac2215b225e4cb8"
+            },
+            {
               "name": "GameBoy-Emulator.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/GameBoy-Emulator.wgt",
               "size": 151207,
@@ -4115,6 +4103,18 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
               "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "highdrift.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/highdrift.wgt",
+              "size": 373942,
+              "digest": "sha256:477fb979c884bb29b30c5768209cd463d402f9b4ce4fc51d99c738bbf164ea96",
+              "package_version": "1.0.0",
+              "app_id": "HghDrift01.Highdrift",
+              "package_id": "HghDrift01",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
+              "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
             },
             {
               "name": "HLSStreamPlayer.wgt",
@@ -4404,6 +4404,18 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c.png",
               "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
+            },
+            {
+              "name": "Lumen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/Lumen.wgt",
+              "size": 71677,
+              "digest": "sha256:e82ceb54f365a052c33fba68017bcc71c84f3d8b3aeeaa3c2813891525fe21c4",
+              "package_version": "0.8.1",
+              "app_id": "LumenTV001.Lumen",
+              "package_id": "LumenTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a.png",
+              "icon_digest": "sha256:5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a"
             },
             {
               "name": "LumenTV.wgt",
@@ -6356,7 +6368,7 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/catalog.json"
         }
       ],
       "catalog": {
@@ -6495,14 +6507,14 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
             "variant": "AeroTizen",
             "repo": "helalaou/AeroTizen",
             "host": "github",
-            "version": "3.8.0",
+            "version": "3.9.0",
             "app_id": "DclHome001.Home",
             "package_id": "DclHome001",
             "required_version": "2.4",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/AeroTizen.wgt",
-            "size": 3434892,
-            "sha256": "5dc7fe28ffd929661dfdedfb13c61d236ac6d4738d4e5079ad26cddd232bba6c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/AeroTizen.wgt",
+            "size": 3490821,
+            "sha256": "04972299484fc91d467ad6673792f345a78ef84b61fd9321201939def55e7d31",
             "preview_image": "https://raw.githubusercontent.com/helalaou/AeroTizen/main/docs/screenshots/home.png"
           },
           {
@@ -11150,6 +11162,23 @@ pyaeKKAAaF5d92Z8FPNzJzpy85nIFbVt37/8iyjf8S6Z5utHBH85yEZRXGlHSRe8qv3Kx/6mEo5yfO4G
             "size": 430142,
             "sha256": "f95984d0e2b7d79274e02b192fb75cc8a4dfebef271c6024654c28dcbf60161d",
             "preview_image": "https://iili.io/fsvUNu2.md.gif"
+          },
+          {
+            "file": "UGREEN-TV.wgt",
+            "name": "UGREEN TV",
+            "description": "Unofficial Chinese-language video and music client for UGREEN NAS (UGOS Pro), with QR sign-in, episode selection, subtitles, audio tracks and lyrics.",
+            "category": "media",
+            "variant": "UGREEN-TV",
+            "repo": "mjl371/ugreen-tv-tizen",
+            "host": "github",
+            "version": "1.12.1",
+            "app_id": "LgvTvApp01.MovieCenter",
+            "package_id": "LgvTvApp01",
+            "required_version": "2.4",
+            "added": "2026-12-24",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/UGREEN-TV.wgt",
+            "size": 287342,
+            "sha256": "5ae0333e2b852dbfcf07dcbc08b4079b69306f7b090aef49e61414917053a148"
           },
           {
             "file": "UltimatiumTube-Tizen50.wgt",
