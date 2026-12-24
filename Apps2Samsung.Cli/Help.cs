@@ -41,6 +41,8 @@ public static class Help
                                        .json feed, listed by `catalog` next to the community apps
           icons [set|reset ...]        your own launcher icon for an app: a PNG that goes into the package at
                                        every install of it
+          apk <file.apk|code>          what an Android app is, who signed it and whether it can run on a TV
+                                       through TizenForge; takes a file or a Downloader code
 
         options
           --json                       one JSON document on stdout instead of text (progress stays on stderr)
@@ -317,6 +319,28 @@ public static class Help
         in the browser when none covers the TV yet. It is stopped again when the command ends.
         """;
 
+    private const string Apk = """
+        usage: apps2samsung-cli apk <file.apk> [split.apk ...] [--json]
+               apps2samsung-cli apk <code> [--json]
+
+        Checks an Android app and says what it is: its name, package, version, the Android versions
+        it is for, the processors of its native code, and who signed it. Then whether anything in it
+        stands in the way of running on a TV through the TizenForge Android runtime.
+
+        The signature is verified first, the way Android 12 does (schemes v3, v2 and v1), so what is
+        shown is the developer's file and not a changed copy. The fingerprint is the SHA-256 of the
+        signing certificate: compare it with the one the developer publishes.
+
+        An app that ships in parts needs all of them: the base APK and its split APKs, in any order.
+
+        A code is a Downloader code, the short number of the Downloader app by AFTVnews. It is looked
+        up at aftv.news, which names a web address, and the file there is downloaded and checked like
+        any other. A code says nothing about the file behind it, and many lead to a web page and not
+        to an APK. The download is deleted afterwards.
+
+        Nothing is sent to a TV: installing an APK is not in this version yet.
+        """;
+
     private const string Icons = """
         usage: apps2samsung-cli icons [--json]
                apps2samsung-cli icons set <app|file.wgt> <image.png> [--from <source>]
@@ -504,6 +528,7 @@ public static class Help
         "catalog" or "search" or "apps" => Catalog,
         "sources" or "source" => Sources,
         "icons" or "icon" => Icons,
+        "apk" => Apk,
         "tv" => Tv,
         "install" => Install,
         "update" or "upgrade" => Update,

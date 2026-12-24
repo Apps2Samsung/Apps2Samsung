@@ -130,6 +130,8 @@ apps2samsung-cli cert --tv 192.168.1.50                 # which certificate cove
 apps2samsung-cli sign app.wgt -o signed.wgt --tv 192.168.1.50   # sign only, for installing another way
 apps2samsung-cli sources add github.com/owner/repo      # a source of your own, listed by catalog
 apps2samsung-cli icons set "Moonfin" my-icon.png        # your own launcher icon, applied at every install
+apps2samsung-cli apk app.apk                             # what an Android app is, who signed it, whether it fits a TV (TizenForge)
+apps2samsung-cli apk 12345                               # the same for a Downloader code
 apps2samsung-cli self-update                            # replace the CLI with the newest release (--channel beta for betas)
 ```
 
