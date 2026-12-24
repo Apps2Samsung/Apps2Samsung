@@ -2,8 +2,7 @@ namespace Apps2Samsung.Apk
 {
     /// <summary>
     /// What an Android app says about itself (#1262): read from the base APK and its splits by
-    /// <see cref="ApkReader"/>. Nothing here says the app is signed by who it claims; the signature
-    /// is checked separately.
+    /// <see cref="ApkFile.Open"/>, which checks the signature first.
     /// </summary>
     /// <param name="Package">The Android package name, such as <c>org.example.app</c>.</param>
     /// <param name="VersionCode">The number Android compares versions by.</param>

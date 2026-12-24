@@ -12,10 +12,6 @@ namespace Apps2Samsung.Apk
     /// (https://github.com/TizenForge/apk-wrapper, GPL-3.0-only). Both schemes sign every byte of
     /// the file outside the signing block, so a file that passes is the developer's file, whole.
     /// </para>
-    /// <para>
-    /// Not done yet: scheme v1 (the JAR signature). An APK with only a v1 signature is refused as
-    /// unsupported, and so is the check that a v2 signature was stripped from a v1 one.
-    /// </para>
     /// </summary>
     public static class ApkSignature
     {
@@ -24,101 +20,89 @@ namespace Apps2Samsung.Apk
         private const uint V3 = 0xf05368c0;
         private const uint StrippingProtection = 0xbeeff00d;
         private const uint ProofOfRotation = 0x3ba06f8c;
-        private const long MaxApk = 512L << 20;
-        private const long MaxBlock = 16 << 20;
+                private const long MaxBlock = 16 << 20;
         private const int MaxSigners = 10;
         private const int MaxLineage = 64;
         private const int Chunk = 1 << 20;
 
+        /// <summary>Android 12 refuses an app for API level 30 or higher that has only the scheme v1.</summary>
+        private const int FirstTargetWithoutV1 = 30;
+        private const string NeedsV2 = "an app for API level 30 or higher needs the scheme v2 or v3";
+
         /// <summary>
-        /// The signers of the APK. Throws <see cref="ApkException"/>: <see cref="ApkProblem.BadSignature"/>
-        /// when the file is not what was signed, <see cref="ApkProblem.Unsupported"/> when it has no
-        /// v2 or v3 signature or uses an algorithm this cannot check.
+        /// The signers of one APK file, by the newest scheme it has: v3, else v2, else v1 (the JAR
+        /// signature) for an app made for an Android version that still accepts it. Throws
+        /// <see cref="ApkException"/>: <see cref="ApkProblem.BadSignature"/> when the file is not what
+        /// was signed, <see cref="ApkProblem.Unsupported"/> for an algorithm this cannot check.
+        /// For an app in several parts use <see cref="ApkFile.Open"/>, which also holds the parts
+        /// against each other.
         /// </summary>
         public static ApkSigners Verify(string apkPath)
         {
-            using var file = new FileStream(apkPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using var zip = ApkZip.Open(apkPath);
+            var entry = zip.Find("AndroidManifest.xml") ?? throw Damaged("it has no AndroidManifest.xml");
+            var manifest = ApkManifest.Read(zip.Read(entry, ApkReader.MaxManifest));
+            return SignersOf(zip, manifest.TargetSdk);
+        }
+
+        internal static ApkSigners SignersOf(ApkZip zip, int targetSdk)
+        {
             try
             {
-                return Verify(file);
+                var layout = Layout.Read(zip);
+                ApkSigners? signers = null;
+                if (layout.Block is not null)
+                {
+                    if (Find(layout.Block, V3) is { } v3)
+                        signers = VerifyV3(zip.File, layout, v3);
+                    else if (Find(layout.Block, V2) is { } v2)
+                        signers = VerifyV2(zip.File, layout, v2);
+                }
+                if (signers is not null)
+                {
+                    zip.CheckFiles();
+                    return signers;
+                }
+                if (targetSdk >= FirstTargetWithoutV1)
+                    throw Bad(NeedsV2);
+                return ApkJarSignature.Verify(zip);
             }
-            catch (CryptographicException e)
+            catch (System.Security.Cryptography.CryptographicException e)
             {
                 throw Bad("a key or a signature cannot be read", e);
             }
         }
 
-        private static ApkSigners Verify(FileStream file)
+        /// <summary>The rule for a part of an app, which does not always name the target itself.</summary>
+        internal static void CheckSchemeFor(ApkSigners signers, int targetSdk)
         {
-            var layout = Layout.Read(file);
-            if (layout.Block is null)
-                throw new ApkException(ApkProblem.Unsupported, "the APK has no signature of scheme v2 or v3");
-
-            if (Find(layout.Block, V3) is { } v3)
-                return VerifyV3(file, layout, v3);
-            if (Find(layout.Block, V2) is { } v2)
-                return VerifyV2(file, layout, v2);
-            throw new ApkException(ApkProblem.Unsupported, "the APK has no signature of scheme v2 or v3");
+            if (signers.Scheme == ApkSignatureScheme.V1 && targetSdk >= FirstTargetWithoutV1)
+                throw Bad(NeedsV2);
         }
 
         /// <summary>Where the parts of the file are: the signing block, the central directory, the end record.</summary>
         private sealed record Layout(long BlockStart, byte[]? Block, long Directory, long End, byte[] EndRecord)
         {
-            public static Layout Read(FileStream file)
+            public static Layout Read(ApkZip zip)
             {
-                long size = file.Length;
-                if (size > MaxApk)
-                    throw new ApkException(ApkProblem.TooLarge, "the file is too large");
-
-                // The end record is the last 22 bytes, plus a comment of at most 65535.
-                int length = (int)Math.Min(size, 22 + 65535);
-                var tail = ReadAt(file, size - length, length);
-                int at = -1;
-                for (int i = tail.Length - 22; i >= 0; i--)
-                {
-                    if (tail.AsSpan(i).StartsWith("PK\x05\x06"u8) && BinaryPrimitives.ReadUInt16LittleEndian(tail.AsSpan(i + 20)) == tail.Length - i - 22)
-                    {
-                        at = i;
-                        break;
-                    }
-                }
-                if (at < 0)
-                    throw Damaged("it is not a ZIP archive");
-                var endRecord = tail[at..];
-                long end = size - length + at;
-
-                ushort Field16(int offset) => BinaryPrimitives.ReadUInt16LittleEndian(endRecord.AsSpan(offset));
-                long directoryLength = BinaryPrimitives.ReadUInt32LittleEndian(endRecord.AsSpan(12));
-                long directory = BinaryPrimitives.ReadUInt32LittleEndian(endRecord.AsSpan(16));
-                if (Field16(4) != 0 || Field16(6) != 0 || Field16(8) != Field16(10))
-                    throw Damaged("the archive has more than one part");
-                if (directory + directoryLength != end)
-                    throw Damaged("the central directory does not end at the end record");
-
+                long directory = zip.Directory;
+                var none = new Layout(directory, null, directory, zip.End, zip.EndRecord);
                 if (directory < 32)
-                    return new Layout(directory, null, directory, end, endRecord);
-                var footer = ReadAt(file, directory - 24, 24);
+                    return none;
+                var footer = ApkZip.ReadAt(zip.File, directory - 24, 24);
                 if (!footer.AsSpan(8).SequenceEqual("APK Sig Block 42"u8))
-                    return new Layout(directory, null, directory, end, endRecord);
+                    return none;
                 ulong blockSize = BinaryPrimitives.ReadUInt64LittleEndian(footer);
                 if (blockSize > MaxBlock)
                     throw new ApkException(ApkProblem.TooLarge, "the signing block is too large");
                 if (blockSize < 24 || (long)blockSize + 8 > directory)
                     throw Damaged("the size of the signing block is wrong");
                 long start = directory - (long)blockSize - 8;
-                var data = ReadAt(file, start, (int)blockSize - 16);
+                var data = ApkZip.ReadAt(zip.File, start, (int)blockSize - 16);
                 if (BinaryPrimitives.ReadUInt64LittleEndian(data) != blockSize)
                     throw Damaged("the signing block has two sizes");
-                return new Layout(start, data[8..], directory, end, endRecord);
+                return new Layout(start, data[8..], directory, zip.End, zip.EndRecord);
             }
-        }
-
-        private static byte[] ReadAt(FileStream file, long at, int length)
-        {
-            var data = new byte[length];
-            file.Position = at;
-            file.ReadExactly(data);
-            return data;
         }
 
         /// <summary>Reads the length-prefixed blocks the signing block is made of.</summary>
@@ -294,7 +278,7 @@ namespace Apps2Samsung.Apk
             }
             var certificates = body.Block();
             var certificate = certificates.Block().Data;
-            if (!CertificateKey(certificate, out var certificateKey) || !certificateKey.SequenceEqual(key))
+            if (!ApkDer.CertificateKey(certificate, out var certificateKey) || !certificateKey.SequenceEqual(key))
                 throw Bad("the certificate has another key");
             if (digest is null || !digestIds.SequenceEqual(ids))
                 throw Bad("the algorithms of the digests and the signatures are different");
@@ -325,7 +309,7 @@ namespace Apps2Samsung.Apk
                     if (AlgorithmOf(lastAlgorithm) is not { } algorithm)
                         throw new ApkException(ApkProblem.Unsupported, "the key rotation has an unknown algorithm");
                     if (signedAlgorithm != lastAlgorithm
-                        || !CertificateKey(lineage[^1].Certificate, out var key)
+                        || !ApkDer.CertificateKey(lineage[^1].Certificate, out var key)
                         || !VerifyWithKey(key, algorithm, signed.Data, signature.Data))
                         throw Bad("the key rotation is not valid");
                 }
@@ -339,6 +323,10 @@ namespace Apps2Samsung.Apk
             }
             return lineage;
         }
+
+        /// <summary>A signature with the key of a certificate: PKCS #1 v1.5 for an RSA key, else ECDSA.</summary>
+        internal static bool VerifyPlain(ReadOnlySpan<byte> spki, HashAlgorithmName hash, ReadOnlySpan<byte> message, ReadOnlySpan<byte> signature) =>
+            VerifyWithKey(spki, new Algorithm(hash, ApkDer.IsRsaKey(spki) ? Padding.Pkcs1 : Padding.Ecdsa), message, signature);
 
         private static bool VerifyWithKey(ReadOnlySpan<byte> spki, Algorithm algorithm, ReadOnlySpan<byte> message, ReadOnlySpan<byte> signature)
         {
@@ -365,74 +353,6 @@ namespace Apps2Samsung.Apk
                 // cannot be read: all of them mean the signature is not proven.
                 return false;
             }
-        }
-
-        /// <summary>
-        /// The SubjectPublicKeyInfo of an X.509 certificate, byte for byte as the certificate has it.
-        /// Read by hand: a library would hand back its own encoding of the key, and the rule is that
-        /// the bytes are the same.
-        /// </summary>
-        internal static bool CertificateKey(ReadOnlySpan<byte> certificate, out ReadOnlySpan<byte> key)
-        {
-            key = default;
-            const byte Sequence = 0x30, Integer = 0x02;
-            var outer = certificate;
-            if (!Der(ref outer, out byte tag, out var whole, out _) || tag != Sequence || !outer.IsEmpty)
-                return false;
-            if (!Der(ref whole, out tag, out var body, out _) || tag != Sequence)
-                return false;
-
-            if (!body.IsEmpty && body[0] == 0xa0 && !Der(ref body, out _, out _, out _))
-                return false; // the version
-            if (!Der(ref body, out tag, out _, out _) || tag != Integer)
-                return false; // the serial number
-            if (!Der(ref body, out tag, out _, out _) || tag != Sequence)
-                return false; // the signature algorithm
-            if (!Der(ref body, out _, out _, out _))
-                return false; // the issuer
-            if (!Der(ref body, out tag, out _, out _) || tag != Sequence)
-                return false; // the validity
-            if (!Der(ref body, out _, out _, out _))
-                return false; // the subject
-            return Der(ref body, out _, out _, out key);
-        }
-
-        /// <summary>Takes one DER element off the front: its tag, its content, and all its bytes.</summary>
-        private static bool Der(scoped ref ReadOnlySpan<byte> data, out byte tag, out ReadOnlySpan<byte> content, out ReadOnlySpan<byte> whole)
-        {
-            tag = 0;
-            content = whole = default;
-            if (data.Length < 2)
-                return false;
-            tag = data[0];
-            int first = data[1];
-            int start;
-            long length;
-            if (first <= 0x7f)
-            {
-                (start, length) = (2, first);
-            }
-            else if (first is >= 0x81 and <= 0x84)
-            {
-                int count = first & 0x7f;
-                if (data.Length < 2 + count)
-                    return false;
-                length = 0;
-                for (int i = 0; i < count; i++)
-                    length = (length << 8) | data[2 + i];
-                start = 2 + count;
-            }
-            else
-            {
-                return false;
-            }
-            if (length > data.Length - start)
-                return false;
-            int end = start + (int)length;
-            content = data[start..end];
-            whole = data[..end];
-            data = data[end..];
-            return true;
         }
 
         private static void CheckContent(FileStream file, Layout layout, IReadOnlyList<(HashAlgorithmName Hash, byte[] Digest)> digests)
