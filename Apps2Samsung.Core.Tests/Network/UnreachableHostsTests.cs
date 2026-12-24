@@ -65,6 +65,20 @@ public sealed class UnreachableHostsTests
         Assert.Equal(new[] { "https://api.github.com/repos/a/one/releases", "https://example.org/repos/a/three/releases" }, server.Asked);
     }
 
+    // Refresh must be a real try: the skip is for the rest of one load, not for the next one.
+    [Fact]
+    public async Task A_new_load_tries_the_host_again()
+    {
+        var server = new Server();
+        var releases = new AddLatestRelease(new HttpClient(server));
+        await releases.GetReleasesWithStatusAsync("https://api.github.com/repos/a/one/releases", "", "One");
+
+        releases.StartLoad();
+        await releases.GetReleasesWithStatusAsync("https://api.github.com/repos/a/one/releases", "", "One");
+
+        Assert.Equal(2, server.Asked.Count);
+    }
+
     [Fact]
     public async Task A_host_that_answers_with_an_error_is_asked_again()
     {

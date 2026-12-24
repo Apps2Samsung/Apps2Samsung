@@ -6,7 +6,9 @@ namespace Apps2Samsung.Network
     /// Hosts that just failed to connect (#1267). A catalog load asks one host for dozens of sources,
     /// one after another; when the first request cannot even set up a connection, every next one
     /// would wait out the same timeout, and the load takes minutes to say what was known after one
-    /// try. A host stays here for a short while only, so the next load tries it again.
+    /// try. This is for the length of one load: a new load, by itself or because someone pressed
+    /// Refresh, clears it and tries every host again. The window is the backstop for a head that
+    /// forgets to.
     /// </summary>
     public sealed class UnreachableHosts
     {
@@ -19,6 +21,9 @@ namespace Apps2Samsung.Network
         public UnreachableHosts(Func<DateTimeOffset>? now = null) => _now = now ?? (() => DateTimeOffset.UtcNow);
 
         public void Mark(string host) => _until[host] = _now() + Window;
+
+        /// <summary>Forgets every host: the next request to each one is a real try.</summary>
+        public void Clear() => _until.Clear();
 
         public bool Contains(string host)
         {

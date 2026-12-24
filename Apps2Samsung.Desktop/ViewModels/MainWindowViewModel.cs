@@ -2244,6 +2244,8 @@ namespace Apps2Samsung.ViewModels
                 var removed = new List<CommunityCatalogRemoved>();
                 var savedAt = new List<DateTimeOffset?>();
                 _multiVersionApps.Clear();
+                // Every load, a Refresh included, tries each host again (#1267).
+                _addLatestRelease.StartLoad();
                 // Fetched alongside the providers; never fails, at worst there are no counts.
                 var stats = _downloadStats.GetAsync(cancellationToken);
                 var manifest = await _providerManifestService.GetAsync();

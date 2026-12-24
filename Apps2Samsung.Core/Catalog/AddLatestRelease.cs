@@ -36,6 +36,12 @@ namespace Apps2Samsung.Helpers.Core
         }
 
         /// <summary>
+        /// Call when a catalog load starts (#1267). A host that did not connect is skipped for the rest
+        /// of one load only: a new load, and so a press on Refresh, tries every host again.
+        /// </summary>
+        public void StartLoad() => _unreachable.Clear();
+
+        /// <summary>
         /// One manifest provider's releases, plus where they came from. <paramref name="Catalog"/>
         /// is the community bundle's <c>catalog.json</c> when the snapshot carried it inline, so the
         /// caller can skip that download too; null means "fetch it yourself if you need it".

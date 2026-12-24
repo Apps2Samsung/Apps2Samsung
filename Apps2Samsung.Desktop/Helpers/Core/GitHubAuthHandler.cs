@@ -42,22 +42,17 @@ namespace Apps2Samsung.Helpers.Core
             _token = token;
         }
 
-        private static HttpClientHandler CreateInnerHandler()
+        private static SocketsHttpHandler CreateInnerHandler()
         {
-            var handler = new HttpClientHandler();
+            // Connections are set up by Core's race (#1267): IPv4 and IPv6 looked up separately,
+            // both tried, and a limit of seconds for a host that does not connect.
+            var handler = Apps2Samsung.Network.RacingConnect.CreateHandler();
 
-            // Explicitly offer modern TLS. Legacy stacks — notably Windows 7 — default to
+            // Explicitly offer modern TLS. Legacy stacks, notably Windows 7, default to
             // TLS 1.0/1.1, which GitHub and Samsung now refuse at the handshake, surfacing as
-            // "The SSL connection could not be established". Requesting 1.2/1.3 lets those TVs
+            // "The SSL connection could not be established". Requesting 1.2/1.3 lets those
             // negotiate TLS 1.2 (the highest Windows 7 SChannel supports when it's enabled).
-            try
-            {
-                handler.SslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13;
-            }
-            catch
-            {
-                try { handler.SslProtocols = SslProtocols.Tls12; } catch { /* fall back to OS default */ }
-            }
+            handler.SslOptions.EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13;
 
             // Validation runs everywhere so that a failing certificate is reported to the user (#656)
             // instead of surfacing as a bare exception a step later. The decision is unchanged:
@@ -68,12 +63,12 @@ namespace Apps2Samsung.Helpers.Core
             var legacyWindows = OperatingSystem.IsWindows() && !OperatingSystem.IsWindowsVersionAtLeast(10);
             var acceptKnownHosts = (!OperatingSystem.IsWindows() && !OperatingSystem.IsMacOS()) || legacyWindows;
 
-            handler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) =>
+            handler.SslOptions.RemoteCertificateValidationCallback = (sender, cert, chain, errors) =>
             {
                 if (errors == SslPolicyErrors.None)
                     return true;
 
-                var host = message.RequestUri?.Host ?? string.Empty;
+                var host = (sender as SslStream)?.TargetHostName ?? string.Empty;
                 var knownHost =
                     host.EndsWith("samsung.com", StringComparison.OrdinalIgnoreCase) ||
                     host.EndsWith("samsungqbe.com", StringComparison.OrdinalIgnoreCase) ||

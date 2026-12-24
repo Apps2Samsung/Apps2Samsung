@@ -73,6 +73,8 @@ public sealed class CatalogService
 		var stats = _downloadStats.GetAsync();
 		var removed = new List<CommunityCatalogRemoved>();
 
+		// Every load, Reload included, tries each host again (#1267).
+		_releases.StartLoad();
 		// Fetch every provider concurrently, one slow/failing source no longer blocks the rest.
 		var tasks = providers.Select(async provider =>
 		{
