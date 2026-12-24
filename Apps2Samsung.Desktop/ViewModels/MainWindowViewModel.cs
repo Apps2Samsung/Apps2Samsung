@@ -1290,11 +1290,12 @@ namespace Apps2Samsung.ViewModels
                 // makes our own connect fail; clear those before scanning.
                 ProcessHelper.KillSdbServers();
 
-                await LoadReleasesAsync(token);
-                token.ThrowIfCancellationRequested();
-
+                // The catalog and the TV scan side by side (#1267): a catalog that cannot connect
+                // took minutes to give up, and the scan waited behind it all that time.
+                var catalog = LoadReleasesAsync(token);
                 SetStatus("ScanningNetwork");
-                await LoadDevicesAsync(token);
+                await Task.WhenAll(catalog, LoadDevicesAsync(token));
+                token.ThrowIfCancellationRequested();
                 CustomWgtPath = AppSettings.Default.CustomWgtPath ?? "";
             }
             catch (OperationCanceledException)
@@ -1463,17 +1464,16 @@ namespace Apps2Samsung.ViewModels
                 // Only load releases and devices if they haven't been loaded yet.
                 // Note: Releases always contains the "Custom WGT / TPK" entry, so we
                 // check for *real* provider releases, not just any entry.
-                if (!HasRealReleases)
-                {
-                    await LoadReleasesAsync(token);
-                    token.ThrowIfCancellationRequested();
-                }
-
+                // Side by side, as at startup (#1267).
+                var catalog = HasRealReleases ? Task.CompletedTask : LoadReleasesAsync(token);
+                var scan = Task.CompletedTask;
                 if (!AvailableDevices.Any(d => d.IpAddress != L("lblOther")))
                 {
                     SetStatus("ScanningNetwork");
-                    await LoadDevicesAsync(token);
+                    scan = LoadDevicesAsync(token);
                 }
+                await Task.WhenAll(catalog, scan);
+                token.ThrowIfCancellationRequested();
 
                 CustomWgtPath = AppSettings.Default.CustomWgtPath ?? "";
             }
@@ -2081,9 +2081,10 @@ namespace Apps2Samsung.ViewModels
         {
             if (!string.IsNullOrEmpty(AppSettings.Default.CustomWgtPath))
             {
+                // Your own file needs no catalog (#1267): a catalog that is still loading, or that
+                // cannot connect, does not hold its install back.
                 var files = AppSettings.Default.CustomWgtPath.Split(';', StringSplitOptions.RemoveEmptyEntries);
                 return files.All(File.Exists) &&
-                       !IsLoading &&
                        IsSelectedDeviceReady;
             }
 
