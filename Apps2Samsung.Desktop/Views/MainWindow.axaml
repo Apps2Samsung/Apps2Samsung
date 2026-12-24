@@ -202,6 +202,20 @@
 							</Grid>
 						</Border>
 
+						<!-- The catalog could not be reached (#1267): what is shown instead, and "Try again". -->
+						<Border Background="{DynamicResource WarnSoftBrush}" CornerRadius="12" Padding="16,12"
+						        IsVisible="{Binding HasCatalogNotice}">
+							<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+								<Ellipse Width="10" Height="10" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center"/>
+								<StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+									<TextBlock Text="{l:Localize lblCatalogNotReached}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap"/>
+									<TextBlock Text="{Binding CatalogNotice}" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+								</StackPanel>
+								<Button Grid.Column="2" Classes="primary" CornerRadius="10" Padding="18,10" VerticalAlignment="Center"
+								        Content="{l:Localize lblTryAgain}" Command="{Binding RefreshCatalogCommand}"/>
+							</Grid>
+						</Border>
+
 						<!-- The TV: name, model + IP, an LED with the status line and the install bar (#755).
 						     Its actions live in the toolbar's ⋯ and the sidebar's TV picker. A TV that isn't
 						     ready yet: clicking the card opens the Developer Mode guide. -->
