@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T00:31:49.1515242+00:00",
+  "generatedAt": "2026-12-24T01:58:48.6214382+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1248",
+      "latestTag": "community-1249",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495427341",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495498252",
           "name": "Tizen Community",
-          "tag_name": "community-1248",
-          "published_at": "2026-12-24T00:30:58Z",
+          "tag_name": "community-1249",
+          "published_at": "2026-12-24T01:58:13Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1248/Pley-native.tpk",
-              "size": 2109510,
-              "digest": "sha256:782ce6c3e8fb3740be7cacc774309899c156951030436fd4b85b07f8570a8861",
-              "package_version": "0.1.26",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/CouchTV.wgt",
+              "size": 34160511,
+              "digest": "sha256:801a46a3f8d4b567e857766f09dff85f2b75e0d0d961f2d49b697038f87ce78a",
+              "package_version": "0.13.45",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+            },
+            {
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald-tizen40.tpk",
+              "size": 1310964,
+              "digest": "sha256:5d79096e76d170dd1baab430dc21f7b766cdfd86b011a846f4c901a12da33c13",
+              "package_version": "0.5.0",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald.tpk",
+              "size": 1320747,
+              "digest": "sha256:24acd2891d34a1257481057d81501ad252374be0f0b9fedc052ad6a36df4351d",
+              "package_version": "0.5.0",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
               "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3734,18 +3758,6 @@
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/CouchTV.wgt",
-              "size": 34160511,
-              "digest": "sha256:7f1432a1fdec38b7e00d832858cbf2cd3243155cda28380a2fb53ee4d8c56e76",
-              "package_version": "0.13.44",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
-            },
-            {
               "name": "Crunchyroll-Custom.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Crunchyroll-Custom.wgt",
               "size": 1760676,
@@ -4078,30 +4090,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd.png",
               "icon_digest": "sha256:d933a40808ec85fe47e1038bfdd0b4a6521c4d112a3c80b8324e8da8ea6cb4cd"
-            },
-            {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald-tizen40.tpk",
-              "size": 1305059,
-              "digest": "sha256:0e7770629a5a7858b894abb12b9e64777a4de5b0be5d3fd290401c66b8b919de",
-              "package_version": "0.4.3",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald.tpk",
-              "size": 1315268,
-              "digest": "sha256:0eef8f94ebf8dd7d29fe305fc5db2aec169464884dbd498ad1ae1e988a85c866",
-              "package_version": "0.4.3",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
               "name": "highdrift.wgt",
@@ -4959,6 +4947,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b.png",
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
+            },
+            {
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1248/Pley-native.tpk",
+              "size": 2109510,
+              "digest": "sha256:782ce6c3e8fb3740be7cacc774309899c156951030436fd4b85b07f8570a8861",
+              "package_version": "0.1.26",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
               "name": "Pley.wgt",
@@ -6355,7 +6355,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1248/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/catalog.json"
         }
       ],
       "catalog": {
@@ -7240,14 +7240,14 @@
             "variant": "CouchTV",
             "repo": "Seagey/couch-tv",
             "host": "github",
-            "version": "0.13.44",
+            "version": "0.13.45",
             "app_id": "CouchTVApp.Home",
             "package_id": "CouchTVApp",
             "required_version": "2.3",
             "added": "2026-12-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1246/CouchTV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/CouchTV.wgt",
             "size": 34160511,
-            "sha256": "7f1432a1fdec38b7e00d832858cbf2cd3243155cda28380a2fb53ee4d8c56e76",
+            "sha256": "801a46a3f8d4b567e857766f09dff85f2b75e0d0d961f2d49b697038f87ce78a",
             "preview_image": "https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-night.jpg"
           },
           {
@@ -7805,14 +7805,14 @@
             "variant": "Tizen 4-8",
             "repo": "iwinties/herald",
             "host": "github",
-            "version": "0.4.3",
+            "version": "0.5.0",
             "app_id": "co.tbrkr.herald.tv",
             "package_id": "co.tbrkr.herald",
             "required_version": "4.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald-tizen40.tpk",
-            "size": 1305059,
-            "sha256": "0e7770629a5a7858b894abb12b9e64777a4de5b0be5d3fd290401c66b8b919de",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald-tizen40.tpk",
+            "size": 1310964,
+            "sha256": "5d79096e76d170dd1baab430dc21f7b766cdfd86b011a846f4c901a12da33c13",
             "flags": [
               "closed-source",
               "freemium"
@@ -7827,14 +7827,14 @@
             "variant": "Tizen 9\u002B",
             "repo": "iwinties/herald",
             "host": "github",
-            "version": "0.4.3",
+            "version": "0.5.0",
             "app_id": "co.tbrkr.herald.tv",
             "package_id": "co.tbrkr.herald",
             "required_version": "9.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Herald.tpk",
-            "size": 1315268,
-            "sha256": "0eef8f94ebf8dd7d29fe305fc5db2aec169464884dbd498ad1ae1e988a85c866",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1249/Herald.tpk",
+            "size": 1320747,
+            "sha256": "24acd2891d34a1257481057d81501ad252374be0f0b9fedc052ad6a36df4351d",
             "flags": [
               "closed-source",
               "freemium"
