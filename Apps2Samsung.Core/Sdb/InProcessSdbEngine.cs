@@ -221,6 +221,20 @@ namespace Apps2Samsung.Sdb
                     progress.Report(percent);
             });
 
+        /// <summary>
+        /// The name pkgcmd removes: the package id. A web app is often given as its application id
+        /// (<c>AprZAARz4r.Jellyfin</c>), whose package id is the ten characters before the dot. A
+        /// native package id has dots of its own (<c>io.github.tizenforge.atl</c>, #1262) and is
+        /// kept whole.
+        /// </summary>
+        internal static string PkgcmdName(string packageId)
+        {
+            var dot = packageId.IndexOf('.');
+            return dot == Apps2Samsung.Install.PackageIdCollisions.IdLength && packageId.Take(dot).All(char.IsAsciiLetterOrDigit)
+                ? packageId[..dot]
+                : packageId;
+        }
+
         public async Task<ProcessResult> UninstallAsync(string tvIpAddress, string packageId) => await RunWithRetry(tvIpAddress, $"uninstall {tvIpAddress} {packageId}", async device =>
         {
             // The TV's refusal in its own words (#1175): what the user is shown when the fallback
@@ -246,7 +260,7 @@ namespace Apps2Samsung.Sdb
             catch
             {
                 // A real refusal (not a dropped link): fall back to pkgcmd, matching the CLI.
-                var pkgName = packageId.Split('.')[0];
+                var pkgName = PkgcmdName(packageId);
                 string fallback;
                 try
                 {

@@ -169,9 +169,10 @@ namespace Apps2Samsung.Install
             if (rename is not null)
                 renamed?.Invoke(rename);
 
-            // The Tizen app/package ids live in the package's config.xml; needed to remove an old
-            // version before install and/or launch the app afterwards.
-            var (appId, packageIdInFile) = await WgtManifest.ReadIdsAsync(wgtPath);
+            // The Tizen app/package ids live in the package's config.xml, or in tizen-manifest.xml for
+            // a native package (#1262); needed to remove an old version before install and/or launch
+            // the app afterwards.
+            var (appId, packageIdInFile) = await WgtManifest.ReadInstallIdsAsync(wgtPath);
 
             // Pre-install Tizen version gate: a package that declares a required_version newer than
             // this TV fails up front with a clear message instead of signing + pushing and getting

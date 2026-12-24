@@ -310,7 +310,7 @@ public static class InstallCommand
             }
 
             // ---- Install ----
-            var (appId, packageId) = await WgtManifest.ReadIdsAsync(packagePath);
+            var (appId, packageId) = await WgtManifest.ReadInstallIdsAsync(packagePath);
             // Updating TV-Store through TV-Store's own relay (#1005): the TV drops this connection
             // while it restarts TV-Store; say so once up front, the install reads its end another way.
             if (await TvStoreSelfUpdate.AppliesAsync(tvIp, packagePath, s.Config.PackageIdRenamesJson, ct))
@@ -340,7 +340,7 @@ public static class InstallCommand
                 renamed: r => rename = r);
 
             // The ids as installed: a rename (#839) changed them after the read above.
-            var (installedAppId, installedPackageId) = await WgtManifest.ReadIdsAsync(packagePath);
+            var (installedAppId, installedPackageId) = await WgtManifest.ReadInstallIdsAsync(packagePath);
             var renamed = !string.Equals(installedPackageId, packageId, StringComparison.Ordinal);
             // Renamed because another app has this id (#1028): say why, the first thing after the result.
             var separate = rename?.CollidedWith is { } other

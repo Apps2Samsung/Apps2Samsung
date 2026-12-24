@@ -264,4 +264,56 @@ public sealed class WgtManifestTests : IDisposable
     {
         Assert.Equal(expected, WgtManifest.ImageExtension(bytes));
     }
+
+    private const string RuntimeManifest = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <manifest xmlns="http://tizen.org/ns/packages" api-version="8" package="io.github.tizenforge.atl" version="0.2.3">
+            <ui-application appid="io.github.tizenforge.atl.ui" exec="TizenForge.Loader.dll" type="dotnet"/>
+        </manifest>
+        """;
+
+    // #1262: an install needs a native package's ids too (open after install, remove first, recovery).
+    [Fact]
+    public async Task ReadInstallIds_NativeTpk_ReadsTheManifest()
+    {
+        var ids = await WgtManifest.ReadInstallIdsAsync(Package("tizen-manifest.xml", RuntimeManifest, "runtime.tpk"));
+
+        Assert.Equal(("io.github.tizenforge.atl.ui", "io.github.tizenforge.atl"), ids);
+    }
+
+    [Fact]
+    public async Task ReadInstallIds_Widget_SameAsReadIds()
+    {
+        var wgt = Package("config.xml", Config);
+
+        Assert.Equal(await WgtManifest.ReadIdsAsync(wgt), await WgtManifest.ReadInstallIdsAsync(wgt));
+    }
+
+    // The rename (#839, #1028) goes by ReadIdsAsync and must keep seeing nothing in a native package.
+    [Fact]
+    public async Task ReadIds_NativeTpk_StaysEmpty()
+    {
+        Assert.Equal((null, null), await WgtManifest.ReadIdsAsync(Package("tizen-manifest.xml", RuntimeManifest, "runtime.tpk")));
+    }
+
+    [Fact]
+    public async Task ReadRequiredVersion_NativeTpk_IsItsApiVersion()
+    {
+        Assert.Equal("8.0", await WgtManifest.ReadRequiredVersionAsync(Package("tizen-manifest.xml", RuntimeManifest, "runtime.tpk")));
+        Assert.Equal("6.5", await WgtManifest.ReadRequiredVersionAsync(
+            Package("tizen-manifest.xml", RuntimeManifest.Replace("api-version=\"8\"", "api-version=\"6.5\""), "other.tpk")));
+        Assert.True(WgtManifest.RequiresNewerTizen(new Version(7, 0), "8.0"));
+        Assert.False(WgtManifest.RequiresNewerTizen(new Version(8, 0), "8.0"));
+    }
+
+    [Theory]
+    [InlineData("AprZAARz4r.Jellyfin", "AprZAARz4r")]
+    [InlineData("AprZAARz4r", "AprZAARz4r")]
+    [InlineData("io.github.tizenforge.atl", "io.github.tizenforge.atl")]
+    [InlineData("org.smarttube.stable", "org.smarttube.stable")]
+    [InlineData("abcdefghij.klm.nop", "abcdefghij")]
+    public void PkgcmdName_KeepsANativePackageIdWhole(string given, string expected)
+    {
+        Assert.Equal(expected, Apps2Samsung.Sdb.InProcessSdbEngine.PkgcmdName(given));
+    }
 }
