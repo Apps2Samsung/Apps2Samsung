@@ -31,7 +31,10 @@ public sealed class WgtInstaller
 		progress?.Invoke("Downloading package…");
 
 		var name = url.Split('/').LastOrDefault()?.Split('?')[0];
-		if (string.IsNullOrWhiteSpace(name) || !name.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase))
+		// A .tpk keeps its extension (#1262): the engine picks the TV's upload folder by it, and the
+		// TV refuses a native package pushed to the web apps' folder.
+		if (string.IsNullOrWhiteSpace(name)
+			|| !(name.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".tpk", StringComparison.OrdinalIgnoreCase)))
 			name = "package.wgt";
 		var dest = Path.Combine(FileSystem.CacheDirectory, name);
 
