@@ -1,6 +1,6 @@
-using static Apps2Samsung.Android.AndroidBinary;
+using static Apps2Samsung.Apk.AndroidBinary;
 
-namespace Apps2Samsung.Android
+namespace Apps2Samsung.Apk
 {
     /// <summary>
     /// The fields of one APK's <c>AndroidManifest.xml</c> that an install on a TV goes by (#1262).

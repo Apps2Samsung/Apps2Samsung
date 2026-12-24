@@ -1,6 +1,6 @@
-using static Apps2Samsung.Android.AndroidBinary;
+using static Apps2Samsung.Apk.AndroidBinary;
 
-namespace Apps2Samsung.Android
+namespace Apps2Samsung.Apk
 {
     /// <summary>The lookup of one resource in <c>resources.arsc</c> (#1262).</summary>
     internal sealed class AndroidResourceTable

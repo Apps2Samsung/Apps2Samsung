@@ -1,8 +1,8 @@
 using System.IO.Compression;
 using System.Text;
-using static Apps2Samsung.Android.AndroidBinary;
+using static Apps2Samsung.Apk.AndroidBinary;
 
-namespace Apps2Samsung.Android
+namespace Apps2Samsung.Apk
 {
     /// <summary>
     /// Reads what an Android app says about itself from its APK files (#1262): the base APK and, for

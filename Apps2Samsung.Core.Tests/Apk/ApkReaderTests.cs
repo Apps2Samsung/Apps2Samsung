@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
-using Apps2Samsung.Android;
+using Apps2Samsung.Apk;
 
-namespace Apps2Samsung.Tests.Android;
+namespace Apps2Samsung.Tests.Apk;
 
 /// <summary>
 /// The APK reader (#1262), against the test APKs of the TizenForge APK wrapper: the same files give
@@ -13,7 +13,7 @@ public sealed class ApkReaderTests : IDisposable
 
     public void Dispose() => Directory.Delete(_dir, recursive: true);
 
-    private static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "Android", "Fixtures", name);
+    private static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "Apk", "Fixtures", name);
 
     private static int PngWidth(byte[] png) => (int)BinaryPrimitives.ReadUInt32BigEndian(png.AsSpan(16, 4));
 

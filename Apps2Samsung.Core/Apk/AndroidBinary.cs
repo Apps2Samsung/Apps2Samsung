@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Text;
 
-namespace Apps2Samsung.Android
+namespace Apps2Samsung.Apk
 {
     /// <summary>
     /// The chunk format that Android's compiled <c>AndroidManifest.xml</c> and <c>resources.arsc</c>

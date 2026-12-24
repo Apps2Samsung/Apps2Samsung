@@ -1,6 +1,6 @@
-using static Apps2Samsung.Android.AndroidBinary;
+using static Apps2Samsung.Apk.AndroidBinary;
 
-namespace Apps2Samsung.Android
+namespace Apps2Samsung.Apk
 {
     /// <summary>The compiled XML of <c>AndroidManifest.xml</c> (#1262): only the starts of elements.</summary>
     internal static class AndroidBinaryXml

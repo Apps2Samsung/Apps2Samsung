@@ -1,4 +1,4 @@
-namespace Apps2Samsung.Android
+namespace Apps2Samsung.Apk
 {
     /// <summary>
     /// What an Android app says about itself (#1262): read from the base APK and its splits by
