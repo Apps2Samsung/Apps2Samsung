@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T07:58:34.5197786+00:00",
+  "generatedAt": "2026-12-24T09:03:12.79748+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1253",
+      "latestTag": "community-1254",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495796630",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/495861812",
           "name": "Tizen Community",
-          "tag_name": "community-1253",
-          "published_at": "2026-12-24T07:57:48Z",
+          "tag_name": "community-1254",
+          "published_at": "2026-12-24T09:02:24Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/AirTizen.wgt",
-              "size": 3842118,
-              "digest": "sha256:7f5e060f4dffc97eefcdcec6f99800ab5d057c77d822cad66e5365503759a05f",
-              "package_version": "2.5.9",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/AirTizen.wgt",
+              "size": 3863207,
+              "digest": "sha256:b5f17cef801facf02d0b3b442624d986d13a7b35532e92d6d84c59c66884df68",
+              "package_version": "2.5.10",
               "app_id": "AirTizen01.AirTizen",
               "package_id": "AirTizen01",
               "required_version": "3.0",
@@ -3280,35 +3280,35 @@
               "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
-              "name": "MonoServer-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer-Tizen6.wgt",
-              "size": 15462751,
-              "digest": "sha256:41d0083689686379a52f4daec13e2963da2efe98c767e5eb63bc9e3f2e594a59",
-              "package_version": "2.0.18",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/Pley.wgt",
+              "size": 538007,
+              "digest": "sha256:88011830614af7ec0076d564c3e60a33ee5ada578dd621812d789318775c092f",
+              "package_version": "0.1.28",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer.wgt",
-              "size": 5307009,
-              "digest": "sha256:dc9d5f21907bfd4676569cc09b4ef4587e806dcb836ddc9fe0559d0084715f7f",
-              "package_version": "2.0.18",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/SalahLauncher.wgt",
+              "size": 28424307,
+              "digest": "sha256:5139e4150d801f1006554558c6c5cf9078a2a3eee3bfd08a56a8186fa308dc43",
+              "package_version": "8.9.277",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "UGREEN-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/UGREEN-TV.wgt",
-              "size": 290371,
-              "digest": "sha256:8dc33e477b0d343ae2f0189f247d8deca3a1a97f47ff30d2c9bab9973109e091",
-              "package_version": "1.12.2",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/UGREEN-TV.wgt",
+              "size": 291584,
+              "digest": "sha256:6047ff1fd13c2d2d3a4faed97cc98c7fc4e6aaf22fef9f6e2a5e28a56f20341a",
+              "package_version": "1.12.3",
               "app_id": "LgvTvApp01.MovieCenter",
               "package_id": "LgvTvApp01",
               "required_version": "2.4",
@@ -4525,6 +4525,30 @@
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
             },
             {
+              "name": "MonoServer-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer-Tizen6.wgt",
+              "size": 15462751,
+              "digest": "sha256:41d0083689686379a52f4daec13e2963da2efe98c767e5eb63bc9e3f2e594a59",
+              "package_version": "2.0.18",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/MonoServer.wgt",
+              "size": 5307009,
+              "digest": "sha256:dc9d5f21907bfd4676569cc09b4ef4587e806dcb836ddc9fe0559d0084715f7f",
+              "package_version": "2.0.18",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
               "name": "Moonfin-Lica-Fork.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Moonfin-Lica-Fork.wgt",
               "size": 15125659,
@@ -4973,18 +4997,6 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Pley.wgt",
-              "size": 538007,
-              "digest": "sha256:d84298140ea166405bfcf9b96a3a624067487fc70ce650a606b33b1db488c064",
-              "package_version": "0.1.28",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5259,18 +5271,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/SalahLauncher.wgt",
-              "size": 28421936,
-              "digest": "sha256:18b506340405446b5e563edf040c922d796587fca52fec6376c706f5a280a28e",
-              "package_version": "8.9.275",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -6367,7 +6367,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/catalog.json"
         }
       ],
       "catalog": {
@@ -6581,14 +6581,14 @@
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "2.5.9",
+            "version": "2.5.10",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "3.0",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/AirTizen.wgt",
-            "size": 3842118,
-            "sha256": "7f5e060f4dffc97eefcdcec6f99800ab5d057c77d822cad66e5365503759a05f"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/AirTizen.wgt",
+            "size": 3863207,
+            "sha256": "b5f17cef801facf02d0b3b442624d986d13a7b35532e92d6d84c59c66884df68"
           },
           {
             "file": "AmbientTV.wgt",
@@ -9288,9 +9288,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/Pley.wgt",
             "size": 538007,
-            "sha256": "d84298140ea166405bfcf9b96a3a624067487fc70ce650a606b33b1db488c064"
+            "sha256": "88011830614af7ec0076d564c3e60a33ee5ada578dd621812d789318775c092f"
           },
           {
             "file": "Prairie.tpk",
@@ -9742,14 +9742,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.275",
+            "version": "8.9.277",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1247/SalahLauncher.wgt",
-            "size": 28421936,
-            "sha256": "18b506340405446b5e563edf040c922d796587fca52fec6376c706f5a280a28e"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/SalahLauncher.wgt",
+            "size": 28424307,
+            "sha256": "5139e4150d801f1006554558c6c5cf9078a2a3eee3bfd08a56a8186fa308dc43"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -11170,14 +11170,14 @@
             "variant": "UGREEN-TV",
             "repo": "mjl371/ugreen-tv-tizen",
             "host": "github",
-            "version": "1.12.2",
+            "version": "1.12.3",
             "app_id": "LgvTvApp01.MovieCenter",
             "package_id": "LgvTvApp01",
             "required_version": "2.4",
             "added": "2026-12-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1253/UGREEN-TV.wgt",
-            "size": 290371,
-            "sha256": "8dc33e477b0d343ae2f0189f247d8deca3a1a97f47ff30d2c9bab9973109e091"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1254/UGREEN-TV.wgt",
+            "size": 291584,
+            "sha256": "6047ff1fd13c2d2d3a4faed97cc98c7fc4e6aaf22fef9f6e2a5e28a56f20341a"
           },
           {
             "file": "UltimatiumTube-Tizen50.wgt",
