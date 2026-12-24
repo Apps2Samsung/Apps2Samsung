@@ -124,6 +124,18 @@ is present in Apps2Samsung:
 - [Samsung/webIDE-common-tizentv](https://github.com/Samsung/webIDE-common-tizentv) (Apache-2.0)
 - [reisxd/tizen.js](https://github.com/reisxd/tizen.js) (GPL-3.0)
 
+### Ported from TizenForge
+
+The APK reader in `Apps2Samsung.Core/Apk/` (the compiled Android manifest, the resource table
+and the rules for an app in several parts) is a C# port of parts of the
+[TizenForge APK wrapper](https://github.com/TizenForge/apk-wrapper), so that Apps2Samsung reads an
+Android app the way TizenForge's own tool does. The test APKs in
+`Apps2Samsung.Core.Tests/Apk/Fixtures/` are that project's test files, unchanged; they are not
+part of a release build.
+
+> GPL-3.0-only
+> Copyright (C) 2026 TizenForge contributors
+
 ---
 
 ## 6. Reporting an omission

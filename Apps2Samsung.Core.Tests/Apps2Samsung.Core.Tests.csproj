@@ -21,6 +21,10 @@
   <ItemGroup>
     <None Include="Catalog\Repositories\Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- The test APKs of the TizenForge APK wrapper (#1262); see Apk/Fixtures/README.md. -->
+  <ItemGroup>
+    <None Include="Apk\Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Apps2Samsung.Core\Apps2Samsung.Core.csproj" />
   </ItemGroup>
