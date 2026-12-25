@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:52:39.4355262+00:00",
+  "generatedAt": "2026-12-25T07:58:08.370321+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1274",
+      "latestTag": "community-1277",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496986713",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497082310",
           "name": "Tizen Community",
-          "tag_name": "community-1274",
-          "published_at": "2026-12-25T05:51:57Z",
+          "tag_name": "community-1277",
+          "published_at": "2026-12-25T07:57:30Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AIOStreams-Native-Nightly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1274/AIOStreams-Native-Nightly.tpk",
-              "size": 25525379,
-              "digest": "sha256:72c48784544a590717458f30cd93e4a806dc3dbe289c9c061c1c0687d3810119",
-              "package_version": "0.17.26135",
-              "app_id": "io.github.viren070.aiostreams",
-              "package_id": "io.github.viren070.aiostreams",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/Auger.wgt",
+              "size": 3311127,
+              "digest": "sha256:5be01c6f2c305f5f1bb800e167559825008e342be56b9ac4cc2741009413112e",
+              "package_version": "1.0.4",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3350,6 +3350,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
               "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
+            },
+            {
+              "name": "AIOStreams-Native-Nightly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1274/AIOStreams-Native-Nightly.tpk",
+              "size": 25525379,
+              "digest": "sha256:72c48784544a590717458f30cd93e4a806dc3dbe289c9c061c1c0687d3810119",
+              "package_version": "0.17.26135",
+              "app_id": "io.github.viren070.aiostreams",
+              "package_id": "io.github.viren070.aiostreams",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
             },
             {
               "name": "AIOStreams-Official.wgt",
@@ -3554,18 +3566,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Auger.wgt",
-              "size": 3310983,
-              "digest": "sha256:8e2d278af1338baa799910d01363940cb41a40396123f0e8f3c0ad07ccf200f5",
-              "package_version": "1.0.2",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -6551,7 +6551,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1274/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/catalog.json"
         }
       ],
       "catalog": {
@@ -7136,14 +7136,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.0.2",
+            "version": "1.0.4",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Auger.wgt",
-            "size": 3310983,
-            "sha256": "8e2d278af1338baa799910d01363940cb41a40396123f0e8f3c0ad07ccf200f5"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/Auger.wgt",
+            "size": 3311127,
+            "sha256": "5be01c6f2c305f5f1bb800e167559825008e342be56b9ac4cc2741009413112e"
           },
           {
             "file": "Baobab.wgt",
