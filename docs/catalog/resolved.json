@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:33:13.4404182+00:00",
+  "generatedAt": "2026-12-25T11:32:32.9676889+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,46 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1278",
+      "latestTag": "community-1279",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497184187",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497257234",
           "name": "Tizen Community",
-          "tag_name": "community-1278",
-          "published_at": "2026-12-25T10:02:41Z",
+          "tag_name": "community-1279",
+          "published_at": "2026-12-25T11:32:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Auger.wgt",
+              "size": 3311321,
+              "digest": "sha256:582a0de8052b29397dc03685418019ddc2084b76a6d952f218d8aab2f8e05fc6",
+              "package_version": "1.0.5",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Famcue.wgt",
+              "size": 427326,
+              "digest": "sha256:060fa4a113347d5212e91e100352b4fb37e020b3b31ea35c50ac298b8545998d",
+              "package_version": "3.0.12",
+              "app_id": "FamcueV3T0.FamcueTest",
+              "package_id": "FamcueV3T0",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+            },
+            {
               "name": "FLOH-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/FLOH-IPTV.wgt",
-              "size": 705985,
-              "digest": "sha256:43dc858d9fe84646e2a1bcb54151d01d7e0a1c3fcb750a5f57af0c754d6c554e",
-              "package_version": "1.8.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/FLOH-IPTV.wgt",
+              "size": 705984,
+              "digest": "sha256:eb10899f036d8f98edb80fe30c453daf825970982cad331a63c8546cd7c31556",
+              "package_version": "1.8.1",
               "app_id": "FloTvPlay1.FloTV",
               "package_id": "FloTvPlay1",
               "required_version": "3.0",
@@ -3280,28 +3304,64 @@
               "icon_digest": "sha256:0e4596557f2dadb39fa2295f7b2ba36e253940aeaa9ecd3f0e2906d57ae4688d"
             },
             {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Nour-TV.wgt",
-              "size": 770815,
-              "digest": "sha256:d4d51983674cdb6052ac7055f0f7e7195c31274f69031ee2a0db2c4d401a54ed",
-              "package_version": "1.13.26",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+              "name": "Free-Player.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Free-Player.wgt",
+              "size": 176885,
+              "digest": "sha256:cadccbb1bd81321615b8941b07756f402110feea12873ff867c80c663a6b46ee",
+              "package_version": "1.17.6",
+              "app_id": "FrPlayer01.FreePlayer",
+              "package_id": "FrPlayer01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/253484ac8379afad776df4585e0ea1898dbee9717427a368a98bbd3be2f9d636.png",
+              "icon_digest": "sha256:253484ac8379afad776df4585e0ea1898dbee9717427a368a98bbd3be2f9d636"
             },
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Reelo.wgt",
-              "size": 13997093,
-              "digest": "sha256:8739045f47cbbb90e02906a804929c9ffec122333b5c815a1910d8df27386546",
-              "package_version": "0.17.66",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+              "name": "Heisuca.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Heisuca.wgt",
+              "size": 2209310,
+              "digest": "sha256:d7e5c5b5472644cd872201a3623e5503d3745f4b8bb2c302d2c00ab15f4492f5",
+              "package_version": "0.10.4",
+              "app_id": "HeisucaApp.Heisuca",
+              "package_id": "HeisucaApp",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655.png",
+              "icon_digest": "sha256:b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655"
+            },
+            {
+              "name": "HourlyArt.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/HourlyArt.wgt",
+              "size": 1110605,
+              "digest": "sha256:cd00fa7d77d3a1febcc604d2454e74ea6c71da6b60965f0dd8a6c5927aacb691",
+              "package_version": "1.3.0",
+              "app_id": "HrlyArt4K0.HourlyArt",
+              "package_id": "HrlyArt4K0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/538fe1e2a39d04e2c2b3ab7ceb754352cdf35da2c2e003321d7572e25a1580eb.png",
+              "icon_digest": "sha256:538fe1e2a39d04e2c2b3ab7ceb754352cdf35da2c2e003321d7572e25a1580eb"
+            },
+            {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/NuvioTV-Official.wgt",
+              "size": 18272460,
+              "digest": "sha256:ff9307040506603cef7b27704e7d087ce39e8ad2fb337b44247d9d8fad98a04d",
+              "package_version": "1.8.2",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
+              "name": "Velvet-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Velvet-TV.wgt",
+              "size": 94343,
+              "digest": "sha256:644517c473ddc4dd444bdb25e7b90053ea18123636f59f8983180eaf4efa41f0",
+              "package_version": "__VELVET_TV_VERSION__",
+              "app_id": "VelvetTV00.VelvetTV",
+              "package_id": "VelvetTV00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
+              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3590,18 +3650,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/Auger.wgt",
-              "size": 3311127,
-              "digest": "sha256:5be01c6f2c305f5f1bb800e167559825008e342be56b9ac4cc2741009413112e",
-              "package_version": "1.0.4",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -3960,18 +4008,6 @@
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
             },
             {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Famcue.wgt",
-              "size": 427447,
-              "digest": "sha256:780e203f3f4e924979a901407a0aca26f25f04a5357fca64a2bad9d66d0cfd2f",
-              "package_version": "3.0.11",
-              "app_id": "FamcueV3T0.FamcueTest",
-              "package_id": "FamcueV3T0",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
-            },
-            {
               "name": "FCastReceiver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FCastReceiver.wgt",
               "size": 6669120,
@@ -4030,18 +4066,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77.png",
               "icon_digest": "sha256:cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77"
-            },
-            {
-              "name": "Free-Player.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1258/Free-Player.wgt",
-              "size": 175050,
-              "digest": "sha256:712bc0714527404d1ac98ffee61f441975af7ab5dde77457f8bffd1164cf7c3e",
-              "package_version": "1.17.4",
-              "app_id": "FrPlayer01.FreePlayer",
-              "package_id": "FrPlayer01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/253484ac8379afad776df4585e0ea1898dbee9717427a368a98bbd3be2f9d636.png",
-              "icon_digest": "sha256:253484ac8379afad776df4585e0ea1898dbee9717427a368a98bbd3be2f9d636"
             },
             {
               "name": "FreeMyTV.wgt",
@@ -4174,18 +4198,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220.png",
               "icon_digest": "sha256:cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220"
-            },
-            {
-              "name": "HourlyArt.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1238/HourlyArt.wgt",
-              "size": 1104935,
-              "digest": "sha256:441ba49c7eb0a6d14516a907571ca1249df508ebead72ffc2a12097a4b2fa6fb",
-              "package_version": "1.2.0",
-              "app_id": "HrlyArt4K0.HourlyArt",
-              "package_id": "HrlyArt4K0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/538fe1e2a39d04e2c2b3ab7ceb754352cdf35da2c2e003321d7572e25a1580eb.png",
-              "icon_digest": "sha256:538fe1e2a39d04e2c2b3ab7ceb754352cdf35da2c2e003321d7572e25a1580eb"
             },
             {
               "name": "HyperTizen.tpk",
@@ -4769,6 +4781,18 @@
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
             },
             {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Nour-TV.wgt",
+              "size": 770815,
+              "digest": "sha256:d4d51983674cdb6052ac7055f0f7e7195c31274f69031ee2a0db2c4d401a54ed",
+              "package_version": "1.13.26",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
               "name": "Nuvio-Legacy-tizen4.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
               "size": 37478878,
@@ -4827,18 +4851,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/NuvioTV-Official.wgt",
-              "size": 18097500,
-              "digest": "sha256:21d2db3a70a832d4c6898d9a7276957363b94f1b54c936dde85d047402860060",
-              "package_version": "1.8.1",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "Nyx.wgt",
@@ -5103,6 +5115,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Reelo.wgt",
+              "size": 13997093,
+              "digest": "sha256:8739045f47cbbb90e02906a804929c9ffec122333b5c815a1910d8df27386546",
+              "package_version": "0.17.66",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -6345,18 +6369,6 @@
               "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
             },
             {
-              "name": "Velvet-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/Velvet-TV.wgt",
-              "size": 94343,
-              "digest": "sha256:19df9911aaf646638ec1a6ed409ea64029b4108e82c568ed5bca3eb1d7293a43",
-              "package_version": "__VELVET_TV_VERSION__",
-              "app_id": "VelvetTV00.VelvetTV",
-              "package_id": "VelvetTV00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
-              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
-            },
-            {
               "name": "Vemm.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Vemm.wgt",
               "size": 291215,
@@ -6551,7 +6563,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/catalog.json"
         }
       ],
       "catalog": {
@@ -7136,14 +7148,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/Auger.wgt",
-            "size": 3311127,
-            "sha256": "5be01c6f2c305f5f1bb800e167559825008e342be56b9ac4cc2741009413112e"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Auger.wgt",
+            "size": 3311321,
+            "sha256": "582a0de8052b29397dc03685418019ddc2084b76a6d952f218d8aab2f8e05fc6"
           },
           {
             "file": "Baobab.wgt",
@@ -7750,14 +7762,14 @@
             "variant": "Famcue",
             "repo": "VMrenato/famcue-downloads",
             "host": "github",
-            "version": "3.0.11",
+            "version": "3.0.12",
             "app_id": "FamcueV3T0.FamcueTest",
             "package_id": "FamcueV3T0",
             "required_version": "4.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1269/Famcue.wgt",
-            "size": 427447,
-            "sha256": "780e203f3f4e924979a901407a0aca26f25f04a5357fca64a2bad9d66d0cfd2f",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Famcue.wgt",
+            "size": 427326,
+            "sha256": "060fa4a113347d5212e91e100352b4fb37e020b3b31ea35c50ac298b8545998d",
             "flags": [
               "closed-source"
             ]
@@ -7825,14 +7837,14 @@
             "variant": "FLOH-IPTV",
             "repo": "kingflooow/floh-iptv",
             "host": "github",
-            "version": "1.8.0",
+            "version": "1.8.1",
             "app_id": "FloTvPlay1.FloTV",
             "package_id": "FloTvPlay1",
             "required_version": "3.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/FLOH-IPTV.wgt",
-            "size": 705985,
-            "sha256": "43dc858d9fe84646e2a1bcb54151d01d7e0a1c3fcb750a5f57af0c754d6c554e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/FLOH-IPTV.wgt",
+            "size": 705984,
+            "sha256": "eb10899f036d8f98edb80fe30c453daf825970982cad331a63c8546cd7c31556",
             "flags": [
               "closed-source"
             ]
@@ -7895,14 +7907,14 @@
             "variant": "Free-Player",
             "repo": "Amedeo2027/free-player",
             "host": "github",
-            "version": "1.17.4",
+            "version": "1.17.6",
             "app_id": "FrPlayer01.FreePlayer",
             "package_id": "FrPlayer01",
             "required_version": "5.0",
             "added": "2026-12-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1258/Free-Player.wgt",
-            "size": 175050,
-            "sha256": "712bc0714527404d1ac98ffee61f441975af7ab5dde77457f8bffd1164cf7c3e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Free-Player.wgt",
+            "size": 176885,
+            "sha256": "cadccbb1bd81321615b8941b07756f402110feea12873ff867c80c663a6b46ee",
             "flags": [
               "closed-source",
               "paid"
@@ -8056,6 +8068,23 @@
             }
           },
           {
+            "file": "Heisuca.wgt",
+            "name": "Heisuca",
+            "description": "Jellyfin and Plex client for Samsung TVs from 2022 on (Tizen 6.5 or newer), with a Brazilian Portuguese interface. Plays from your own server; no content included.",
+            "category": "media",
+            "variant": "Heisuca",
+            "repo": "CaioGuerras/heisuca",
+            "host": "github",
+            "version": "0.10.4",
+            "app_id": "HeisucaApp.Heisuca",
+            "package_id": "HeisucaApp",
+            "required_version": "6.5",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Heisuca.wgt",
+            "size": 2209310,
+            "sha256": "d7e5c5b5472644cd872201a3623e5503d3745f4b8bb2c302d2c00ab15f4492f5"
+          },
+          {
             "file": "Herald-tizen40.tpk",
             "name": "Herald",
             "description": "Show smart home alerts and live cameras over your show. Free with optional TV Pro for more controls and shared replies. Samsung Tizen 4.0\u002B preview.",
@@ -8142,14 +8171,14 @@
             "variant": "HourlyArt",
             "repo": "JungeJ/hourly-art-tv",
             "host": "github",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "app_id": "HrlyArt4K0.HourlyArt",
             "package_id": "HrlyArt4K0",
             "required_version": "5.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1238/HourlyArt.wgt",
-            "size": 1104935,
-            "sha256": "441ba49c7eb0a6d14516a907571ca1249df508ebead72ffc2a12097a4b2fa6fb"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/HourlyArt.wgt",
+            "size": 1110605,
+            "sha256": "cd00fa7d77d3a1febcc604d2454e74ea6c71da6b60965f0dd8a6c5927aacb691"
           },
           {
             "file": "HyperTizen.tpk",
@@ -9220,14 +9249,14 @@
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.8.1",
+            "version": "1.8.2",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1235/NuvioTV-Official.wgt",
-            "size": 18097500,
-            "sha256": "21d2db3a70a832d4c6898d9a7276957363b94f1b54c936dde85d047402860060"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/NuvioTV-Official.wgt",
+            "size": 18272460,
+            "sha256": "ff9307040506603cef7b27704e7d087ce39e8ad2fb337b44247d9d8fad98a04d"
           },
           {
             "file": "Nyx.wgt",
@@ -11806,9 +11835,9 @@
             "package_id": "VelvetTV00",
             "required_version": "5.5",
             "added": "2026-08-09",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1239/Velvet-TV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Velvet-TV.wgt",
             "size": 94343,
-            "sha256": "19df9911aaf646638ec1a6ed409ea64029b4108e82c568ed5bca3eb1d7293a43"
+            "sha256": "644517c473ddc4dd444bdb25e7b90053ea18123636f59f8983180eaf4efa41f0"
           },
           {
             "file": "Vemm.wgt",
