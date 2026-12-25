@@ -1,7 +1,7 @@
-UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRHjC/qoFw6kemzkL0cn/Q+BERl1bPV7SJhuByHyTrPdljt9bNvDK/BL217XONRa1xSl+wOhTuH4zIpKj/FRImIReC6/E19rCGFHsXCFFoSbsVASZnC4cgFishfSKzP92rO1iJpVN/ERBRRWC+jX2ITAsgnhvAJBVq12axBpc/SRzzrRN2Cjwgr7gZzekHfTd/d8zaR4Kfvy8+eHQBzK1vyemkgV5WatMr2URQhJId9Hgubm6bdq0aRKkEZ7C32SW0WpalIPT+SZBUmp7DtwCEtQ4Esi+i3AHG0rKQA7NJVQozVvtVNLidrpYeiX1uyQxP/GZ5/uas38PvK15BYo83AIlE4U6LbmK7DJX11qkIQxoO8fbTWFPhcKsSXxo/u/mjoIKtiggvzGuHl1VlGoTLgDD6kc/Tuj/1B0hxu+kCt5XrHnif5
+JZ53ZNayBZXhSmLq6qnHkXqNkDhtSWuiwvpIeq+KJXkVm+QPyvcALRHp2y4/5wjXm+CRys4RSQaS2pL6wrTHk7yQde83djXQFlFiSonXhg7wdvtCLhEf4z0Oiif6WKRqmhfSARJ+MEF/Jq6TYrE62OW25v1tQnL4xajLO9BV8qtAguFVnV99wE5ELcHy3DxQ/SY4riKDiBWFF6Rnz4omXDWUbSEcjzQrX/z/3ov0MdFMbXA+bHhRmI1YDdpU0pXTxgVhgVvbSGTo/7FHTKTTZ0VYCxhFGfJsXkHd/k1u+2PYuyA7NRoSRrNRwIsgrdCuPqVdfgbfnBtcJ+ee7L49V6zqIpJuaTcT+h7dYxT6UVldWImBDmY7BMLkU7+H86DtUaKgljKQnSaduy+C/Ln4lbDJXH+MI883IamIgMEsmXNakCHb8dSwzzfUBHfqLotl9S9WS5rZi0TCkPdo5rJpr9GB1B3QxdDZcCbWP42QyiK1pg7qV6XrEheHx5ssOg8J
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T07:58:08.370321+00:00",
+  "generatedAt": "2026-12-25T10:03:30.8544947+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,51 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1277",
+      "latestTag": "community-1278",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497082310",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497184187",
           "name": "Tizen Community",
-          "tag_name": "community-1277",
-          "published_at": "2026-12-25T07:57:30Z",
+          "tag_name": "community-1278",
+          "published_at": "2026-12-25T10:02:41Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/Auger.wgt",
-              "size": 3311127,
-              "digest": "sha256:5be01c6f2c305f5f1bb800e167559825008e342be56b9ac4cc2741009413112e",
-              "package_version": "1.0.4",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+              "name": "FLOH-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/FLOH-IPTV.wgt",
+              "size": 705985,
+              "digest": "sha256:43dc858d9fe84646e2a1bcb54151d01d7e0a1c3fcb750a5f57af0c754d6c554e",
+              "package_version": "1.8.0",
+              "app_id": "FloTvPlay1.FloTV",
+              "package_id": "FloTvPlay1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/0e4596557f2dadb39fa2295f7b2ba36e253940aeaa9ecd3f0e2906d57ae4688d.png",
+              "icon_digest": "sha256:0e4596557f2dadb39fa2295f7b2ba36e253940aeaa9ecd3f0e2906d57ae4688d"
+            },
+            {
+              "name": "Nour-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Nour-TV.wgt",
+              "size": 770815,
+              "digest": "sha256:d4d51983674cdb6052ac7055f0f7e7195c31274f69031ee2a0db2c4d401a54ed",
+              "package_version": "1.13.26",
+              "app_id": "NourTV1234.NourTV",
+              "package_id": "NourTV1234",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
+              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Reelo.wgt",
+              "size": 13997093,
+              "digest": "sha256:8739045f47cbbb90e02906a804929c9ffec122333b5c815a1910d8df27386546",
+              "package_version": "0.17.66",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3567,6 +3591,18 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/Auger.wgt",
+              "size": 3311127,
+              "digest": "sha256:5be01c6f2c305f5f1bb800e167559825008e342be56b9ac4cc2741009413112e",
+              "package_version": "1.0.4",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baobab.wgt",
@@ -3971,18 +4007,6 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/58b3745531064a1a0d8f159698cbc3a651ed8cbe5365acc63e78ba0cedd4e634.png",
               "icon_digest": "sha256:58b3745531064a1a0d8f159698cbc3a651ed8cbe5365acc63e78ba0cedd4e634"
-            },
-            {
-              "name": "FLOH-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FLOH-IPTV.wgt",
-              "size": 680155,
-              "digest": "sha256:b6f144fa49f358c409d4b581bababd6d33f9b00daf1f67ee05f3eaf7cfab330d",
-              "package_version": "1.7.0",
-              "app_id": "FloTvPlay1.FloTV",
-              "package_id": "FloTvPlay1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/0e4596557f2dadb39fa2295f7b2ba36e253940aeaa9ecd3f0e2906d57ae4688d.png",
-              "icon_digest": "sha256:0e4596557f2dadb39fa2295f7b2ba36e253940aeaa9ecd3f0e2906d57ae4688d"
             },
             {
               "name": "FnTV.wgt",
@@ -4746,18 +4770,6 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
               "icon_digest": "sha256:2f61baeaa4121c466de428d1975588b055e2532753e763a57ee1dc80f42ec0c3"
             },
             {
-              "name": "Nour-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Nour-TV.wgt",
-              "size": 768896,
-              "digest": "sha256:cffe94583cd62d3615e38b011909f748ba5442d25f0a46ddc4e4ea67aee97bb7",
-              "package_version": "1.13.25",
-              "app_id": "NourTV1234.NourTV",
-              "package_id": "NourTV1234",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034.png",
-              "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
-            },
-            {
               "name": "Nuvio-Legacy-tizen4.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
               "size": 37478878,
@@ -5092,18 +5104,6 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Reelo.wgt",
-              "size": 13989226,
-              "digest": "sha256:e90a75ac918d9b83ca4f3b5261a1844adbf10bfd182d970f16731d93f57a862a",
-              "package_version": "0.17.65",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -6552,7 +6552,7 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1277/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/catalog.json"
         }
       ],
       "catalog": {
@@ -7826,14 +7826,14 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
             "variant": "FLOH-IPTV",
             "repo": "kingflooow/floh-iptv",
             "host": "github",
-            "version": "1.7.0",
+            "version": "1.8.0",
             "app_id": "FloTvPlay1.FloTV",
             "package_id": "FloTvPlay1",
             "required_version": "3.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FLOH-IPTV.wgt",
-            "size": 680155,
-            "sha256": "b6f144fa49f358c409d4b581bababd6d33f9b00daf1f67ee05f3eaf7cfab330d",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/FLOH-IPTV.wgt",
+            "size": 705985,
+            "sha256": "43dc858d9fe84646e2a1bcb54151d01d7e0a1c3fcb750a5f57af0c754d6c554e",
             "flags": [
               "closed-source"
             ]
@@ -9110,14 +9110,14 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
             "variant": "Nour-TV",
             "repo": "Amedeo2027/nour-tv",
             "host": "github",
-            "version": "1.13.25",
+            "version": "1.13.26",
             "app_id": "NourTV1234.NourTV",
             "package_id": "NourTV1234",
             "required_version": "4.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1244/Nour-TV.wgt",
-            "size": 768896,
-            "sha256": "cffe94583cd62d3615e38b011909f748ba5442d25f0a46ddc4e4ea67aee97bb7",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Nour-TV.wgt",
+            "size": 770815,
+            "sha256": "d4d51983674cdb6052ac7055f0f7e7195c31274f69031ee2a0db2c4d401a54ed",
             "flags": [
               "paid"
             ]
@@ -9678,14 +9678,14 @@ UatxBu3Jrz9rSXQLtEP6jmv+9l05qL7WzhWb6NF5HbQ/YXm2/KP9NyxmKFJiOWAu7fm5jZOm+TlCXGRH
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.65",
+            "version": "0.17.66",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Reelo.wgt",
-            "size": 13989226,
-            "sha256": "e90a75ac918d9b83ca4f3b5261a1844adbf10bfd182d970f16731d93f57a862a",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1278/Reelo.wgt",
+            "size": 13997093,
+            "sha256": "8739045f47cbbb90e02906a804929c9ffec122333b5c815a1910d8df27386546",
             "flags": [
               "closed-source"
             ]
