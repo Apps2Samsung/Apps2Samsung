@@ -1,7 +1,7 @@
-no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQjfBIH1vc3G6LCwZ35bw9ItGXjHtvYyxL31wI+yUpaxA9wKTYKMeLnpeOSUb8T0ap7npR+qFfCa81BgP67aRvSQk7D563a5OIP0f3I7MuMkL3PNzKGj8ZjhBzMTVxhx5AxPodiD0hkNdxQvAYVrJ/kmNvTwJhgz3/cEsR8RxJQAYKM+dIKUy9wOrRUK9vjcd4R+HCJpsS+DbTvX1BII3/ywiLSUdh4XquImjZBcv4HHQJyWbDm9OJdaYQOsNeuzRYDK6HdISCxzEGHK2dnPq983G75maN4I0KAQgvfnGd4JSNEgj0vUKuL0th5ECgvOlKx6ETDnv6O/aKlqsW7peK3nVc5YVn+JwlHFpymSlkUJQEzLOLymwPjhqluVQ2mVvms5RcHS4xQHAGhMLSt3ax98FDQb2rZQgJnV1UTzA2H0Dx2Fv+3
+sQ13T+eMQVEjVv7mMN8oKv5R089LmTVkSXmm86jAbJc9zb/piJqHeHO3Dx2TtmlaRMgXK02gpVfx/7xrBlqWkK/28GNmrt+tpiyXA8hSFJl/s4XGDti44tFp5pyT0rBfv7r8+3qtNTld9/4Hf3sf+VHQkAwGlNUFeCEPJ0vcf2yn47adTmiZ7xtTB73WFCZ5f96Ul/mUAEoRF8jWy744UtXNK3q5QTFWAM/PoExnjodwTTnKpPuMZujVUlmm3qvsuYKsVJaBu5YwWnkv/z8PegrH3R1sXHKr3+vvsHcCvGei9DAn8ZVpCmhXnl7mT4wXx4vECofPZ7+KjfxDT3/wQJqjohwCDUD1Nh+8KbU2+khF2J+Up5wr3I/NOQ7cBuSH2ygGKjIFxhDvybdBOeTx9iUAo/F61bPWWfqZwKZU5jwaYUcUEv07GPanLyhBpyjoDgGGh02+t6bm9lzU4butSX9XK4MTxkla0bb1kvw+se9LyK/jil/hujslbNoae3P0
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T11:57:53.9545203+00:00",
+  "generatedAt": "2026-12-25T13:26:52.7359799+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,39 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1281",
+      "latestTag": "community-1282",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497276641",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497350367",
           "name": "Tizen Community",
-          "tag_name": "community-1281",
-          "published_at": "2026-12-25T11:57:15Z",
+          "tag_name": "community-1282",
+          "published_at": "2026-12-25T13:26:13Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1281/Kinora.wgt",
-              "size": 35368,
-              "digest": "sha256:8fac5f25053aa8189b0faa878d9f38ae97fc31d28697531be938c73884708a83",
-              "package_version": "0.1.28",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1282/Kinora.wgt",
+              "size": 37060,
+              "digest": "sha256:c84877add732e98d0efbf598cd703dab811b2c8b03b92e98c2a1ea1419dc2785",
+              "package_version": "0.1.29",
               "app_id": "KinoraTV01.Kinora",
               "package_id": "KinoraTV01",
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
               "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1282/KMTV.wgt",
+              "size": 696749,
+              "digest": "sha256:6edf81525e960cbd74f0880df91d807df9a46f817ac584789b2889103de8b896",
+              "package_version": "1.0.309",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
+              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4356,18 +4368,6 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1266/KMTV.wgt",
-              "size": 696155,
-              "digest": "sha256:b0aabec704e5fea9680773dd077f813d80e2b1c5ba4f7d42b60111ec20003c19",
-              "package_version": "1.0.307",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e.png",
-              "icon_digest": "sha256:b854253c5b189671f02d319d2053f0e7a0c015767530186e970745f71990490e"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -6576,7 +6576,7 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1281/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1282/catalog.json"
         }
       ],
       "catalog": {
@@ -7304,7 +7304,7 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
           {
             "file": "BroTV-Tizen5.wgt",
             "name": "Bro: TV",
-            "description": "A fast, simple player for the IPTV service you already have. Add your own Xtream or M3U source; Bro: TV includes no channels, films or playlists. Live TV, movies and series, profiles, subtitles, MKV playback.",
+            "description": "A fast, simple player for the IPTV service you already have. Add your own Xtream login (free account required); Bro: TV includes no channels, films or playlists. Live TV, movies and series, profiles, subtitles, MKV playback.",
             "category": "iptv",
             "group": "Bro: TV",
             "variant": "Tizen 5 (older TVs)",
@@ -7325,7 +7325,7 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
           {
             "file": "BroTV.wgt",
             "name": "Bro: TV",
-            "description": "A fast, simple player for the IPTV service you already have. Add your own Xtream or M3U source; Bro: TV includes no channels, films or playlists. Live TV, movies and series, profiles, subtitles, MKV playback.",
+            "description": "A fast, simple player for the IPTV service you already have. Add your own Xtream login (free account required); Bro: TV includes no channels, films or playlists. Live TV, movies and series, profiles, subtitles, MKV playback.",
             "category": "iptv",
             "group": "Bro: TV",
             "variant": "Tizen 6 and newer",
@@ -8453,14 +8453,14 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.28",
+            "version": "0.1.29",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1281/Kinora.wgt",
-            "size": 35368,
-            "sha256": "8fac5f25053aa8189b0faa878d9f38ae97fc31d28697531be938c73884708a83"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1282/Kinora.wgt",
+            "size": 37060,
+            "sha256": "c84877add732e98d0efbf598cd703dab811b2c8b03b92e98c2a1ea1419dc2785"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -8491,14 +8491,14 @@ no8Q0cYCkZL97RxABv5ah6G2rEgv2wDcdTxSv9zK5FvNxBMkmTIYsBTOXXi9ba7Ukmd/xLqWwG3cdtQj
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.307",
+            "version": "1.0.309",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1266/KMTV.wgt",
-            "size": 696155,
-            "sha256": "b0aabec704e5fea9680773dd077f813d80e2b1c5ba4f7d42b60111ec20003c19",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1282/KMTV.wgt",
+            "size": 696749,
+            "sha256": "6edf81525e960cbd74f0880df91d807df9a46f817ac584789b2889103de8b896",
             "flags": [
               "closed-source",
               "self-updating"
