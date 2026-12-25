@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T23:57:25.8194004+00:00",
+  "generatedAt": "2026-12-25T01:58:48.123429+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1270",
+      "latestTag": "community-1271",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496737630",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496821755",
           "name": "Tizen Community",
-          "tag_name": "community-1270",
-          "published_at": "2026-12-24T23:56:44Z",
+          "tag_name": "community-1271",
+          "published_at": "2026-12-25T01:58:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "MaccaTV-2.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1270/MaccaTV-2.wgt",
-              "size": 441106,
-              "digest": "sha256:9c761be64d9e95162f772fa9e27e3d609b161b768a43a53d3969525eee0f17db",
-              "package_version": "1.4.1",
-              "app_id": "MaccaTV001.MaccaTV",
-              "package_id": "MaccaTV001",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
-              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/Vetro.wgt",
+              "size": 2226727,
+              "digest": "sha256:f980045d4835eb729771f421571f84e84352ba424e51fa28d0663a6399cc0f29",
+              "package_version": "0.7.9",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4487,6 +4487,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
               "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
+            },
+            {
+              "name": "MaccaTV-2.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1270/MaccaTV-2.wgt",
+              "size": 441106,
+              "digest": "sha256:9c761be64d9e95162f772fa9e27e3d609b161b768a43a53d3969525eee0f17db",
+              "package_version": "1.4.1",
+              "app_id": "MaccaTV001.MaccaTV",
+              "package_id": "MaccaTV001",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
+              "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
             },
             {
               "name": "Mdluex-IPTV.wgt",
@@ -6357,18 +6369,6 @@
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1227/Vetro.wgt",
-              "size": 2226725,
-              "digest": "sha256:cfddc0bbff93a2ba1850525ed1b5cbf2a1f1e7c9642ae576ea250ce2efa7aa07",
-              "package_version": "0.7.9",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
-            },
-            {
               "name": "VetroPhysmapPersist.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
               "size": 1614220,
@@ -6539,7 +6539,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1270/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/catalog.json"
         }
       ],
       "catalog": {
@@ -11811,9 +11811,9 @@
             "package_id": "vetrotvapp",
             "required_version": "6.0",
             "added": "2026-10-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1227/Vetro.wgt",
-            "size": 2226725,
-            "sha256": "cfddc0bbff93a2ba1850525ed1b5cbf2a1f1e7c9642ae576ea250ce2efa7aa07",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/Vetro.wgt",
+            "size": 2226727,
+            "sha256": "f980045d4835eb729771f421571f84e84352ba424e51fa28d0663a6399cc0f29",
             "user_settings": {
               "help_url": "https://github.com/andrearicci93/vetro/blob/main/app/docs/INSTALLATION.md",
               "file": "",
