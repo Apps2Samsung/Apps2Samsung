@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:05:10.9519329+00:00",
+  "generatedAt": "2026-12-25T05:47:12.7404404+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,28 +3257,16 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1271",
+      "latestTag": "community-1273",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496821755",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496983162",
           "name": "Tizen Community",
-          "tag_name": "community-1271",
-          "published_at": "2026-12-25T01:58:12Z",
+          "tag_name": "community-1273",
+          "published_at": "2026-12-25T05:46:34Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/Vetro.wgt",
-              "size": 2226727,
-              "digest": "sha256:f980045d4835eb729771f421571f84e84352ba424e51fa28d0663a6399cc0f29",
-              "package_version": "0.7.9",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
-            },
             {
               "name": "1-MakkaIPTVPro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/1-MakkaIPTVPro.wgt",
@@ -6369,6 +6357,18 @@
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/Vetro.wgt",
+              "size": 2226727,
+              "digest": "sha256:f980045d4835eb729771f421571f84e84352ba424e51fa28d0663a6399cc0f29",
+              "package_version": "0.7.9",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
+            {
               "name": "VetroPhysmapPersist.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
               "size": 1614220,
@@ -6539,7 +6539,7 @@
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1273/catalog.json"
         }
       ],
       "catalog": {
@@ -7604,7 +7604,7 @@
           {
             "file": "DRSAT-PRO.wgt",
             "name": "DRSAT PRO",
-            "description": "7-day free trial from the first playlist, then a paid activation per TV (by WhatsApp). Media player for Samsung Tizen TVs: live TV with guide, movies and series from your own M3U or Xtream playlist, managed from your phone at pro.drnablus.com. English and Arabic. No channels or subscription included.",
+            "description": "Player for your own M3U or Xtream playlists, managed at pro.drnablus.com. 7-day free trial, then paid activation per TV. No channels included.",
             "category": "iptv",
             "variant": "DRSAT-PRO",
             "repo": "muathlahlabat/DRSAT-PRO-Samsung",

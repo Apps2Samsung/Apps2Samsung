@@ -1,7 +1,7 @@
-avGdRLnTNGZziHDDzQH3Ssq1YPRX7A+iMkERwgbNM5cZPHX439WtpFVSPqh6fVWAZPx6QEOuorOHPuj5Uh0nS4t2bX+lFoxX1szM1Vn+VEr1ZcaHlqas+YItpz/2nVod9JU0m+EaOz8223WZLvmugWW3BA7doYoIXc5auin3JpzIgFACCwouRYjQA2upPGcYa5RUt3ExBel4wc49WHfsyVl+WV2VGxwtQH9In+b8YqhrKsHbEtF/l9pJgUAjEgnZosb3UD8FBEwskeYcewfL977qOhONka+6+U+DkQq98jcYQS31UT8KDzRTn0YOUwgkzgwxlZSPYtspgeSzJUj57YJJbEzAdXDRM9YIev9wV1hzjl8yKFkyWIGSN2JpwExhHtSC2QLt/Vh9KU4jGykw/Iae6GUPq0aw6HjgHHEnOUtDpdE12vz3DM9zDK96G70FknmdDZ/besIZQO9NrGfP7NycTvfSP5IDKgnXdJ348+JsVmyOruwU1g0vDozmmlAH
+bsjgbf3hYiXJ6kCtgEqYXQoxqb3HPZ8TAu/TipKa86q7+zCCovglw3k52LovELqVtnyhFqMO7/n17YNfaUBCg+d4FgTE6951aiBX5SXjifzC0BcnoQEPL3fie6z3lRlSKuskCG1K/7Co8FRzaXOPZ3meLtBaMfRNZ8gDnGKluAlOYgZNQssY6F4qpiakMjQ/3RcNymvIeSWfFdbIzKJtz/3OgTDq1hWcIObPwIW9IK/ppOughhrO9xXCAFru2i/iuigcP4AR4G+/TtG1KcStDANiDY+j2fU+1S6CK97/fJuguXl1x/7Rdj04S0llFEegbcbw7H/5HrSC+H5uSzc6JwOztRO6NKQIhHcUo5flRePo+8NZVYQdd5B6Vs/B55jR+uktgVqB0bqNPSRuRpK0G4c8aeS2l9bblD4fl4b2SvHKIXtL0Iqd8YAvAGBdsOdyY+vHcNNCcj4Lh7lC1zBQ8oyB3fdv9BF9TSddDEqBV5OOOHaBQKfl7qQZ9GMam/IR
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:05:10.9519329+00:00",
+  "generatedAt": "2026-12-25T05:47:12.7404404+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,28 +3258,16 @@ avGdRLnTNGZziHDDzQH3Ssq1YPRX7A+iMkERwgbNM5cZPHX439WtpFVSPqh6fVWAZPx6QEOuorOHPuj5
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1271",
+      "latestTag": "community-1273",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496821755",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496983162",
           "name": "Tizen Community",
-          "tag_name": "community-1271",
-          "published_at": "2026-12-25T01:58:12Z",
+          "tag_name": "community-1273",
+          "published_at": "2026-12-25T05:46:34Z",
           "draft": false,
           "prerelease": false,
           "assets": [
-            {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/Vetro.wgt",
-              "size": 2226727,
-              "digest": "sha256:f980045d4835eb729771f421571f84e84352ba424e51fa28d0663a6399cc0f29",
-              "package_version": "0.7.9",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
-            },
             {
               "name": "1-MakkaIPTVPro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/1-MakkaIPTVPro.wgt",
@@ -6370,6 +6358,18 @@ avGdRLnTNGZziHDDzQH3Ssq1YPRX7A+iMkERwgbNM5cZPHX439WtpFVSPqh6fVWAZPx6QEOuorOHPuj5
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/Vetro.wgt",
+              "size": 2226727,
+              "digest": "sha256:f980045d4835eb729771f421571f84e84352ba424e51fa28d0663a6399cc0f29",
+              "package_version": "0.7.9",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
+            {
               "name": "VetroPhysmapPersist.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
               "size": 1614220,
@@ -6540,7 +6540,7 @@ avGdRLnTNGZziHDDzQH3Ssq1YPRX7A+iMkERwgbNM5cZPHX439WtpFVSPqh6fVWAZPx6QEOuorOHPuj5
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1271/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1273/catalog.json"
         }
       ],
       "catalog": {
@@ -7605,7 +7605,7 @@ avGdRLnTNGZziHDDzQH3Ssq1YPRX7A+iMkERwgbNM5cZPHX439WtpFVSPqh6fVWAZPx6QEOuorOHPuj5
           {
             "file": "DRSAT-PRO.wgt",
             "name": "DRSAT PRO",
-            "description": "7-day free trial from the first playlist, then a paid activation per TV (by WhatsApp). Media player for Samsung Tizen TVs: live TV with guide, movies and series from your own M3U or Xtream playlist, managed from your phone at pro.drnablus.com. English and Arabic. No channels or subscription included.",
+            "description": "Player for your own M3U or Xtream playlists, managed at pro.drnablus.com. 7-day free trial, then paid activation per TV. No channels included.",
             "category": "iptv",
             "variant": "DRSAT-PRO",
             "repo": "muathlahlabat/DRSAT-PRO-Samsung",
