@@ -1,7 +1,7 @@
-t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcnxB3+2V6a7qO8cvF1QMK8BfH3RxHgzp496RZOgDW+OaW3TdrXUp2z3YbOyFP5uXmuZRh7R0czjfmkszVKo3VLL6V0ecJusCuKGF6WE/Ls0y7Re/G/NXpfdCb5V88cW7z2oYi0T7SYtHGUgX8JdxMlAi8eO+Ev7Q2yLOZZ6fT5ZLKfmfXzk3I8AyT1zAY59j4GLmHlo+FmHQV8HHf7Z1nvbsC3hgeo85B043Km6zO9RiPVeiusxWMH1XAN1MmyM63vkpJBtdVrrZ64k4ESKurPPJDP6LBwP3oxwyqKJAAd4RMu/1B/VFSMSvBGSruBmynRwNy/gnRd/vKnw7xFNsUBKg8a8Awl3uowTSW5WqSdLxTuG8zVpy61BAYry9wV+Ksz5XNsvI8nZn27Relj4zhzkj9ktACl9z4HS6NgDZcX4CiOCuDr
+eE1o7U0D4rtpE27HxfL63rozMWIYjWo4W6wTlup5skNwCihsa7I3NFfZnC+fSYB5BijaUk0/Xxr8FCv6k9reO0uTEtDCJQiU4VSYk72cLcjKMOV9J4rBk64+Ll7W5OOhEsebJsr+BZs3zKiqJg7c94laGKUiIF+Tzv2o3CsA4K7gmmgiFRPfIXmyc8tiL4q58Z+iPqyAlo8oCvDu+lBbFo1ufXvBz0gd5G2RH2q3XohbNkRPxNlbyno74sDSNCZupP3/YbGg+cMEPPXKXaAEDoysmZ++4/0bVfV81OK95OCwToqrI0LxHIVu56HUJMDrDhjf4fXoST9H6nyYlehEQMGVjsEgmTdnh4LASsqf3CtG8GGkZtnS90mIuERLnBuY0QpvTyCgJqJdidHCjqKNou6/Aa45QLLFGagDxeC2pTQcfC3+9B7zd0BN87Hmi6At7EMu7Zn+x7lI9D70zVPe9wZdeYLQBOeoDhWt6EfsX9ZDY0ZQs05nhdFaeRfLRx9R
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T19:48:25.8578824+00:00",
+  "generatedAt": "2026-12-25T20:22:54.1519624+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,51 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1299",
+      "latestTag": "community-1302",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497666103",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497692388",
           "name": "Tizen Community",
-          "tag_name": "community-1299",
-          "published_at": "2026-12-25T19:47:50Z",
+          "tag_name": "community-1302",
+          "published_at": "2026-12-25T20:22:13Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Baloney.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1299/Baloney.tpk",
-              "size": 707576,
-              "digest": "sha256:3a787dea5d8c166308566a2de2b97747bb133ec184d5272b8ad9dc4a73bf2f63",
-              "package_version": "1.0.0",
-              "app_id": "org.duntik.tvbrekhnya",
-              "package_id": "org.duntik.tvbrekhnya",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b.png",
-              "icon_digest": "sha256:5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b"
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/AirTizen.wgt",
+              "size": 4118523,
+              "digest": "sha256:a9edb6cb9117e792c25024ca04277e155185e5682a7c855a2f17c1d714320383",
+              "package_version": "3.1.0",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
+            },
+            {
+              "name": "HLSStreamPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/HLSStreamPlayer.wgt",
+              "size": 290819,
+              "digest": "sha256:1f4ca054721780031567506a9dcf17d72d2d7a70ff22d2129934ee5160b3eafd",
+              "package_version": "1.3.1",
+              "app_id": "HLSStrmPly.HLSStreamPlayer",
+              "package_id": "HLSStrmPly",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220.png",
+              "icon_digest": "sha256:cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220"
+            },
+            {
+              "name": "Xenon.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/Xenon.tpk",
+              "size": 2511981,
+              "digest": "sha256:6e514801a38e358637356ec9ca7f71d70aae738912c080a262e7e6bb0a69d02e",
+              "package_version": "1.0.9",
+              "app_id": "com.projectxenon.tv",
+              "package_id": "com.projectxenon.tv",
+              "required_version": "10",
+              "icon": "https://apps2samsung.com/catalog/icons/d9fcb19b978488fc19b680320be93dd3a1dbb2786006b79612ebc05433f99fd5.png",
+              "icon_digest": "sha256:d9fcb19b978488fc19b680320be93dd3a1dbb2786006b79612ebc05433f99fd5"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3399,18 +3423,6 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235.png",
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
-            },
-            {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1285/AirTizen.wgt",
-              "size": 4061248,
-              "digest": "sha256:f50c02fa375ca0b3f262c6c2d2dd1a9764c7995cb1a657485b8ae1975f21db59",
-              "package_version": "3.0.3",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
               "name": "AmbientTV.wgt",
@@ -3579,6 +3591,18 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
               "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "Baloney.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1299/Baloney.tpk",
+              "size": 707576,
+              "digest": "sha256:3a787dea5d8c166308566a2de2b97747bb133ec184d5272b8ad9dc4a73bf2f63",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvbrekhnya",
+              "package_id": "org.duntik.tvbrekhnya",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b.png",
+              "icon_digest": "sha256:5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b"
             },
             {
               "name": "Baobab.wgt",
@@ -4223,18 +4247,6 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
               "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
-            },
-            {
-              "name": "HLSStreamPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1266/HLSStreamPlayer.wgt",
-              "size": 290257,
-              "digest": "sha256:f9931cb79cc39eb6aef631a78965e31cdb650bfa0a97d39a15cb8b2bf7b23f46",
-              "package_version": "1.3.0",
-              "app_id": "HLSStrmPly.HLSStreamPlayer",
-              "package_id": "HLSStrmPly",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220.png",
-              "icon_digest": "sha256:cc5fa2094e432624e8db7eec95d3f20ad10c7f52d76f8672a2a1ae54e2665220"
             },
             {
               "name": "HourlyArt.wgt",
@@ -6726,7 +6738,7 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1299/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/catalog.json"
         }
       ],
       "catalog": {
@@ -6960,14 +6972,14 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
             "variant": "AirTizen",
             "repo": "MrHumanRebel/airtizen",
             "host": "github",
-            "version": "3.0.3",
+            "version": "3.1.0",
             "app_id": "AirTizen01.AirTizen",
             "package_id": "AirTizen01",
             "required_version": "2.4",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1285/AirTizen.wgt",
-            "size": 4061248,
-            "sha256": "f50c02fa375ca0b3f262c6c2d2dd1a9764c7995cb1a657485b8ae1975f21db59"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/AirTizen.wgt",
+            "size": 4118523,
+            "sha256": "a9edb6cb9117e792c25024ca04277e155185e5682a7c855a2f17c1d714320383"
           },
           {
             "file": "AmbientTV.wgt",
@@ -8425,14 +8437,14 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
             "variant": "HLSStreamPlayer",
             "repo": "yavuzKomecoglu/hls-stream-player",
             "host": "github",
-            "version": "1.3.0",
+            "version": "1.3.1",
             "app_id": "HLSStrmPly.HLSStreamPlayer",
             "package_id": "HLSStrmPly",
             "required_version": "3.0",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1266/HLSStreamPlayer.wgt",
-            "size": 290257,
-            "sha256": "f9931cb79cc39eb6aef631a78965e31cdb650bfa0a97d39a15cb8b2bf7b23f46"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/HLSStreamPlayer.wgt",
+            "size": 290819,
+            "sha256": "1f4ca054721780031567506a9dcf17d72d2d7a70ff22d2129934ee5160b3eafd"
           },
           {
             "file": "HourlyArt.wgt",
@@ -12481,6 +12493,23 @@ t7TgV/XGkTT/eDwjNjwZXM7BCDflaKRVuYd6yja6iITGN3oKDczYIoXzKI7h/9NAaold5hkWzfF2TQcn
               "self-updating"
             ],
             "preview_image": "https://raw.githubusercontent.com/Balgio-ca/wiim-app-tizen-samsung-tv/main/docs/images/now-playing.jpg"
+          },
+          {
+            "file": "Xenon.tpk",
+            "name": "Xenon",
+            "description": "Clean, easy-to-use streaming UI for movies, TV shows, and anime on Samsung TVs.",
+            "category": "streaming",
+            "variant": "Xenon",
+            "repo": "ebnkdesigns/project-xenon",
+            "host": "github",
+            "version": "1.0.9",
+            "app_id": "com.projectxenon.tv",
+            "package_id": "com.projectxenon.tv",
+            "required_version": "10",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1302/Xenon.tpk",
+            "size": 2511981,
+            "sha256": "6e514801a38e358637356ec9ca7f71d70aae738912c080a262e7e6bb0a69d02e"
           },
           {
             "file": "Xtivio-IPTV.wgt",
