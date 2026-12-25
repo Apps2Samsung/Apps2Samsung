@@ -1,7 +1,7 @@
-bsjgbf3hYiXJ6kCtgEqYXQoxqb3HPZ8TAu/TipKa86q7+zCCovglw3k52LovELqVtnyhFqMO7/n17YNfaUBCg+d4FgTE6951aiBX5SXjifzC0BcnoQEPL3fie6z3lRlSKuskCG1K/7Co8FRzaXOPZ3meLtBaMfRNZ8gDnGKluAlOYgZNQssY6F4qpiakMjQ/3RcNymvIeSWfFdbIzKJtz/3OgTDq1hWcIObPwIW9IK/ppOughhrO9xXCAFru2i/iuigcP4AR4G+/TtG1KcStDANiDY+j2fU+1S6CK97/fJuguXl1x/7Rdj04S0llFEegbcbw7H/5HrSC+H5uSzc6JwOztRO6NKQIhHcUo5flRePo+8NZVYQdd5B6Vs/B55jR+uktgVqB0bqNPSRuRpK0G4c8aeS2l9bblD4fl4b2SvHKIXtL0Iqd8YAvAGBdsOdyY+vHcNNCcj4Lh7lC1zBQ8oyB3fdv9BF9TSddDEqBV5OOOHaBQKfl7qQZ9GMam/IR
+dBwwXIP+HVspYb2xJDICvrI+vwf/+gfHqS1HDA300blI+p0MFRekG7BvqZL3do2sqvJlbDUpx/O4xL1/RnqG3YgUOLqyi40IHbBoZAmMxRDwdUEZsZi6FUIFWXNH6rixEEGoRLhrg78wuXX17+7nPMm4tYujpG7j4hX+XWjr1iPf8W48EtnV88RyyhUxulCF7EVyw+jnU079zcnu/nMT1v4jyNF/Dq8WtAW/+Yuo3D4IbKwStOMNskhtl9ulf0RgoCyqrY7ELCefP92QR+Zzabr554fQ1iGY/sTMdK6ZELz2n4fleUE/espwkEue/fKrw0T4i7hO3VgAp20dP6MO7M9lDkmkwBOSOLOg9bNlIjihAQUMxS5tZuVEKBIHavUWmFQkFmJw5ZAsLCxLiveyI5n1mF7riA9t6+vbsgckF4x2hZFmNIZextb9gFDJIwl4S5B6JgKvmqUfQz6V1U3A/QDM4zxJkOMQHq2o7ktJKKKsKgDpzz2HEE/Uh66BYViR
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T05:47:12.7404404+00:00",
+  "generatedAt": "2026-12-25T05:52:39.4355262+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,28 @@ bsjgbf3hYiXJ6kCtgEqYXQoxqb3HPZ8TAu/TipKa86q7+zCCovglw3k52LovELqVtnyhFqMO7/n17YNf
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1273",
+      "latestTag": "community-1274",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496983162",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/496986713",
           "name": "Tizen Community",
-          "tag_name": "community-1273",
-          "published_at": "2026-12-25T05:46:34Z",
+          "tag_name": "community-1274",
+          "published_at": "2026-12-25T05:51:57Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "AIOStreams-Native-Nightly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1274/AIOStreams-Native-Nightly.tpk",
+              "size": 25525379,
+              "digest": "sha256:72c48784544a590717458f30cd93e4a806dc3dbe289c9c061c1c0687d3810119",
+              "package_version": "0.17.26135",
+              "app_id": "io.github.viren070.aiostreams",
+              "package_id": "io.github.viren070.aiostreams",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+            },
             {
               "name": "1-MakkaIPTVPro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/1-MakkaIPTVPro.wgt",
@@ -6540,7 +6552,7 @@ bsjgbf3hYiXJ6kCtgEqYXQoxqb3HPZ8TAu/TipKa86q7+zCCovglw3k52LovELqVtnyhFqMO7/n17YNf
               "digest": "sha256:882efc33330330a90ff3405f42a5a4ddd7ab99cb9ccf0ef72e249bec02141d99"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1273/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1274/catalog.json"
         }
       ],
       "catalog": {
@@ -6690,6 +6702,24 @@ bsjgbf3hYiXJ6kCtgEqYXQoxqb3HPZ8TAu/TipKa86q7+zCCovglw3k52LovELqVtnyhFqMO7/n17YNf
             "size": 3490821,
             "sha256": "04972299484fc91d467ad6673792f345a78ef84b61fd9321201939def55e7d31",
             "preview_image": "https://raw.githubusercontent.com/helalaou/AeroTizen/main/docs/screenshots/home.png"
+          },
+          {
+            "file": "AIOStreams-Native-Nightly.tpk",
+            "name": "AIOStreams (Native)",
+            "description": "Official native AIOStreams client for Samsung TVs running Tizen 4.0 or later (2018\u002B). Nightly build.",
+            "category": "streaming",
+            "group": "AIOStreams",
+            "variant": "Official Native \u00B7 Tizen 4\u002B (Nightly)",
+            "repo": "Viren070/AIOStreams",
+            "host": "github",
+            "version": "0.17.26135",
+            "app_id": "io.github.viren070.aiostreams",
+            "package_id": "io.github.viren070.aiostreams",
+            "required_version": "4.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1274/AIOStreams-Native-Nightly.tpk",
+            "size": 25525379,
+            "sha256": "72c48784544a590717458f30cd93e4a806dc3dbe289c9c061c1c0687d3810119"
           },
           {
             "file": "AIOStreams-Official.wgt",
