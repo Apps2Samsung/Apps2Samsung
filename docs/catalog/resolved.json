@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T19:39:48.6012429+00:00",
+  "generatedAt": "2026-12-25T19:44:27.8488452+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,63 +3257,147 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1287",
+      "latestTag": "community-1298",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497659254",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497662871",
           "name": "Tizen Community",
-          "tag_name": "community-1287",
-          "published_at": "2026-12-25T19:38:59Z",
+          "tag_name": "community-1298",
+          "published_at": "2026-12-25T19:43:45Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "BroTV-Tizen5.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/BroTV-Tizen5.wgt",
-              "size": 399473,
-              "digest": "sha256:2a823d596517920fd81b5d6d3e2a72b1840267f4fe72220f6d55449be87a0e48",
-              "package_version": "1.1.4",
-              "app_id": "CrossHrzn5.BroTV",
-              "package_id": "CrossHrzn5",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
-              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
-            },
-            {
-              "name": "BroTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/BroTV.wgt",
-              "size": 391962,
-              "digest": "sha256:ae114dacdce8f7d5187f760ab874506e0024866a54be3ad16f6917a2db69f7b5",
-              "package_version": "1.1.4",
-              "app_id": "CrossHoriz.BroTV",
-              "package_id": "CrossHoriz",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
-              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
-            },
-            {
-              "name": "Famcue.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/Famcue.wgt",
-              "size": 430319,
-              "digest": "sha256:2d945d48a54a92f036515ba02b0458b27597293d462ce33a5b72aa106e41128a",
-              "package_version": "3.0.15",
-              "app_id": "FamcueV3T0.FamcueTest",
-              "package_id": "FamcueV3T0",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
-              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
-            },
-            {
-              "name": "FiveLetters.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/FiveLetters.tpk",
-              "size": 591565,
-              "digest": "sha256:997fb1db0b2027be34c1999aceb01e756dcdf696b33ca431470da4ffee19ef33",
+              "name": "Codewords.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Codewords.tpk",
+              "size": 544695,
+              "digest": "sha256:734101e8ab934f80346a80a2deb2ef00f0c4862193023bdda21954b8639d288c",
               "package_version": "1.0.0",
-              "app_id": "org.duntik.tvfiveletters",
-              "package_id": "org.duntik.tvfiveletters",
+              "app_id": "org.duntik.tvcodenames",
+              "package_id": "org.duntik.tvcodenames",
               "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2.png",
-              "icon_digest": "sha256:1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2"
+              "icon": "https://apps2samsung.com/catalog/icons/2550be0d0edd71166bd7ab15308128814998180214d379f0e7afd48fe1ba8a51.png",
+              "icon_digest": "sha256:2550be0d0edd71166bd7ab15308128814998180214d379f0e7afd48fe1ba8a51"
+            },
+            {
+              "name": "DoodleParty.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/DoodleParty.tpk",
+              "size": 609606,
+              "digest": "sha256:4d2dc495d64da3bf29542381954339dcc5170eb1fd836b10e35bd8ee488fb104",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvrisovalka",
+              "package_id": "org.duntik.tvrisovalka",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/6d59b53732e832c809f0849c15b6b780b0d9dd8a8d3596599958a0a1ab87fa98.png",
+              "icon_digest": "sha256:6d59b53732e832c809f0849c15b6b780b0d9dd8a8d3596599958a0a1ab87fa98"
+            },
+            {
+              "name": "Geo.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Geo.tpk",
+              "size": 1410473,
+              "digest": "sha256:2a82ad91e666e61128cb32b94b77a09e2ba95800453d413c04f5a19716a48742",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvgeo",
+              "package_id": "org.duntik.tvgeo",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/905db8e5adcfc55821eac1de1475c57cf7788bd7057bf2477e888658ffe96219.png",
+              "icon_digest": "sha256:905db8e5adcfc55821eac1de1475c57cf7788bd7057bf2477e888658ffe96219"
+            },
+            {
+              "name": "HatGame.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/HatGame.tpk",
+              "size": 601883,
+              "digest": "sha256:4cfb45b62c16dcc42d3cb50dbdc9862d456b4c9a007fd2303cc89d1d3edcd7da",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvhat",
+              "package_id": "org.duntik.tvhat",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/074b26c49276116cf40044b90b5ddf6c7c528cabbfdb656c30665fa84c9b8ce9.png",
+              "icon_digest": "sha256:074b26c49276116cf40044b90b5ddf6c7c528cabbfdb656c30665fa84c9b8ce9"
+            },
+            {
+              "name": "Mafia.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Mafia.tpk",
+              "size": 587980,
+              "digest": "sha256:2240313e505ce86dfd7efb8aa9f449c24819e0a2e3a6d0ce265156f281d497d6",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvmafia",
+              "package_id": "org.duntik.tvmafia",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff.png",
+              "icon_digest": "sha256:d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff"
+            },
+            {
+              "name": "Quiz.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Quiz.tpk",
+              "size": 860936,
+              "digest": "sha256:715e0cd5cccc4a37713502edbf22b37496d10b249b99b20cf9de8986b96e3fbc",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvquiz",
+              "package_id": "org.duntik.tvquiz",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3c6a47d63f00cb9e6e33f7ae6d03f194723e9be15df23bf7b150d1e0f2b7916f.png",
+              "icon_digest": "sha256:3c6a47d63f00cb9e6e33f7ae6d03f194723e9be15df23bf7b150d1e0f2b7916f"
+            },
+            {
+              "name": "QuizBoard.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/QuizBoard.tpk",
+              "size": 679403,
+              "digest": "sha256:c784b4bd31a78589ab429a49c30c4279e2718508ef7e0901e78ccac44bb963e7",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvsvoya",
+              "package_id": "org.duntik.tvsvoya",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d743c701d73b201afb8751970a1b533c63a55bc920982754bea64673b14d5aa8.png",
+              "icon_digest": "sha256:d743c701d73b201afb8751970a1b533c63a55bc920982754bea64673b14d5aa8"
+            },
+            {
+              "name": "SameWavelength.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/SameWavelength.tpk",
+              "size": 617700,
+              "digest": "sha256:7b8fb35fde3cef7184a834bd5da8561345d3544871737eb2ea4f455932b205ab",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvwavelength",
+              "package_id": "org.duntik.tvwavelength",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/bf528e96d601c1584729e56d78baf9138382b183bdf3e17fcc015f2d34ec91c7.png",
+              "icon_digest": "sha256:bf528e96d601c1584729e56d78baf9138382b183bdf3e17fcc015f2d34ec91c7"
+            },
+            {
+              "name": "Spy.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Spy.tpk",
+              "size": 610148,
+              "digest": "sha256:6fc15f7deeaf048a93ed21201808aa511dcaf4b3135e869ab3c18d18a6ea0ddc",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvspy",
+              "package_id": "org.duntik.tvspy",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d390305e6c824471ea5b325ed6dbe158632d834af339d64de9f57514190b208b.png",
+              "icon_digest": "sha256:d390305e6c824471ea5b325ed6dbe158632d834af339d64de9f57514190b208b"
+            },
+            {
+              "name": "Timeline.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Timeline.tpk",
+              "size": 603421,
+              "digest": "sha256:d863aef8f18b10e44f174df8178429c71e06f6dbb3cda060116e6ece859982c5",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvtimeline",
+              "package_id": "org.duntik.tvtimeline",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/51232772c16758ba6b147bece31370f2d8eaa92381917967a81a8e120372807d.png",
+              "icon_digest": "sha256:51232772c16758ba6b147bece31370f2d8eaa92381917967a81a8e120372807d"
+            },
+            {
+              "name": "WhoAmI.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/WhoAmI.tpk",
+              "size": 592496,
+              "digest": "sha256:6a674bb02a092099c2c3c183bd6559b218842acc1392998d515f12e4fe2a1f0c",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvwhoami",
+              "package_id": "org.duntik.tvwhoami",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4bff504f7ae210c3593d657a5f9ecb06429a477ccdc9488f45f33bf434dc9ccc.png",
+              "icon_digest": "sha256:4bff504f7ae210c3593d657a5f9ecb06429a477ccdc9488f45f33bf434dc9ccc"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3674,6 +3758,30 @@
               "icon_digest": "sha256:b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c"
             },
             {
+              "name": "BroTV-Tizen5.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/BroTV-Tizen5.wgt",
+              "size": 399473,
+              "digest": "sha256:2a823d596517920fd81b5d6d3e2a72b1840267f4fe72220f6d55449be87a0e48",
+              "package_version": "1.1.4",
+              "app_id": "CrossHrzn5.BroTV",
+              "package_id": "CrossHrzn5",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
+              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
+            },
+            {
+              "name": "BroTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/BroTV.wgt",
+              "size": 391962,
+              "digest": "sha256:ae114dacdce8f7d5187f760ab874506e0024866a54be3ad16f6917a2db69f7b5",
+              "package_version": "1.1.4",
+              "app_id": "CrossHoriz.BroTV",
+              "package_id": "CrossHoriz",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4.png",
+              "icon_digest": "sha256:20a29156372f289219ef2a529e2605a31b6f295182927807b9a8e4c37258eca4"
+            },
+            {
               "name": "CalmBook.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/CalmBook.wgt",
               "size": 45017600,
@@ -3948,6 +4056,18 @@
               "icon_digest": "sha256:796e575da2340640b428bcef6312cfddcde61f0de87c3177333208988d8aceda"
             },
             {
+              "name": "Famcue.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/Famcue.wgt",
+              "size": 430319,
+              "digest": "sha256:2d945d48a54a92f036515ba02b0458b27597293d462ce33a5b72aa106e41128a",
+              "package_version": "3.0.15",
+              "app_id": "FamcueV3T0.FamcueTest",
+              "package_id": "FamcueV3T0",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996.png",
+              "icon_digest": "sha256:348d3591f4ad3812f9fe08c1ea4fc55388b57642e437987e8e5fd425a33ef996"
+            },
+            {
               "name": "FCastReceiver.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/FCastReceiver.wgt",
               "size": 6669120,
@@ -3970,6 +4090,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409.png",
               "icon_digest": "sha256:2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409"
+            },
+            {
+              "name": "FiveLetters.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/FiveLetters.tpk",
+              "size": 591565,
+              "digest": "sha256:997fb1db0b2027be34c1999aceb01e756dcdf696b33ca431470da4ffee19ef33",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvfiveletters",
+              "package_id": "org.duntik.tvfiveletters",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2.png",
+              "icon_digest": "sha256:1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2"
             },
             {
               "name": "Fladder.tpk",
@@ -6581,7 +6713,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1287/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/catalog.json"
         }
       ],
       "catalog": {
@@ -7445,6 +7577,24 @@
             "sha256": "41c9dad296227cd9c0b40944758afd28cd5e05e0da57944f59cc1f8e23bcce7d"
           },
           {
+            "file": "Codewords.tpk",
+            "name": "Codewords",
+            "description": "Word-association game for two teams, 4\u201324 players: captains give clues from their phones (QR, no app). English/Russian UI.",
+            "category": "games",
+            "variant": "Codewords",
+            "repo": "duntik/tizen_game_codewords",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvcodenames",
+            "package_id": "org.duntik.tvcodenames",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Codewords.tpk",
+            "size": 544695,
+            "sha256": "734101e8ab934f80346a80a2deb2ef00f0c4862193023bdda21954b8639d288c",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_codewords/main/codenames/docs/preview.png"
+          },
+          {
             "file": "Copenhagen-Weather.wgt",
             "name": "Copenhagen Weather",
             "description": "Current conditions, hourly and 7-day forecast for Copenhagen on Samsung Tizen 6.0\u002B TVs. Open-Meteo data, no API key and no account.",
@@ -7602,6 +7752,24 @@
             "sha256": "bc4c7894de71e75005649b0d142228e85155e0845de974e5d57425c668d5bd25",
             "preview_image": "https://raw.githubusercontent.com/3n9/DirigeraTizenJS/main/docs/screenshots/home-midnight.webp",
             "cert_level": "partner"
+          },
+          {
+            "file": "DoodleParty.tpk",
+            "name": "Doodle Party",
+            "description": "Drawing party game: draw on your phone, everyone guesses on the TV. Guess the Drawing and Telephone; phones join by QR code. English/Russian UI.",
+            "category": "games",
+            "variant": "DoodleParty",
+            "repo": "duntik/tizen_game_doodle",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvrisovalka",
+            "package_id": "org.duntik.tvrisovalka",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/DoodleParty.tpk",
+            "size": 609606,
+            "sha256": "4d2dc495d64da3bf29542381954339dcc5170eb1fd836b10e35bd8ee488fb104",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_doodle/main/risovalka/docs/preview.png"
           },
           {
             "file": "Doom-tizen55.wgt",
@@ -8027,6 +8195,24 @@
             "preview_image": "https://iili.io/C1IPcFV.md.png"
           },
           {
+            "file": "Geo.tpk",
+            "name": "Geo",
+            "description": "Geography quiz for the family: flags, outlines, capitals and the world map. English/Russian UI; play with the remote or answer on phones via a QR code.",
+            "category": "games",
+            "variant": "Geo",
+            "repo": "duntik/tizen_game_geo",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvgeo",
+            "package_id": "org.duntik.tvgeo",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Geo.tpk",
+            "size": 1410473,
+            "sha256": "2a82ad91e666e61128cb32b94b77a09e2ba95800453d413c04f5a19716a48742",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_geo/main/geo/docs/preview.png"
+          },
+          {
             "file": "go2rtc-tizen.wgt",
             "name": "go2rtc",
             "description": "Watch the cameras of a go2rtc server (standalone or embedded in Frigate): camera grid with previews and full-screen live view.",
@@ -8059,6 +8245,24 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/HackTV.wgt",
             "size": 33572,
             "sha256": "2a7a626337f7b39f1aa6448de957e4383c0aef22a4aa4ff125445e5dd09bf5ef"
+          },
+          {
+            "file": "HatGame.tpk",
+            "name": "Hat Game",
+            "description": "Team word game: Hat Game, Charades and Alias. Play with the remote, or use phones as controllers (QR code, no app). English/Russian UI.",
+            "category": "games",
+            "variant": "HatGame",
+            "repo": "duntik/tizen_game_hat",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvhat",
+            "package_id": "org.duntik.tvhat",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/HatGame.tpk",
+            "size": 601883,
+            "sha256": "4cfb45b62c16dcc42d3cb50dbdc9862d456b4c9a007fd2303cc89d1d3edcd7da",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_hat/main/hat/docs/preview.png"
           },
           {
             "file": "Haven.wgt",
@@ -8767,6 +8971,24 @@
             "flags": [
               "closed-source"
             ]
+          },
+          {
+            "file": "Mafia.tpk",
+            "name": "Mafia",
+            "description": "Mafia party game for 5 to 16 players: the TV hosts and narrates, secret roles and night moves are on each player\u0027s phone via a QR code. English/Russian UI.",
+            "category": "games",
+            "variant": "Mafia",
+            "repo": "duntik/tizen_game_mafia",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvmafia",
+            "package_id": "org.duntik.tvmafia",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Mafia.tpk",
+            "size": 587980,
+            "sha256": "2240313e505ce86dfd7efb8aa9f449c24819e0a2e3a6d0ce265156f281d497d6",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_mafia/main/mafia/docs/preview.png"
           },
           {
             "file": "Mdluex-IPTV.wgt",
@@ -9668,6 +9890,42 @@
             "sha256": "cdad0cdec95867568dbbe0338c011dd1a6d86a470f323c3084e9b840e1381281"
           },
           {
+            "file": "Quiz.tpk",
+            "name": "Quiz",
+            "description": "Party quiz for the TV: phones are the answer buttons, ten kinds of rounds, a one-remote mode and a daily ten. English/Russian UI.",
+            "category": "games",
+            "variant": "Quiz",
+            "repo": "duntik/tizen_game_quiz",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvquiz",
+            "package_id": "org.duntik.tvquiz",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Quiz.tpk",
+            "size": 860936,
+            "sha256": "715e0cd5cccc4a37713502edbf22b37496d10b249b99b20cf9de8986b96e3fbc",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_quiz/main/quiz/docs/preview.png"
+          },
+          {
+            "file": "QuizBoard.tpk",
+            "name": "Quiz Board",
+            "description": "Buzzer quiz with a board of themes and prices: phones are the buzzers, a host judges the answers, auction and final. English/Russian UI.",
+            "category": "games",
+            "variant": "QuizBoard",
+            "repo": "duntik/tizen_game_quizboard",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvsvoya",
+            "package_id": "org.duntik.tvsvoya",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/QuizBoard.tpk",
+            "size": 679403,
+            "sha256": "c784b4bd31a78589ab429a49c30c4279e2718508ef7e0901e78ccac44bb963e7",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_quizboard/main/svoya/docs/preview.png"
+          },
+          {
             "file": "RadioActive2Samsung.wgt",
             "name": "RadioActive2Samsung",
             "description": "Internet radio built for the TV remote, modeled on the radio-active terminal player: thousands of radio-browser.info stations by country, genre or search, favorites you can reorder, sorting by votes, name or plays today, a visualizer, a startup station and five languages.",
@@ -10108,6 +10366,24 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1283/SalahLauncher.wgt",
             "size": 28503046,
             "sha256": "70e30532dd0be47e02a9a401eb47796d9eef8de409a9466eaeaacf64771e6503"
+          },
+          {
+            "file": "SameWavelength.tpk",
+            "name": "Same Wavelength",
+            "description": "Team guessing game on a spectrum: one player gives a clue, the team turns the needle on the TV. Two teams or co-op, remote or phones via a QR code. English/Russian UI.",
+            "category": "games",
+            "variant": "SameWavelength",
+            "repo": "duntik/tizen_game_wavelength",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvwavelength",
+            "package_id": "org.duntik.tvwavelength",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/SameWavelength.tpk",
+            "size": 617700,
+            "sha256": "7b8fb35fde3cef7184a834bd5da8561345d3544871737eb2ea4f455932b205ab",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_wavelength/main/wavelength/docs/preview.png"
           },
           {
             "file": "SamSUCKS.wgt",
@@ -10551,6 +10827,24 @@
             "preview_image": "https://iili.io/fsviHQV.png"
           },
           {
+            "file": "Spy.tpk",
+            "name": "Spy",
+            "description": "Party game for 3\u201312 players: everyone knows the secret place except the spy. Phones are the cards (scan a QR, no app). English/Russian UI.",
+            "category": "games",
+            "variant": "Spy",
+            "repo": "duntik/tizen_game_spy",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvspy",
+            "package_id": "org.duntik.tvspy",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Spy.tpk",
+            "size": 610148,
+            "sha256": "6fc15f7deeaf048a93ed21201808aa511dcaf4b3135e869ab3c18d18a6ea0ddc",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_spy/main/spy/docs/preview.png"
+          },
+          {
             "file": "StashZen.wgt",
             "name": "StashZen",
             "description": "A Stash client for Samsung Tizen TVs. Firm grip, steady strokes, and a happy ending in every scene. ",
@@ -10824,6 +11118,24 @@
             "size": 5742241,
             "sha256": "88068ad3e29df4a03b24c639c227e8d34e216848523fcae506c2f00997af55c8",
             "preview_image": "https://iili.io/CfGNeqb.png"
+          },
+          {
+            "file": "Timeline.tpk",
+            "name": "Timeline",
+            "description": "Family party game: put history, inventions, space, film and music events in order on one timeline. English/Russian UI; play with the remote or on phones via a QR code.",
+            "category": "games",
+            "variant": "Timeline",
+            "repo": "duntik/tizen_game_timeline",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvtimeline",
+            "package_id": "org.duntik.tvtimeline",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/Timeline.tpk",
+            "size": 603421,
+            "sha256": "d863aef8f18b10e44f174df8178429c71e06f6dbb3cda060116e6ece859982c5",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_timeline/main/timeline/docs/preview.png"
           },
           {
             "file": "Tizen-IPTV-Player.wgt",
@@ -12099,6 +12411,24 @@
             "flags": [
               "closed-source"
             ]
+          },
+          {
+            "file": "WhoAmI.tpk",
+            "name": "Who Am I?",
+            "description": "Forehead guessing game for 2\u201312 players: your phone shows a name everyone sees but you. Phones join by QR, no app. English/Russian UI.",
+            "category": "games",
+            "variant": "WhoAmI",
+            "repo": "duntik/tizen_game_whoami",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "org.duntik.tvwhoami",
+            "package_id": "org.duntik.tvwhoami",
+            "required_version": "7.0",
+            "added": "2026-12-25",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1298/WhoAmI.tpk",
+            "size": 592496,
+            "sha256": "6a674bb02a092099c2c3c183bd6559b218842acc1392998d515f12e4fe2a1f0c",
+            "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_whoami/main/whoami/docs/preview.png"
           },
           {
             "file": "WiiM-TV.wgt",
