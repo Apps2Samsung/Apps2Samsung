@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T23:53:50.3554082+00:00",
+  "generatedAt": "2026-12-26T01:58:07.7886676+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1306",
+      "latestTag": "community-1309",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497844628",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/497935751",
           "name": "Tizen Community",
-          "tag_name": "community-1306",
-          "published_at": "2026-12-25T23:53:17Z",
+          "tag_name": "community-1309",
+          "published_at": "2026-12-26T01:57:33Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "HigherOrLower.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1306/HigherOrLower.tpk",
-              "size": 632668,
-              "digest": "sha256:f89a3ce3f17c572fdbf930ed94fa7c403f08ecefe9ee56837afe9e75acf30e89",
-              "package_version": "1.0.0",
-              "app_id": "org.duntik.tvhigherlower",
-              "package_id": "org.duntik.tvhigherlower",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e.png",
-              "icon_digest": "sha256:8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e"
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1309/APLTV.wgt",
+              "size": 4635360,
+              "digest": "sha256:55a0c4f78308aaf792765d07f1a0c9c86ed0171be487443190d050b3298619cf",
+              "package_version": "3.0.1",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3482,18 +3482,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1304/APLTV.wgt",
-              "size": 4634821,
-              "digest": "sha256:2f4402547240f37a74fa44e791c1d11633f0375e3ed7b2db2ac2c574518b293b",
-              "package_version": "3.0.0",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -4234,6 +4222,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
               "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+            },
+            {
+              "name": "HigherOrLower.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1306/HigherOrLower.tpk",
+              "size": 632668,
+              "digest": "sha256:f89a3ce3f17c572fdbf930ed94fa7c403f08ecefe9ee56837afe9e75acf30e89",
+              "package_version": "1.0.0",
+              "app_id": "org.duntik.tvhigherlower",
+              "package_id": "org.duntik.tvhigherlower",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e.png",
+              "icon_digest": "sha256:8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e"
             },
             {
               "name": "HLSStreamPlayer.wgt",
@@ -6749,7 +6749,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1306/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1309/catalog.json"
         }
       ],
       "catalog": {
@@ -7187,14 +7187,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.0.0",
+            "version": "3.0.1",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1304/APLTV.wgt",
-            "size": 4634821,
-            "sha256": "2f4402547240f37a74fa44e791c1d11633f0375e3ed7b2db2ac2c574518b293b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1309/APLTV.wgt",
+            "size": 4635360,
+            "sha256": "55a0c4f78308aaf792765d07f1a0c9c86ed0171be487443190d050b3298619cf",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
