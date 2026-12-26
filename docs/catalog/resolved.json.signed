@@ -1,7 +1,7 @@
-KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqzful9g6d5+O7wDSl+m6fByooyR0cnyuksCdSCrWJGjQPTIUKyRXCVZTeKHNVJsHBD7VqUCQYa6WYriSa0zJH4Vzf5DjPHXBuOEkWwWd6P+Yn8f9MD8HLsOfv2Sr8MiAwSGxRaaNbiBkeRFOJSWljzXFgbiM6Gac4hEeezJd8Sq6c/pgF4322tP/NMEAW5yK80TRGnq6lAORen6cWbQr0fTrB41yqsX7Fq8R1xC1poD05BFk0QUGuKoUjgPrDtaxuO1p8YtSxtnm9f1XF92st7jtHHpJBlwgg0vtEbk0OKtbHHAsRyNvkv5TsqQkcZ/HNZDXsbZVaKaVUd+dz3WApnvutTQCTUj1Z/LWi6keDKmOjnS17MWlSWK3LYpcSDrXU2Ej3oxPVrdKEF4bgFZT4FjZJm1NtjmeZ0Nxd6LqqmRpdZM3ru
+Ufdx1VZwg+CHW/9f3hUZgcODPG7paDt1B8HaOu/0xWvO3MnGdrlm+yYqQehFESRy77DWr4l6Lc8zr2ofrQ8riNebyljcqPm756xvKqBTGrycGsVSBSYC3Wvfeabv+EvX+Hk+0/4t0a9PK4MQpBejdMqXgHSzzYRD1grMB8V0TxmS5qz0lBJ7Y+aQ9LHiMcMuH1fmrKimzH1cOqfG7twMahxNREFEOrnOdT1SxahqsneskLGkgiICmPe87Tl8n2RBMr5Cn9QTfnMNo111RmHJmhDYuHE8k8Xb7pIuSKrE/ktWBKgU/NNp7vElB3E1vEFnJenSZBi4pt7VTv/EWvBsUtvO2EgdXWyNCawqIKmxdyEiLMwzmEpezLNEXe+n7BGIiZTIzZoaDgfQW+Ai0OkWTW2/BLQ9Qq3g9O8ak/aJj5MpkWlalHqfjABQXhLzHg+vBqmxA8zpQd4EdoxVRwvmWHTYabx51ONP+6o2GlUMP9jRP+7FfIjZnIm+JrtNgOrV
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T03:58:37.2628035+00:00",
+  "generatedAt": "2026-12-26T05:58:12.3275025+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,22 +3258,22 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1310",
+      "latestTag": "community-1311",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498018533",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498095722",
           "name": "Tizen Community",
-          "tag_name": "community-1310",
-          "published_at": "2026-12-26T03:58:07Z",
+          "tag_name": "community-1311",
+          "published_at": "2026-12-26T05:57:32Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1310/Auger.wgt",
-              "size": 3317474,
-              "digest": "sha256:19f72c65f82f5d758b9789f3e0f7d434404915fbbba98ab8798198fc591018a0",
-              "package_version": "1.1.1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/Auger.wgt",
+              "size": 3326624,
+              "digest": "sha256:dfc3494fae2c5665f6b584cdb1840f06b8cbc45f62d9c686ceb00023c89b1d6c",
+              "package_version": "1.3.0",
               "app_id": "AugerTv001.Auger",
               "package_id": "AugerTv001",
               "required_version": "5.0",
@@ -3282,15 +3282,27 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
             },
             {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1310/Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/Pley.wgt",
               "size": 538007,
-              "digest": "sha256:c212b0e863884ce35ceb89b0913a7a4712e897f4bf45aa47920c5b45c8c2bcdd",
+              "digest": "sha256:119df653d6484b340ae113ca87c2600ba043b752080a1cb056b74a4f339f3cd5",
               "package_version": "0.1.28",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "TizenTubeX.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/TizenTubeX.wgt",
+              "size": 1834644,
+              "digest": "sha256:440c0f9316aa4ccde507c630e5acc1d2ca5d64d131a1b312d9ee91934dc3e0e2",
+              "package_version": "2.0.1",
+              "app_id": "ttx2K8m4R9.TizenTubeX",
+              "package_id": "ttx2K8m4R9",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e.png",
+              "icon_digest": "sha256:c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -6274,18 +6286,6 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
               "icon_digest": "sha256:fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e"
             },
             {
-              "name": "TizenTubeX.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1169/TizenTubeX.wgt",
-              "size": 1830935,
-              "digest": "sha256:90c8e8cd1547ae23edb8542cd35d395185a6e55cb5f4fad38a3441122766ce2d",
-              "package_version": "2.0.0",
-              "app_id": "ttx2K8m4R9.TizenTubeX",
-              "package_id": "ttx2K8m4R9",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e.png",
-              "icon_digest": "sha256:c09c5fec1ca79cb09b93fea23c997bbf5da0eb4851c37e15cdb286b8533a615e"
-            },
-            {
               "name": "TizenUtility.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TizenUtility.wgt",
               "size": 14497,
@@ -6750,7 +6750,7 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1310/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/catalog.json"
         }
       ],
       "catalog": {
@@ -7335,14 +7335,14 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.1.1",
+            "version": "1.3.0",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1310/Auger.wgt",
-            "size": 3317474,
-            "sha256": "19f72c65f82f5d758b9789f3e0f7d434404915fbbba98ab8798198fc591018a0"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/Auger.wgt",
+            "size": 3326624,
+            "sha256": "dfc3494fae2c5665f6b584cdb1840f06b8cbc45f62d9c686ceb00023c89b1d6c"
           },
           {
             "file": "Baloney.tpk",
@@ -9941,9 +9941,9 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1310/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/Pley.wgt",
             "size": 538007,
-            "sha256": "c212b0e863884ce35ceb89b0913a7a4712e897f4bf45aa47920c5b45c8c2bcdd"
+            "sha256": "119df653d6484b340ae113ca87c2600ba043b752080a1cb056b74a4f339f3cd5"
           },
           {
             "file": "Prairie.tpk",
@@ -11847,14 +11847,14 @@ KuX8/+SZk0qdn6TgB3QWChUPHQZX3YVsg3fyp12yCo3ATp9FAwsykAZMsGTXa/XVlYQYGhYqDD16jjqz
             "variant": "TizenTubeX",
             "repo": "REFFIXX/TizenTubeX",
             "host": "github",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "app_id": "ttx2K8m4R9.TizenTubeX",
             "package_id": "ttx2K8m4R9",
             "required_version": "3.0",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1169/TizenTubeX.wgt",
-            "size": 1830935,
-            "sha256": "90c8e8cd1547ae23edb8542cd35d395185a6e55cb5f4fad38a3441122766ce2d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1311/TizenTubeX.wgt",
+            "size": 1834644,
+            "sha256": "440c0f9316aa4ccde507c630e5acc1d2ca5d64d131a1b312d9ee91934dc3e0e2"
           },
           {
             "file": "TizenUtility.wgt",
