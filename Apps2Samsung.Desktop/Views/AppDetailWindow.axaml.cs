@@ -12,6 +12,7 @@ namespace Apps2Samsung.Views
         {
             InitializeComponent();
             Apps2Samsung.Helpers.DialogKeys.CloseOnEscape(this);
+            Apps2Samsung.Helpers.DialogBounds.KeepOnScreen(this);
         }
 
         public AppDetailWindow(AppDetailViewModel viewModel) : this()
