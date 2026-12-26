@@ -1,7 +1,7 @@
-D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+0NEZKW39H7dcM/lxFUR07+HrPnyu1OyloFAwQ1gJrYAqPvp/vuJeUota2egazRII3UKjxU6ci4QGoJBKqf3qMvBHR3xKing+5yW7bknjiWrdLvm3cQl8pi/zlquLypRMhF4oll0Wv4i86LwtJyWYxzHrYkVOkxPXyfaKleDAOIBbYeJBfOMMwEyJh567YfYUqKDy8H6c7V0cPfztnwOLyQR+DDCopiEqCDWkOM2mhBmVq+uNYsmOzAtJ/4Dc3LqtMW8ZRsutgliw1TeYgcyQ0gKELX2oX5RcnP1KJ1xfvnMqlOJV6Mbj60XbHPcEJW2p6Yie5Sva06PxiXQ/5ttyCrPAsv4FWxOJmgy3OusUpW/yLClcNB67PdhdaV4b+FYhqBCtLvjqZUi9YqMI0/iP5HoAjwkqcSr6eoVACDlyQ03XC+p0
+jyvTmLLv7j7Mly928x/442W+Q/DoKu3u1vd2/sW73WBnjoE+ZrrorM09c0nLQySgYiSFQ2fGK0+FadfD7FV4kcirnUm0eF34dfNm3mVR4I+cEkGL5CLsq5u8kIp1UfHS2Vjua9jSxmuARzSOCU16aJqZS1JFPqrczX4GnYG9CxjiZcx9RzyAiF83sBIBIm1KzBq489F+Y0fo58kb5IuYuIhzDxMz0A0NICPAXzlQ7LePFMlO9X+8CPn8JlC9WNCVF92/dRCIPjJTzNfRGtifnqr8/jNV4Jt5h5+9iE7gXG8xVKdPc9C9wPmWEJ48PoeYIj2hzYajBkzZoV3nPGFWbzUDo8oSvWFp4/L8XL3nYX3butjebhy4wCo2wb6VYNPYBjrzKZcxIeuVti50PjB01ChoaOF8G1ny2rlM4DN0ltQrEl55aAppIlETGBAnb/6Fz5aiORaKfFqJ0OeZWeUo6ZAOkN0fZ3rz5SvkP2jN29XxiwxP66/4+Yln/n3ttz7q
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T17:55:49.8587688+00:00",
+  "generatedAt": "2026-12-26T18:59:43.5718318+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,63 +3258,63 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1322",
+      "latestTag": "community-1324",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498697485",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498752973",
           "name": "Tizen Community",
-          "tag_name": "community-1322",
-          "published_at": "2026-12-26T17:55:02Z",
+          "tag_name": "community-1324",
+          "published_at": "2026-12-26T18:59:15Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "FrameKTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/FrameKTV.wgt",
-              "size": 385482,
-              "digest": "sha256:d19e9666caf85afdd5f8c20af31adc8184a4ba8717f916918275e69e568f0e42",
-              "package_version": "0.2.0",
-              "app_id": "TVLabKtv01.FrameKtv",
-              "package_id": "TVLabKtv01",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/414404503176055d2153089c614cbe31602069cda84cd71e95062b8dad78b8af.png",
-              "icon_digest": "sha256:414404503176055d2153089c614cbe31602069cda84cd71e95062b8dad78b8af"
+              "name": "AirTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/AirTizen.wgt",
+              "size": 4124078,
+              "digest": "sha256:50b10a67117c68cd963111e5e264004089a303cde3aec32f618fbfdcd3decaf0",
+              "package_version": "3.1.1",
+              "app_id": "AirTizen01.AirTizen",
+              "package_id": "AirTizen01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
+              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
             },
             {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/Herald-tizen40.tpk",
-              "size": 1337914,
-              "digest": "sha256:a43c8288677af2726b97d3d6ea7f67168b0289d9dd485a275e09bb6a9ba7e042",
-              "package_version": "0.6.1",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/APLTV.wgt",
+              "size": 5183507,
+              "digest": "sha256:d00d0ea186cfb5af29698c08264023882b7b5bb44ca4cd34c87434cf61d10c23",
+              "package_version": "3.3.2",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/Kinora.wgt",
+              "size": 45896,
+              "digest": "sha256:830aabe4bad619d2de874576b53b97a3eb8159dd0671e5a55082bcdff32161d4",
+              "package_version": "0.1.58",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/Herald.tpk",
-              "size": 1336592,
-              "digest": "sha256:5e081fbe6938186aa31cd35c46a47c53ed3e00ba3cdf149e6d8e2b1063d9a040",
-              "package_version": "0.6.1",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Vinyl.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/Vinyl.wgt",
-              "size": 1045562,
-              "digest": "sha256:ab3cb156f68ccf024f5159168bab10a3b00ead073973a30470c5cf552194249d",
-              "package_version": "0.5.7",
-              "app_id": "TVLabVin01.FrameVinyl",
-              "package_id": "TVLabVin01",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ff31ab3c84e6760282bb57a5fc048e53eaca2f60278774f2fa506add90255a93.png",
-              "icon_digest": "sha256:ff31ab3c84e6760282bb57a5fc048e53eaca2f60278774f2fa506add90255a93"
+              "name": "sard-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/sard-samsung.wgt",
+              "size": 753209,
+              "digest": "sha256:73349e939c21e33aa395369aadf76f4f26b164b28f2323de2f715c5d8ae4f289",
+              "package_version": "0.3.4",
+              "app_id": "SardTv7Sm1.SARD",
+              "package_id": "SardTv7Sm1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
+              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3437,18 +3437,6 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "icon_digest": "sha256:708b917b5686da41bcf120c44cf571f48f709fc755d272de273933daa1889235"
             },
             {
-              "name": "AirTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1314/AirTizen.wgt",
-              "size": 4124078,
-              "digest": "sha256:50b10a67117c68cd963111e5e264004089a303cde3aec32f618fbfdcd3decaf0",
-              "package_version": "3.1.1",
-              "app_id": "AirTizen01.AirTizen",
-              "package_id": "AirTizen01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079.png",
-              "icon_digest": "sha256:54490c5175ccedb31bd2e1a7a579a7aec8cf3b368dcba237b75167695fc10079"
-            },
-            {
               "name": "AmbientTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/AmbientTV.wgt",
               "size": 2715331,
@@ -3519,18 +3507,6 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1320/APLTV.wgt",
-              "size": 5178826,
-              "digest": "sha256:ead72485ffd1ea86477ee0d50271bbb7cfa1250dac05cd64fe26da3beb769f93",
-              "package_version": "3.3.1",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -4129,6 +4105,18 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "icon_digest": "sha256:cf800ff60b8612ad3345e5d69f22356576782757bd29388cba15b9e3c0dd6b77"
             },
             {
+              "name": "FrameKTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/FrameKTV.wgt",
+              "size": 385482,
+              "digest": "sha256:d19e9666caf85afdd5f8c20af31adc8184a4ba8717f916918275e69e568f0e42",
+              "package_version": "0.2.0",
+              "app_id": "TVLabKtv01.FrameKtv",
+              "package_id": "TVLabKtv01",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/414404503176055d2153089c614cbe31602069cda84cd71e95062b8dad78b8af.png",
+              "icon_digest": "sha256:414404503176055d2153089c614cbe31602069cda84cd71e95062b8dad78b8af"
+            },
+            {
               "name": "Free-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1316/Free-Player.wgt",
               "size": 129873,
@@ -4259,6 +4247,30 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655.png",
               "icon_digest": "sha256:b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655"
+            },
+            {
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/Herald-tizen40.tpk",
+              "size": 1337914,
+              "digest": "sha256:a43c8288677af2726b97d3d6ea7f67168b0289d9dd485a275e09bb6a9ba7e042",
+              "package_version": "0.6.1",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/Herald.tpk",
+              "size": 1336592,
+              "digest": "sha256:5e081fbe6938186aa31cd35c46a47c53ed3e00ba3cdf149e6d8e2b1063d9a040",
+              "package_version": "0.6.1",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
               "name": "highdrift.wgt",
@@ -4464,18 +4476,6 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
-            },
-            {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1320/Kinora.wgt",
-              "size": 45739,
-              "digest": "sha256:8dd5dceb7e9a34d0d2f19b729cb01fa0f37d8c170f828809ac4218bf9c5a549e",
-              "package_version": "0.1.57",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "KLC-IPTV-Player.wgt",
@@ -5548,18 +5548,6 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af.png",
               "icon_digest": "sha256:db94c358eb93c4d3e3c495fe840214d8a4bf59e90de3cd293f809a41d9b973af"
-            },
-            {
-              "name": "sard-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/sard-samsung.wgt",
-              "size": 751147,
-              "digest": "sha256:27eeb80a0fe8fa80853c8940aa8b51c832932a32cb9d266c27a80d3b94af4f96",
-              "package_version": "0.3.0",
-              "app_id": "SardTv7Sm1.SARD",
-              "package_id": "SardTv7Sm1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f.png",
-              "icon_digest": "sha256:072cdfdb47b4f313dede64083ed20eda2e81ff917bb73a68873e549922e1c96f"
             },
             {
               "name": "ScreamClock.wgt",
@@ -6658,6 +6646,18 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "Vinyl.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/Vinyl.wgt",
+              "size": 1045562,
+              "digest": "sha256:ab3cb156f68ccf024f5159168bab10a3b00ead073973a30470c5cf552194249d",
+              "package_version": "0.5.7",
+              "app_id": "TVLabVin01.FrameVinyl",
+              "package_id": "TVLabVin01",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ff31ab3c84e6760282bb57a5fc048e53eaca2f60278774f2fa506add90255a93.png",
+              "icon_digest": "sha256:ff31ab3c84e6760282bb57a5fc048e53eaca2f60278774f2fa506add90255a93"
+            },
+            {
               "name": "VortixTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1286/VortixTV.wgt",
               "size": 2189335,
@@ -6840,7 +6840,7 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
               "digest": "sha256:4d7e1ae79d162356e1014fffd586c7e5d059e62ef6d25ca4b74556cf0efe51a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1322/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/catalog.json"
         }
       ],
       "catalog": {
@@ -7079,7 +7079,7 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
             "package_id": "AirTizen01",
             "required_version": "2.4",
             "added": "2026-07-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1314/AirTizen.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/AirTizen.wgt",
             "size": 4124078,
             "sha256": "50b10a67117c68cd963111e5e264004089a303cde3aec32f618fbfdcd3decaf0"
           },
@@ -7278,14 +7278,14 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.3.1",
+            "version": "3.3.2",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1320/APLTV.wgt",
-            "size": 5178826,
-            "sha256": "ead72485ffd1ea86477ee0d50271bbb7cfa1250dac05cd64fe26da3beb769f93",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/APLTV.wgt",
+            "size": 5183507,
+            "sha256": "d00d0ea186cfb5af29698c08264023882b7b5bb44ca4cd34c87434cf61d10c23",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8897,14 +8897,14 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.57",
+            "version": "0.1.58",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1320/Kinora.wgt",
-            "size": 45739,
-            "sha256": "8dd5dceb7e9a34d0d2f19b729cb01fa0f37d8c170f828809ac4218bf9c5a549e"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/Kinora.wgt",
+            "size": 45896,
+            "sha256": "830aabe4bad619d2de874576b53b97a3eb8159dd0671e5a55082bcdff32161d4"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -10646,14 +10646,14 @@ D9U6N+k6aixYG1Tt0pBqSXcx9100Wa8ogUKuln20JZ0/7QVMuLRwHuZ75EtMyU6LEOFqyOy7jxNnd1H+
             "variant": "sard-samsung",
             "repo": "d7ooye/sard-samsung",
             "host": "github",
-            "version": "0.3.0",
+            "version": "0.3.4",
             "app_id": "SardTv7Sm1.SARD",
             "package_id": "SardTv7Sm1",
             "required_version": "3.0",
             "added": "2026-11-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/sard-samsung.wgt",
-            "size": 751147,
-            "sha256": "27eeb80a0fe8fa80853c8940aa8b51c832932a32cb9d266c27a80d3b94af4f96",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1324/sard-samsung.wgt",
+            "size": 753209,
+            "sha256": "73349e939c21e33aa395369aadf76f4f26b164b28f2323de2f715c5d8ae4f289",
             "preview_image": "https://raw.githubusercontent.com/d7ooye/sard-samsung/main/docs/screenshot.png"
           },
           {
