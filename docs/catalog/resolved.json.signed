@@ -1,7 +1,7 @@
-jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9wbpbGN0oPsOQR2rucnB9uNP2ilkHbyoGWxibIxu9PpXX1rAva4HJ9OqXoU3DTzVq1uXeQ1RjSODdGYj4r5vUaL1LyC66WYioons15lPK37hxRCTrUXOSV58cmGJuoPu69yUAqHzecpJIP1z1Pc/C18dDvP57j5HfVSEeuKTrOmbDwxWG5niL+xKMvofp7x0ZftsuzJ78naOqwPTuVvZKVstIhsojZqwXH6cNyJJRgHpRiyD3+bpkbnUDkilj10w2OFcZfMNTU2jBSk3NmRjaeE/9mG2XO15+I9dQTbFT7Q4BHELJyuIjSox9X0+z4muGb1/+nq80b7Nj4G7kehw+KDRhG/Mqdk2FKoSxwiAZhxq/5vvJUBxG6jf2g6I/igLfbViIozbsi2eQV4g2sS+iXfiQrDQLII1I+c04LxLQD0g0A5y9m
+jCuv2aicP9pkOxj70pjqUE2k4K7FfTKGEILp6uYtqTxel5giz+mY9AQ5Qaz5ECNMF65+38Eb8lKkCWp1QVaJtDZIdgK/4M57hzXvdd0XlgaaNdmjQRY7E28xf6gH4kiSomSKmKxfzhOmoKuEBL8jvdnDhxdDD1Q+ixtaQW6wwvRtVp/Ff0JPMDdv+mKRC0MNvM1eqmdph0LWX66RmtQJOQ/i1Of0lt2A5ClMrCdJjkCg/Ib7mgXkXIf82bulQTH+farBx1fWpRebQXRFzEaXHsO2Ws12k+ZOD1gjcd+sbi/NNzQ1W/dHd8/IFuJqO3rAK3JVqEPhvLqvYNyVKHz18IwlyX/Nwb7ZcUbn1WTX7GxnJc7lsaGRCkLh8cUfvxbCU57urzDk32ZN3xyUrhhTU0hHylHV6/WtWJCPVzyq3Q2N9vK0gaTxttJzQvuOkpdFsSdpLP5wb76ftWZn/v5p1UycGsn8oZGlBbKwnAetIaLSQCZPxbcjVpN0PL+ebMEv
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T23:49:51.154633+00:00",
+  "generatedAt": "2026-12-26T23:59:28.929244+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,219 +3258,39 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1327",
+      "latestTag": "community-1328",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498985869",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498992943",
           "name": "Tizen Community",
-          "tag_name": "community-1327",
-          "published_at": "2026-12-26T23:48:54Z",
+          "tag_name": "community-1328",
+          "published_at": "2026-12-26T23:58:41Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/APLTV.wgt",
-              "size": 5189659,
-              "digest": "sha256:b0f2485672e6c21df1ff377cba30375405dc5ff845d9c35c2da9cb81540eb011",
-              "package_version": "3.4.0",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Auger.wgt",
-              "size": 3422224,
-              "digest": "sha256:138017a6338a6239c4daf5e1e489781aa76b2271f8d1514f45af0f5915334ee2",
-              "package_version": "1.9.3",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
-              "name": "Baloney.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Baloney.tpk",
-              "size": 732230,
-              "digest": "sha256:1bf3030fb47303c91ca135f04cdd488db3422a10ee2d6af63d4ca36bf89f1dbc",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvbrekhnya",
-              "package_id": "org.duntik.tvbrekhnya",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b.png",
-              "icon_digest": "sha256:5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b"
-            },
-            {
-              "name": "Codewords.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Codewords.tpk",
-              "size": 568961,
-              "digest": "sha256:6e608252223d4dda0358fe92cd368859ef39bd039b822e2193fdf23fff6098e3",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvcodenames",
-              "package_id": "org.duntik.tvcodenames",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/2550be0d0edd71166bd7ab15308128814998180214d379f0e7afd48fe1ba8a51.png",
-              "icon_digest": "sha256:2550be0d0edd71166bd7ab15308128814998180214d379f0e7afd48fe1ba8a51"
-            },
-            {
-              "name": "DoodleParty.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/DoodleParty.tpk",
-              "size": 633958,
-              "digest": "sha256:5dd253da9d295cefd23cb7fa20cdf9acf7512b62dbfa422fdc4b7c71d56abe70",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvrisovalka",
-              "package_id": "org.duntik.tvrisovalka",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/6d59b53732e832c809f0849c15b6b780b0d9dd8a8d3596599958a0a1ab87fa98.png",
-              "icon_digest": "sha256:6d59b53732e832c809f0849c15b6b780b0d9dd8a8d3596599958a0a1ab87fa98"
-            },
-            {
-              "name": "FiveLetters.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/FiveLetters.tpk",
-              "size": 610533,
-              "digest": "sha256:cf7ec421bb4b1af6591dfe0487d39e34d6aa805e659cfd21e2c45949290f8687",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvfiveletters",
-              "package_id": "org.duntik.tvfiveletters",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2.png",
-              "icon_digest": "sha256:1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2"
-            },
-            {
-              "name": "Geo.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Geo.tpk",
-              "size": 1434792,
-              "digest": "sha256:a6d3b27d29fcb3e3b5576d13e809605c84a4e763852c65fb407119eba3db663a",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvgeo",
-              "package_id": "org.duntik.tvgeo",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/905db8e5adcfc55821eac1de1475c57cf7788bd7057bf2477e888658ffe96219.png",
-              "icon_digest": "sha256:905db8e5adcfc55821eac1de1475c57cf7788bd7057bf2477e888658ffe96219"
-            },
-            {
-              "name": "HatGame.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/HatGame.tpk",
-              "size": 626109,
-              "digest": "sha256:dd056a363b18f4db53549be849cc4a316cab3a2dd007ab7b67d834cf4eeb1784",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvhat",
-              "package_id": "org.duntik.tvhat",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/074b26c49276116cf40044b90b5ddf6c7c528cabbfdb656c30665fa84c9b8ce9.png",
-              "icon_digest": "sha256:074b26c49276116cf40044b90b5ddf6c7c528cabbfdb656c30665fa84c9b8ce9"
-            },
-            {
-              "name": "HigherOrLower.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/HigherOrLower.tpk",
-              "size": 622954,
-              "digest": "sha256:4319fcb80f49c912cd5f7106d5e42ef6277f910defa4f8a04e6911a67c8b582f",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvhigherlower",
-              "package_id": "org.duntik.tvhigherlower",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e.png",
-              "icon_digest": "sha256:8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e"
-            },
-            {
-              "name": "Mafia.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Mafia.tpk",
-              "size": 612165,
-              "digest": "sha256:63cb8b6f76a4e5cc024f3dbe5538617a1420e3904fc36b3c694a83b6f9245766",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvmafia",
-              "package_id": "org.duntik.tvmafia",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff.png",
-              "icon_digest": "sha256:d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff"
-            },
-            {
-              "name": "Quiz.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Quiz.tpk",
-              "size": 889392,
-              "digest": "sha256:be74601191f9fd6ef95315385111e4d329983ff2f100324ad3ad18b476e21c0f",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvquiz",
-              "package_id": "org.duntik.tvquiz",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3c6a47d63f00cb9e6e33f7ae6d03f194723e9be15df23bf7b150d1e0f2b7916f.png",
-              "icon_digest": "sha256:3c6a47d63f00cb9e6e33f7ae6d03f194723e9be15df23bf7b150d1e0f2b7916f"
-            },
-            {
-              "name": "QuizBoard.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/QuizBoard.tpk",
-              "size": 709141,
-              "digest": "sha256:031d1ff63ae8b6a6f7858098b32cff742ea1519a290acabe092732d50c7ff0d0",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvsvoya",
-              "package_id": "org.duntik.tvsvoya",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d743c701d73b201afb8751970a1b533c63a55bc920982754bea64673b14d5aa8.png",
-              "icon_digest": "sha256:d743c701d73b201afb8751970a1b533c63a55bc920982754bea64673b14d5aa8"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Reelo.wgt",
-              "size": 13999815,
-              "digest": "sha256:c73c1b871e1aee18f0e517344e4aedc55d1433e76bce31f9f13c5852eaad7278",
-              "package_version": "0.17.68",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
+              "name": "Stremio-Tizen4.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/Stremio-Tizen4.wgt",
+              "size": 3130441,
+              "digest": "sha256:37375e1315fd9fe215d9e96984c2eadbe1aff4a1ae6d01edf7f688cf0c212d31",
+              "package_version": "1.5.0",
+              "app_id": "newslO9NqF.stremio",
+              "package_id": "newslO9NqF",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+              "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
+              "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
-              "name": "SameWavelength.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/SameWavelength.tpk",
-              "size": 642071,
-              "digest": "sha256:aaf93790ce87362b655be49a4f59b7842eb569ca6e3e4f1267a54ae3efc2f2b1",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvwavelength",
-              "package_id": "org.duntik.tvwavelength",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/bf528e96d601c1584729e56d78baf9138382b183bdf3e17fcc015f2d34ec91c7.png",
-              "icon_digest": "sha256:bf528e96d601c1584729e56d78baf9138382b183bdf3e17fcc015f2d34ec91c7"
-            },
-            {
-              "name": "Spy.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Spy.tpk",
-              "size": 634447,
-              "digest": "sha256:f1010086df94e5f1016882f78ff1d97a238570e903f2043c7a52d61ba17952e7",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvspy",
-              "package_id": "org.duntik.tvspy",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d390305e6c824471ea5b325ed6dbe158632d834af339d64de9f57514190b208b.png",
-              "icon_digest": "sha256:d390305e6c824471ea5b325ed6dbe158632d834af339d64de9f57514190b208b"
-            },
-            {
-              "name": "Timeline.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Timeline.tpk",
-              "size": 627656,
-              "digest": "sha256:371d7a36b78b9d7a7ca1402d5f79d07d396542a99bdd32645284ba1604cb7889",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvtimeline",
-              "package_id": "org.duntik.tvtimeline",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/51232772c16758ba6b147bece31370f2d8eaa92381917967a81a8e120372807d.png",
-              "icon_digest": "sha256:51232772c16758ba6b147bece31370f2d8eaa92381917967a81a8e120372807d"
-            },
-            {
-              "name": "WhoAmI.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/WhoAmI.tpk",
-              "size": 616807,
-              "digest": "sha256:a71186c3cbe928c66a5e8eea4cc99afdcfe8a2f25165d4793932387a83a3e781",
-              "package_version": "1.1.0",
-              "app_id": "org.duntik.tvwhoami",
-              "package_id": "org.duntik.tvwhoami",
-              "required_version": "7.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4bff504f7ae210c3593d657a5f9ecb06429a477ccdc9488f45f33bf434dc9ccc.png",
-              "icon_digest": "sha256:4bff504f7ae210c3593d657a5f9ecb06429a477ccdc9488f45f33bf434dc9ccc"
+              "name": "TVApp.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/TVApp.wgt",
+              "size": 979034,
+              "digest": "sha256:65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
+              "package_version": "1.0.0",
+              "app_id": "wAKjt4yhqx.TVapp",
+              "package_id": "wAKjt4yhqx",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438.png",
+              "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3677,6 +3497,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
             },
             {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/APLTV.wgt",
+              "size": 5189659,
+              "digest": "sha256:b0f2485672e6c21df1ff377cba30375405dc5ff845d9c35c2da9cb81540eb011",
+              "package_version": "3.4.0",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
               "name": "AppManager.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/AppManager.wgt",
               "size": 12004,
@@ -3747,6 +3579,30 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Auger.wgt",
+              "size": 3422224,
+              "digest": "sha256:138017a6338a6239c4daf5e1e489781aa76b2271f8d1514f45af0f5915334ee2",
+              "package_version": "1.9.3",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "Baloney.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Baloney.tpk",
+              "size": 732230,
+              "digest": "sha256:1bf3030fb47303c91ca135f04cdd488db3422a10ee2d6af63d4ca36bf89f1dbc",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvbrekhnya",
+              "package_id": "org.duntik.tvbrekhnya",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b.png",
+              "icon_digest": "sha256:5214f0be1a0fd12e5a625b94b637022ff5a444fc882fa65c6e1e0c1f63bada3b"
             },
             {
               "name": "Baobab.wgt",
@@ -3891,6 +3747,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
             },
             {
+              "name": "Codewords.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Codewords.tpk",
+              "size": 568961,
+              "digest": "sha256:6e608252223d4dda0358fe92cd368859ef39bd039b822e2193fdf23fff6098e3",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvcodenames",
+              "package_id": "org.duntik.tvcodenames",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/2550be0d0edd71166bd7ab15308128814998180214d379f0e7afd48fe1ba8a51.png",
+              "icon_digest": "sha256:2550be0d0edd71166bd7ab15308128814998180214d379f0e7afd48fe1ba8a51"
+            },
+            {
               "name": "Copenhagen-Weather.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1174/Copenhagen-Weather.wgt",
               "size": 42097,
@@ -4021,6 +3889,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/9c112926efac3077d915ccfd17599f23e670c751672979edf3e1b1306d3bd1f7.png",
               "icon_digest": "sha256:9c112926efac3077d915ccfd17599f23e670c751672979edf3e1b1306d3bd1f7"
+            },
+            {
+              "name": "DoodleParty.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/DoodleParty.tpk",
+              "size": 633958,
+              "digest": "sha256:5dd253da9d295cefd23cb7fa20cdf9acf7512b62dbfa422fdc4b7c71d56abe70",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvrisovalka",
+              "package_id": "org.duntik.tvrisovalka",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/6d59b53732e832c809f0849c15b6b780b0d9dd8a8d3596599958a0a1ab87fa98.png",
+              "icon_digest": "sha256:6d59b53732e832c809f0849c15b6b780b0d9dd8a8d3596599958a0a1ab87fa98"
             },
             {
               "name": "Doom-tizen55.wgt",
@@ -4165,6 +4045,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:2cd560a4858c5521c254d8b3f16de2f98724806843b734d8744dfc51d65fb409"
             },
             {
+              "name": "FiveLetters.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/FiveLetters.tpk",
+              "size": 610533,
+              "digest": "sha256:cf7ec421bb4b1af6591dfe0487d39e34d6aa805e659cfd21e2c45949290f8687",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvfiveletters",
+              "package_id": "org.duntik.tvfiveletters",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2.png",
+              "icon_digest": "sha256:1320d0eb3fa05a7279f14b6628d87274d3b58073086581a681ebb098befc65c2"
+            },
+            {
               "name": "Fladder.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Fladder.tpk",
               "size": 22763668,
@@ -4285,6 +4177,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:6bee51e8490375f2df8b17d8b2179c004d238c15fed263297ee699eb9995e7c6"
             },
             {
+              "name": "Geo.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Geo.tpk",
+              "size": 1434792,
+              "digest": "sha256:a6d3b27d29fcb3e3b5576d13e809605c84a4e763852c65fb407119eba3db663a",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvgeo",
+              "package_id": "org.duntik.tvgeo",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/905db8e5adcfc55821eac1de1475c57cf7788bd7057bf2477e888658ffe96219.png",
+              "icon_digest": "sha256:905db8e5adcfc55821eac1de1475c57cf7788bd7057bf2477e888658ffe96219"
+            },
+            {
               "name": "go2rtc-tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/go2rtc-tizen.wgt",
               "size": 55332,
@@ -4307,6 +4211,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9.png",
               "icon_digest": "sha256:bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9"
+            },
+            {
+              "name": "HatGame.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/HatGame.tpk",
+              "size": 626109,
+              "digest": "sha256:dd056a363b18f4db53549be849cc4a316cab3a2dd007ab7b67d834cf4eeb1784",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvhat",
+              "package_id": "org.duntik.tvhat",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/074b26c49276116cf40044b90b5ddf6c7c528cabbfdb656c30665fa84c9b8ce9.png",
+              "icon_digest": "sha256:074b26c49276116cf40044b90b5ddf6c7c528cabbfdb656c30665fa84c9b8ce9"
             },
             {
               "name": "Haven.wgt",
@@ -4367,6 +4283,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89.png",
               "icon_digest": "sha256:aadeefad1bbc1ae18b3f2b17c9d9dcb056541ebb9feed7026eec90419ee24b89"
+            },
+            {
+              "name": "HigherOrLower.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/HigherOrLower.tpk",
+              "size": 622954,
+              "digest": "sha256:4319fcb80f49c912cd5f7106d5e42ef6277f910defa4f8a04e6911a67c8b582f",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvhigherlower",
+              "package_id": "org.duntik.tvhigherlower",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e.png",
+              "icon_digest": "sha256:8ef6a9a182732687531cd983d0e35ad5079643f7793c48dc08c373553e277c9e"
             },
             {
               "name": "HLSStreamPlayer.wgt",
@@ -4740,6 +4668,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac.png",
               "icon_digest": "sha256:93bca1c913b72a45d46c65fe9eeac780100ab06e10d37e5c1e48cd50d782bdac"
+            },
+            {
+              "name": "Mafia.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Mafia.tpk",
+              "size": 612165,
+              "digest": "sha256:63cb8b6f76a4e5cc024f3dbe5538617a1420e3904fc36b3c694a83b6f9245766",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvmafia",
+              "package_id": "org.duntik.tvmafia",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff.png",
+              "icon_digest": "sha256:d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff"
             },
             {
               "name": "Mdluex-IPTV.wgt",
@@ -5286,6 +5226,30 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
             },
             {
+              "name": "Quiz.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Quiz.tpk",
+              "size": 889392,
+              "digest": "sha256:be74601191f9fd6ef95315385111e4d329983ff2f100324ad3ad18b476e21c0f",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvquiz",
+              "package_id": "org.duntik.tvquiz",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3c6a47d63f00cb9e6e33f7ae6d03f194723e9be15df23bf7b150d1e0f2b7916f.png",
+              "icon_digest": "sha256:3c6a47d63f00cb9e6e33f7ae6d03f194723e9be15df23bf7b150d1e0f2b7916f"
+            },
+            {
+              "name": "QuizBoard.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/QuizBoard.tpk",
+              "size": 709141,
+              "digest": "sha256:031d1ff63ae8b6a6f7858098b32cff742ea1519a290acabe092732d50c7ff0d0",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvsvoya",
+              "package_id": "org.duntik.tvsvoya",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d743c701d73b201afb8751970a1b533c63a55bc920982754bea64673b14d5aa8.png",
+              "icon_digest": "sha256:d743c701d73b201afb8751970a1b533c63a55bc920982754bea64673b14d5aa8"
+            },
+            {
               "name": "RadioActive2Samsung.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/RadioActive2Samsung.wgt",
               "size": 88226,
@@ -5332,6 +5296,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Reelo.wgt",
+              "size": 13999815,
+              "digest": "sha256:c73c1b871e1aee18f0e517344e4aedc55d1433e76bce31f9f13c5852eaad7278",
+              "package_version": "0.17.68",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5548,6 +5524,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
               "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
+              "name": "SameWavelength.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/SameWavelength.tpk",
+              "size": 642071,
+              "digest": "sha256:aaf93790ce87362b655be49a4f59b7842eb569ca6e3e4f1267a54ae3efc2f2b1",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvwavelength",
+              "package_id": "org.duntik.tvwavelength",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/bf528e96d601c1584729e56d78baf9138382b183bdf3e17fcc015f2d34ec91c7.png",
+              "icon_digest": "sha256:bf528e96d601c1584729e56d78baf9138382b183bdf3e17fcc015f2d34ec91c7"
             },
             {
               "name": "SamSUCKS.wgt",
@@ -5790,6 +5778,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:41fd470af63e66804d567d5538d6315321e31dadee498f451269c62053169d34"
             },
             {
+              "name": "Spy.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Spy.tpk",
+              "size": 634447,
+              "digest": "sha256:f1010086df94e5f1016882f78ff1d97a238570e903f2043c7a52d61ba17952e7",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvspy",
+              "package_id": "org.duntik.tvspy",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d390305e6c824471ea5b325ed6dbe158632d834af339d64de9f57514190b208b.png",
+              "icon_digest": "sha256:d390305e6c824471ea5b325ed6dbe158632d834af339d64de9f57514190b208b"
+            },
+            {
               "name": "StashZen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/StashZen.wgt",
               "size": 314390,
@@ -5860,18 +5860,6 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "4",
               "icon": "https://apps2samsung.com/catalog/icons/acf7d7dacd17acf5f26fa8acb92d2c4b3eee0a86feab796e6721571b70977bc4.png",
               "icon_digest": "sha256:acf7d7dacd17acf5f26fa8acb92d2c4b3eee0a86feab796e6721571b70977bc4"
-            },
-            {
-              "name": "Stremio-Tizen4.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Stremio-Tizen4.wgt",
-              "size": 3130441,
-              "digest": "sha256:37375e1315fd9fe215d9e96984c2eadbe1aff4a1ae6d01edf7f688cf0c212d31",
-              "package_version": "1.5.0",
-              "app_id": "newslO9NqF.stremio",
-              "package_id": "newslO9NqF",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
-              "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
               "name": "StremioK.wgt",
@@ -5968,6 +5956,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
               "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Timeline.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Timeline.tpk",
+              "size": 627656,
+              "digest": "sha256:371d7a36b78b9d7a7ca1402d5f79d07d396542a99bdd32645284ba1604cb7889",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvtimeline",
+              "package_id": "org.duntik.tvtimeline",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/51232772c16758ba6b147bece31370f2d8eaa92381917967a81a8e120372807d.png",
+              "icon_digest": "sha256:51232772c16758ba6b147bece31370f2d8eaa92381917967a81a8e120372807d"
             },
             {
               "name": "Tizen-IPTV-Player.wgt",
@@ -6466,18 +6466,6 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91"
             },
             {
-              "name": "TVApp.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TVApp.wgt",
-              "size": 979034,
-              "digest": "sha256:65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
-              "package_version": "1.0.0",
-              "app_id": "wAKjt4yhqx.TVapp",
-              "package_id": "wAKjt4yhqx",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438.png",
-              "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
-            },
-            {
               "name": "TvFin.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1180/TvFin.wgt",
               "size": 69375,
@@ -6706,6 +6694,18 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "icon_digest": "sha256:0c1414bde5e28c0d383659a9b3ee4fb6898ebf11f706c0d32c876d2312fe9a6e"
             },
             {
+              "name": "WhoAmI.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/WhoAmI.tpk",
+              "size": 616807,
+              "digest": "sha256:a71186c3cbe928c66a5e8eea4cc99afdcfe8a2f25165d4793932387a83a3e781",
+              "package_version": "1.1.0",
+              "app_id": "org.duntik.tvwhoami",
+              "package_id": "org.duntik.tvwhoami",
+              "required_version": "7.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4bff504f7ae210c3593d657a5f9ecb06429a477ccdc9488f45f33bf434dc9ccc.png",
+              "icon_digest": "sha256:4bff504f7ae210c3593d657a5f9ecb06429a477ccdc9488f45f33bf434dc9ccc"
+            },
+            {
               "name": "WiiM-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1045/WiiM-TV.wgt",
               "size": 154324,
@@ -6822,7 +6822,7 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/catalog.json"
         }
       ],
       "catalog": {
@@ -11166,7 +11166,7 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
             "package_id": "newslO9NqF",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Stremio-Tizen4.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/Stremio-Tizen4.wgt",
             "size": 3130441,
             "sha256": "37375e1315fd9fe215d9e96984c2eadbe1aff4a1ae6d01edf7f688cf0c212d31"
           },
@@ -12208,7 +12208,7 @@ jNTTBq5xvCsk74ydierk0Mst6qEML691BW6rxPRsty5t0kqorbgjj9BkWZyA2PW1a7bxEDp+V6oVDO9w
             "package_id": "wAKjt4yhqx",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/TVApp.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/TVApp.wgt",
             "size": 979034,
             "sha256": "65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
             "preview_image": "https://iili.io/fsvaHsn.png"
