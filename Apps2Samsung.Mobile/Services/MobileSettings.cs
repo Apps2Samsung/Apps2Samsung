@@ -24,6 +24,7 @@ public static class MobileSettings
 	private const string KeyInstalledOrder = "installed_apps_order";
 	private const string KeyManualDuids = "manual_duids";
 	private const string KeySkipDevModeChecks = "skip_devmode_checks";
+	private const string KeyInstallToUsb = "install_to_usb";
 	private const string KeyTvAppChannels = "tvapp_channels_json";
 	private const string KeyImmiTvServerUrl = "immitv_server_url";
 	private const string KeyImmiTvEmail = "immitv_email";
@@ -238,6 +239,14 @@ public static class MobileSettings
 	{
 		get => Preferences.Get(KeySkipDevModeChecks, false);
 		set => Preferences.Set(KeySkipDevModeChecks, value);
+	}
+
+	/// <summary>An experiment (#1275): Install puts a .wgt on a USB drive plugged into the TV, through
+	/// TV-Store on the TV, instead of on the TV's own storage. Off by default.</summary>
+	public static bool InstallToUsb
+	{
+		get => Preferences.Get(KeyInstallToUsb, false);
+		set => Preferences.Set(KeyInstallToUsb, value);
 	}
 
 	// SecureStorage is async; cache secrets so callers on the request path can read them synchronously.

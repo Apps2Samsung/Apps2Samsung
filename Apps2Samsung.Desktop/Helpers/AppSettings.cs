@@ -199,6 +199,9 @@ namespace Apps2Samsung.Helpers
         // Settings > Advanced > Skip Developer Mode checks (#1026), for testing: install to a TV that
         // reports Developer Mode off or whose install port didn't answer. Off by default.
         public bool SkipDevModeChecks { get; set; } = false;
+        // Settings > Advanced > Install apps on the TV's USB drive (#1275), an experiment: Install puts
+        // a .wgt on a USB drive plugged into the TV, through TV-Store on the TV. Off by default.
+        public bool InstallToUsb { get; set; } = false;
         public string ManualDuids { get; set; } = "";  // extra Tizen DUIDs to pre-authorize in the distributor cert (one per line / comma-separated)
         public string CustomAppIconsJson { get; set; } = "";  // JSON map { appKey -> "oblong" | custom launcher PNG path } applied to the wgt at install
         public string CustomAppTitlesJson { get; set; } = "";  // JSON map { appKey -> custom title } written into the wgt's config.xml <name> at install

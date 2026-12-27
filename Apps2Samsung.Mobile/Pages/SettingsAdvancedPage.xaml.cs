@@ -21,6 +21,7 @@ public partial class SettingsAdvancedPage : ContentPage
 		TokenEntry.Text = MobileSettings.GitHubToken;
 		DuidsEditor.Text = MobileSettings.ManualDuids;
 		SkipDevModeSwitch.IsToggled = MobileSettings.SkipDevModeChecks;
+		InstallToUsbSwitch.IsToggled = MobileSettings.InstallToUsb;
 		_loaded = true;
 	}
 
@@ -40,6 +41,12 @@ public partial class SettingsAdvancedPage : ContentPage
 	{
 		if (_loaded)
 			MobileSettings.SkipDevModeChecks = e.Value;
+	}
+
+	private void OnInstallToUsbToggled(object? sender, ToggledEventArgs e)
+	{
+		if (_loaded)
+			MobileSettings.InstallToUsb = e.Value;
 	}
 
 	// For testing (#1192): the build of a pull request, by its address.

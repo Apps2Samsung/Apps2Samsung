@@ -100,6 +100,11 @@ namespace Apps2Samsung.Helpers.Core
 
             ClearInstallFailure();
 
+            // The USB drive (#1275): only TV-Store on the TV can install there, and it needs nothing of
+            // the developer connection, so this goes before those checks. A .tpk installs the usual way.
+            if (AppSettings.Default.InstallToUsb && packagePath.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase))
+                return await InstallToUsbAsync(packagePath, selectedDevice!.IpAddress!, progress, cancellationToken);
+
             // The device list is a scan snapshot; re-read the TV's Developer-Mode fields now so a
             // Developer-Mode IP corrected on the TV since the scan isn't still flagged as a mismatch.
             await TizenDeveloperInfo.RefreshAsync(_networkService, selectedDevice, cancellationToken);
@@ -247,6 +252,39 @@ namespace Apps2Samsung.Helpers.Core
         /// page on the TV. TV-Store comes to the front and asks there; the install happens when
         /// Install is pressed on the TV, so true here means the file waits on the TV.
         /// </summary>
+        /// <summary>
+        /// Install on a USB drive plugged into the TV (#1275): the package, customized as an install
+        /// would, goes to TV-Store marked for the drive, and TV-Store installs it by itself. True
+        /// when the app is on the TV; a file that waits on the TV for OK is not an install yet.
+        /// </summary>
+        private async Task<bool> InstallToUsbAsync(string packagePath, string tvIp, ProgressCallback? progress, CancellationToken cancellationToken)
+        {
+            Action<string> report = line => progress?.Invoke(ProgressText.Localize(line, k => k.Localized()));
+            try
+            {
+                using var staged = StagedPackage.Create(packagePath);
+                await _tizenInstaller.CustomizeAsync(tvIp, staged.FilePath);
+                var result = await TvStoreUsbInstall.RunAsync(tvIp, staged.FilePath, Path.GetFileNameWithoutExtension(packagePath), k => k.Localized(), report, cancellationToken);
+                progress?.Invoke(result.Title);
+                if (result.Failed)
+                    await _dialogService.ShowErrorAsync(result.Body);
+                else
+                    await _dialogService.ShowMessageAsync(result.Title, result.Body);
+                return result.Installed;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[TvStore] USB install failed: {ex}");
+                progress?.Invoke("InstallationFailed".Localized());
+                await _dialogService.ShowErrorAsync(string.Format("lblToolboxTvStoreFailed".Localized(), ex.Message));
+                return false;
+            }
+        }
+
         private async Task<bool> SendToTvStoreAsync(string packagePath, string tvIp, ProgressCallback? progress, CancellationToken cancellationToken)
         {
             Action<string> report = line =>

@@ -65,6 +65,17 @@
                                 VerticalOptions="Center" Toggled="OnSkipDevModeToggled" />
                     </Grid>
                 </Border>
+                <!-- an experiment (#1275): Install goes to a USB drive in the TV, through TV-Store -->
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <Grid Style="{StaticResource SettingRow}">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{l:Localize lblInstallToUsb}" FontSize="16" />
+                            <Label Style="{StaticResource RowHint}" Text="{l:Localize hintInstallToUsb}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" x:Name="InstallToUsbSwitch" OnColor="{DynamicResource AccentColor}"
+                                VerticalOptions="Center" Toggled="OnInstallToUsbToggled" />
+                    </Grid>
+                </Border>
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

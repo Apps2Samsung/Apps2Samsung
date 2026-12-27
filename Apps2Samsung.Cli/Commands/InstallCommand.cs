@@ -506,7 +506,7 @@ public static class InstallCommand
         await s.Installer.CustomizeAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)));
 
         TvStoreHandoffResult sent;
-        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: s.Options.Usb); }
+        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: s.Options.Usb, install: s.Options.Usb); }
         catch (TvStoreUploadException ex) { return s.Out.Fail(ex.Message); }
         var upload = sent.Upload;
         var opened = sent.TvStoreOpened;
@@ -514,6 +514,24 @@ public static class InstallCommand
         // offer it installs on the TV's own storage, which the person at the TV sees before pressing OK.
         var offer = TvStoreUpload.UsbOffer(upload, s.Options.Usb);
         var usbLine = UsbLine(offer);
+
+        // TV-Store took it to install on the drive by itself: wait for how that went.
+        if (upload.InstallStarts == true)
+        {
+            s.Out.Progress($"TV-Store is installing {appName} on the USB drive...");
+            var end = await TvStoreUpload.WaitForInstallAsync(tvIp, upload.Id, TimeSpan.FromMinutes(8), ct);
+            if (end?.State == "failed") return s.Out.Fail($"TV-Store could not install {appName}: {end.Error ?? "no reason given"}");
+            if (end?.State == "done")
+                return s.Out.Result(
+                    new { ok = true, tv = tvIp, app = appName, via = "tvstore", state = "installed", target = end.Target, confirmed = end.Confirmed, file = upload.Name, version, appId = upload.AppId, packageId = upload.PackageId },
+                    new[]
+                    {
+                        end.OnUsb
+                            ? (end.Confirmed == true ? $"{appName} is installed on the USB drive of {tvIp}." : $"The TV took {appName} for the USB drive. Look for it on the TV's home screen: TV-Store could not check that it arrived.")
+                            : $"{appName} is installed on {tvIp}, but on the TV's own storage: the USB drive did not take it. TV-Store's log on the TV says why.",
+                    });
+            return s.Out.Fail($"TV-Store did not finish installing {appName} in time. Look at the TV: TV-Store has to stay open there while it installs.");
+        }
 
         return s.Out.Result(
             new

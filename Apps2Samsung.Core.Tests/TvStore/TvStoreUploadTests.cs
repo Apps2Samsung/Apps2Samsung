@@ -97,6 +97,55 @@ public sealed class TvStoreUploadTests : IDisposable
     }
 
     [Fact]
+    public async Task Install_now_goes_in_the_address_and_the_answer_says_whether_the_TV_takes_it()
+    {
+        var server = Serve(200, body => Waiting(body, "x.wgt", """{"enabled":true,"drives":1},"install":{"auto":true,"why":null}"""));
+        var result = await TvStoreUpload.SendAsync("127.0.0.1", _file, port: _port, usb: true, install: true);
+        await server;
+        Assert.EndsWith("&usb=1&install=1", _path);
+        Assert.True(result.InstallStarts);
+        Assert.Null(result.InstallWhyNot);
+
+        server = Serve(200, body => Waiting(body, "x.wgt", """{"enabled":false,"drives":0},"install":{"auto":false,"why":"usb-off"}"""));
+        result = await TvStoreUpload.SendAsync("127.0.0.1", _file, port: _port, usb: true, install: true);
+        await server;
+        Assert.False(result.InstallStarts);
+        Assert.Equal("usb-off", result.InstallWhyNot);
+    }
+
+    [Fact]
+    public async Task Install_now_is_never_asked_without_the_drive()
+    {
+        var server = Serve(200, body => Waiting(body, "x.wgt", null));
+        var result = await TvStoreUpload.SendAsync("127.0.0.1", _file, port: _port, install: true);
+        await server;
+        Assert.DoesNotContain("install", _path);
+        Assert.Null(result.InstallStarts);
+    }
+
+    [Fact]
+    public async Task The_sender_reads_how_the_install_went()
+    {
+        var server = Serve(200, _ => """{"ok":true,"result":{"id":"abc","state":"done","target":"usb","confirmed":true,"error":null}}""");
+        var end = await TvStoreUpload.WaitForInstallAsync("127.0.0.1", "abc", TimeSpan.FromSeconds(5), port: _port);
+        await server;
+        Assert.Equal("/upload/result?id=abc", _path);
+        Assert.True(end!.Ended);
+        Assert.True(end.OnUsb);
+        Assert.True(end.Confirmed);
+
+        server = Serve(200, _ => """{"ok":true,"result":{"id":"abc","state":"done","target":"internal","confirmed":null,"error":null}}""");
+        end = await TvStoreUpload.ResultAsync("127.0.0.1", "abc", port: _port);
+        await server;
+        Assert.False(end!.OnUsb);
+
+        // A TV-Store that does not know the question: nothing to read, and no error.
+        server = Serve(404, _ => """{"ok":false,"error":"TV-Store knows no such file any more"}""");
+        Assert.Null(await TvStoreUpload.ResultAsync("127.0.0.1", "abc", port: _port));
+        await server;
+    }
+
+    [Fact]
     public async Task A_refusal_says_why()
     {
         var server = Serve(409, _ => """{"ok":false,"error":"the TV is installing the previous file; try again in a minute"}""");

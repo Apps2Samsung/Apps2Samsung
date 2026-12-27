@@ -83,10 +83,10 @@ namespace Apps2Samsung.TvStore
         /// </summary>
         /// <param name="usb">Ask TV-Store to put it on a USB drive (#1275); see <see cref="TvStoreUpload.SendAsync"/>.</param>
         /// <exception cref="TvStoreUploadException">TV-Store refused the file or could not be reached.</exception>
-        public static async Task<TvStoreHandoffResult> SendAsync(string tvIp, string packagePath, Action<string>? progress = null, CancellationToken ct = default, int port = TvStoreUpload.Port, bool usb = false)
+        public static async Task<TvStoreHandoffResult> SendAsync(string tvIp, string packagePath, Action<string>? progress = null, CancellationToken ct = default, int port = TvStoreUpload.Port, bool usb = false, bool install = false)
         {
             progress?.Invoke(Localization.ProgressText.Key("statusSendingToTvStore", Path.GetFileName(packagePath)));
-            var upload = await TvStoreUpload.SendAsync(tvIp, packagePath, ct, port, usb).ConfigureAwait(false);
+            var upload = await TvStoreUpload.SendAsync(tvIp, packagePath, ct, port, usb, install).ConfigureAwait(false);
 
             // TV-Store asks on its own screen; bring it to the front so the question is there. The
             // file waits either way, so a launch that fails is not a failed hand-off.

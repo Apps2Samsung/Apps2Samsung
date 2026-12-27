@@ -197,6 +197,10 @@ namespace Apps2Samsung.ViewModels
         private bool skipDevModeChecks;
         public event Action? SkipDevModeChecksChanged;
 
+        // Settings > Advanced > Install apps on the TV's USB drive (#1275), an experiment.
+        [ObservableProperty]
+        private bool installToUsb;
+
         /// <summary>
         /// Settings > Installing > Your sources, and the catalog ⋯ > Add a source: the repositories,
         /// releases and file links the user added (<see cref="Apps2Samsung.Catalog.UserSources"/>),
@@ -275,6 +279,8 @@ namespace Apps2Samsung.ViewModels
         public string LblManualDuidsHint => _localizationService.GetString("lblManualDuidsHint");
         public string LblSkipDevModeChecks => _localizationService.GetString("lblSkipDevModeChecks");
         public string LblSkipDevModeChecksHint => _localizationService.GetString("hintSkipDevModeChecks");
+        public string LblInstallToUsb => _localizationService.GetString("lblInstallToUsb");
+        public string LblInstallToUsbHint => _localizationService.GetString("hintInstallToUsb");
         public string LblOpenLogsFolder => _localizationService.GetString("lblOpenLogsFolder");
 
         public AppSettingsViewModel(
@@ -369,6 +375,8 @@ namespace Apps2Samsung.ViewModels
             OnPropertyChanged(nameof(LblManualDuidsHint));
             OnPropertyChanged(nameof(LblSkipDevModeChecks));
             OnPropertyChanged(nameof(LblSkipDevModeChecksHint));
+            OnPropertyChanged(nameof(LblInstallToUsb));
+            OnPropertyChanged(nameof(LblInstallToUsbHint));
             OnPropertyChanged(nameof(LblOpenLogsFolder));
         }
 
@@ -401,6 +409,7 @@ namespace Apps2Samsung.ViewModels
             GitHubToken = AppSettings.Default.GitHubToken ?? string.Empty;
             ManualDuids = AppSettings.Default.ManualDuids ?? string.Empty;
             SkipDevModeChecks = AppSettings.Default.SkipDevModeChecks;
+            InstallToUsb = AppSettings.Default.InstallToUsb;
         }
 
         // True while LoadNetworkInterfacesAsync restores the selection: a programmatic pick must
@@ -1081,6 +1090,14 @@ namespace Apps2Samsung.ViewModels
         partial void OnDarkModeChanged(bool value)
         {
             _themeService.SetTheme(value);
+        }
+
+        partial void OnInstallToUsbChanged(bool value)
+        {
+            if (value == AppSettings.Default.InstallToUsb)
+                return;
+            AppSettings.Default.InstallToUsb = value;
+            AppSettings.Default.Save();
         }
 
         partial void OnSkipDevModeChecksChanged(bool value)
