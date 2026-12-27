@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T01:04:57.3037018+00:00",
+  "generatedAt": "2026-12-27T01:58:17.2936115+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,19 +3257,67 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1328",
+      "latestTag": "community-1329",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/498992943",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499074694",
           "name": "Tizen Community",
-          "tag_name": "community-1328",
-          "published_at": "2026-12-26T23:58:41Z",
+          "tag_name": "community-1329",
+          "published_at": "2026-12-27T01:57:37Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/APLTV.wgt",
+              "size": 5194992,
+              "digest": "sha256:108769156d0c08cda69651fe99c5e4bf6a48ae41e12f6c896cbb654438dbe0d7",
+              "package_version": "3.5.0",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/Auger.wgt",
+              "size": 3422138,
+              "digest": "sha256:469c919c19733d5a25127d5ef3211a2b8baf3afcfca4cca4769578050421b5bf",
+              "package_version": "1.9.5",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/Kinora.wgt",
+              "size": 47474,
+              "digest": "sha256:52aa8bff4463943e1c35d35332c9583af8af057cb3cd91f6389ac1820c45dc74",
+              "package_version": "0.1.63",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
+            },
+            {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/SalahLauncher.wgt",
+              "size": 28609459,
+              "digest": "sha256:2e3044ef00810ff5a4fdeed16c2d7d08019ed9c6aa92ef59425fc35591ceb052",
+              "package_version": "8.9.360",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
               "name": "Stremio-Tizen4.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/Stremio-Tizen4.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/Stremio-Tizen4.wgt",
               "size": 3130441,
               "digest": "sha256:37375e1315fd9fe215d9e96984c2eadbe1aff4a1ae6d01edf7f688cf0c212d31",
               "package_version": "1.5.0",
@@ -3281,7 +3329,7 @@
             },
             {
               "name": "TVApp.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/TVApp.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/TVApp.wgt",
               "size": 979034,
               "digest": "sha256:65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
               "package_version": "1.0.0",
@@ -3496,18 +3544,6 @@
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
             },
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/APLTV.wgt",
-              "size": 5189659,
-              "digest": "sha256:b0f2485672e6c21df1ff377cba30375405dc5ff845d9c35c2da9cb81540eb011",
-              "package_version": "3.4.0",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
-            },
-            {
               "name": "AppManager.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/AppManager.wgt",
               "size": 12004,
@@ -3578,18 +3614,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Auger.wgt",
-              "size": 3422224,
-              "digest": "sha256:138017a6338a6239c4daf5e1e489781aa76b2271f8d1514f45af0f5915334ee2",
-              "package_version": "1.9.3",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -4475,18 +4499,6 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
-            },
-            {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1326/Kinora.wgt",
-              "size": 46919,
-              "digest": "sha256:294cf528a6e4ce50068dd79c13dffb7a7683f5081970d911601d6ac7d418f12d",
-              "package_version": "0.1.61",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "KLC-IPTV-Player.wgt",
@@ -5511,18 +5523,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1326/SalahLauncher.wgt",
-              "size": 28587560,
-              "digest": "sha256:a8180a58ec57ef1da7908a34294d401c65fe205b922d85e4424a1701c08b092d",
-              "package_version": "8.9.354",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "SameWavelength.tpk",
@@ -6821,7 +6821,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/catalog.json"
         }
       ],
       "catalog": {
@@ -7259,14 +7259,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.4.0",
+            "version": "3.5.0",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/APLTV.wgt",
-            "size": 5189659,
-            "sha256": "b0f2485672e6c21df1ff377cba30375405dc5ff845d9c35c2da9cb81540eb011",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/APLTV.wgt",
+            "size": 5194992,
+            "sha256": "108769156d0c08cda69651fe99c5e4bf6a48ae41e12f6c896cbb654438dbe0d7",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -7406,14 +7406,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.9.3",
+            "version": "1.9.5",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Auger.wgt",
-            "size": 3422224,
-            "sha256": "138017a6338a6239c4daf5e1e489781aa76b2271f8d1514f45af0f5915334ee2"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/Auger.wgt",
+            "size": 3422138,
+            "sha256": "469c919c19733d5a25127d5ef3211a2b8baf3afcfca4cca4769578050421b5bf"
           },
           {
             "file": "Baloney.tpk",
@@ -8878,14 +8878,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.61",
+            "version": "0.1.63",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1326/Kinora.wgt",
-            "size": 46919,
-            "sha256": "294cf528a6e4ce50068dd79c13dffb7a7683f5081970d911601d6ac7d418f12d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/Kinora.wgt",
+            "size": 47474,
+            "sha256": "52aa8bff4463943e1c35d35332c9583af8af057cb3cd91f6389ac1820c45dc74"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -10556,14 +10556,14 @@
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.354",
+            "version": "8.9.360",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1326/SalahLauncher.wgt",
-            "size": 28587560,
-            "sha256": "a8180a58ec57ef1da7908a34294d401c65fe205b922d85e4424a1701c08b092d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/SalahLauncher.wgt",
+            "size": 28609459,
+            "sha256": "2e3044ef00810ff5a4fdeed16c2d7d08019ed9c6aa92ef59425fc35591ceb052"
           },
           {
             "file": "SameWavelength.tpk",
@@ -11165,7 +11165,7 @@
             "package_id": "newslO9NqF",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/Stremio-Tizen4.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/Stremio-Tizen4.wgt",
             "size": 3130441,
             "sha256": "37375e1315fd9fe215d9e96984c2eadbe1aff4a1ae6d01edf7f688cf0c212d31"
           },
@@ -12207,7 +12207,7 @@
             "package_id": "wAKjt4yhqx",
             "required_version": "2.3",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1328/TVApp.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1329/TVApp.wgt",
             "size": 979034,
             "sha256": "65d6db96b3a9bbf266c372e4e57b21e644942eb0f1bf4fcec3ea20cf9452957e",
             "preview_image": "https://iili.io/fsvaHsn.png"
