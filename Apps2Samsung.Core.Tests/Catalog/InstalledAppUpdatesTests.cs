@@ -433,6 +433,58 @@ public class InstalledJellyfinUpdatesTests
         Assert.Null(match.VariantName);
     }
 
+    // The same two apps, on a TV whose install was written down: the record says "TizenTube" and
+    // "TizenTubeCobalt.wgt" with no variant label, which names the original's file and, by name
+    // and file alone, the fork's too. A record without a label is of an app without variants.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void RememberedInstallOfTheOriginal_IsNotMatchedToTheForkWithTheSameFileName(bool forksFirst)
+    {
+        const string id = "xvvl3S1TT1.TizenTubeStandalone";
+        var original = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "v2.1.1", PublishedAt = "2026-09-13T18:48:04Z",
+            SourceUrl = "https://github.com/reisxd/TizenTube",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.1.1", AppId = id },
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.1.1", AppId = id },
+            },
+        };
+        var forks = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "community-1343", PublishedAt = "2026-12-27T17:58:01Z", HasVariants = true,
+            SourceUrl = "https://github.com/numbereleven-a/TizenTube-old-tizen",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 3 to 5.5" },
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 6+" },
+            },
+        };
+        var onTv = new InstalledApp("TizenTube", null, id, "2.1.1", "2026-12-26", true);
+        var catalog = forksFirst ? new[] { forks, original } : new[] { original, forks };
+
+        var fromOriginal = Apps2Samsung.Packaging.InstalledVariantStore.Set(null, new Apps2Samsung.Packaging.InstalledVariantRecord
+        {
+            TvIp = "192.168.1.233", AppId = id, CatalogApp = "TizenTube", PackageFile = "TizenTubeCobalt.wgt", Source = "official",
+        });
+        var match = InstalledAppUpdates.Find(onTv, catalog, null, fromOriginal, "192.168.1.233");
+        Assert.Equal(CatalogVersionState.UpToDate, match!.State);
+        Assert.Same(original, match.Release);
+        Assert.True(match.VariantRemembered);
+
+        // And the other way round: a TV that got the fork is offered the fork's file, not the original's.
+        var fromFork = Apps2Samsung.Packaging.InstalledVariantStore.Set(null, new Apps2Samsung.Packaging.InstalledVariantRecord
+        {
+            TvIp = "192.168.1.233", AppId = id, CatalogApp = "TizenTube", Variant = "whoisjayd · Tizen 6+", PackageFile = "TizenTubeCobalt.wgt", Source = "official",
+        });
+        match = InstalledAppUpdates.Find(onTv, catalog, null, fromFork, "192.168.1.233");
+        Assert.Equal(CatalogVersionState.UpdateAvailable, match!.State);
+        Assert.Same(forks, match.Release);
+        Assert.Equal("whoisjayd · Tizen 6+", match.VariantName);
+    }
+
     // "Show all versions": the older releases of one app still stand aside for its newest.
     [Fact]
     public void OlderReleasesOfTheSameApp_StillStandAside()
