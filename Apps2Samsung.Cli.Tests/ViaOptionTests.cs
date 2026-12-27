@@ -14,6 +14,40 @@ public sealed class ViaOptionTests
     }
 
     [Fact]
+    public void Usb_goes_the_TV_Store_way()
+    {
+        // Only TV-Store can install to a drive (#1275), so --usb is a hand-off by itself.
+        var (o, error) = CliOptions.Parse(new[] { "install", "app.wgt", "--tv", "192.168.1.50", "--usb" });
+        Assert.Null(error);
+        Assert.True(o.Usb);
+        Assert.True(o.ViaTvStore);
+    }
+
+    [Fact]
+    public void Without_usb_nothing_is_asked_of_the_drive()
+    {
+        var (o, error) = CliOptions.Parse(new[] { "install", "app.wgt", "--tv", "192.168.1.50", "--via", "tvstore" });
+        Assert.Null(error);
+        Assert.False(o.Usb);
+    }
+
+    [Theory]
+    [InlineData(Apps2Samsung.TvStore.TvStoreUsbOffer.NotAsked, null, false)]
+    [InlineData(Apps2Samsung.TvStore.TvStoreUsbOffer.Offered, "offered", false)]
+    [InlineData(Apps2Samsung.TvStore.TvStoreUsbOffer.TvStoreTooOld, "tvstore-too-old", true)]
+    [InlineData(Apps2Samsung.TvStore.TvStoreUsbOffer.SwitchedOff, "switched-off", true)]
+    [InlineData(Apps2Samsung.TvStore.TvStoreUsbOffer.NoDrive, "no-drive", true)]
+    [InlineData(Apps2Samsung.TvStore.TvStoreUsbOffer.NotAWgt, "not-a-wgt", true)]
+    public void The_result_says_what_the_TV_offers(Apps2Samsung.TvStore.TvStoreUsbOffer offer, string? word, bool explains)
+    {
+        Assert.Equal(word, Commands.InstallCommand.UsbWord(offer));
+        var line = Commands.InstallCommand.UsbLine(offer);
+        Assert.Equal(explains, line is not null);
+        // No dash other than the hyphen in any text a person reads.
+        if (line is not null) Assert.DoesNotContain(line, c => c is '\u2013' or '\u2014');
+    }
+
+    [Fact]
     public void Via_refuses_anything_else()
     {
         var (_, error) = CliOptions.Parse(new[] { "install", "app.wgt", "--via", "usb" });

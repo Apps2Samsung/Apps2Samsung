@@ -62,6 +62,39 @@ public sealed class TvStoreUploadTests : IDisposable
         Assert.StartsWith("/upload?name=a2s-upload-", _path);
     }
 
+    private static string Waiting(byte[] body, string name, string? usb) =>
+        "{\"ok\":true,\"upload\":{\"id\":\"abc\",\"name\":\"" + name + "\",\"size\":" + body.Length + ",\"sha256\":\"" + Hex(body) + "\",\"ids\":{}}" + (usb is null ? "" : ",\"usb\":" + usb) + "}";
+
+    [Fact]
+    public async Task Without_the_wish_the_address_says_nothing_of_a_drive()
+    {
+        var server = Serve(200, body => Waiting(body, "x.wgt", """{"enabled":true,"drives":1}"""));
+        var result = await TvStoreUpload.SendAsync("127.0.0.1", _file, port: _port);
+        await server;
+        Assert.DoesNotContain("usb", _path);
+        Assert.Equal(TvStoreUsbOffer.NotAsked, TvStoreUpload.UsbOffer(result, asked: false));
+    }
+
+    [Theory]
+    // What TV-Store answers, the file's name on the TV, and what a head tells its user (#1275).
+    [InlineData("""{"enabled":true,"drives":1}""", "x.wgt", TvStoreUsbOffer.Offered)]
+    [InlineData("""{"enabled":true,"drives":2}""", "x.wgt", TvStoreUsbOffer.Offered)]
+    [InlineData("""{"enabled":true,"drives":0}""", "x.wgt", TvStoreUsbOffer.NoDrive)]
+    [InlineData("""{"enabled":false,"drives":0}""", "x.wgt", TvStoreUsbOffer.SwitchedOff)]
+    [InlineData("""{"enabled":true,"drives":1}""", "x.tpk", TvStoreUsbOffer.NotAWgt)]
+    // A TV-Store from before 0.3.59 says nothing of drives; one that says it in another shape reads the same.
+    [InlineData(null, "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]
+    [InlineData("""{"enabled":"yes"}""", "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]
+    public async Task The_wish_for_a_USB_drive_goes_in_the_address_and_the_answer_says_what_the_TV_offers(string? usb, string name, TvStoreUsbOffer offer)
+    {
+        var server = Serve(200, body => Waiting(body, name, usb));
+        var result = await TvStoreUpload.SendAsync("127.0.0.1", _file, port: _port, usb: true);
+        await server;
+        Assert.EndsWith("&usb=1", _path);
+        Assert.StartsWith("/upload?name=a2s-upload-", _path);
+        Assert.Equal(offer, TvStoreUpload.UsbOffer(result, asked: true));
+    }
+
     [Fact]
     public async Task A_refusal_says_why()
     {

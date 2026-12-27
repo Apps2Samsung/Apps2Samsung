@@ -9,7 +9,26 @@ using System.Threading.Tasks;
 namespace Apps2Samsung.TvStore
 {
     /// <summary>What TV-Store's service answered to an upload: the file waiting for OK on the TV.</summary>
-    public sealed record TvStoreUploadResult(string Id, string Name, long Size, string Sha256, string? AppId, string? PackageId);
+    /// <param name="UsbEnabled">Whether installing to a USB drive is switched on in TV-Store's Settings on that TV; null from a TV-Store that does not know USB drives (before 0.3.59).</param>
+    /// <param name="UsbDrives">How many USB drives that TV-Store sees plugged in; null as for <paramref name="UsbEnabled"/>.</param>
+    public sealed record TvStoreUploadResult(string Id, string Name, long Size, string Sha256, string? AppId, string? PackageId, bool? UsbEnabled = null, int? UsbDrives = null);
+
+    /// <summary>What the TV will make of a file sent for a USB drive (#1275).</summary>
+    public enum TvStoreUsbOffer
+    {
+        /// <summary>The sender did not ask for a drive.</summary>
+        NotAsked,
+        /// <summary>TV-Store shows the file with the drive picked; the person at the TV presses Install.</summary>
+        Offered,
+        /// <summary>TV-Store on the TV is older than 0.3.59 and knows no USB drives.</summary>
+        TvStoreTooOld,
+        /// <summary>"Install apps to a USB drive" is off in TV-Store's Settings on the TV.</summary>
+        SwitchedOff,
+        /// <summary>The switch is on, but TV-Store sees no drive plugged in.</summary>
+        NoDrive,
+        /// <summary>Only a .wgt goes to a drive; this is another kind of package.</summary>
+        NotAWgt,
+    }
 
     /// <summary>TV-Store's service refused the file, or could not be reached; the message says why.</summary>
     public sealed class TvStoreUploadException : Exception
@@ -30,8 +49,27 @@ namespace Apps2Samsung.TvStore
         private static readonly TimeSpan ProbeTimeout = TimeSpan.FromSeconds(4);
         private static readonly TimeSpan SendTimeout = TimeSpan.FromMinutes(5);
 
-        private static Uri Page(string tvIp, int port, string? name = null) =>
-            new($"http://{tvIp}:{port}/upload" + (name is null ? "" : "?name=" + Uri.EscapeDataString(name)));
+        private static Uri Page(string tvIp, int port, string? name = null, bool usb = false) =>
+            new($"http://{tvIp}:{port}/upload" + (name is null ? "" : "?name=" + Uri.EscapeDataString(name) + (usb ? "&usb=1" : "")));
+
+        /// <summary>
+        /// What TV-Store will do with a file sent for a USB drive (#1275), read from its answer to the
+        /// upload. Installing to a drive happens on the TV only (TV-Store asks the TV's own installer
+        /// over loopback), so a head can ask for it and then only say what the TV will offer.
+        /// </summary>
+        public static TvStoreUsbOffer UsbOffer(TvStoreUploadResult upload, bool asked)
+        {
+            ArgumentNullException.ThrowIfNull(upload);
+            if (!asked) return TvStoreUsbOffer.NotAsked;
+            if (upload.UsbEnabled is null) return TvStoreUsbOffer.TvStoreTooOld;
+            if (upload.UsbEnabled == false) return TvStoreUsbOffer.SwitchedOff;
+            if (!upload.Name.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase)) return TvStoreUsbOffer.NotAWgt;
+            return upload.UsbDrives is > 0 ? TvStoreUsbOffer.Offered : TvStoreUsbOffer.NoDrive;
+        }
+
+        // What an older TV-Store leaves out, or sends in another shape, reads as "does not say".
+        private static bool? Flag(JsonNode? n) => n is JsonValue v && v.TryGetValue<bool>(out var b) ? b : null;
+        private static int? Count(JsonNode? n) => n is JsonValue v && v.TryGetValue<int>(out var i) ? i : null;
 
         /// <summary>True when TV-Store's service answers its upload page (TV-Store is running on the TV).</summary>
         public static async Task<bool> IsAvailableAsync(string tvIp, CancellationToken ct = default, int port = Port)
@@ -53,8 +91,12 @@ namespace Apps2Samsung.TvStore
         /// Sends <paramref name="packagePath"/> and checks that the TV got it whole (its SHA-256 against
         /// the file's). One file waits at a time: a new one replaces the one waiting.
         /// </summary>
+        /// <param name="usb">
+        /// Ask for a USB drive (#1275): TV-Store then shows the file with the drive picked. A wish,
+        /// not an order: the person at the TV decides, and <see cref="UsbOffer"/> says what the TV offers.
+        /// </param>
         /// <exception cref="TvStoreUploadException">Refused (not a Tizen package, too big, an install running) or unreachable.</exception>
-        public static async Task<TvStoreUploadResult> SendAsync(string tvIp, string packagePath, CancellationToken ct = default, int port = Port)
+        public static async Task<TvStoreUploadResult> SendAsync(string tvIp, string packagePath, CancellationToken ct = default, int port = Port, bool usb = false)
         {
             var name = Path.GetFileName(packagePath);
             string local;
@@ -69,7 +111,7 @@ namespace Apps2Samsung.TvStore
             {
                 await using var body = File.OpenRead(packagePath);
                 using var content = new StreamContent(body);
-                using var response = await Http.PutAsync(Page(tvIp, port, name), content, cts.Token).ConfigureAwait(false);
+                using var response = await Http.PutAsync(Page(tvIp, port, name, usb), content, cts.Token).ConfigureAwait(false);
                 status = (int)response.StatusCode;
                 var text = await response.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
                 try { answer = JsonNode.Parse(text); } catch (Exception) { answer = null; }
@@ -91,7 +133,9 @@ namespace Apps2Samsung.TvStore
                 Size: up?["size"]?.GetValue<long>() ?? 0,
                 Sha256: (up?["sha256"]?.GetValue<string>() ?? "").ToLowerInvariant(),
                 AppId: up?["ids"]?["appId"]?.GetValue<string>(),
-                PackageId: up?["ids"]?["packageId"]?.GetValue<string>());
+                PackageId: up?["ids"]?["packageId"]?.GetValue<string>(),
+                UsbEnabled: Flag(answer["usb"]?["enabled"]),
+                UsbDrives: Count(answer["usb"]?["drives"]));
             if (result.Sha256 != local)
                 throw new TvStoreUploadException($"The file arrived damaged on the TV (SHA-256 {result.Sha256}, sent {local}). Send it again.");
             return result;
