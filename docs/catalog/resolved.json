@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T17:58:50.9640776+00:00",
+  "generatedAt": "2026-12-27T18:59:27.5122329+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,34 +3257,34 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1343",
+      "latestTag": "community-1344",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499842514",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499897590",
           "name": "Tizen Community",
-          "tag_name": "community-1343",
-          "published_at": "2026-12-27T17:58:01Z",
+          "tag_name": "community-1344",
+          "published_at": "2026-12-27T18:58:48Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/APLTV.wgt",
-              "size": 5409102,
-              "digest": "sha256:ddbc135f3dac1523191673b15c62b4a57a714d94f74d483c07ef1c479437f5de",
-              "package_version": "3.6.1",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+              "name": "JellyLean.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/JellyLean.wgt",
+              "size": 614686,
+              "digest": "sha256:e5c61e8709bc148e43f456e4b6c7314d5db3469fddebe6e1b1b517e1b10d15df",
+              "package_version": "1.0.18",
+              "app_id": "jflean0001.JellyfinLean",
+              "package_id": "jflean0001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
+              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
             },
             {
               "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/Kinora.wgt",
               "size": 48375,
-              "digest": "sha256:3a24d8f8e07ebdca41ead9abbd87d6768eb81e0748e24d381b262703594fd26b",
-              "package_version": "0.1.78",
+              "digest": "sha256:1c5dea40de662b612c88089ee279962b49b394d3cf5be57231b6baaff47ad651",
+              "package_version": "0.1.84",
               "app_id": "KinoraTV01.Kinora",
               "package_id": "KinoraTV01",
               "required_version": "4.0",
@@ -3292,16 +3292,28 @@
               "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/youtube-mod-rust.wgt",
-              "size": 56541,
-              "digest": "sha256:02fe7eff1ad773777ed954dc9c03b4635a19aa299e2091da389cf79932f6c2f0",
-              "package_version": "2.5.3",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+              "name": "OverscanForHue.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/OverscanForHue.tpk",
+              "size": 3696643,
+              "digest": "sha256:32eb5c7de4b0c3db17a08be020a2ac3f7e19b4c605d51f2ba074f43ffed3052f",
+              "package_version": "1.2.11",
+              "app_id": "org.tizenhuesync.tv.ui",
+              "package_id": "org.tizenhuesync.tv",
+              "required_version": "5",
+              "icon": "https://apps2samsung.com/catalog/icons/f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3.png",
+              "icon_digest": "sha256:f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/TV-Store.wgt",
+              "size": 323194,
+              "digest": "sha256:ec7b3f2226eae2c5ce6ebc2e4b36c64f4dc2c6ffcd5157643a7951ace294fbbc",
+              "package_version": "0.3.58",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3506,6 +3518,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/APLTV.wgt",
+              "size": 5409102,
+              "digest": "sha256:ddbc135f3dac1523191673b15c62b4a57a714d94f74d483c07ef1c479437f5de",
+              "package_version": "3.6.1",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -4441,18 +4465,6 @@
               "web_version": "12.2.0"
             },
             {
-              "name": "JellyLean.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1240/JellyLean.wgt",
-              "size": 614407,
-              "digest": "sha256:ba32723f54ae1ca2b4aa8cf276583a2b46408f56d39ab3ca6694c28c89bec9fc",
-              "package_version": "1.0.17",
-              "app_id": "jflean0001.JellyfinLean",
-              "package_id": "jflean0001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
-              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
-            },
-            {
               "name": "Kick.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/Kick.wgt",
               "size": 2263305,
@@ -5127,18 +5139,6 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788.png",
               "icon_digest": "sha256:4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788"
-            },
-            {
-              "name": "OverscanForHue.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/OverscanForHue.tpk",
-              "size": 3694934,
-              "digest": "sha256:2c308bc0b15cf005ffde5ca597bd4f239df23505c41acae0d352bbeb64898539",
-              "package_version": "1.2.10",
-              "app_id": "org.tizenhuesync.tv.ui",
-              "package_id": "org.tizenhuesync.tv",
-              "required_version": "5",
-              "icon": "https://apps2samsung.com/catalog/icons/f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3.png",
-              "icon_digest": "sha256:f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3"
             },
             {
               "name": "Padthru.wgt",
@@ -6489,18 +6489,6 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1266/TV-Store.wgt",
-              "size": 321963,
-              "digest": "sha256:1dcb48eef92a310b231428ac45e7419e90d456aebe33875ea2a7e605cb91b95c",
-              "package_version": "0.3.56",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
               "size": 320859,
@@ -6837,6 +6825,18 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/youtube-mod-rust.wgt",
+              "size": 56541,
+              "digest": "sha256:02fe7eff1ad773777ed954dc9c03b4635a19aa299e2091da389cf79932f6c2f0",
+              "package_version": "2.5.3",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+            },
+            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6869,7 +6869,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/catalog.json"
         }
       ],
       "catalog": {
@@ -8874,14 +8874,14 @@
             "variant": "JellyLean",
             "repo": "MaCHeaMaRoBi/JellyLean",
             "host": "github",
-            "version": "1.0.17",
+            "version": "1.0.18",
             "app_id": "jflean0001.JellyfinLean",
             "package_id": "jflean0001",
             "required_version": "3.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1240/JellyLean.wgt",
-            "size": 614407,
-            "sha256": "ba32723f54ae1ca2b4aa8cf276583a2b46408f56d39ab3ca6694c28c89bec9fc"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/JellyLean.wgt",
+            "size": 614686,
+            "sha256": "e5c61e8709bc148e43f456e4b6c7314d5db3469fddebe6e1b1b517e1b10d15df"
           },
           {
             "file": "Kick.wgt",
@@ -8961,14 +8961,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.78",
+            "version": "0.1.84",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/Kinora.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/Kinora.wgt",
             "size": 48375,
-            "sha256": "3a24d8f8e07ebdca41ead9abbd87d6768eb81e0748e24d381b262703594fd26b"
+            "sha256": "1c5dea40de662b612c88089ee279962b49b394d3cf5be57231b6baaff47ad651"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -10021,14 +10021,14 @@
             "variant": "OverscanForHue",
             "repo": "burkben/Overscan",
             "host": "github",
-            "version": "1.2.10",
+            "version": "1.2.11",
             "app_id": "org.tizenhuesync.tv.ui",
             "package_id": "org.tizenhuesync.tv",
             "required_version": "5",
             "added": "2026-11-13",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1077/OverscanForHue.tpk",
-            "size": 3694934,
-            "sha256": "2c308bc0b15cf005ffde5ca597bd4f239df23505c41acae0d352bbeb64898539",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/OverscanForHue.tpk",
+            "size": 3696643,
+            "sha256": "32eb5c7de4b0c3db17a08be020a2ac3f7e19b4c605d51f2ba074f43ffed3052f",
             "preview_image": "https://raw.githubusercontent.com/burkben/Overscan/v1.2.0/docs/images/tv-menu-1.2.0.png"
           },
           {
@@ -12286,14 +12286,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.56",
+            "version": "0.3.58",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1266/TV-Store.wgt",
-            "size": 321963,
-            "sha256": "1dcb48eef92a310b231428ac45e7419e90d456aebe33875ea2a7e605cb91b95c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/TV-Store.wgt",
+            "size": 323194,
+            "sha256": "ec7b3f2226eae2c5ce6ebc2e4b36c64f4dc2c6ffcd5157643a7951ace294fbbc"
           },
           {
             "file": "TV_Hub.wgt",
