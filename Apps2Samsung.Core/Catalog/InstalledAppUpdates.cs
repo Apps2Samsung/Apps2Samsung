@@ -168,10 +168,18 @@ namespace Apps2Samsung.Catalog
             // update to. Only among the candidates, so a variant the catalog dropped falls through.
             if (record is { } remembered)
             {
+                // Two catalog apps can carry one name and one file name: TizenTube itself and the
+                // group "TizenTube" of its forks both ship a TizenTubeCobalt.wgt. The record tells them
+                // apart by its label: a file of an app with variants was written down with one, a
+                // file of an app without them was not. Only when no candidate agrees on that (a
+                // catalog that gained or lost its labels since) does the first one by name count.
+                var labelled = !string.IsNullOrWhiteSpace(remembered.Variant);
                 var same = candidates
                     .Where(c => string.IsNullOrWhiteSpace(remembered.CatalogApp) ||
                                 string.Equals(c.Release.Name, remembered.CatalogApp, StringComparison.OrdinalIgnoreCase))
-                    .FirstOrDefault(c => Apps2Samsung.Packaging.InstalledVariantStore.IsSameVariant(remembered, c.Asset.FileName, c.Asset.Variant));
+                    .Where(c => Apps2Samsung.Packaging.InstalledVariantStore.IsSameVariant(remembered, c.Asset.FileName, c.Asset.Variant))
+                    .OrderByDescending(c => c.Release.HasVariants == labelled)
+                    .FirstOrDefault();
                 if (same.Asset is not null)
                     return new CatalogMatch(same.Release, same.Asset, Compare(app.Version, same.Asset.PackageVersion), VariantRemembered: true);
             }

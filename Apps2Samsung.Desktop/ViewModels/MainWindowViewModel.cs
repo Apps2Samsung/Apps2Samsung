@@ -1674,7 +1674,9 @@ namespace Apps2Samsung.ViewModels
             try
             {
                 var vm = new InstalledAppsViewModel(_tizenInstaller, _dialogService, SelectedDevice!.IpAddress, SelectedTvLabel,
-                    catalog: () => Releases.ToList(),
+                    // Every app the catalog shows, not the category in view: with "Tools" picked, an
+                    // installed streaming app would have no catalog entry to be compared with.
+                    catalog: () => VisibleReleases,
                     removed: () => _removedApps,
                     update: UpdateFromCatalogAsync,
                     refreshCatalog: () => LoadReleasesAsync(),
