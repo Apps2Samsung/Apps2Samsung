@@ -85,6 +85,7 @@ public sealed class TvStoreUploadTests : IDisposable
     // A TV-Store from before 0.3.59 says nothing of drives; one that says it in another shape reads the same.
     [InlineData(null, "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]
     [InlineData("""{"enabled":"yes"}""", "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]
+    [InlineData("true", "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]
     public async Task The_wish_for_a_USB_drive_goes_in_the_address_and_the_answer_says_what_the_TV_offers(string? usb, string name, TvStoreUsbOffer offer)
     {
         var server = Serve(200, body => Waiting(body, name, usb));

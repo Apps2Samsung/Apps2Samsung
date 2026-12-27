@@ -134,8 +134,8 @@ namespace Apps2Samsung.TvStore
                 Sha256: (up?["sha256"]?.GetValue<string>() ?? "").ToLowerInvariant(),
                 AppId: up?["ids"]?["appId"]?.GetValue<string>(),
                 PackageId: up?["ids"]?["packageId"]?.GetValue<string>(),
-                UsbEnabled: Flag(answer["usb"]?["enabled"]),
-                UsbDrives: Count(answer["usb"]?["drives"]));
+                UsbEnabled: Flag((answer["usb"] as JsonObject)?["enabled"]),
+                UsbDrives: Count((answer["usb"] as JsonObject)?["drives"]));
             if (result.Sha256 != local)
                 throw new TvStoreUploadException($"The file arrived damaged on the TV (SHA-256 {result.Sha256}, sent {local}). Send it again.");
             return result;
