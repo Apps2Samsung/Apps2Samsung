@@ -1,7 +1,7 @@
-eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHEr2UvU+YtZuf/vbN23Zu4ickpBNtRGMTm3UuFI3jopZ5eccbrvSHQ9aGETR9mB0Aw0N1hbY0n0ioDyiK65JSfT8EDDpicruZjt4B90zhqecUNou68i5T+qLTVYebbVbfxPMZjDuXZJeVBboDMizpLrhODc2bHgMbwT+Hghjv/TG8yhEjhwN/kPhqmif3hXXBE/u+epb4SZ+8GgHqmrIAuyLAaj0ZGjb7lwOliBZ6eN/6YDGv8+Srvi2pZnGjIQJJGriN7lrgfOG2rgSC9XsttqfCMv53JKyG4AaaA4YgmEaeRMSeTpE9E4jnsGUx3mtc6MFB30Dg87pqy1zqrbQGyYdKUNA0W4ggduk7DJzHcuv+4PMoiop9LOASZbVMQWDJi0rVKRRTree272m04uFHwlIv9K9Q6L6cfxurDq0BPkyaHOjo/
+Ucq+UoVcZ5aqU+IvIOuPB2DByhcPMkQrqbaDhTX8USxmGoywqeDY7mxBG2PlsX7FmCeR7OxkvtKcH0FkpcbC8oJVZZ6vQAJ2tzNcAfHM7FaHjdRAT2Ov5IMUTiyM6u/vck+iDY/lXpbxphv0fyLCtCairvVepo+40PK8NMoyHA6SJvopJioa3j8opRCSomy/ZPNteNBTQKQy70NkPzHpO7iTbcUzfv4Mr6YeEOzrjNn8DcrEURvzmydYIN5v7bEsWIeuJbkrYtEuKf8dYN7OasJUMtRCDRpKmHkd8KuuMRMbNFpBUpEj/IdjO+N7YPH5H/ox3WvKEnkDS2ayzmCDh80tPXizc7iP/j3rvtY6rmQVw88QWYIoh3wBf3uMMCjT9VZoE7AwV6rIME53UQSENm1jjbLSnJXw5MZTke3d1y+lRxDbu/RiIS1M3Bys5vKl3qDnN8FpvzTzF+ih7t1yxihsUL4aBcc+igP5YEqNpgKUE+SKYaQPlw9VcnSSASkb
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T14:00:19.0545087+00:00",
+  "generatedAt": "2026-12-27T15:24:25.0747663+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,58 +3258,58 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1340",
+      "latestTag": "community-1341",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499611667",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499693395",
           "name": "Tizen Community",
-          "tag_name": "community-1340",
-          "published_at": "2026-12-27T13:59:44Z",
+          "tag_name": "community-1341",
+          "published_at": "2026-12-27T15:23:45Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Couchly-tizen6.5_9.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.5_9.tpk",
-              "size": 36872871,
-              "digest": "sha256:db57c5a3bb94767057ce9cd4ba9eaf9f6bcb16f59bc5a9abd5f30fe570f58438",
-              "package_version": "1.1.1",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/Auger.wgt",
+              "size": 3432831,
+              "digest": "sha256:44a63da2c6a530cfabe68a5ec859eeeda26453a68ac371269609fb51fb91e521",
+              "package_version": "1.11.1",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
-              "name": "Couchly-tizen6.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.tpk",
-              "size": 36870187,
-              "digest": "sha256:c12936bace12143c0475ae7af93dc0fc2b84bffd6448b8fbfffebde739934922",
-              "package_version": "1.1.1",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+              "name": "PikPak.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/PikPak.wgt",
+              "size": 256934,
+              "digest": "sha256:14ec020d7102ce76e6382e49ab912f70b9a271ff90ddf92be4ec0c7b2486af11",
+              "package_version": "1.0.0",
+              "app_id": "PikPakTvA0.PikPak",
+              "package_id": "PikPakTvA0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9583da7cf7e280a1074572184921cc19ec2c6078cc3ef4828aedc518b2ae633e.png",
+              "icon_digest": "sha256:9583da7cf7e280a1074572184921cc19ec2c6078cc3ef4828aedc518b2ae633e"
             },
             {
-              "name": "Couchly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly.tpk",
-              "size": 36979608,
-              "digest": "sha256:aaa91045d6a4cfe244842fa8d17e62f520f1a04c1d0afa11eab65f9a461fb8a8",
-              "package_version": "1.1.1",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "10.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/StremioK.wgt",
+              "size": 3817856,
+              "digest": "sha256:0c65585d4f33c24c2ab3d86f070b62373aad2cd0642b13430a52767653c618d2",
+              "package_version": "2.5.1",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "TizenAmbilightZen.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/TizenAmbilightZen.tpk",
-              "size": 536329,
-              "digest": "sha256:b57f754e1b7688024dd289c220b77d3c0a0e9dccfa621d295bdc2a926d6d8b09",
-              "package_version": "1.5.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/TizenAmbilightZen.tpk",
+              "size": 536857,
+              "digest": "sha256:5273da8c841f71acafc1ca36686b715e3444c96fceff0caea12e8769646c4f70",
+              "package_version": "1.5.1",
               "app_id": "dev.ninjaduck90.TizenAmbilightZen",
               "package_id": "dev.ninjaduck90.TizenAmbilightZen",
               "required_version": "6.5",
@@ -3318,39 +3318,15 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
             },
             {
               "name": "TizenAmbilightZenSettings.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/TizenAmbilightZenSettings.tpk",
-              "size": 191674,
-              "digest": "sha256:8ab32c4bace3ac9501090e323014e4cb42dae42eec36114442d246d57db2fcd8",
-              "package_version": "1.5.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/TizenAmbilightZenSettings.tpk",
+              "size": 191797,
+              "digest": "sha256:1e9d78600f23bc65efbc20261213a167062a77895509e3f339a71c94d0a2ad72",
+              "package_version": "1.5.1",
               "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
               "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501.png",
               "icon_digest": "sha256:8c7bbeb462ef6ea3c83ae4b73503afc8f63b5e56cfc1e1066c742802be811501"
-            },
-            {
-              "name": "TizenTube-2.4-Native.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/TizenTube-2.4-Native.wgt",
-              "size": 1209319,
-              "digest": "sha256:a2f17e71cb185a914e95cadb42189eec3b482efc422e56401291244b62bea75c",
-              "package_version": "1.1.1",
-              "app_id": "TznLegacy1.TV",
-              "package_id": "TznLegacy1",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
-              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
-            },
-            {
-              "name": "velox.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/velox.wgt",
-              "size": 1748334,
-              "digest": "sha256:40e1f87be09d845de774193f5076f35f085184483254d0071138b5ca4bf82334",
-              "package_version": "1.8.0",
-              "app_id": "VeloxApp01.velox",
-              "package_id": "VeloxApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
-              "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3653,18 +3629,6 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1337/Auger.wgt",
-              "size": 3432834,
-              "digest": "sha256:2b86f48384f249b6ea8c7a40f726be6f86a505b3a498d636997585e164bc2912",
-              "package_version": "1.11.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
               "name": "Baloney.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Baloney.tpk",
               "size": 732230,
@@ -3841,6 +3805,42 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
+            },
+            {
+              "name": "Couchly-tizen6.5_9.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.5_9.tpk",
+              "size": 36872871,
+              "digest": "sha256:db57c5a3bb94767057ce9cd4ba9eaf9f6bcb16f59bc5a9abd5f30fe570f58438",
+              "package_version": "1.1.1",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "Couchly-tizen6.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.tpk",
+              "size": 36870187,
+              "digest": "sha256:c12936bace12143c0475ae7af93dc0fc2b84bffd6448b8fbfffebde739934922",
+              "package_version": "1.1.1",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "Couchly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly.tpk",
+              "size": 36979608,
+              "digest": "sha256:aaa91045d6a4cfe244842fa8d17e62f520f1a04c1d0afa11eab65f9a461fb8a8",
+              "package_version": "1.1.1",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "10.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
               "name": "CouchTV.wgt",
@@ -5934,18 +5934,6 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1286/StremioK.wgt",
-              "size": 3800561,
-              "digest": "sha256:f74f76601532b9b30fc9f60e813c7b1c77c778c460eadde5bfb9231086a3ebab",
-              "package_version": "2.5.0",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -6310,6 +6298,18 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
               "icon_digest": "sha256:bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666"
             },
             {
+              "name": "TizenTube-2.4-Native.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/TizenTube-2.4-Native.wgt",
+              "size": 1209319,
+              "digest": "sha256:a2f17e71cb185a914e95cadb42189eec3b482efc422e56401291244b62bea75c",
+              "package_version": "1.1.1",
+              "app_id": "TznLegacy1.TV",
+              "package_id": "TznLegacy1",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe.png",
+              "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
+            },
+            {
               "name": "TizenTube-old-tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1286/TizenTube-old-tizen.wgt",
               "size": 1327839,
@@ -6598,6 +6598,18 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
               "icon_digest": "sha256:7fa661dd17d101d059b2320390844407f8162f0ed8af1dc98c52a33990f6a29e"
             },
             {
+              "name": "velox.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/velox.wgt",
+              "size": 1748334,
+              "digest": "sha256:40e1f87be09d845de774193f5076f35f085184483254d0071138b5ca4bf82334",
+              "package_version": "1.8.0",
+              "app_id": "VeloxApp01.velox",
+              "package_id": "VeloxApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
+              "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
+            },
+            {
               "name": "Velvet-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1279/Velvet-TV.wgt",
               "size": 94343,
@@ -6858,7 +6870,7 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/catalog.json"
         }
       ],
       "catalog": {
@@ -7460,14 +7472,14 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.11.0",
+            "version": "1.11.1",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1337/Auger.wgt",
-            "size": 3432834,
-            "sha256": "2b86f48384f249b6ea8c7a40f726be6f86a505b3a498d636997585e164bc2912"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/Auger.wgt",
+            "size": 3432831,
+            "sha256": "44a63da2c6a530cfabe68a5ec859eeeda26453a68ac371269609fb51fb91e521"
           },
           {
             "file": "Baloney.tpk",
@@ -10090,6 +10102,27 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
             "sha256": "b2628fecfba6a79d6424a43367a9e74493fc53fdc8d957c203debf45be2a0f15"
           },
           {
+            "file": "PikPak.wgt",
+            "name": "PikPak",
+            "description": "Unofficial PikPak client for Samsung Tizen 5.0\u002B TVs: sign in by QR code and play the videos in your own drive with the remote. MP4 and MKV streamed while downloading, up to 4K HEVC, with subtitles, audio tracks and watch history shared with your phone. English and Chinese UI. Updates itself.",
+            "category": "streaming",
+            "variant": "PikPak",
+            "repo": "titlog/pikpak-tizen",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "PikPakTvA0.PikPak",
+            "package_id": "PikPakTvA0",
+            "required_version": "5.0",
+            "added": "2026-12-27",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/PikPak.wgt",
+            "size": 256934,
+            "sha256": "14ec020d7102ce76e6382e49ab912f70b9a271ff90ddf92be4ec0c7b2486af11",
+            "flags": [
+              "self-updating"
+            ],
+            "preview_image": "https://raw.githubusercontent.com/titlog/pikpak-tizen/master/docs/screenshots/en-01-files.jpg"
+          },
+          {
             "file": "PlayerAVPlay.wgt",
             "name": "PlayerAVPlay",
             "description": "AVPlayer app",
@@ -11267,14 +11300,14 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
             "variant": "StremioK",
             "repo": "Kepler75/StremioK",
             "host": "github",
-            "version": "2.5.0",
+            "version": "2.5.1",
             "app_id": "StremioK01.StremioK",
             "package_id": "StremioK01",
             "required_version": "2.4",
             "added": "2026-10-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1286/StremioK.wgt",
-            "size": 3800561,
-            "sha256": "f74f76601532b9b30fc9f60e813c7b1c77c778c460eadde5bfb9231086a3ebab"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/StremioK.wgt",
+            "size": 3817856,
+            "sha256": "0c65585d4f33c24c2ab3d86f070b62373aad2cd0642b13430a52767653c618d2"
           },
           {
             "file": "SubTizen.wgt",
@@ -11639,14 +11672,14 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
             "variant": "Engine (service)",
             "repo": "ninjaduck90/TizenAmbilightZen",
             "host": "github",
-            "version": "1.5.0",
+            "version": "1.5.1",
             "app_id": "dev.ninjaduck90.TizenAmbilightZen",
             "package_id": "dev.ninjaduck90.TizenAmbilightZen",
             "required_version": "6.5",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/TizenAmbilightZen.tpk",
-            "size": 536329,
-            "sha256": "b57f754e1b7688024dd289c220b77d3c0a0e9dccfa621d295bdc2a926d6d8b09",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/TizenAmbilightZen.tpk",
+            "size": 536857,
+            "sha256": "5273da8c841f71acafc1ca36686b715e3444c96fceff0caea12e8769646c4f70",
             "cert_level": "partner"
           },
           {
@@ -11658,14 +11691,14 @@ eyUCcfgZH9Jst7La4xDB4nrDJ4hC+indJ2eQrRvK+Z9EYnHYM9MjeyDwv7fpsHv8HC9CKVr4pswAcOHE
             "variant": "Settings app",
             "repo": "ninjaduck90/TizenAmbilightZen",
             "host": "github",
-            "version": "1.5.0",
+            "version": "1.5.1",
             "app_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
             "package_id": "dev.ninjaduck90.TizenAmbilightZenSettings",
             "required_version": "6.5",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/TizenAmbilightZenSettings.tpk",
-            "size": 191674,
-            "sha256": "8ab32c4bace3ac9501090e323014e4cb42dae42eec36114442d246d57db2fcd8",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1341/TizenAmbilightZenSettings.tpk",
+            "size": 191797,
+            "sha256": "1e9d78600f23bc65efbc20261213a167062a77895509e3f339a71c94d0a2ad72",
             "cert_level": "partner"
           },
           {
