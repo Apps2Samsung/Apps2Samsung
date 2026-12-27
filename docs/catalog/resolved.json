@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T15:58:50.2462798+00:00",
+  "generatedAt": "2026-12-27T17:58:50.9640776+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1342",
+      "latestTag": "community-1343",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499727242",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499842514",
           "name": "Tizen Community",
-          "tag_name": "community-1342",
-          "published_at": "2026-12-27T15:58:21Z",
+          "tag_name": "community-1343",
+          "published_at": "2026-12-27T17:58:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/APLTV.wgt",
-              "size": 5407320,
-              "digest": "sha256:cfe79ad3a68bf453bc84a3ac68ca9b9d431b408330ccfc9b1b6c2ade1c523fb6",
-              "package_version": "3.6.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/APLTV.wgt",
+              "size": 5409102,
+              "digest": "sha256:ddbc135f3dac1523191673b15c62b4a57a714d94f74d483c07ef1c479437f5de",
+              "package_version": "3.6.1",
               "app_id": "APLTVMedia.TV",
               "package_id": "APLTVMedia",
               "required_version": "6.0",
@@ -3280,23 +3280,23 @@
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
-              "name": "Chouette-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/Chouette-TV.wgt",
-              "size": 554393,
-              "digest": "sha256:2c6a669bd18ab28de1b5d9894c3508e9d83792c5343778a9ba23b3c7061e22de",
-              "package_version": "1.1.3",
-              "app_id": "ChouetteTV.iptv",
-              "package_id": "ChouetteTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
-              "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/Kinora.wgt",
+              "size": 48375,
+              "digest": "sha256:3a24d8f8e07ebdca41ead9abbd87d6768eb81e0748e24d381b262703594fd26b",
+              "package_version": "0.1.78",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/youtube-mod-rust.wgt",
-              "size": 55618,
-              "digest": "sha256:ee2357417e40f30737fe8d2bb534e15bdc554cce23eca3bccac71f67290fd515",
-              "package_version": "2.5.2",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/youtube-mod-rust.wgt",
+              "size": 56541,
+              "digest": "sha256:02fe7eff1ad773777ed954dc9c03b4635a19aa299e2091da389cf79932f6c2f0",
+              "package_version": "2.5.3",
               "app_id": "AyYTRust01.YouTubeModRust",
               "package_id": "AyYTRust01",
               "required_version": "5.0",
@@ -3744,6 +3744,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
               "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
+            },
+            {
+              "name": "Chouette-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/Chouette-TV.wgt",
+              "size": 554393,
+              "digest": "sha256:2c6a669bd18ab28de1b5d9894c3508e9d83792c5343778a9ba23b3c7061e22de",
+              "package_version": "1.1.3",
+              "app_id": "ChouetteTV.iptv",
+              "package_id": "ChouetteTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
+              "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
             },
             {
               "name": "Codewords.tpk",
@@ -4487,18 +4499,6 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
-            },
-            {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1339/Kinora.wgt",
-              "size": 47816,
-              "digest": "sha256:d91ac7e5ca88ec78b0d53535e6a95dffe00f56009eb224edfe97f13e0260af51",
-              "package_version": "0.1.73",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "KLC-IPTV-Player.wgt",
@@ -6869,7 +6869,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/catalog.json"
         }
       ],
       "catalog": {
@@ -7307,14 +7307,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.6.0",
+            "version": "3.6.1",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/APLTV.wgt",
-            "size": 5407320,
-            "sha256": "cfe79ad3a68bf453bc84a3ac68ca9b9d431b408330ccfc9b1b6c2ade1c523fb6",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/APLTV.wgt",
+            "size": 5409102,
+            "sha256": "ddbc135f3dac1523191673b15c62b4a57a714d94f74d483c07ef1c479437f5de",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8961,14 +8961,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.73",
+            "version": "0.1.78",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1339/Kinora.wgt",
-            "size": 47816,
-            "sha256": "d91ac7e5ca88ec78b0d53535e6a95dffe00f56009eb224edfe97f13e0260af51"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/Kinora.wgt",
+            "size": 48375,
+            "sha256": "3a24d8f8e07ebdca41ead9abbd87d6768eb81e0748e24d381b262703594fd26b"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -12890,14 +12890,14 @@
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.5.2",
+            "version": "2.5.3",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
             "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1342/youtube-mod-rust.wgt",
-            "size": 55618,
-            "sha256": "ee2357417e40f30737fe8d2bb534e15bdc554cce23eca3bccac71f67290fd515",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/youtube-mod-rust.wgt",
+            "size": 56541,
+            "sha256": "02fe7eff1ad773777ed954dc9c03b4635a19aa299e2091da389cf79932f6c2f0",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
