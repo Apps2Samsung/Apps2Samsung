@@ -92,6 +92,12 @@ public sealed class CliOptions
     public string? Fingerprint { get; set; }
     /// <summary><c>install --via tvstore</c>: send the package to TV-Store's upload page instead of SDB.</summary>
     public bool ViaTvStore { get; set; }
+    /// <summary>
+    /// <c>install --usb</c> (#1275): ask TV-Store to put the app on a USB drive plugged into the TV.
+    /// Only TV-Store can do that (it asks the TV's own installer on the TV itself), so this sends the
+    /// package the <c>--via tvstore</c> way.
+    /// </summary>
+    public bool Usb { get; set; }
     /// <summary>leftovers: delete every package in the TV's staging folder.</summary>
     public bool Clear { get; set; }
     /// <summary>leftovers: delete this one file (by name) from the TV's staging folder.</summary>
@@ -239,6 +245,7 @@ public sealed class CliOptions
                 case "--delete": o.DeleteFile = Next(arg); if (o.DeleteFile is null) return (o, "--delete needs the file's name as `leftovers` lists it"); break;
                 case "--from": o.From = Next(arg); if (o.From is null) return (o, "--from needs a source: official, or a repository's name or id"); break;
                 case "--fingerprint": o.Fingerprint = Next(arg); if (o.Fingerprint is null) return (o, "--fingerprint needs the repository key's fingerprint"); break;
+                case "--usb": o.Usb = true; o.ViaTvStore = true; break;
                 case "--via":
                 {
                     var v = Next(arg)?.ToLowerInvariant();

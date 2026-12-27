@@ -506,10 +506,32 @@ public static class InstallCommand
         await s.Installer.CustomizeAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)));
 
         TvStoreHandoffResult sent;
-        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct); }
+        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: s.Options.Usb, install: s.Options.Usb); }
         catch (TvStoreUploadException ex) { return s.Out.Fail(ex.Message); }
         var upload = sent.Upload;
         var opened = sent.TvStoreOpened;
+        // --usb (#1275): what the TV will offer. The file waits there either way; without a drive on
+        // offer it installs on the TV's own storage, which the person at the TV sees before pressing OK.
+        var offer = TvStoreUpload.UsbOffer(upload, s.Options.Usb);
+        var usbLine = UsbLine(offer);
+
+        // TV-Store took it to install on the drive by itself: wait for how that went.
+        if (upload.InstallStarts == true)
+        {
+            s.Out.Progress($"TV-Store is installing {appName} on the USB drive...");
+            var end = await TvStoreUpload.WaitForInstallAsync(tvIp, upload.Id, TimeSpan.FromMinutes(8), ct);
+            if (end?.State == "failed") return s.Out.Fail($"TV-Store could not install {appName}: {end.Error ?? "no reason given"}");
+            if (end?.State == "done")
+                return s.Out.Result(
+                    new { ok = true, tv = tvIp, app = appName, via = "tvstore", state = "installed", target = end.Target, confirmed = end.Confirmed, file = upload.Name, version, appId = upload.AppId, packageId = upload.PackageId },
+                    new[]
+                    {
+                        end.OnUsb
+                            ? (end.Confirmed == true ? $"{appName} is installed on the USB drive of {tvIp}." : $"The TV took {appName} for the USB drive. Look for it on the TV's home screen: TV-Store could not check that it arrived.")
+                            : $"{appName} is installed on {tvIp}, but on the TV's own storage: the USB drive did not take it. TV-Store's log on the TV says why.",
+                    });
+            return s.Out.Fail($"TV-Store did not finish installing {appName} in time. Look at the TV: TV-Store has to stay open there while it installs.");
+        }
 
         return s.Out.Result(
             new
@@ -525,15 +547,40 @@ public static class InstallCommand
                 packageId = upload.PackageId,
                 sha256 = upload.Sha256,
                 tvStoreOpened = opened,
+                usb = UsbWord(offer),
             },
             new[]
             {
                 $"Sent {appName} to TV-Store on {tvIp}: it waits there for OK.",
-                opened
-                    ? "On the TV, TV-Store shows the file: press Install on this TV (TV-Store signs it with its certificate)."
-                    : "Open TV-Store on the TV: it shows the file, press Install on this TV (TV-Store signs it with its certificate).",
-            });
+                offer == TvStoreUsbOffer.Offered
+                    ? (opened ? "On the TV, TV-Store shows the file with the USB drive picked: press Install on the USB drive (TV-Store signs it with its certificate)."
+                              : "Open TV-Store on the TV: it shows the file with the USB drive picked, press Install on the USB drive (TV-Store signs it with its certificate).")
+                    : opened
+                        ? "On the TV, TV-Store shows the file: press Install on this TV (TV-Store signs it with its certificate)."
+                        : "Open TV-Store on the TV: it shows the file, press Install on this TV (TV-Store signs it with its certificate).",
+            }.Concat(usbLine is null ? Array.Empty<string>() : new[] { usbLine }).ToArray());
     }
+
+    /// <summary>The offer as one word for the JSON result; null when no drive was asked for.</summary>
+    internal static string? UsbWord(TvStoreUsbOffer offer) => offer switch
+    {
+        TvStoreUsbOffer.Offered => "offered",
+        TvStoreUsbOffer.TvStoreTooOld => "tvstore-too-old",
+        TvStoreUsbOffer.SwitchedOff => "switched-off",
+        TvStoreUsbOffer.NoDrive => "no-drive",
+        TvStoreUsbOffer.NotAWgt => "not-a-wgt",
+        _ => null,
+    };
+
+    /// <summary>Why the TV will not offer a drive, and what to do about it; null when it will, or none was asked for.</summary>
+    internal static string? UsbLine(TvStoreUsbOffer offer) => offer switch
+    {
+        TvStoreUsbOffer.TvStoreTooOld => "--usb: TV-Store on this TV is too old to install to a USB drive (it needs 0.3.59 or newer), so the file installs on the TV's own storage. Update TV-Store and send it again.",
+        TvStoreUsbOffer.SwitchedOff => "--usb: installing to a USB drive is off on this TV, so the file installs on the TV's own storage. In TV-Store on the TV, open Settings and turn on \"Install apps to a USB drive (experiment)\", then send it again.",
+        TvStoreUsbOffer.NoDrive => "--usb: TV-Store sees no USB drive on this TV. Plug one in; TV-Store then offers it for the file that is waiting.",
+        TvStoreUsbOffer.NotAWgt => "--usb: only a .wgt can go to a USB drive, so this file installs on the TV's own storage.",
+        _ => null,
+    };
 
     /// <summary>
     /// Finds the build of a pull request, says what it is, and fetches its package (#1192).

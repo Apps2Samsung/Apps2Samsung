@@ -979,6 +979,14 @@ public partial class InstallerPage : ContentPage
 
 		var tvIp = tv.Ip;
 
+		// The USB drive (#1275): only TV-Store on the TV can install there, and it needs nothing of
+		// the developer connection, so this goes before those checks. A .tpk installs the usual way.
+		if (MobileSettings.InstallToUsb && (custom ? customPath! : asset!.FileName).EndsWith(".wgt", StringComparison.OrdinalIgnoreCase))
+		{
+			await SendToTvStoreAsync(release, asset, customPath, tvIp, usb: true);
+			return;
+		}
+
 		// The device list is a scan snapshot; re-read the TV's Developer-Mode fields now so a
 		// Developer-Mode IP corrected on the TV since the scan isn't still flagged as a mismatch.
 		await _tv.RefreshSelectedAsync();
@@ -1382,7 +1390,7 @@ public partial class InstallerPage : ContentPage
 	/// page on the TV. TV-Store comes to the front and asks there; the install happens when Install
 	/// is pressed on the TV, so the sheet closes on "waiting on the TV", not on "installed".
 	/// </summary>
-	private async Task SendToTvStoreAsync(GitHubRelease? release, Asset? asset, string? customPath, string tvIp)
+	private async Task SendToTvStoreAsync(GitHubRelease? release, Asset? asset, string? customPath, string tvIp, bool usb = false)
 	{
 		var custom = customPath is not null;
 		if (!custom && !await InstallAllowedAsync(release!))
@@ -1433,6 +1441,20 @@ public partial class InstallerPage : ContentPage
 			Action<string> report = line => SetStatus(ProgressText.Localize(line, L10n.Get));
 			await _installer.CustomizeAsync(tvIp, wgtPath, report);
 			SetStep(InstallStep.Install);
+			if (usb)
+			{
+				// TV-Store installs it on the drive by itself; this waits for how that went.
+				var usbResult = await TvStoreUsbInstall.RunAsync(tvIp, wgtPath, appName, L10n.Get, report, cancel.Token);
+				if (usbResult.Failed)
+				{
+					FailProgress(usbResult.Body);
+					return;
+				}
+				SetStatus("✓ " + usbResult.Title);
+				await CloseProgressAsync();
+				await DisplayAlert(usbResult.Title, usbResult.Body, L10n.Get("lblOk"));
+				return;
+			}
 			var sent = await TvStoreHandoff.SendAsync(tvIp, wgtPath, report, cancel.Token);
 			var body = string.Format(L10n.Get(sent.TvStoreOpened ? "tvStoreSentBody" : "tvStoreSentBodyClosed"), sent.Upload.Name);
 			SetStatus("✓ " + body);

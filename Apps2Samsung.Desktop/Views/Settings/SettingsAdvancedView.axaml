@@ -58,6 +58,15 @@
 				</Grid>
 				<TextBlock Classes="hint" Text="{Binding LblSkipDevModeChecksHint}"/>
 			</StackPanel>
+			<Border Classes="rowline"/>
+			<!-- an experiment (#1275): Install goes to a USB drive in the TV, through TV-Store -->
+			<StackPanel Spacing="6" Margin="14,10">
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+					<TextBlock Classes="settinglabel" Text="{Binding LblInstallToUsb}" VerticalAlignment="Center"/>
+					<ToggleSwitch Grid.Column="1" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding InstallToUsb}"/>
+				</Grid>
+				<TextBlock Classes="hint" Text="{Binding LblInstallToUsbHint}"/>
+			</StackPanel>
 		</StackPanel>
 	</Border>
 </UserControl>

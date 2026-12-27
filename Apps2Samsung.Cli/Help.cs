@@ -133,6 +133,11 @@ public static class Help
           --via tvstore         send the package to TV-Store's upload page instead of installing over SDB:
                                 TV-Store comes to the front and asks on the TV, and signs it itself
                                 (done by itself when SDB does not answer and TV-Store is running)
+          --usb                 install it on a USB drive plugged into the TV instead of the TV's own
+                                storage (an experiment; switch it on in TV-Store's Settings on the TV
+                                first). Goes the --via tvstore way: only TV-Store can install to a
+                                drive. It installs by itself; without the switch or a drive the file
+                                waits on the TV for OK instead
           -y, --yes             continue past pre-install warnings
           --allow-remove        allow removing the installed copy when only a remove-and-reinstall gets
                                 the new one on (erases the app's data on the TV)
