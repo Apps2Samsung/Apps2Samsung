@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T18:59:27.5122329+00:00",
+  "generatedAt": "2026-12-27T19:13:31.1631686+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,63 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1344",
+      "latestTag": "community-1345",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499897590",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/499909997",
           "name": "Tizen Community",
-          "tag_name": "community-1344",
-          "published_at": "2026-12-27T18:58:48Z",
+          "tag_name": "community-1345",
+          "published_at": "2026-12-27T19:12:48Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "JellyLean.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/JellyLean.wgt",
-              "size": 614686,
-              "digest": "sha256:e5c61e8709bc148e43f456e4b6c7314d5db3469fddebe6e1b1b517e1b10d15df",
-              "package_version": "1.0.18",
-              "app_id": "jflean0001.JellyfinLean",
-              "package_id": "jflean0001",
+              "name": "KROMA-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1345/KROMA-native.tpk",
+              "size": 19529725,
+              "digest": "sha256:2878f1ab810556c05cd671f0ddc584531bc9e68ed1fb9561f9ce070a7e58aac8",
+              "package_version": "0.1.40",
+              "app_id": "tv.kroma.app",
+              "package_id": "tv.kroma.app",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ca6e8b3161d5790051018946a92fd40f9a3b9dd096cc6031ba51fc570a482f99.png",
+              "icon_digest": "sha256:ca6e8b3161d5790051018946a92fd40f9a3b9dd096cc6031ba51fc570a482f99"
+            },
+            {
+              "name": "KROMA.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1345/KROMA.wgt",
+              "size": 18315395,
+              "digest": "sha256:e640842eab298a46e84c31e5420712ed7ae81fcab42d87faab943b9446fd6e83",
+              "package_version": "0.1.40",
+              "app_id": "KromaTV001.KROMA",
+              "package_id": "KromaTV001",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
-              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
-            },
-            {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/Kinora.wgt",
-              "size": 48375,
-              "digest": "sha256:1c5dea40de662b612c88089ee279962b49b394d3cf5be57231b6baaff47ad651",
-              "package_version": "0.1.84",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
-            },
-            {
-              "name": "OverscanForHue.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/OverscanForHue.tpk",
-              "size": 3696643,
-              "digest": "sha256:32eb5c7de4b0c3db17a08be020a2ac3f7e19b4c605d51f2ba074f43ffed3052f",
-              "package_version": "1.2.11",
-              "app_id": "org.tizenhuesync.tv.ui",
-              "package_id": "org.tizenhuesync.tv",
-              "required_version": "5",
-              "icon": "https://apps2samsung.com/catalog/icons/f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3.png",
-              "icon_digest": "sha256:f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3"
-            },
-            {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/TV-Store.wgt",
-              "size": 323194,
-              "digest": "sha256:ec7b3f2226eae2c5ce6ebc2e4b36c64f4dc2c6ffcd5157643a7951ace294fbbc",
-              "package_version": "0.3.58",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+              "icon": "https://apps2samsung.com/catalog/icons/f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540.png",
+              "icon_digest": "sha256:f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4465,6 +4441,18 @@
               "web_version": "12.2.0"
             },
             {
+              "name": "JellyLean.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/JellyLean.wgt",
+              "size": 614686,
+              "digest": "sha256:e5c61e8709bc148e43f456e4b6c7314d5db3469fddebe6e1b1b517e1b10d15df",
+              "package_version": "1.0.18",
+              "app_id": "jflean0001.JellyfinLean",
+              "package_id": "jflean0001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
+              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
+            },
+            {
               "name": "Kick.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/Kick.wgt",
               "size": 2263305,
@@ -4511,6 +4499,18 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
+            },
+            {
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/Kinora.wgt",
+              "size": 48375,
+              "digest": "sha256:1c5dea40de662b612c88089ee279962b49b394d3cf5be57231b6baaff47ad651",
+              "package_version": "0.1.84",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "KLC-IPTV-Player.wgt",
@@ -4571,18 +4571,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/da7061af04d275b104ccc5a3f972a4a3d0345b1199e5c4760d736d396e07f8c7.png",
               "icon_digest": "sha256:da7061af04d275b104ccc5a3f972a4a3d0345b1199e5c4760d736d396e07f8c7"
-            },
-            {
-              "name": "KROMA.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/KROMA.wgt",
-              "size": 18315395,
-              "digest": "sha256:e640842eab298a46e84c31e5420712ed7ae81fcab42d87faab943b9446fd6e83",
-              "package_version": "0.1.40",
-              "app_id": "KromaTV001.KROMA",
-              "package_id": "KromaTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540.png",
-              "icon_digest": "sha256:f086220e8bd6edc13382db4abfdf754144e0e318e3fb1b817cb2cca24abe4540"
             },
             {
               "name": "Lampa.wgt",
@@ -5139,6 +5127,18 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788.png",
               "icon_digest": "sha256:4d8fc74403d9342c04108ebacf28c8b43be1a994dc8ec91dfee33aeaccd6c788"
+            },
+            {
+              "name": "OverscanForHue.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/OverscanForHue.tpk",
+              "size": 3696643,
+              "digest": "sha256:32eb5c7de4b0c3db17a08be020a2ac3f7e19b4c605d51f2ba074f43ffed3052f",
+              "package_version": "1.2.11",
+              "app_id": "org.tizenhuesync.tv.ui",
+              "package_id": "org.tizenhuesync.tv",
+              "required_version": "5",
+              "icon": "https://apps2samsung.com/catalog/icons/f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3.png",
+              "icon_digest": "sha256:f7b2e1d242ead403e82ce11415dbb691c09f9fc5c9f4dda96abd2867d2417bd3"
             },
             {
               "name": "Padthru.wgt",
@@ -6489,6 +6489,18 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/TV-Store.wgt",
+              "size": 323194,
+              "digest": "sha256:ec7b3f2226eae2c5ce6ebc2e4b36c64f4dc2c6ffcd5157643a7951ace294fbbc",
+              "package_version": "0.3.58",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+            },
+            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
               "size": 320859,
@@ -6869,7 +6881,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1344/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1345/catalog.json"
         }
       ],
       "catalog": {
@@ -9067,11 +9079,30 @@
             "sha256": "0a52da7d2dba3a365310ee7d6c4d799d1dbbaeb548584a8344d686f6be66f047"
           },
           {
+            "file": "KROMA-native.tpk",
+            "name": "KROMA",
+            "description": "Client for KROMA, a self-hosted direct-play media server for your NAS. Needs your own KROMA server.",
+            "category": "media",
+            "group": "KROMA",
+            "variant": "Native (Tizen 6.0\u002B)",
+            "repo": "kromatv/kroma",
+            "host": "github",
+            "version": "0.1.40",
+            "app_id": "tv.kroma.app",
+            "package_id": "tv.kroma.app",
+            "required_version": "6.0",
+            "added": "2026-10-19",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1345/KROMA-native.tpk",
+            "size": 19529725,
+            "sha256": "2878f1ab810556c05cd671f0ddc584531bc9e68ed1fb9561f9ce070a7e58aac8"
+          },
+          {
             "file": "KROMA.wgt",
             "name": "KROMA",
             "description": "Client for KROMA, a self-hosted direct-play media server for your NAS. Needs your own KROMA server.",
             "category": "media",
-            "variant": "KROMA",
+            "group": "KROMA",
+            "variant": "Web app (Tizen 3.0\u002B)",
             "repo": "kromatv/kroma",
             "host": "github",
             "version": "0.1.40",
@@ -9079,7 +9110,7 @@
             "package_id": "KromaTV001",
             "required_version": "3.0",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1256/KROMA.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1345/KROMA.wgt",
             "size": 18315395,
             "sha256": "e640842eab298a46e84c31e5420712ed7ae81fcab42d87faab943b9446fd6e83"
           },
