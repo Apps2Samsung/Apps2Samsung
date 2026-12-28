@@ -583,6 +583,9 @@ public partial class InstalledAppsPage : ContentPage
 					L10n.Get("lblOk"));
 				return;
 			}
+			// What the install wrote down about it (which file this TV got, #975) goes with it (#1280).
+			MobileSettings.InstalledVariantsJson = Apps2Samsung.Packaging.InstalledVariantStore.Forget(
+				MobileSettings.InstalledVariantsJson, MobileSettings.PackageIdRenamesJson, _tvIp, app.TizenId);
 		}
 		catch (Exception ex)
 		{

@@ -17,6 +17,7 @@ public static class CertificateBackupTargets
 		var store = new MobileAppConfig().CertificateStorePath;
 		var index = Path.Combine(FileSystem.AppDataDirectory, CertificateBackups.IndexFileName);
 		CertificateBackups.Configure(store, index, Create("Certificate backups"));
+		CertificateBackups.Automatic = MobileSettings.AutomaticCertificateBackups; // #1280
 		// A certificate made before this existed is backed up on the first start.
 		Task.Run(CertificateBackups.Changed);
 	}

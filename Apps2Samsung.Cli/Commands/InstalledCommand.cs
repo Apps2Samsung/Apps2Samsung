@@ -31,9 +31,10 @@ public static class InstalledCommand
     {
         var ip = s.Options.Tv ?? s.Options.Arguments.FirstOrDefault();
         if (string.IsNullOrWhiteSpace(ip))
-            return s.Out.Fail("usage: apps2samsung-cli installed --tv <ip>", Output.Usage);
+            return s.Out.Fail("usage: apps2samsung-cli installed --tv <ip> [--prune]", Output.Usage);
 
         var rows = await ReadAsync(s, ip, ct);
+        var pruned = s.Options.Prune ? await PruneAsync(s, ip, rows) : null;
         var text = new List<string>();
         if (rows.Count == 0)
             text.Add("The TV lists no apps.");
@@ -46,8 +47,49 @@ public static class InstalledCommand
                 : r.CatalogApp is null ? "" : $"  catalog: {r.CatalogApp}{variant}{(r.CatalogVersion is null ? "" : $" v{r.CatalogVersion}")} ({r.State})";
             text.Add($"{r.Title}{version}  [{r.AppId}]{cat}");
         }
-        return s.Out.Result(new { ok = true, tv = ip, count = rows.Count, apps = rows }, text,
+        return s.Out.Result(new { ok = true, tv = ip, count = rows.Count, apps = rows, pruned }, text,
             rich: Views.InstalledApps(rows, ip, s.Out.Width, s.Out.Unicode));
+    }
+
+    /// <summary>One record `installed --prune` dropped: the app it was about and the file that was written down for it.</summary>
+    public sealed record Pruned(string AppId, string? CatalogApp, string PackageFile);
+
+    // installed --prune (#1280): `uninstall` clears its own record, but an app removed on the TV
+    // itself, or by another tool, leaves its record in settings.json for good. Only this TV's
+    // records go, and only against a list the TV really gave.
+    private static async Task<List<Pruned>> PruneAsync(CliServices s, string ip, List<Row> rows)
+    {
+        var dropped = new List<Pruned>();
+        if (rows.Count == 0)
+        {
+            s.Out.Warn("the TV listed no apps, so nothing was pruned.");
+            return dropped;
+        }
+
+        // The DUID finds the records of this TV that were written under an earlier address.
+        string? duid = null;
+        try { duid = await TizenDuidReader.ReadAsync(s.Sdb, ip, progress: s.Out.Progress); }
+        catch (Exception ex) { s.Out.Warn($"could not read the TV's DUID, pruning by its address only: {ex.Message}"); }
+
+        try
+        {
+            var before = s.Desktop.InstalledVariantsJson;
+            var after = Apps2Samsung.Packaging.InstalledVariantStore.Prune(before, s.Desktop.PackageIdRenamesJson, ip, duid,
+                rows.Select(r => r.AppId), out var removed);
+            if (removed.Count > 0)
+                s.Desktop.InstalledVariantsJson = after;
+            dropped.AddRange(removed.Select(r => new Pruned(r.AppId, r.CatalogApp, r.PackageFile)));
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            s.Out.Warn($"the installed variants could not be pruned: {ex.Message}");
+            return dropped;
+        }
+
+        s.Out.Notice(dropped.Count == 0
+            ? $"Nothing to prune: every app written down for {ip} is still on it."
+            : $"Pruned {dropped.Count} record(s) of apps no longer on {ip}: {string.Join(", ", dropped.Select(d => d.CatalogApp ?? d.AppId))}.");
+        return dropped;
     }
 
     /// <summary>A removed catalog entry as a row shows it, the reason in English (#1033).</summary>

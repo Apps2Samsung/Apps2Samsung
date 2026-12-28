@@ -19,7 +19,7 @@
                      whether it is in a backup. Filled in from Core CertificateBackups in the code-behind. -->
                 <Label Text="{l:Localize lblCertBackups}" Style="{StaticResource GroupTitle}" />
                 <Border x:Name="CertNoneCard" Style="{StaticResource Card}" Padding="16,12" IsVisible="False">
-                    <Label Style="{StaticResource RowHint}" Text="{l:Localize lblCertBackupNone}" />
+                    <Label x:Name="CertNoneText" Style="{StaticResource RowHint}" Text="{l:Localize lblCertBackupNone}" />
                 </Border>
                 <Border x:Name="CertStatusCard" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16,18" IsVisible="False">
                     <VerticalStackLayout Spacing="8">
@@ -48,6 +48,17 @@
                     <VerticalStackLayout x:Name="CertRows" />
                 </Border>
                 <Label x:Name="CertLocation" Style="{StaticResource RowHint}" Margin="4,0" />
+                <!-- the switch for the automatic ones (#1280): off for someone who keeps their own copy -->
+                <Border Style="{StaticResource Card}">
+                    <Grid Style="{StaticResource SettingRow}">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{l:Localize lblCertBackupAutomatic}" FontSize="16" />
+                            <Label Style="{StaticResource RowHint}" Text="{l:Localize hintCertBackupAutomatic}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" x:Name="CertAutomaticSwitch" OnColor="{DynamicResource AccentColor}"
+                                VerticalOptions="Center" Toggled="OnCertAutomaticToggled" />
+                    </Grid>
+                </Border>
 
                 <!-- Saved TVs (#1069): the app list of each TV, kept by itself; a row restores it onto the
                      selected TV, shares it or forgets it. Filled in from Core SavedTvs in the code-behind. -->

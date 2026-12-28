@@ -97,4 +97,86 @@ public class InstalledVariantStoreTests
         Assert.False(InstalledVariantStore.IsSameVariant(unlabelled, "Litefin-2.0.31-Tizen-Legacy.wgt", "Legacy"));
         Assert.False(InstalledVariantStore.IsSameVariant(unlabelled, null, null));
     }
+
+    // ---- Forgetting records of apps that are gone (#1280) ----
+
+    private static string Rename(string duid, string originalApp, string newApp) =>
+        PackageIdRenameStore.Write(new List<PackageIdRenameRecord>
+        {
+            new()
+            {
+                TvDuid = duid,
+                OriginalPackageId = originalApp[..originalApp.IndexOf('.')],
+                NewPackageId = newApp[..newApp.IndexOf('.')],
+                OriginalAppId = originalApp,
+                NewAppId = newApp,
+            },
+        });
+
+    [Fact]
+    public void Remove_DropsOnlyThatTvAndApp()
+    {
+        var json = InstalledVariantStore.Set(null, Record("192.168.1.8", "Pkg.Litefin", "Litefin-2.0.30-Tizen-Normal.wgt", "Normal"));
+        json = InstalledVariantStore.Set(json, Record("192.168.1.8", "Pkg.Other", "Other-1.0.wgt"));
+        json = InstalledVariantStore.Set(json, Record("192.168.1.9", "Pkg.Litefin", "Litefin-2.0.30-Tizen-Legacy.wgt", "Legacy"));
+
+        var after = InstalledVariantStore.Remove(json, "192.168.1.8", "pkg.litefin");
+
+        var left = InstalledVariantStore.Read(after);
+        Assert.Equal(2, left.Count);
+        Assert.DoesNotContain(left, r => r.TvIp == "192.168.1.8" && r.AppId == "Pkg.Litefin");
+        // Nothing to drop: the very same string, so a head need not write its settings.
+        Assert.Same(after, InstalledVariantStore.Remove(after, "192.168.1.8", "Pkg.Litefin"));
+        Assert.Same(after, InstalledVariantStore.Remove(after, "192.168.1.8", null));
+    }
+
+    [Fact]
+    public void Remove_TheLastRecord_LeavesAnEmptyString()
+    {
+        var json = InstalledVariantStore.Set(null, Record("192.168.1.8", "Pkg.Litefin", "Litefin-2.0.30-Tizen-Normal.wgt"));
+        Assert.Equal(string.Empty, InstalledVariantStore.Remove(json, "192.168.1.8", "Pkg.Litefin"));
+    }
+
+    [Fact]
+    public void Forget_ARenamedApp_DropsTheRecordUnderItsOwnId()
+    {
+        var json = InstalledVariantStore.Set(null, Record("192.168.1.8", "Pkg.Litefin", "Litefin-2.0.30-Tizen-Normal.wgt", "Normal", duid: "TV1"));
+        var renames = Rename("TV1", "Pkg.Litefin", "ln9ooxgrYz.Litefin");
+
+        // The TV lists the app under the id it was installed with; the record has the catalog's.
+        Assert.Equal(json, InstalledVariantStore.Forget(json, null, "192.168.1.8", "ln9ooxgrYz.Litefin"));
+        Assert.Equal(string.Empty, InstalledVariantStore.Forget(json, renames, "192.168.1.8", "ln9ooxgrYz.Litefin"));
+    }
+
+    [Fact]
+    public void Prune_DropsThisTvsRecordsOfAppsThatAreGone()
+    {
+        var json = InstalledVariantStore.Set(null, Record("192.168.1.8", "Pkg.Litefin", "Litefin-2.0.30-Tizen-Normal.wgt", "Normal", duid: "TV1"));
+        json = InstalledVariantStore.Set(json, Record("192.168.1.8", "Pkg.Gone", "Gone-1.0.wgt", duid: "TV1", app: "Gone"));
+        json = InstalledVariantStore.Set(json, Record("192.168.1.8", "Pkg.Renamed", "Renamed-1.0.wgt", duid: "TV1", app: "Renamed"));
+        // Written when the TV had another address: the DUID still says it is this TV.
+        json = InstalledVariantStore.Set(json, Record("192.168.1.20", "Pkg.OldAddress", "Old-1.0.wgt", duid: "TV1", app: "Old"));
+        // Another TV: not this run's business, whatever is on it.
+        json = InstalledVariantStore.Set(json, Record("192.168.1.9", "Pkg.Gone", "Gone-1.0.wgt", duid: "TV2", app: "Gone"));
+        var renames = Rename("TV1", "Pkg.Renamed", "Zz9.Renamed");
+
+        var after = InstalledVariantStore.Prune(json, renames, "192.168.1.8", "TV1",
+            new[] { "pkg.litefin", "Zz9.Renamed", "org.tizen.browser" }, out var removed);
+
+        Assert.Equal(new[] { "Pkg.Gone", "Pkg.OldAddress" }, removed.Select(r => r.AppId).OrderBy(x => x));
+        var left = InstalledVariantStore.Read(after);
+        Assert.Equal(3, left.Count);
+        Assert.Contains(left, r => r.AppId == "Pkg.Litefin");
+        Assert.Contains(left, r => r.AppId == "Pkg.Renamed");
+        Assert.Contains(left, r => r.AppId == "Pkg.Gone" && r.TvDuid == "TV2");
+    }
+
+    [Fact]
+    public void Prune_NothingGone_GivesTheSameStringBack()
+    {
+        var json = InstalledVariantStore.Set(null, Record("192.168.1.8", "Pkg.Litefin", "Litefin-2.0.30-Tizen-Normal.wgt"));
+
+        Assert.Same(json, InstalledVariantStore.Prune(json, null, "192.168.1.8", null, new[] { "Pkg.Litefin" }, out var removed));
+        Assert.Empty(removed);
+    }
 }

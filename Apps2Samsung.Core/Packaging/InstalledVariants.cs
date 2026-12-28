@@ -107,6 +107,59 @@ namespace Apps2Samsung.Packaging
         }
 
         /// <summary>
+        /// Forgets the record for (TV, app id), after the app was removed from that TV (#1280). The
+        /// same string back when there was none.
+        /// </summary>
+        public static string Remove(string? json, string? tvIp, string? appId, string? tvDuid = null)
+        {
+            if (string.IsNullOrWhiteSpace(appId))
+                return json ?? string.Empty;
+            var records = Read(json);
+            var n = records.RemoveAll(r => SameTv(r, tvIp, tvDuid) && SameApp(r, appId));
+            return n == 0 ? json ?? string.Empty : Write(records);
+        }
+
+        /// <summary>
+        /// <see cref="Remove"/> for an app by the id the TV lists it under: an app installed under
+        /// another package id (#839) has its record under the id the file was built with, which
+        /// <paramref name="packageIdRenamesJson"/> gives.
+        /// </summary>
+        public static string Forget(string? json, string? packageIdRenamesJson, string? tvIp, string? installedAppId, string? tvDuid = null)
+        {
+            var result = Remove(json, tvIp, installedAppId, tvDuid);
+            return PackageIdRenameStore.OriginalAppIdOf(packageIdRenamesJson, installedAppId) is { } original
+                ? Remove(result, tvIp, original, tvDuid)
+                : result;
+        }
+
+        /// <summary>
+        /// Forgets every record of this TV whose app is not among <paramref name="installedAppIds"/>
+        /// (the TV's app list as read just now): apps removed on the TV itself or by another tool
+        /// (#1280). Records of other TVs stay. <paramref name="removed"/> is what was dropped.
+        /// </summary>
+        public static string Prune(string? json, string? packageIdRenamesJson, string? tvIp, string? tvDuid,
+            IEnumerable<string> installedAppIds, out IReadOnlyList<InstalledVariantRecord> removed)
+        {
+            var onTv = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var id in installedAppIds ?? Enumerable.Empty<string>())
+            {
+                if (string.IsNullOrWhiteSpace(id))
+                    continue;
+                onTv.Add(id);
+                if (PackageIdRenameStore.OriginalAppIdOf(packageIdRenamesJson, id) is { Length: > 0 } original)
+                    onTv.Add(original);
+            }
+
+            var records = Read(json);
+            var gone = records.Where(r => SameTv(r, tvIp, tvDuid) && !onTv.Contains(r.AppId)).ToList();
+            removed = gone;
+            if (gone.Count == 0)
+                return json ?? string.Empty;
+            records.RemoveAll(gone.Contains);
+            return Write(records);
+        }
+
+        /// <summary>
         /// The record for <paramref name="appId"/> on the TV at <paramref name="tvIp"/> (or with
         /// <paramref name="tvDuid"/>, when known), or null. With no record for that TV, the one
         /// every other TV agrees on: a household with one TV that changed address keeps its variant.

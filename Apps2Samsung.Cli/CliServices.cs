@@ -45,12 +45,15 @@ public sealed class CliServices : IAsyncDisposable
         Out = new Output(options);
         CliPaths.Use(options.DataDir);
         Directory.CreateDirectory(CliPaths.CliDir);
+        Desktop = new DesktopSettings(CliPaths.DataDir);
         // Automatic certificate backups (#1068): the desktop's folder and index, since the CLI shares its
-        // certificate store. A certificate made before this existed is backed up on the first run.
+        // certificate store. A certificate made before this existed is backed up on the first run,
+        // unless the shared setting turned them off (#1280).
         Apps2Samsung.Certificate.CertificateBackups.Configure(
             CliPaths.CertificateStore,
             Path.Combine(CliPaths.DataDir, Apps2Samsung.Certificate.CertificateBackups.IndexFileName),
             new Apps2Samsung.Certificate.FolderBackupTarget(Apps2Samsung.Certificate.CertificateBackups.DefaultFolder(CliPaths.DataDir)));
+        Apps2Samsung.Certificate.CertificateBackups.Automatic = Desktop.AutomaticCertificateBackups;
         Apps2Samsung.Certificate.CertificateBackups.Changed();
         // TV-Store's own backup of each TV (#1179), the desktop's file as the CLI shares its data folder.
         Apps2Samsung.TvStore.TvStoreBackups.Configure(Path.Combine(CliPaths.DataDir, Apps2Samsung.TvStore.TvStoreBackups.FileName));
@@ -64,7 +67,6 @@ public sealed class CliServices : IAsyncDisposable
         if (options.Command is not ("logs" or "log"))
             CliLog.Start(Out, options);
 
-        Desktop = new DesktopSettings(CliPaths.DataDir);
         Config = new CliAppConfig(Desktop)
         {
             GitHubToken = options.GitHubToken,

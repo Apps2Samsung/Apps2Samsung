@@ -246,7 +246,7 @@ public static class Help
                apps2samsung-cli cert --prepare --tizen-cert [public|partner|platform] [--tizen-chain legacy|new] [--force-login]
                apps2samsung-cli cert --export <file> [--partner]
                apps2samsung-cli cert --import <file> [--tv <ip>] [--yes]
-               apps2samsung-cli cert backups [--json]
+               apps2samsung-cli cert backups [--auto on|off] [--json]
 
         Shows the Public and Partner signing certificates on this machine: whether one exists, until
         when it is valid and which TVs (DUIDs) it covers. With --tv, also whether that TV is covered.
@@ -272,6 +272,11 @@ public static class Help
         Documents/Apps2Samsung/Certificate backups (the data folder when there is no Documents), the
         same folder the desktop app uses. cert backups lists which certificates are in a backup and
         writes one now when a certificate is in none.
+        cert backups --auto off stops that, for a machine whose whole data folder is backed up
+        already (Termux, where the backups land inside it): nothing is written by itself any more,
+        `cert` warns while a certificate is in no backup, and cert --export <file> makes a copy by
+        hand. --auto on turns it back on and backs up what is missing. The setting is the desktop
+        app's Settings > Backup switch.
         """;
 
     private const string TvStore = """
@@ -486,10 +491,14 @@ public static class Help
         """;
 
     public const string Installed = """
-        usage: apps2samsung-cli installed --tv <ip> [--json]
+        usage: apps2samsung-cli installed --tv <ip> [--prune] [--json]
 
         The apps on the TV: name, version and app id, and whether the catalog has a newer version.
         The app id is what `uninstall` and `launch` take.
+
+        --prune also forgets what this machine wrote down (which file of an app this TV got) about
+        apps that are no longer on the TV: removed on the TV itself, or by another tool. `uninstall`
+        clears its own. Only this TV's records go; the JSON lists them as "pruned".
 
         Reading a TV also writes its catalog apps down, as the desktop app does: the saved list is
         shared with it, and a copy goes to Documents/Apps2Samsung/TV backups as a file `tv restore`
@@ -502,6 +511,7 @@ public static class Help
         Removes an app from the TV. <appId> is the id `installed --tv <ip>` prints, not the catalog name.
         An id that is not on the TV is reported as such and still exits 0, so a script that only wants
         the app gone can run it twice. Whether the app is gone is read off the TV's app list afterwards.
+        What this machine wrote down about the app on this TV (which of its files it got) is cleared too.
 
         An app the TV lists as one of its own (not removable in `installed`) stops with exit code 3
         unless --yes is given. The TV may refuse to remove it, and its answer is then printed. If it

@@ -116,6 +116,14 @@ namespace Apps2Samsung.Certificate
 
         public static bool IsConfigured => _target is not null;
 
+        /// <summary>
+        /// The user's switch (#1280), on unless a head turns it off at startup: off for someone who
+        /// backs up the whole data folder already, where a backup written into it only doubles the
+        /// keys. Off stops <see cref="Changed"/>; <see cref="BackUpNow"/> and <see cref="Status"/>
+        /// work as before, so Settings and <c>cert</c> still say which certificates are in no backup.
+        /// </summary>
+        public static bool Automatic { get; set; } = true;
+
         /// <summary>Called once at startup by each head.</summary>
         public static void Configure(string storePath, string indexPath, ICertificateBackupTarget target)
         {
@@ -137,6 +145,7 @@ namespace Apps2Samsung.Certificate
                 _target = null;
                 _lastError = null;
             }
+            Automatic = true;
         }
 
         /// <summary>
@@ -153,11 +162,11 @@ namespace Apps2Samsung.Certificate
 
         /// <summary>
         /// A certificate was made, renewed or imported: back it up when it is not in a backup yet. Never
-        /// throws; a failure is logged and shown in Settings.
+        /// throws; a failure is logged and shown in Settings. Nothing when <see cref="Automatic"/> is off.
         /// </summary>
         public static void Changed()
         {
-            if (!IsConfigured)
+            if (!IsConfigured || !Automatic)
                 return;
             try
             {

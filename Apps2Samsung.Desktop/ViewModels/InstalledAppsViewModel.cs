@@ -400,6 +400,15 @@ namespace Apps2Samsung.ViewModels
                         : Apps2Samsung.Sdb.AppUninstall.KeptBuiltInMessage(app.DisplayName, verdict.Reply, key => key.Localized()));
                     return;
                 }
+                // What the install wrote down about it (which file this TV got, #975) goes with it (#1280).
+                var variants = Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson;
+                var forgotten = Apps2Samsung.Packaging.InstalledVariantStore.Forget(variants,
+                    Apps2Samsung.Helpers.AppSettings.Default.PackageIdRenamesJson, _tvIp, app.TizenId);
+                if (!string.Equals(variants, forgotten, StringComparison.Ordinal))
+                {
+                    Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson = forgotten;
+                    Apps2Samsung.Helpers.AppSettings.Default.Save();
+                }
                 // Removed on purpose: not an app to offer again after the next read (#1069).
                 if (_matches.TryGetValue(app.TizenId, out var removedMatch))
                     Apps2Samsung.Catalog.SavedTvs.RemoveApp(_tvIp, removedMatch.Release.Name, removedMatch.Release.Source.Key);
