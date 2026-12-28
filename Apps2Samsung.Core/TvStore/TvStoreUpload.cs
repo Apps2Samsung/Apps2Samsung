@@ -111,7 +111,7 @@ namespace Apps2Samsung.TvStore
             if (!asked) return TvStoreUsbOffer.NotAsked;
             if (upload.UsbEnabled is null) return TvStoreUsbOffer.TvStoreTooOld;
             if (upload.UsbEnabled == false) return TvStoreUsbOffer.SwitchedOff;
-            if (!upload.Name.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase)) return TvStoreUsbOffer.NotAWgt;
+            if (!UsbInstallQuestion.CanGoOnUsb(upload.Name)) return TvStoreUsbOffer.NotAWgt;
             return upload.UsbDrives is > 0 ? TvStoreUsbOffer.Offered : TvStoreUsbOffer.NoDrive;
         }
 
