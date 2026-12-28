@@ -485,6 +485,69 @@ public class InstalledJellyfinUpdatesTests
         Assert.Equal("whoisjayd · Tizen 6+", match.VariantName);
     }
 
+    // The same two apps with nothing written down (#1276): which one the TV has is read as TV-Store
+    // reads it. A TV behind both has the original and is offered the original's update, not the
+    // fork's higher version; a version only the fork can be is the fork; the catalog's order of the
+    // two entries does not matter.
+    [Theory]
+    [InlineData("2.0.0", true, "reisxd", "2.1.1", CatalogVersionState.UpdateAvailable)]
+    [InlineData("2.0.0", false, "reisxd", "2.1.1", CatalogVersionState.UpdateAvailable)]
+    [InlineData("2.1.1", true, "reisxd", "2.1.1", CatalogVersionState.UpToDate)]
+    [InlineData("2.2.0", true, "TizenTube-old-tizen", "2.4.1", CatalogVersionState.UpdateAvailable)]
+    [InlineData("2.2.0", false, "TizenTube-old-tizen", "2.4.1", CatalogVersionState.UpdateAvailable)]
+    [InlineData("2.4.1", false, "TizenTube-old-tizen", "2.4.1", CatalogVersionState.UpToDate)]
+    public void WithoutARecord_TheOriginalAndItsForks_AreToldApartAsTvStoreDoes(string onTvVersion, bool forksFirst, string repo, string catalogVersion, CatalogVersionState state)
+    {
+        const string id = "xvvl3S1TT1.TizenTubeStandalone";
+        var original = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "v2.1.1", PublishedAt = "2026-09-13T18:48:04Z",
+            SourceUrl = "https://github.com/reisxd/TizenTube",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.1.1", AppId = id },
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.1.1", AppId = id },
+            },
+        };
+        var forks = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "community-1364", PublishedAt = "2026-12-28T19:00:31Z", HasVariants = true,
+            SourceUrl = "https://github.com/numbereleven-a/TizenTube-old-tizen",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 3 to 5.5", CatalogRepo = "whoisjayd/TizenTube" },
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 6+", CatalogRepo = "whoisjayd/TizenTube" },
+            },
+        };
+        var catalog = forksFirst ? new[] { forks, original } : new[] { original, forks };
+
+        var match = InstalledAppUpdates.Find(new InstalledApp("TizenTube", null, id, onTvVersion, "2026-12-26", true), catalog);
+
+        Assert.Contains(repo, match!.Release.SourceUrl);
+        Assert.Equal(catalogVersion, match.CatalogVersion);
+        Assert.Equal(state, match.State);
+        Assert.False(match.VariantRemembered);
+    }
+
+    // Forks that are all in the community catalog stay one pool, as before: a TV behind every one of
+    // them is offered an update, and the highest is named.
+    [Fact]
+    public void WithoutARecord_AppsOfOneKind_AreStillComparedTogether()
+    {
+        const string id = "MoonLight0.Moonlight";
+        GitHubRelease Fork(string name, string version) => new()
+        {
+            Name = name, TagName = "community-1", PublishedAt = "2026-12-01T00:00:00Z", SourceUrl = "https://github.com/x/" + name,
+            Assets = new List<Asset> { new() { FileName = name + ".wgt", PackageVersion = version, AppId = id, CatalogRepo = "x/" + name } },
+        };
+
+        var match = InstalledAppUpdates.Find(new InstalledApp("Moonlight", null, id, "1.0.0", "2026-11-01", true),
+            new[] { Fork("MoonA", "1.2.0"), Fork("MoonB", "1.5.0"), Fork("MoonC", "1.3.0") });
+
+        Assert.Equal(CatalogVersionState.UpdateAvailable, match!.State);
+        Assert.Equal("MoonB", match.Release.Name);
+    }
+
     // "Show all versions": the older releases of one app still stand aside for its newest.
     [Fact]
     public void OlderReleasesOfTheSameApp_StillStandAside()
