@@ -1,7 +1,7 @@
-Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr2zbJqkH7a2M4vELfvCZuqyyI87xe1a5NpayuXPGpmxQhuAVLIaHuDCxnZA2VlNaaolg40Dc6De2lK1c3NV6onA3Hi2u9XRYv7erKahBrzxuBwz6oADIYnzgKHEjUcYTH4JUJ+oCWmN0U/3VXUaIubyxY1tRO/6qdImkAg70FaBRlKpuVxmyrEY3EfdURwibzshfu2CLp/HV+Uvib//Z3hLp145PLiI4olsVaJ2Ufqly/8p5+1jxwc3SYBCkLSYBNJEdY5FuX/hcvXxWFaaCiBuLY8s1ILqkPc251OdudQBuc6Is0QmptJAaBMDsqhZM7leM7CXd1wCubwplbY2R5pcpXtRHyiSPbPJSb7SyG8j7LQrEBziOJ1mT7P+FwFz4I4SrDXazZsTd1noxMjE2e9AhcHhbEJRgKLqis/vrW9mJ6oDW4
+kSL5fViJvTOEZ/ewl1K54h+ShBh+UApBm6hH6RewKdSL3lfl2g6ohNbjP2Y7ioFPHwYAMR+l2QW9bBHoHvluQTGmRgzy+I7dcqVZMsSF4oUJSKjpohQcMFHh0h2zCxXVgRi6OHZJXSfHK6xZudh+r6RPHsUBPse9OpW9WFyDEtD3ZhPusfc7p6JMqbaVTerMPN3tdY06Wd3n1QFdxEglodshD4m3ZGUO3rxJpA7B/9rdonrTKFVcFXi2zE40Tvmm0lodmFuUbzIQEaZnHRWUaVyxQtq9FCEn0td/UiGbB67n2zX2e5wLWLTUutm6vL550Dryv9nDdXIJDvfpT4AWgsgxcTRREpNeP4amATYpOpHuM5nSMQHISQacopTWmQRQfO+aGdg1jboEELwphC5pQfNfEgj8QXTrGImhW73PXZa5xLY0DORz6Kots7OyX8wSmPVxAf8fKUxn0rCE4YWtvSZUgVhn4ZDo9Bt1mqvV03r6eMuH1SIEqAgHP9V/N9sW
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T17:04:50.8324201+00:00",
+  "generatedAt": "2026-12-28T18:00:46.3472638+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,22 +3258,46 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1361",
+      "latestTag": "community-1362",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/501111254",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/501260446",
           "name": "Tizen Community",
-          "tag_name": "community-1361",
-          "published_at": "2026-12-28T15:58:20Z",
+          "tag_name": "community-1362",
+          "published_at": "2026-12-28T18:00:09Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "AerialScreensaver.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/AerialScreensaver.wgt",
+              "size": 5356652,
+              "digest": "sha256:a4f25cb953c3cc60921fd1130196cae29d6c08bff6ee590f11fe512327d35403",
+              "package_version": "1.0.7",
+              "app_id": "AerialScr0.AerialScreensaver",
+              "package_id": "AerialScr0",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72.png",
+              "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
+            },
+            {
+              "name": "AIOStreams-Native-Nightly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/AIOStreams-Native-Nightly.tpk",
+              "size": 25575002,
+              "digest": "sha256:36d89947a975976223d93dbde404c20811b1793800e956fe2c1821cf53782595",
+              "package_version": "0.18.26223",
+              "app_id": "io.github.viren070.aiostreams",
+              "package_id": "io.github.viren070.aiostreams",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+            },
+            {
               "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/APLTV.wgt",
-              "size": 5536582,
-              "digest": "sha256:99c4de29e4bdf6e20baa6e8c57314c8f116e155605bb6f2ae7044b79816df5f3",
-              "package_version": "3.8.3",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/APLTV.wgt",
+              "size": 5557474,
+              "digest": "sha256:65c7ad9d39df5758036a77990186cb723798ded973fa7d9addc1d3c18ed18f0d",
+              "package_version": "3.8.4",
               "app_id": "APLTVMedia.TV",
               "package_id": "APLTVMedia",
               "required_version": "6.0",
@@ -3281,28 +3305,16 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
-              "name": "AquaPlay-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/AquaPlay-IPTV.wgt",
-              "size": 3451945,
-              "digest": "sha256:3b645be19dc0148d9c8b129917f2c3371d58952fe3c836a5f14c7b2a6305e725",
-              "package_version": "1.0.60",
-              "app_id": "AquaPlay02.AquaPlay",
-              "package_id": "AquaPlay02",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9.png",
-              "icon_digest": "sha256:0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9"
-            },
-            {
-              "name": "TvFin.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/TvFin.wgt",
-              "size": 70951,
-              "digest": "sha256:5df0f46c5de82e5f5f68db5210245092977fa9f11f2c99684788ea336a1f2d41",
-              "package_version": "1.19.1",
-              "app_id": "TvFinPlay1.TvFin",
-              "package_id": "TvFinPlay1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
-              "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/youtube-mod-rust.wgt",
+              "size": 62400,
+              "digest": "sha256:f77648e55caf81d2f0559e5c95e21451b5152566be81442ac300bf7425b6daa5",
+              "package_version": "2.5.4",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3353,18 +3365,6 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
             },
             {
-              "name": "AerialScreensaver.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AerialScreensaver.wgt",
-              "size": 5356619,
-              "digest": "sha256:ad94cd6e15b6fd10b253752287a3249fab4dcec71b4540db205b6c5db9d2fe1e",
-              "package_version": "1.0.6",
-              "app_id": "AerialScr0.AerialScreensaver",
-              "package_id": "AerialScr0",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72.png",
-              "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
-            },
-            {
               "name": "AeroTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1251/AeroTizen.wgt",
               "size": 3490821,
@@ -3375,18 +3375,6 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
               "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
-            },
-            {
-              "name": "AIOStreams-Native-Nightly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1360/AIOStreams-Native-Nightly.tpk",
-              "size": 25574986,
-              "digest": "sha256:f9c45aeaeeb7ca73246d7e7f7fb10925b9d388d0f7f15909425ce34d79b1c691",
-              "package_version": "0.18.26221",
-              "app_id": "io.github.viren070.aiostreams",
-              "package_id": "io.github.viren070.aiostreams",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
             },
             {
               "name": "AIOStreams-Official.wgt",
@@ -3519,6 +3507,18 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/b762cf293ec202c37c7bc9d95f3a8c7e2854e37d66a8c3f9c532d779ee49d278.png",
               "icon_digest": "sha256:b762cf293ec202c37c7bc9d95f3a8c7e2854e37d66a8c3f9c532d779ee49d278"
+            },
+            {
+              "name": "AquaPlay-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/AquaPlay-IPTV.wgt",
+              "size": 3451945,
+              "digest": "sha256:3b645be19dc0148d9c8b129917f2c3371d58952fe3c836a5f14c7b2a6305e725",
+              "package_version": "1.0.60",
+              "app_id": "AquaPlay02.AquaPlay",
+              "package_id": "AquaPlay02",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9.png",
+              "icon_digest": "sha256:0dbe3bdfab49f8e8f4386cfb27dfcf09a17a9568fc6875f404d3555d268c56a9"
             },
             {
               "name": "Arn0Launcher.wgt",
@@ -6562,6 +6562,18 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "icon_digest": "sha256:27f4b62ce9e679b7e3a4de6cce123c223adad8646edf78d3da93537e8ad34438"
             },
             {
+              "name": "TvFin.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/TvFin.wgt",
+              "size": 70951,
+              "digest": "sha256:5df0f46c5de82e5f5f68db5210245092977fa9f11f2c99684788ea336a1f2d41",
+              "package_version": "1.19.1",
+              "app_id": "TvFinPlay1.TvFin",
+              "package_id": "TvFinPlay1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
+              "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
+            },
+            {
               "name": "Twitch-Old-Tizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1159/Twitch-Old-Tizen.wgt",
               "size": 430142,
@@ -6862,18 +6874,6 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/youtube-mod-rust.wgt",
-              "size": 56541,
-              "digest": "sha256:02fe7eff1ad773777ed954dc9c03b4635a19aa299e2091da389cf79932f6c2f0",
-              "package_version": "2.5.3",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
-            },
-            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Zencast.tpk",
               "size": 367958,
@@ -6906,7 +6906,7 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/catalog.json"
         }
       ],
       "catalog": {
@@ -7030,14 +7030,14 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
             "variant": "AerialScreensaver",
             "repo": "jeancarlos/aerial-tizen",
             "host": "github",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "app_id": "AerialScr0.AerialScreensaver",
             "package_id": "AerialScr0",
             "required_version": "5.5",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1041/AerialScreensaver.wgt",
-            "size": 5356619,
-            "sha256": "ad94cd6e15b6fd10b253752287a3249fab4dcec71b4540db205b6c5db9d2fe1e"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/AerialScreensaver.wgt",
+            "size": 5356652,
+            "sha256": "a4f25cb953c3cc60921fd1130196cae29d6c08bff6ee590f11fe512327d35403"
           },
           {
             "file": "AeroTizen.wgt",
@@ -7066,14 +7066,14 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
             "variant": "Official Native \u00B7 Tizen 4\u002B (Nightly)",
             "repo": "Viren070/AIOStreams",
             "host": "github",
-            "version": "0.18.26221",
+            "version": "0.18.26223",
             "app_id": "io.github.viren070.aiostreams",
             "package_id": "io.github.viren070.aiostreams",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1360/AIOStreams-Native-Nightly.tpk",
-            "size": 25574986,
-            "sha256": "f9c45aeaeeb7ca73246d7e7f7fb10925b9d388d0f7f15909425ce34d79b1c691"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/AIOStreams-Native-Nightly.tpk",
+            "size": 25575002,
+            "sha256": "36d89947a975976223d93dbde404c20811b1793800e956fe2c1821cf53782595"
           },
           {
             "file": "AIOStreams-Official.wgt",
@@ -7344,14 +7344,14 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.3",
+            "version": "3.8.4",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1361/APLTV.wgt",
-            "size": 5536582,
-            "sha256": "99c4de29e4bdf6e20baa6e8c57314c8f116e155605bb6f2ae7044b79816df5f3",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/APLTV.wgt",
+            "size": 5557474,
+            "sha256": "65c7ad9d39df5758036a77990186cb723798ded973fa7d9addc1d3c18ed18f0d",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -12985,14 +12985,14 @@ Y0cXTP4p+cUHOQcgYGltgToDqFTBs3oS8qmI/bI42u3EvUnnYpyNjDF1DIbUxzsYI+EKg4qtL+5/WgNr
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.5.3",
+            "version": "2.5.4",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
             "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1343/youtube-mod-rust.wgt",
-            "size": 56541,
-            "sha256": "02fe7eff1ad773777ed954dc9c03b4635a19aa299e2091da389cf79932f6c2f0",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/youtube-mod-rust.wgt",
+            "size": 62400,
+            "sha256": "f77648e55caf81d2f0559e5c95e21451b5152566be81442ac300bf7425b6daa5",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
