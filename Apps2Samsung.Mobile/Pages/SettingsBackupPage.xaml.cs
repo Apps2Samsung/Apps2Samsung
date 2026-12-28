@@ -23,6 +23,9 @@ public partial class SettingsBackupPage : ContentPage
 	{
 		base.OnAppearing();
 		CertificateBackups.StatusChanged += OnBackupStatusChanged;
+		_loaded = false;
+		CertAutomaticSwitch.IsToggled = MobileSettings.AutomaticCertificateBackups;
+		_loaded = true;
 		ShowCertificateBackups();
 		Apps2Samsung.Catalog.SavedTvs.Changed += OnSavedTvsChanged;
 		Apps2Samsung.Catalog.TvBackups.StatusChanged += OnSavedTvsChanged;
@@ -186,6 +189,22 @@ public partial class SettingsBackupPage : ContentPage
 	private static Style? StyleOf(string key) =>
 		Application.Current?.Resources.TryGetValue(key, out var value) == true ? value as Style : null;
 
+	// Setting the switch from the stored value fires Toggled too; only a tap is a choice.
+	private bool _loaded;
+
+	// The switch for the automatic backups (#1280).
+	private void OnCertAutomaticToggled(object? sender, ToggledEventArgs e)
+	{
+		if (!_loaded || e.Value == MobileSettings.AutomaticCertificateBackups)
+			return;
+		MobileSettings.AutomaticCertificateBackups = e.Value;
+		CertificateBackups.Automatic = e.Value;
+		// On again: what was made in the meantime is backed up now, not at the next certificate.
+		if (e.Value)
+			Task.Run(CertificateBackups.Changed);
+		ShowCertificateBackups();
+	}
+
 	private void ShowCertificateBackups()
 	{
 		CertificateBackupStatus? status;
@@ -197,6 +216,7 @@ public partial class SettingsBackupPage : ContentPage
 		}
 
 		var has = status is { Profiles.Count: > 0 };
+		CertNoneText.Text = L10n.Get(CertificateBackups.Automatic ? "lblCertBackupNone" : "lblCertBackupNoneOff");
 		CertNoneCard.IsVisible = !has;
 		CertStatusCard.IsVisible = CertRowsCard.IsVisible = has;
 		CertLocation.IsVisible = status is not null;
@@ -217,7 +237,7 @@ public partial class SettingsBackupPage : ContentPage
 			? L10n.Get("lblCertBackupSafe")
 			: missing == 1 ? L10n.Get("lblCertBackupMissingOne") : string.Format(L10n.Get("lblCertBackupMissingMany"), missing);
 		var text = safe && status.Latest is { } latest
-			? string.Format(L10n.Get("lblCertBackupSafeHint"), latest.CreatedUtc.ToLocalTime().ToString("d MMMM yyyy, HH:mm"))
+			? string.Format(L10n.Get(CertificateBackups.Automatic ? "lblCertBackupSafeHint" : "lblCertBackupSafeHintOff"), latest.CreatedUtc.ToLocalTime().ToString("d MMMM yyyy, HH:mm"))
 			  + " " + L10n.Get("hintCertBackupPhoneCopy")
 			: L10n.Get("lblCertBackupMissingHint");
 		if (status.LastError is { } error)

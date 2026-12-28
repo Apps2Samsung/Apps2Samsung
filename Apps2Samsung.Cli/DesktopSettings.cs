@@ -105,6 +105,14 @@ public sealed class DesktopSettings
         set => Set("IncludeBetaUpdates", JsonValue.Create(value ?? false), "the update channel");
     }
 
+    /// <summary>The desktop's Settings > Backup switch (#1280): false stops the certificate backups
+    /// that are otherwise written by themselves. On when nothing chose yet.</summary>
+    public bool AutomaticCertificateBackups
+    {
+        get => Root["AutomaticCertificateBackups"] is not JsonValue v || !v.TryGetValue<bool>(out var on) || on;
+        set => Set("AutomaticCertificateBackups", JsonValue.Create(value), "the automatic backup setting");
+    }
+
     private void Set(string key, string value, string what) => Set(key, JsonValue.Create(value), what);
 
     // One key, written atomically; a file that did not parse is never written over.

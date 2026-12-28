@@ -112,6 +112,7 @@ namespace Apps2Samsung.ViewModels
         {
             _onTv = apps;
             _saved = null;
+            PruneInstalledVariants(apps);
             if (catalog.Count > 0)
             {
                 try
@@ -127,6 +128,30 @@ namespace Apps2Samsung.ViewModels
                 }
             }
             Dispatcher.UIThread.Post(RefreshRestoreOffer);
+        }
+
+        // An app removed on the TV itself, or by another tool, leaves the note of which file this TV
+        // got (#975) behind; uninstalling here clears its own. With the TV's list just read, the notes
+        // of apps that are no longer on it go (#1280). Never against an empty list: a TV always has apps.
+        private void PruneInstalledVariants(List<InstalledApp> apps)
+        {
+            if (apps.Count == 0)
+                return;
+            try
+            {
+                var settings = AppSettings.Default;
+                var pruned = Apps2Samsung.Packaging.InstalledVariantStore.Prune(settings.InstalledVariantsJson, settings.PackageIdRenamesJson,
+                    _tvIp, null, apps.Select(a => a.TizenId), out var gone);
+                if (gone.Count == 0)
+                    return;
+                settings.InstalledVariantsJson = pruned;
+                settings.Save();
+                Trace.WriteLine($"[installed] Forgot {gone.Count} installed-variant record(s) of apps no longer on {_tvIp}: {string.Join(", ", gone.Select(r => r.AppId))}");
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[installed] Could not prune the installed variants of {_tvIp}: {ex.Message}");
+            }
         }
 
         private void RefreshRestoreOffer()

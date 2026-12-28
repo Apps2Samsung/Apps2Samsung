@@ -12,7 +12,7 @@
 		<StackPanel Spacing="6">
 			<TextBlock Classes="grouptitle" Text="{l:Localize lblCertBackups}"/>
 			<Border Classes="group" Padding="14,12" IsVisible="{Binding !HasCertificates}">
-				<TextBlock Classes="hint" Text="{l:Localize lblCertBackupNone}" TextWrapping="Wrap"/>
+				<TextBlock Classes="hint" Text="{Binding CertificateBackupNoneText}" TextWrapping="Wrap"/>
 			</Border>
 			<Border CornerRadius="12" Padding="14" IsVisible="{Binding HasCertificates}"
 			        Background="{DynamicResource OkSoftBrush}"
@@ -87,6 +87,16 @@
 					</Grid>
 					<TextBlock Classes="hint" Margin="14,0,14,10" Text="{Binding CertificateBackupNote}" TextWrapping="Wrap"
 					           IsVisible="{Binding CertificateBackupNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+				</StackPanel>
+			</Border>
+			<!-- the switch for the automatic ones (#1280): off for someone who backs up the data folder already -->
+			<Border Classes="group">
+				<StackPanel Spacing="6" Margin="14,10">
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+						<TextBlock Classes="settinglabel" Text="{l:Localize lblCertBackupAutomatic}" VerticalAlignment="Center"/>
+						<ToggleSwitch Grid.Column="1" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding AutomaticCertificateBackups}"/>
+					</Grid>
+					<TextBlock Classes="hint" Text="{l:Localize hintCertBackupAutomatic}" TextWrapping="Wrap"/>
 				</StackPanel>
 			</Border>
 		</StackPanel>

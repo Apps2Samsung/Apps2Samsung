@@ -25,6 +25,7 @@ public static class MobileSettings
 	private const string KeyManualDuids = "manual_duids";
 	private const string KeySkipDevModeChecks = "skip_devmode_checks";
 	private const string KeyInstallToUsb = "install_to_usb";
+	private const string KeyAutomaticCertificateBackups = "automatic_certificate_backups";
 	private const string KeyTvAppChannels = "tvapp_channels_json";
 	private const string KeyImmiTvServerUrl = "immitv_server_url";
 	private const string KeyImmiTvEmail = "immitv_email";
@@ -239,6 +240,14 @@ public static class MobileSettings
 	{
 		get => Preferences.Get(KeySkipDevModeChecks, false);
 		set => Preferences.Set(KeySkipDevModeChecks, value);
+	}
+
+	/// <summary>Settings > Backup > Back up certificates automatically (#1280). On by default; off
+	/// stops the copies Core otherwise writes by itself for every new, renewed or imported certificate.</summary>
+	public static bool AutomaticCertificateBackups
+	{
+		get => Preferences.Get(KeyAutomaticCertificateBackups, true);
+		set => Preferences.Set(KeyAutomaticCertificateBackups, value);
 	}
 
 	/// <summary>An experiment (#1275): Install puts a .wgt on a USB drive plugged into the TV, through

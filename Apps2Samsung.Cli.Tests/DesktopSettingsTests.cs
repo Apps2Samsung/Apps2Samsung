@@ -201,4 +201,19 @@ public sealed class DesktopSettingsTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => new DesktopSettings(_dir).CertificatePreference = "Public");
         Assert.Equal("{ not json", File.ReadAllText(SettingsPath));
     }
+
+    [Fact]
+    public void AutomaticCertificateBackups_IsOnUntilTurnedOff_AndKeepsTheDesktopsOtherKeys()
+    {
+        Assert.True(new DesktopSettings(_dir).AutomaticCertificateBackups);
+
+        WriteSettings(new JsonObject { ["LocalIp"] = "192.168.1.2" });
+        new DesktopSettings(_dir).AutomaticCertificateBackups = false;
+
+        var settings = new DesktopSettings(_dir);
+        Assert.False(settings.AutomaticCertificateBackups);
+        Assert.Equal("192.168.1.2", settings.LocalIp);
+        // The desktop writes it as a JSON boolean; so does the CLI.
+        Assert.False(JsonNode.Parse(File.ReadAllText(SettingsPath))!["AutomaticCertificateBackups"]!.GetValue<bool>());
+    }
 }

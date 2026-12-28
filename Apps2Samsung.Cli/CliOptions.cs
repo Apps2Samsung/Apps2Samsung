@@ -98,6 +98,10 @@ public sealed class CliOptions
     /// package the <c>--via tvstore</c> way.
     /// </summary>
     public bool Usb { get; set; }
+    /// <summary><c>installed --prune</c> (#1280): forget what this machine wrote down about apps that are no longer on the TV.</summary>
+    public bool Prune { get; set; }
+    /// <summary><c>cert backups --auto on|off</c> (#1280): whether certificates are backed up by themselves. Null: leave it.</summary>
+    public bool? AutoBackup { get; set; }
     /// <summary>leftovers: delete every package in the TV's staging folder.</summary>
     public bool Clear { get; set; }
     /// <summary>leftovers: delete this one file (by name) from the TV's staging folder.</summary>
@@ -240,6 +244,14 @@ public sealed class CliOptions
                     break;
                 }
                 case "--clear": o.Clear = true; break;
+                case "--prune": o.Prune = true; break;
+                case "--auto":
+                {
+                    var v = Next(arg)?.ToLowerInvariant();
+                    if (v is not ("on" or "off")) return (o, "--auto needs on or off");
+                    o.AutoBackup = v == "on";
+                    break;
+                }
                 case "--with-settings": o.WithSettings = true; break;
                 case "--no-tvstore": o.NoTvStore = true; break;
                 case "--delete": o.DeleteFile = Next(arg); if (o.DeleteFile is null) return (o, "--delete needs the file's name as `leftovers` lists it"); break;

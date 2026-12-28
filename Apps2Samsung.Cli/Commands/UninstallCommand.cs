@@ -1,4 +1,5 @@
 using Apps2Samsung.Models;
+using Apps2Samsung.Packaging;
 using Apps2Samsung.Sdb;
 
 namespace Apps2Samsung.Cli.Commands;
@@ -52,10 +53,29 @@ public static class UninstallCommand
             // Still a success for a script that only wants the app gone, but not "Removed": a mistyped id,
             // or a catalog name where the app id belongs, used to read as a removal (#1128).
             case UninstallOutcome.NotInstalled:
+                ForgetVariant(s, ip, id);
                 return s.Out.Result(new { ok = true, tv = ip, appId = id, removed = false },
                     new[] { $"{id} is not installed on {ip}, nothing was removed. `apps2samsung-cli installed --tv {ip}` prints the app ids." });
             default:
+                ForgetVariant(s, ip, id);
                 return s.Out.Result(new { ok = true, tv = ip, appId = id, removed = true }, new[] { $"Removed {id}." });
+        }
+    }
+
+    // The app is gone, so what `install` wrote down about it (which file this TV got, #975) goes too
+    // (#1280). The rename of a package id stays: a later install lands on the same id again.
+    private static void ForgetVariant(CliServices s, string ip, string id)
+    {
+        try
+        {
+            var before = s.Desktop.InstalledVariantsJson;
+            var after = InstalledVariantStore.Forget(before, s.Desktop.PackageIdRenamesJson, ip, id);
+            if (!string.Equals(before, after, StringComparison.Ordinal))
+                s.Desktop.InstalledVariantsJson = after;
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            s.Out.Warn($"removed, but the note of which file it was could not be cleared: {ex.Message}");
         }
     }
 
