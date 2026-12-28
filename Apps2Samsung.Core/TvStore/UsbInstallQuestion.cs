@@ -7,22 +7,29 @@ namespace Apps2Samsung.TvStore
     {
         /// <summary>The switch is off (or there is no file): the install goes on as always, nothing is asked.</summary>
         None,
-        /// <summary>A .wgt: ask where it goes, the USB drive or the TV's own storage (or cancel).</summary>
+        /// <summary>A .wgt or a .tpk: ask where it goes, the USB drive or the TV's own storage (or cancel).</summary>
         AskWhere,
-        /// <summary>Another kind of package (a .tpk): it cannot go on a drive, so say it installs on the TV's own storage.</summary>
+        /// <summary>A file that is no package TV-Store takes: it cannot go on a drive, so say it installs on the TV's own storage.</summary>
         TvStorageOnly,
     }
 
     /// <summary>
     /// The one rule the heads share for the USB drive switch: with it on, no install picks a place
-    /// by itself. A .wgt is asked about on every install, and a package that cannot go on a drive
+    /// by itself. A package is asked about on every install, and a file that cannot go on a drive
     /// says so before it installs, so "not enough free space" on the TV is never taken for the drive.
     /// </summary>
     public static class UsbInstallQuestion
     {
-        /// <summary>Only a .wgt can go on a USB drive: TV-Store knows no way to put a .tpk there.</summary>
-        public static bool CanGoOnUsb(string? fileName) =>
-            !string.IsNullOrWhiteSpace(fileName) && fileName.Trim().EndsWith(".wgt", StringComparison.OrdinalIgnoreCase);
+        /// <summary>
+        /// A .wgt or a .tpk: both are handed to TV-Store for the drive. A .tpk there is an experiment
+        /// (TV-Store 0.3.61 and newer try it); when the TV does not take it, TV-Store installs it on
+        /// the TV's own storage and says so.
+        /// </summary>
+        public static bool CanGoOnUsb(string? fileName)
+        {
+            var name = fileName?.Trim() ?? "";
+            return name.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".tpk", StringComparison.OrdinalIgnoreCase);
+        }
 
         /// <param name="switchOn">The head's "Install apps on the TV's USB drive" setting.</param>
         /// <param name="fileName">The package's file name or path; only its extension is read.</param>

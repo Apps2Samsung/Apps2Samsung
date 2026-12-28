@@ -25,15 +25,15 @@ public sealed class ViaOptionTests
 
     [Theory]
     [InlineData(true, "app.wgt", false)]
-    [InlineData(true, "runtime.tpk", true)]
-    [InlineData(true, "/home/me/Runtime.TPK", true)]
+    [InlineData(true, "runtime.tpk", false)]
+    [InlineData(true, "/home/me/Runtime.TPK", false)]
+    [InlineData(true, "notes.zip", true)]
     [InlineData(false, "runtime.tpk", false)]
     [InlineData(true, null, false)]
     public void Usb_with_another_package_stays_on_the_TV(bool usb, string? file, bool staysOnTv)
     {
-        // Only a .wgt can go on a drive (#1275): the run says so and installs the usual way.
+        // A .wgt and a .tpk go to the drive (#1275); anything else says so and installs the usual way.
         Assert.Equal(staysOnTv, Commands.InstallCommand.UsbStaysOnTv(usb, file));
-        Assert.Contains(".wgt", Commands.InstallCommand.UsbNotAWgtWarning);
         Assert.Contains("TV's own storage", Commands.InstallCommand.UsbNotAWgtWarning);
     }
 

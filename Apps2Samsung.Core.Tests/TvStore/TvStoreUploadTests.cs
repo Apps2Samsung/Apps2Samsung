@@ -81,7 +81,7 @@ public sealed class TvStoreUploadTests : IDisposable
     [InlineData("""{"enabled":true,"drives":2}""", "x.wgt", TvStoreUsbOffer.Offered)]
     [InlineData("""{"enabled":true,"drives":0}""", "x.wgt", TvStoreUsbOffer.NoDrive)]
     [InlineData("""{"enabled":false,"drives":0}""", "x.wgt", TvStoreUsbOffer.SwitchedOff)]
-    [InlineData("""{"enabled":true,"drives":1}""", "x.tpk", TvStoreUsbOffer.NotAWgt)]
+    [InlineData("""{"enabled":true,"drives":1}""", "x.tpk", TvStoreUsbOffer.Offered)]
     // A TV-Store from before 0.3.59 says nothing of drives; one that says it in another shape reads the same.
     [InlineData(null, "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]
     [InlineData("""{"enabled":"yes"}""", "x.wgt", TvStoreUsbOffer.TvStoreTooOld)]

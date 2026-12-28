@@ -573,7 +573,7 @@ public static class InstallCommand
     }
 
     /// <summary>The offer as one word for the JSON result; null when no drive was asked for.</summary>
-    internal const string UsbNotAWgtWarning = "--usb: only a .wgt can go on a USB drive, and this package is not one. It installs on the TV's own storage, so the TV itself needs enough free space for it.";
+    internal const string UsbNotAWgtWarning = "--usb: this file is not a package that can go on a USB drive. It installs on the TV's own storage, so the TV itself needs enough free space for it.";
 
     /// <summary>True when <c>--usb</c> was given for a package that cannot go on a drive (Core <see cref="UsbInstallQuestion"/>).</summary>
     internal static bool UsbStaysOnTv(bool usb, string? fileName) =>
@@ -595,7 +595,7 @@ public static class InstallCommand
         TvStoreUsbOffer.TvStoreTooOld => "--usb: TV-Store on this TV is too old to install to a USB drive (it needs 0.3.59 or newer), so the file installs on the TV's own storage. Update TV-Store and send it again.",
         TvStoreUsbOffer.SwitchedOff => "--usb: installing to a USB drive is off on this TV, so the file installs on the TV's own storage. In TV-Store on the TV, open Settings and turn on \"Install apps to a USB drive (experiment)\", then send it again.",
         TvStoreUsbOffer.NoDrive => "--usb: TV-Store sees no USB drive on this TV. Plug one in; TV-Store then offers it for the file that is waiting.",
-        TvStoreUsbOffer.NotAWgt => "--usb: only a .wgt can go to a USB drive, so this file installs on the TV's own storage.",
+        TvStoreUsbOffer.NotAWgt => "--usb: TV-Store on this TV cannot put this package on a USB drive (a .tpk needs TV-Store 0.3.61 or newer), so it installs on the TV's own storage. Update TV-Store and send it again.",
         _ => null,
     };
 

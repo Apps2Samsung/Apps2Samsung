@@ -19,14 +19,15 @@ public sealed class UsbInstallQuestionTests
     [InlineData("/tmp/downloads/some app.wgt")]
     [InlineData(@"C:\Users\me\Downloads\app.Wgt")]
     [InlineData("app.wgt ")]
+    [InlineData("runtime.tpk")]
+    [InlineData("Runtime.TPK")]
+    [InlineData("app.wgt.tpk")]
     public void A_wgt_is_asked_where_it_goes(string file) =>
         Assert.Equal(UsbInstallQuestionKind.AskWhere, UsbInstallQuestion.For(true, file));
 
     [Theory]
-    [InlineData("runtime.tpk")]
-    [InlineData("Runtime.TPK")]
-    [InlineData("app.wgt.tpk")]
     [InlineData("app.zip")]
+    [InlineData("app.tpk.zip")]
     [InlineData("wgt")]
     [InlineData("noextension")]
     public void Another_package_is_told_it_stays_on_the_TV(string file) =>
@@ -41,8 +42,8 @@ public sealed class UsbInstallQuestionTests
 
     [Theory]
     [InlineData("app.wgt", true)]
-    [InlineData("app.tpk", false)]
+    [InlineData("app.tpk", true)]
     [InlineData(null, false)]
-    public void Only_a_wgt_can_go_on_a_drive(string? file, bool can) =>
+    public void A_wgt_or_a_tpk_can_go_on_a_drive(string? file, bool can) =>
         Assert.Equal(can, UsbInstallQuestion.CanGoOnUsb(file));
 }
