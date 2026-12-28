@@ -1,7 +1,7 @@
-m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jbz4OUvB00JXodWodytg28qp3qP8VDXLq9opo040BoIIpK9zdskF/PMF0Ufi5LUsmn++oGnktbPLO5aRDrS485Xh8osxxOnjFZJhaj5UgUBdBK++kTTi+wEILKXGb65EbDyXzohiXBo5JlJqCvVl6n1kTgUBb5TBM0eEby9hbBmO2VPcXmWOjSYhK/wQivKdrVMfl0ECl0ypUZdxi9WZUjAHdNCom76JJfw/EBxu7ocejVC9d0lFKC59HC27qN/WtJF0BzrzoT0CLCXWLyTzuYtnO0VztJ2QATTLVuiErS53OCgwriyVQ8wTu5Ul6OEtQ/fEaTUHGcU2CT5jLpjibA74150fYxx55NJbEGwSiq1PFr059pSs9IW/XZQpfiQlgISRcfUGZuwc3iDY/yrB+T++e3ROhMVDMyZNYD+uP4hGFUSaj6
+alLSKimhzp7wZdGOhYuGvX9lLqYXAbz1fyWHFi2PW8EFXQNyUSFUP3YGMwC6QFChtx3uoz0qFGS2QrBEcwHFNrWx/3TBxMP/lIao+a47hJsc9sbl0bwtHS+PHX60aFJbaslFZ4Xo6b1CKDq5pILPoFeC3EGBVL13LTfqEnjm4gAmcnYQkwS100Tx9GP6xDaP0QTeqD+Wtv9bEZ88/VLbwdQD8T+dyI1XsRTVcaFVj+xal+ua7K7+FuMHFsFYrx2wAVpDh7ubEoSUVARk5BbaTHHW35IAXSTOqMimr9SKxcFC+q86kxOhW+mT14Pur0VPDfsl2u12l2x8zPDT9vbSPqi2yUkYukB5uZ5ljEt3amv46VyVggzpqR5s5t95HqFRirA+jHoP4tPnxT+j/BhyXN3ORTZ8o/+Pi5SpzW6XfQG7CBoTw7Jry+RZOT7PxG1j01NEXSvaQGsoaHG/wp9vs9BcoRSJ2f8tkLpFWF4vr2ISFo79i1vDWW03KWbwUxEF
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T05:59:27.8230289+00:00",
+  "generatedAt": "2026-12-28T06:56:42.3029144+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,22 +3258,22 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1353",
+      "latestTag": "community-1354",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/500420439",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/500470458",
           "name": "Tizen Community",
-          "tag_name": "community-1353",
-          "published_at": "2026-12-28T05:58:44Z",
+          "tag_name": "community-1354",
+          "published_at": "2026-12-28T06:55:59Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/Auger.wgt",
-              "size": 3537244,
-              "digest": "sha256:7bf5286d415feae6163c87c4c37215e1cda805eba3fab5dc6bf45aa160ecaf7d",
-              "package_version": "1.14.4",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/Auger.wgt",
+              "size": 3537842,
+              "digest": "sha256:173b3dbc80cc6ed1f9120f19fde06168c8ee95866fd84eeee84841743bd58022",
+              "package_version": "1.14.7",
               "app_id": "AugerTv001.Auger",
               "package_id": "AugerTv001",
               "required_version": "4.0",
@@ -3281,22 +3281,22 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
               "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
-              "name": "DeAmbient.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/DeAmbient.wgt",
-              "size": 794014,
-              "digest": "sha256:aaa7ada3245024f46526fc9eaac3183b21a981b6a15d257cd3ef71e95c09d158",
-              "package_version": "1.9.0",
-              "app_id": "AmbFrame01.Ambiente",
-              "package_id": "AmbFrame01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
-              "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
+              "name": "Crunchyroll.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/Crunchyroll.wgt",
+              "size": 1200086,
+              "digest": "sha256:94cecd28fa9aaf6852f752bc9fea4c5cabeb2dad314e261e5bec868edca794b1",
+              "package_version": "1.3.2",
+              "app_id": "qXuEoRvlCp.Crunchyroll",
+              "package_id": "qXuEoRvlCp",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809.png",
+              "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
             },
             {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/Pley.wgt",
-              "size": 539498,
-              "digest": "sha256:682bdd1132bc5ad72bbca3722fab9c2b33de22660d29787ad46d16e0c2f0c9de",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/Pley.wgt",
+              "size": 539524,
+              "digest": "sha256:32b4df6db46a72bd6855dfe1569daf9d11044ec9f6f93ad5ddee0532e8e4c00a",
               "package_version": "0.1.28",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -3843,16 +3843,16 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
               "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
             },
             {
-              "name": "Crunchyroll.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Crunchyroll.wgt",
-              "size": 1200086,
-              "digest": "sha256:94cecd28fa9aaf6852f752bc9fea4c5cabeb2dad314e261e5bec868edca794b1",
-              "package_version": "1.3.2",
-              "app_id": "qXuEoRvlCp.Crunchyroll",
-              "package_id": "qXuEoRvlCp",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809.png",
-              "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
+              "name": "DeAmbient.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/DeAmbient.wgt",
+              "size": 794014,
+              "digest": "sha256:aaa7ada3245024f46526fc9eaac3183b21a981b6a15d257cd3ef71e95c09d158",
+              "package_version": "1.9.0",
+              "app_id": "AmbFrame01.Ambiente",
+              "package_id": "AmbFrame01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
+              "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
             },
             {
               "name": "DefinitiveTV.wgt",
@@ -6894,7 +6894,7 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/catalog.json"
         }
       ],
       "catalog": {
@@ -7496,14 +7496,14 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.14.4",
+            "version": "1.14.7",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/Auger.wgt",
-            "size": 3537244,
-            "sha256": "7bf5286d415feae6163c87c4c37215e1cda805eba3fab5dc6bf45aa160ecaf7d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/Auger.wgt",
+            "size": 3537842,
+            "sha256": "173b3dbc80cc6ed1f9120f19fde06168c8ee95866fd84eeee84841743bd58022"
           },
           {
             "file": "Baloney.tpk",
@@ -7931,7 +7931,7 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
             "package_id": "qXuEoRvlCp",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1262/Crunchyroll.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/Crunchyroll.wgt",
             "size": 1200086,
             "sha256": "94cecd28fa9aaf6852f752bc9fea4c5cabeb2dad314e261e5bec868edca794b1"
           },
@@ -10252,9 +10252,9 @@ m5dqAkMtXCmehI3BiFfhEdddTS/Neq+PSh4uT284xSiR2CiR5EIE61XbIefSvouV/3f8vPnhDq7zG/Jb
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1353/Pley.wgt",
-            "size": 539498,
-            "sha256": "682bdd1132bc5ad72bbca3722fab9c2b33de22660d29787ad46d16e0c2f0c9de"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1354/Pley.wgt",
+            "size": 539524,
+            "sha256": "32b4df6db46a72bd6855dfe1569daf9d11044ec9f6f93ad5ddee0532e8e4c00a"
           },
           {
             "file": "Prairie.tpk",
