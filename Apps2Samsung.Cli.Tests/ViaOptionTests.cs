@@ -23,6 +23,30 @@ public sealed class ViaOptionTests
         Assert.True(o.ViaTvStore);
     }
 
+    [Theory]
+    [InlineData(true, "app.wgt", false)]
+    [InlineData(true, "runtime.tpk", true)]
+    [InlineData(true, "/home/me/Runtime.TPK", true)]
+    [InlineData(false, "runtime.tpk", false)]
+    [InlineData(true, null, false)]
+    public void Usb_with_another_package_stays_on_the_TV(bool usb, string? file, bool staysOnTv)
+    {
+        // Only a .wgt can go on a drive (#1275): the run says so and installs the usual way.
+        Assert.Equal(staysOnTv, Commands.InstallCommand.UsbStaysOnTv(usb, file));
+        Assert.Contains(".wgt", Commands.InstallCommand.UsbNotAWgtWarning);
+        Assert.Contains("TV's own storage", Commands.InstallCommand.UsbNotAWgtWarning);
+    }
+
+    [Fact]
+    public void Via_tvstore_by_name_is_told_apart_from_usb()
+    {
+        var (usbOnly, _) = CliOptions.Parse(new[] { "install", "app.tpk", "--tv", "192.168.1.50", "--usb" });
+        Assert.True(usbOnly.ViaTvStore);
+        Assert.False(usbOnly.ViaTvStoreAsked);
+        var (both, _) = CliOptions.Parse(new[] { "install", "app.tpk", "--tv", "192.168.1.50", "--usb", "--via", "tvstore" });
+        Assert.True(both.ViaTvStoreAsked);
+    }
+
     [Fact]
     public void Without_usb_nothing_is_asked_of_the_drive()
     {

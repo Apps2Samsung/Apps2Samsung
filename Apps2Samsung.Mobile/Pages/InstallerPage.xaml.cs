@@ -979,12 +979,43 @@ public partial class InstallerPage : ContentPage
 
 		var tvIp = tv.Ip;
 
-		// The USB drive (#1275): only TV-Store on the TV can install there, and it needs nothing of
-		// the developer connection, so this goes before those checks. A .tpk installs the usual way.
-		if (MobileSettings.InstallToUsb && (custom ? customPath! : asset!.FileName).EndsWith(".wgt", StringComparison.OrdinalIgnoreCase))
+		// The USB drive (#1275): with the switch on, no install picks a place by itself (Core
+		// UsbInstallQuestion). A .wgt is asked about every time; a package that cannot go on a drive
+		// says so before it installs. Only TV-Store on the TV can install on a drive, and it needs
+		// nothing of the developer connection, so this goes before those checks.
+		var usbFileName = custom ? customPath! : asset!.FileName;
+		var usbAppName = custom ? Path.GetFileNameWithoutExtension(customPath!) : release!.Name;
+		switch (Apps2Samsung.TvStore.UsbInstallQuestion.For(MobileSettings.InstallToUsb, usbFileName))
 		{
-			await SendToTvStoreAsync(release, asset, customPath, tvIp, usb: true);
-			return;
+			case Apps2Samsung.TvStore.UsbInstallQuestionKind.AskWhere:
+			{
+				var toUsb = L10n.Get("usbAskWhereUsb");
+				var toTv = L10n.Get("usbAskWhereTv");
+				var picked = await DisplayActionSheet(
+					string.Format(L10n.Get("usbAskWhereTitle"), usbAppName), L10n.Get("lblCancel"), null, toUsb, toTv);
+				if (picked == toUsb)
+				{
+					await SendToTvStoreAsync(release, asset, customPath, tvIp, usb: true);
+					return;
+				}
+				// Cancel, a tap outside the sheet or the back button: nothing installs.
+				if (picked != toTv)
+				{
+					SetStatus(L10n.Get("statusInstallCancelled"));
+					return;
+				}
+				break;
+			}
+			case Apps2Samsung.TvStore.UsbInstallQuestionKind.TvStorageOnly:
+				if (!await DisplayAlert(
+						string.Format(L10n.Get("usbTvOnlyTitle"), usbAppName),
+						string.Format(L10n.Get("usbTvOnlyBody"), usbAppName),
+						L10n.Get("keyContinue"), L10n.Get("lblCancel")))
+				{
+					SetStatus(L10n.Get("statusInstallCancelled"));
+					return;
+				}
+				break;
 		}
 
 		// The device list is a scan snapshot; re-read the TV's Developer-Mode fields now so a

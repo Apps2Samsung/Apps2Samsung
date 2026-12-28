@@ -367,6 +367,59 @@ namespace Apps2Samsung.Services
             return await tcs.Task;
         }
 
+        // The confirmation dialog with a third button. There a closed window counts as the second
+        // answer; here the second answer is a real choice (install somewhere else), so only a press
+        // on one of the two answers counts and everything else is a cancel.
+        public async Task<bool?> ShowChoiceAsync(string title, string message, string firstText, string secondText, string cancelText)
+        {
+            var window = GetMainWindow();
+            if (window == null)
+                return null;
+
+            var tcs = new TaskCompletionSource<bool>();
+            var isDarkMode = AppSettings.Default.DarkMode;
+            var foregroundBrush = GetThemeBrush("SystemControlForegroundBaseHighBrush", isDarkMode);
+            bool? choice = null;
+
+            Window? dialog = null;
+            dialog = CreateStyledDialog(title, new TextBlock
+            {
+                Text = message,
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = foregroundBrush,
+                FontSize = 14,
+                Margin = new Thickness(0, 5, 0, 0)
+            }, showButtons: true, tcs: tcs, yesText: firstText, noText: secondText, onButtonsCreated: (first, second) =>
+            {
+                first.Click += (_, _) => choice = true;
+                second.Click += (_, _) => choice = false;
+                // Escape belongs to Cancel here, not to the second answer.
+                second.IsCancel = false;
+
+                var cancelButton = new Button
+                {
+                    Content = cancelText,
+                    MinWidth = 90,
+                    Height = 35,
+                    Padding = new Thickness(16, 0),
+                    Background = Brushes.Transparent,
+                    Foreground = foregroundBrush,
+                    BorderBrush = DesignTheme.Brush("Muted"),
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(8),
+                    HorizontalContentAlignment = HorizontalAlignment.Center,
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    IsCancel = true
+                };
+                cancelButton.Click += (_, _) => Dispatcher.UIThread.Post(() => dialog?.Close());
+                if (first.Parent is Panel buttons)
+                    buttons.Children.Add(cancelButton);
+            });
+
+            await dialog.ShowDialog(window);
+            return choice;
+        }
+
         public Task<(AuthorityChoice Choice, bool WithEnded)> ShowAuthoritiesEndedAsync(
             Apps2Samsung.Certificate.AuthoritySet set, DateTimeOffset endedAt, string? tvName, bool offerSamsung,
             Func<Task<(Apps2Samsung.Certificate.AuthorityRefresh Result, string? Detail)>>? download, string? nothingToFetchBody = null) =>

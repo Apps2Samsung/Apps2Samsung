@@ -197,6 +197,15 @@ public static class InstallCommand
             s.Out.Warn("Developer Mode checks are off (--skip-devmode-check): the install goes straight to the SDB connect.");
         }
         var viaTvStore = s.Options.ViaTvStore;
+        // --usb with a package that cannot go on a drive (#1275): said before anything is sent, and
+        // the package then installs the usual way instead of waiting on the TV as a hand-off nobody
+        // asked for. `--via tvstore` given by name still goes the TV-Store way.
+        if (UsbStaysOnTv(s.Options.Usb, asset?.FileName ?? localFile))
+        {
+            s.Out.Warn(UsbNotAWgtWarning);
+            if (!s.Options.ViaTvStoreAsked)
+                viaTvStore = false;
+        }
         if (!viaTvStore)
         {
             foreach (var g in guards.Guards)
@@ -505,14 +514,16 @@ public static class InstallCommand
 
         await s.Installer.CustomizeAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)));
 
+        // Only a .wgt is sent for the drive; the caller has already said so for anything else.
+        var usb = s.Options.Usb && UsbInstallQuestion.CanGoOnUsb(packagePath);
         TvStoreHandoffResult sent;
-        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: s.Options.Usb, install: s.Options.Usb); }
+        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: usb, install: usb); }
         catch (TvStoreUploadException ex) { return s.Out.Fail(ex.Message); }
         var upload = sent.Upload;
         var opened = sent.TvStoreOpened;
         // --usb (#1275): what the TV will offer. The file waits there either way; without a drive on
         // offer it installs on the TV's own storage, which the person at the TV sees before pressing OK.
-        var offer = TvStoreUpload.UsbOffer(upload, s.Options.Usb);
+        var offer = TvStoreUpload.UsbOffer(upload, usb);
         var usbLine = UsbLine(offer);
 
         // TV-Store took it to install on the drive by itself: wait for how that went.
@@ -562,6 +573,12 @@ public static class InstallCommand
     }
 
     /// <summary>The offer as one word for the JSON result; null when no drive was asked for.</summary>
+    internal const string UsbNotAWgtWarning = "--usb: only a .wgt can go on a USB drive, and this package is not one. It installs on the TV's own storage, so the TV itself needs enough free space for it.";
+
+    /// <summary>True when <c>--usb</c> was given for a package that cannot go on a drive (Core <see cref="UsbInstallQuestion"/>).</summary>
+    internal static bool UsbStaysOnTv(bool usb, string? fileName) =>
+        UsbInstallQuestion.For(usb, fileName) == UsbInstallQuestionKind.TvStorageOnly;
+
     internal static string? UsbWord(TvStoreUsbOffer offer) => offer switch
     {
         TvStoreUsbOffer.Offered => "offered",

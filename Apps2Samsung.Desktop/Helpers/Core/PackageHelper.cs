@@ -100,10 +100,40 @@ namespace Apps2Samsung.Helpers.Core
 
             ClearInstallFailure();
 
-            // The USB drive (#1275): only TV-Store on the TV can install there, and it needs nothing of
-            // the developer connection, so this goes before those checks. A .tpk installs the usual way.
-            if (AppSettings.Default.InstallToUsb && packagePath.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase))
-                return await InstallToUsbAsync(packagePath, selectedDevice!.IpAddress!, progress, cancellationToken);
+            // The USB drive (#1275): with the switch on, no install picks a place by itself (Core
+            // UsbInstallQuestion). A .wgt is asked about every time; a package that cannot go on a
+            // drive says so before it installs. Only TV-Store on the TV can install on a drive, and
+            // it needs nothing of the developer connection, so this goes before those checks.
+            var usbAppName = Path.GetFileNameWithoutExtension(packagePath);
+            switch (UsbInstallQuestion.For(AppSettings.Default.InstallToUsb, packagePath))
+            {
+                case UsbInstallQuestionKind.AskWhere:
+                    var onUsb = await _dialogService.ShowChoiceAsync(
+                        string.Format("usbAskWhereTitle".Localized(), usbAppName),
+                        "usbAskWhereBody".Localized(),
+                        "usbAskWhereUsb".Localized(),
+                        "usbAskWhereTv".Localized(),
+                        "lblCancel".Localized());
+                    if (onUsb is null)
+                    {
+                        progress?.Invoke("statusInstallCancelled".Localized());
+                        return false;
+                    }
+                    if (onUsb == true)
+                        return await InstallToUsbAsync(packagePath, selectedDevice!.IpAddress!, progress, cancellationToken);
+                    break;
+                case UsbInstallQuestionKind.TvStorageOnly:
+                    if (!await _dialogService.ShowConfirmationAsync(
+                            string.Format("usbTvOnlyTitle".Localized(), usbAppName),
+                            string.Format("usbTvOnlyBody".Localized(), usbAppName),
+                            "keyContinue".Localized(),
+                            "lblCancel".Localized()))
+                    {
+                        progress?.Invoke("statusInstallCancelled".Localized());
+                        return false;
+                    }
+                    break;
+            }
 
             // The device list is a scan snapshot; re-read the TV's Developer-Mode fields now so a
             // Developer-Mode IP corrected on the TV since the scan isn't still flagged as a mismatch.

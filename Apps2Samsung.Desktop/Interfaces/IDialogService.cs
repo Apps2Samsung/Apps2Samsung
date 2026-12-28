@@ -10,6 +10,11 @@ namespace Apps2Samsung.Interfaces
         Task ShowErrorAsync(string message);
         /// <summary>Confirmation prompt. Null button labels fall back to the localized Yes/No.</summary>
         Task<bool> ShowConfirmationAsync(string title, string message, string? yes = null, string? no = null, Window? owner = null, bool destructive = false);
+        /// <summary>
+        /// A question with two answers and a way out: true for the first answer, false for the
+        /// second, null when it is cancelled (the Cancel button, Escape or the title bar's X).
+        /// </summary>
+        Task<bool?> ShowChoiceAsync(string title, string message, string firstText, string secondText, string cancelText);
 
         /// <summary>
         /// A message dialog whose primary button opens <paramref name="url"/> in the system browser
