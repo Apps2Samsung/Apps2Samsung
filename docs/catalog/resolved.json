@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T03:58:30.7198917+00:00",
+  "generatedAt": "2026-12-28T05:29:49.018695+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,21 +3257,57 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1351",
+      "latestTag": "community-1352",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/500327368",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/500396582",
           "name": "Tizen Community",
-          "tag_name": "community-1351",
-          "published_at": "2026-12-28T03:57:51Z",
+          "tag_name": "community-1352",
+          "published_at": "2026-12-28T05:29:04Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/Auger.wgt",
+              "size": 3536513,
+              "digest": "sha256:cf97f0340f1876e3f31a22d6946b700f021189a07c80447025d9bb0fa4a65fdc",
+              "package_version": "1.14.2",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "DeAmbient.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/DeAmbient.wgt",
+              "size": 657502,
+              "digest": "sha256:3edccfdbb0e4f2104f4beb18d1cfd5ea897e1fe9b2738c3e780d8af16fa654c5",
+              "package_version": "1.8.3",
+              "app_id": "AmbFrame01.Ambiente",
+              "package_id": "AmbFrame01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
+              "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
+            },
+            {
+              "name": "Noor-Ramadan.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/Noor-Ramadan.wgt",
+              "size": 35923,
+              "digest": "sha256:71deb9ab479105d9265663717661cfd130b0c869dc3498845d03973cc9066d16",
+              "package_version": "0.1.9",
+              "app_id": "NoorRmdnTV.NoorRamadan",
+              "package_id": "NoorRmdnTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/965b3e103c22cda65ab2f189d0dd666e30feb3bdde4d2e8aa3bedda53acd4999.png",
+              "icon_digest": "sha256:965b3e103c22cda65ab2f189d0dd666e30feb3bdde4d2e8aa3bedda53acd4999"
+            },
+            {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1351/Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/Pley.wgt",
               "size": 539246,
-              "digest": "sha256:b0236cf9d42d5e965e52e0fc7414177d8d976497f260cc90b31998f5927e348f",
+              "digest": "sha256:8f07e61cd79fd3ebda06d709ee0b00553c4f3c0de70a2e28ffc66fce780b3d40",
               "package_version": "0.1.28",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -3580,18 +3616,6 @@
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1348/Auger.wgt",
-              "size": 3530039,
-              "digest": "sha256:b87d3c9086076ac2b392e1da661f792b7a93c07bb7505cecf028eac7c423f9eb",
-              "package_version": "1.13.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
               "name": "Baloney.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/Baloney.tpk",
               "size": 732230,
@@ -3840,18 +3864,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809.png",
               "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
-            },
-            {
-              "name": "DeAmbient.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1080/DeAmbient.wgt",
-              "size": 639304,
-              "digest": "sha256:727fb02423782bfd5f6722d6e701362ca1e981b4b273ea3ce4aec5db17df0a52",
-              "package_version": "1.8.1",
-              "app_id": "AmbFrame01.Ambiente",
-              "package_id": "AmbFrame01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
-              "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
             },
             {
               "name": "DefinitiveTV.wgt",
@@ -6881,7 +6893,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1351/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/catalog.json"
         }
       ],
       "catalog": {
@@ -7483,14 +7495,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.13.0",
+            "version": "1.14.2",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
-            "required_version": "5.0",
+            "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1348/Auger.wgt",
-            "size": 3530039,
-            "sha256": "b87d3c9086076ac2b392e1da661f792b7a93c07bb7505cecf028eac7c423f9eb"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/Auger.wgt",
+            "size": 3536513,
+            "sha256": "cf97f0340f1876e3f31a22d6946b700f021189a07c80447025d9bb0fa4a65fdc"
           },
           {
             "file": "Baloney.tpk",
@@ -7930,14 +7942,14 @@
             "variant": "DeAmbient",
             "repo": "dropdream/DeAmbient-Mode",
             "host": "github",
-            "version": "1.8.1",
+            "version": "1.8.3",
             "app_id": "AmbFrame01.Ambiente",
             "package_id": "AmbFrame01",
             "required_version": "2.3",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1080/DeAmbient.wgt",
-            "size": 639304,
-            "sha256": "727fb02423782bfd5f6722d6e701362ca1e981b4b273ea3ce4aec5db17df0a52",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/DeAmbient.wgt",
+            "size": 657502,
+            "sha256": "3edccfdbb0e4f2104f4beb18d1cfd5ea897e1fe9b2738c3e780d8af16fa654c5",
             "preview_image": "https://raw.githubusercontent.com/dropdream/DeAmbient-Mode/main/docs/screenshots/home.jpg"
           },
           {
@@ -9708,6 +9720,26 @@
             "sha256": "90fcfec546f843b3c2bab51d79124f6a64fced82a1ac480eb227127e132ba7ee"
           },
           {
+            "file": "Noor-Ramadan.wgt",
+            "name": "Noor Ramadan",
+            "description": "Free Ramadan gift for Samsung Tizen TVs: prayer times, adhan on time, iftar and suhoor countdown, Egyptian radio, adhkar, subha, qibla and Hijri calendar. No ads, no activation.",
+            "category": "other",
+            "variant": "Noor-Ramadan",
+            "repo": "Amedeo2027/noor-ramadan",
+            "host": "github",
+            "version": "0.1.9",
+            "app_id": "NoorRmdnTV.NoorRamadan",
+            "package_id": "NoorRmdnTV",
+            "required_version": "2.3",
+            "added": "2026-12-28",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/Noor-Ramadan.wgt",
+            "size": 35923,
+            "sha256": "71deb9ab479105d9265663717661cfd130b0c869dc3498845d03973cc9066d16",
+            "flags": [
+              "closed-source"
+            ]
+          },
+          {
             "file": "Nour-TV.wgt",
             "name": "Nour TV",
             "description": "30-day free trial, then activation required (introductory pricing for the first 1000 subscribers: 2.50/year or 4.99 lifetime). IPTV player for Samsung Tizen TVs: live TV, movies and series from your own M3U or Xtream playlist. No channels or subscription included.",
@@ -10219,9 +10251,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1351/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1352/Pley.wgt",
             "size": 539246,
-            "sha256": "b0236cf9d42d5e965e52e0fc7414177d8d976497f260cc90b31998f5927e348f"
+            "sha256": "8f07e61cd79fd3ebda06d709ee0b00553c4f3c0de70a2e28ffc66fce780b3d40"
           },
           {
             "file": "Prairie.tpk",
