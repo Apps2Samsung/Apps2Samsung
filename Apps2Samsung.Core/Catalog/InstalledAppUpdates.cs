@@ -184,6 +184,8 @@ namespace Apps2Samsung.Catalog
                     return new CatalogMatch(same.Release, same.Asset, Compare(app.Version, same.Asset.PackageVersion), VariantRemembered: true);
             }
 
+            candidates = OfOneApp(app.Version, candidates);
+
             if (candidates.Count == 1)
                 return new CatalogMatch(candidates[0].Release, candidates[0].Asset, Compare(app.Version, candidates[0].Asset.PackageVersion));
 
@@ -202,6 +204,34 @@ namespace Apps2Samsung.Catalog
             }
 
             return new CatalogMatch(candidates[0].Release, candidates[0].Asset, CatalogVersionState.Unknown);
+        }
+
+        /// <summary>
+        /// With nothing written down, several catalog apps can still claim one installed id: TizenTube
+        /// itself and the community group of its forks. Which of them the TV has is read the way
+        /// TV-Store reads it, so both name the same app (#1276):
+        /// the apps with a file at the very version on the TV; else the apps that are not behind the
+        /// TV (a copy newer than everything an app offers is not that app's); else all of them. Among
+        /// those, an app listed under its own provider goes before one from the community catalog: a
+        /// TV behind both TizenTube and its forks has the original until something says otherwise,
+        /// and is offered the original's update, not the fork's higher version.
+        /// Apps of one kind stay together, compared as they always were.
+        /// </summary>
+        private static List<(GitHubRelease Release, Asset Asset)> OfOneApp(string? installedVersion, List<(GitHubRelease Release, Asset Asset)> candidates)
+        {
+            var apps = candidates.GroupBy(c => AppKey(c.Release), StringComparer.OrdinalIgnoreCase).Select(g => g.ToList()).ToList();
+            if (apps.Count < 2)
+                return candidates;
+
+            var have = Normalize(installedVersion);
+            var exact = apps.Where(a => a.Any(c => have.Length > 0 &&
+                string.Equals(have, Normalize(c.Asset.PackageVersion), StringComparison.OrdinalIgnoreCase))).ToList();
+            var notBehind = apps.Where(a => a.Any(c =>
+                TryParse(have, out var tv) && TryParse(Normalize(c.Asset.PackageVersion), out var offered) && offered >= tv)).ToList();
+            var pool = exact.Count > 0 ? exact : notBehind.Count > 0 ? notBehind : apps;
+
+            var ownProvider = pool.Where(a => a.All(c => string.IsNullOrWhiteSpace(c.Asset.CatalogRepo))).ToList();
+            return (ownProvider.Count > 0 ? ownProvider : pool).SelectMany(a => a).ToList();
         }
 
         // What makes two catalog entries releases of one app: the same name from the same repository.
