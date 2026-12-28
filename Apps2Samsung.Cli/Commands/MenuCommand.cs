@@ -43,7 +43,6 @@ internal sealed class Menu
     private readonly CancellationToken _ct;
     private readonly IAnsiConsole _con;
     private readonly List<Tv> _tvs = new();
-    private readonly string? _localIp;
     private readonly bool _unicode;
     // The update check, started with the menu and never waited for: the TV list only names a newer
     // version when the answer is in by the time it is drawn.
@@ -55,7 +54,6 @@ internal sealed class Menu
         _ct = ct;
         _con = s.Out.Terminal!;
         _unicode = s.Out.Unicode;
-        _localIp = LocalIp.Of(s);
     }
 
     private string A(string text) => $"[{Views.AccentHex}]{text}[/]";
@@ -106,7 +104,7 @@ internal sealed class Menu
         _s.Out.Clear();
         var version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
         version = Apps2Samsung.Diagnostics.BuildInfo.WithMarker(version.Split('+')[0]);
-        Show(new Markup($"[bold]Apps2Samsung[/] {M($"{E(version)} {Dot} this {(OperatingSystem.IsAndroid() ? "phone" : "machine")} is {E(_localIp ?? "not on a network")}")}"));
+        Show(new Markup($"[bold]Apps2Samsung[/] {M(E(version))}"));
         // 13 May: one line saying how old the app is. Only here, so plain and piped output never changes.
         if (Birthday.AgeToday() is { } age)
             Show(new Markup(A(E(string.Format(_s.Strings.GetString("lblBirthdayCli"), age)))));
@@ -129,7 +127,7 @@ internal sealed class Menu
         _tvs.Clear();
         var localIps = LocalIp.All(_s);
         foreach (var d in found.OrderBy(d => d.IpAddress, StringComparer.Ordinal))
-            _tvs.Add(new Tv(TvState.From(d, _localIp, localIps), d));
+            _tvs.Add(new Tv(TvState.From(d, LocalIp.Of(_s, d.IpAddress, localIps), localIps), d));
         ShowTvs();
     }
 
@@ -144,7 +142,8 @@ internal sealed class Menu
             return null;
         }
         device = await TizenDeveloperInfo.ReadAsync(device, _ct);
-        var tv = new Tv(TvState.From(device, _localIp, LocalIp.All(_s)), device);
+        var localIps = LocalIp.All(_s);
+        var tv = new Tv(TvState.From(device, LocalIp.Of(_s, device.IpAddress, localIps), localIps), device);
         _tvs.RemoveAll(t => t.State.Ip == tv.State.Ip);
         _tvs.Add(tv);
         _tvs.Sort((a, b) => string.CompareOrdinal(a.State.Ip, b.State.Ip));
@@ -159,7 +158,8 @@ internal sealed class Menu
             "No Samsung TV found on this network.",
             "A TV must be on, on the same network, and answer on port 8001. \"Another address\" below checks one directly.",
         };
-        Show(Views.Tvs(_tvs.Select(t => t.State).ToList(), _localIp, none, _unicode));
+        var addresses = _tvs.Select(t => LocalIp.Of(_s, t.State.Ip)).Distinct().ToList();
+        Show(Views.Tvs(_tvs.Select(t => t.State).ToList(), addresses.Count == 1 ? addresses[0] : null, none, _unicode));
     }
 
     /// <summary>The TV list and its choices; <paramref name="listed"/> when the cards are on screen already (a scan just drew them).</summary>
@@ -981,16 +981,17 @@ internal sealed class Menu
     private IRenderable Guide(Tv tv, DevModeProblem problem)
     {
         string L(string key) => _s.Strings.GetString(key);
+        var localIp = LocalIp.Of(_s, tv.State.Ip);
         var rows = new List<IRenderable>
         {
             new Markup($"[bold]{E(L(DevModeGuide.TitleKey(problem)))}[/]"),
-            new Markup($"[{(problem == DevModeProblem.None ? Views.OkHex : Views.WarnHex)}]{E(DevModeGuide.Status(problem, tv.Device, _localIp, L))}[/]"),
+            new Markup($"[{(problem == DevModeProblem.None ? Views.OkHex : Views.WarnHex)}]{E(DevModeGuide.Status(problem, tv.Device, localIp, L))}[/]"),
             new Text(""),
         };
         foreach (var step in DevModeGuide.Steps(problem))
         {
             var number = step.Needed ? A(step.Number.ToString()) : M(step.Number.ToString());
-            var title = E(L(step.TitleKey)) + (step.ShowsLocalIp && _localIp is not null ? $": [bold]{E(_localIp)}[/]" : "");
+            var title = E(L(step.TitleKey)) + (step.ShowsLocalIp && localIp is not null ? $": [bold]{E(localIp)}[/]" : "");
             rows.Add(new Markup(step.Needed ? $"  {number}  {title}" : $"  {number}  {M(title)}"));
             rows.Add(new Padder(new Markup(M(E(L(step.HintKey)))), new Padding(5, 0, 0, 0)));
         }

@@ -20,7 +20,7 @@ public static class TvCommand
         if (device is null)
             return s.Out.Fail($"No Samsung TV answers at {ip} (nothing on port 8001 or 26101). Is the TV on and on this network?");
 
-        var localIp = LocalIp.Of(s);
+        var localIp = LocalIp.Of(s, device.IpAddress);
         device = await TizenDeveloperInfo.ReadAsync(device, ct);
         var state = TvState.From(device, localIp, LocalIp.All(s));
 

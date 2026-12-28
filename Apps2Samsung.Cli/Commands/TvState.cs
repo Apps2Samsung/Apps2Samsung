@@ -1,6 +1,7 @@
 using Apps2Samsung.Design;
 using Apps2Samsung.Models;
 using Apps2Samsung.Sdb;
+using Apps2Samsung.Services;
 
 namespace Apps2Samsung.Cli.Commands;
 
@@ -70,23 +71,28 @@ public sealed record TvState(
 internal static class LocalIp
 {
     /// <summary>
-    /// This machine's LAN address, or null when it cannot be told: --local-ip, else the adapter picked
-    /// in the desktop app's Settings, else the default route (which on a VPN is the tunnel's address).
+    /// The chosen address if still present, otherwise the address toward this TV or the first adapter.
     /// </summary>
-    public static string? Of(CliServices s)
+    public static string? Of(CliServices s, string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
-        if (!string.IsNullOrWhiteSpace(s.Config.LocalIp))
-            return s.Config.LocalIp;
-        try { return s.Network.GetLocalIPAddress(); } catch { return null; }
+        var candidates = (localIps ?? All(s)).ToList();
+        try
+        {
+            candidates.AddRange(s.Network.GetRelevantLocalIPs(virtualScan: true)
+                .Select(ip => ip.ToString()).Where(ip => ip != s.Desktop.UserCustomIp));
+        }
+        catch { }
+        return LocalAddress.ForTv(tvIp, s.Config.LocalIp, candidates, s.Network.GetLocalIpOnSubnetOf);
     }
 
-    /// <summary>Every address this machine answers on, plus <see cref="Of"/>: what a TV's Host PC IP is compared against.</summary>
+    /// <summary>Every address this machine answers on, excluding the extra TV scan address.</summary>
     public static IReadOnlyCollection<string> All(CliServices s)
     {
-        var list = new List<string>();
-        try { list.AddRange(s.Network.GetRelevantLocalIPs().Select(ip => ip.ToString())); } catch { /* the one address below still counts */ }
-        if (Of(s) is { } one && !list.Contains(one))
-            list.Add(one);
-        return list;
+        try
+        {
+            return s.Network.GetRelevantLocalIPs().Select(ip => ip.ToString())
+                .Where(ip => ip != s.Desktop.UserCustomIp).ToList();
+        }
+        catch { return Array.Empty<string>(); }
     }
 }

@@ -564,7 +564,7 @@ namespace Apps2Samsung.ViewModels
             if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
                 return;
             var found = AvailableDevices.Where(d => !string.IsNullOrWhiteSpace(d.IpAddress) && d.IpAddress != L("lblOther")).ToList();
-            var result = await new Views.TvPickerWindow(found, SelectedDevice, L, _localIps, PreferredLocalIp).ShowDialog<Views.TvPickerResult?>(desktop.MainWindow);
+            var result = await new Views.TvPickerWindow(found, SelectedDevice, L, _localIps, d => _packageHelper.PreferredLocalIp(d.IpAddress)).ShowDialog<Views.TvPickerResult?>(desktop.MainWindow);
             if (result is null)
                 return;
             if (result.Rescan)
@@ -1028,11 +1028,7 @@ namespace Apps2Samsung.ViewModels
             OpenTvGuideCommand.NotifyCanExecuteChanged();
         }
 
-        // The address to name in a message: the card the user picked in Settings, else the first
-        // interface we have. Empty only means "say nothing about the IP", never 127.0.0.1.
-        private string? PreferredLocalIp => string.IsNullOrEmpty(AppSettings.Default.LocalIp)
-            ? _localIps.FirstOrDefault()
-            : AppSettings.Default.LocalIp;
+        private string? PreferredLocalIp => _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
 
         /// <summary>The route pill on the card: "via TV-Store relay" / "relay off"; empty for a direct TV.</summary>
         [ObservableProperty]
@@ -1855,13 +1851,7 @@ namespace Apps2Samsung.ViewModels
                 var label = string.IsNullOrWhiteSpace(SelectedDevice.DisplayText)
                     ? SelectedDevice.IpAddress
                     : SelectedDevice.DisplayText;
-                // This computer's IP: the interface chosen in Settings, else whatever the OS routes out of.
-                var localIp = AppSettings.Default.LocalIp;
-                if (string.IsNullOrWhiteSpace(localIp))
-                {
-                    try { localIp = _networkService.GetLocalIPAddress(); }
-                    catch { localIp = null; }
-                }
+                var localIp = _packageHelper.PreferredLocalIp(SelectedDevice.IpAddress);
                 var vm = new DeviceInfoViewModel(_tizenInstaller, SelectedDevice.IpAddress, label, SelectedDevice.DebugPortOpen, localIp);
                 var window = new Views.DeviceInfoWindow(vm);
                 await window.ShowDialog(desktop.MainWindow);

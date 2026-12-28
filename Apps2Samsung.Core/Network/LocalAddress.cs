@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -34,18 +35,33 @@ namespace Apps2Samsung.Services
         }
 
         /// <summary>
-        /// The address the OS routes toward <paramref name="remoteIp"/> when it is one of
-        /// <paramref name="candidates"/>, otherwise the first candidate. This keeps a saved VPN or
-        /// tunnel address from becoming the IP a TV should enter.
+        /// Select the configured local address if it still exists, then the address on the TV's
+        /// subnet or the OS route to it, and finally the first local candidate.
         /// </summary>
-        public static string? PreferredToward(string? remoteIp, IReadOnlyCollection<string> candidates)
+        public static string? ForTv(string? remoteIp, string? chosen, IEnumerable<string> candidates,
+            Func<string?, string?> subnetAddress, Func<string?, string?>? routeAddress = null)
         {
-            var toward = Toward(remoteIp);
-            if (toward is not null && candidates.Contains(toward, System.StringComparer.Ordinal))
-                return toward;
+            var local = candidates.Where(IsUsable).ToList();
+            if (IsUsable(chosen) && local.Contains(chosen!, StringComparer.Ordinal))
+                return chosen;
 
-            return candidates.FirstOrDefault();
+            string? subnet;
+            try { subnet = subnetAddress(remoteIp); }
+            catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException)
+            {
+                subnet = null;
+            }
+            if (IsUsable(subnet))
+                return subnet;
+
+            var route = (routeAddress ?? (ip => Toward(ip)))(remoteIp);
+            return IsUsable(route) ? route : local.FirstOrDefault();
         }
+
+        private static bool IsUsable(string? value) =>
+            IPAddress.TryParse(value, out var address)
+            && address.AddressFamily == AddressFamily.InterNetwork
+            && !IPAddress.IsLoopback(address) && !address.Equals(IPAddress.Any);
 
         /// <summary>
         /// Every IPv4 address on an interface that is up, loopback left out, as "address (interface)".

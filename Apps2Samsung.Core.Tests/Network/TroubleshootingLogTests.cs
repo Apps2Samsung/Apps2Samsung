@@ -38,17 +38,4 @@ public sealed class TroubleshootingLogTests
         Assert.Null(LocalAddress.Toward(null));
     }
 
-    [Fact]
-    public void PreferredToward_PicksTheRouteCandidate_BeforeTheFirstCandidate()
-    {
-        Assert.Equal("127.0.0.1",
-            LocalAddress.PreferredToward("127.0.0.1", new[] { "10.0.0.5", "127.0.0.1" }));
-    }
-
-    [Fact]
-    public void PreferredToward_FallsBackToTheFirstCandidate()
-    {
-        Assert.Equal("10.0.0.5",
-            LocalAddress.PreferredToward("not an ip", new[] { "10.0.0.5", "127.0.0.1" }));
-    }
 }

@@ -33,11 +33,11 @@ namespace Apps2Samsung.Views
 
         /// <param name="localIps">This machine's addresses, for the readiness verdict per row (the card's own, <see cref="Apps2Samsung.Design.TvCardStates.RowStatus"/>).</param>
         public TvPickerWindow(IEnumerable<NetworkDevice> devices, NetworkDevice? selected, Func<string, string> localize,
-            IReadOnlyCollection<string>? localIps = null, string? localIp = null) : this()
+            IReadOnlyCollection<string>? localIps = null, Func<NetworkDevice, string?>? localIp = null) : this()
         {
             Rows = devices.Select(d =>
             {
-                var (led, detail) = Apps2Samsung.Design.TvCardStates.RowStatus(d, localIps ?? Array.Empty<string>(), localIp, localize);
+                var (led, detail) = Apps2Samsung.Design.TvCardStates.RowStatus(d, localIps ?? Array.Empty<string>(), localIp?.Invoke(d), localize);
                 return new Row(
                     d,
                     string.IsNullOrWhiteSpace(d.DeviceName) ? localize("tvCardSamsungTv") : d.DeviceName!,

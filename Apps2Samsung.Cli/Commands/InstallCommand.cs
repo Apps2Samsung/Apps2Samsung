@@ -183,7 +183,7 @@ public static class InstallCommand
             return s.Out.Fail($"No Samsung TV answers at {ip}. `apps2samsung-cli scan` lists the TVs on this network.");
         device = await TizenDeveloperInfo.ReadAsync(device, ct);
         s.Out.Heading($"[bold]{Views.Esc(appName)}[/]{(asset?.PackageVersion is { } ver ? $" v{Views.Esc(ver)}" : "")} [{Views.MutedHex}]{(s.Out.Unicode ? "→" : "->")}[/] [bold]{Views.Esc(ip)}[/] {Views.Esc(device.DeviceName)}");
-        var localIp = LocalIp.Of(s);
+        var localIp = LocalIp.Of(s, device.IpAddress);
         var guards = InstallGuards.Evaluate(device, new InstallGuardOptions
         {
             LocalIps = SafeLocalIps(s),

@@ -148,7 +148,7 @@ namespace Apps2Samsung.Helpers.Core
                 new InstallGuardOptions
                 {
                     LocalIps = localIps,
-                    ConfiguredLocalIp = AppSettings.Default.LocalIp,
+                    ConfiguredLocalIp = PreferredLocalIp(selectedDevice.IpAddress),
                     ReversedIpReading = AppSettings.Default.RTLReading,
                     SkipDevModeChecks = AppSettings.Default.SkipDevModeChecks,
                 },
@@ -385,8 +385,7 @@ namespace Apps2Samsung.Helpers.Core
         {
             var name = string.IsNullOrWhiteSpace(device.DeviceName) ? device.IpAddress : device.DeviceName!;
             localIps ??= LocalIps();
-            // The address to type on the TV: the route to this TV, not a saved VPN/tunnel card.
-            var localIp = LocalAddress.PreferredToward(device.IpAddress, localIps);
+            var localIp = PreferredLocalIp(device.IpAddress);
             return _dialogService.ShowDevModeGuideAsync(
                 device,
                 name,
@@ -403,6 +402,21 @@ namespace Apps2Samsung.Helpers.Core
             .Select(ip => ip.ToString())
             .Where(ip => ip != AppSettings.Default.UserCustomIP)
             .ToList();
+
+        public string? PreferredLocalIp(string? tvIp)
+        {
+            List<string> candidates;
+            try
+            {
+                candidates = LocalIps().Concat(_networkService.GetRelevantLocalIPs(virtualScan: true)
+                    .Select(ip => ip.ToString())
+                    .Where(ip => ip != AppSettings.Default.UserCustomIP))
+                    .Distinct()
+                    .ToList();
+            }
+            catch { candidates = new List<string>(); }
+            return LocalAddress.ForTv(tvIp, AppSettings.Default.LocalIp, candidates, _networkService.GetLocalIpOnSubnetOf);
+        }
 
         public async Task<bool> InstallCustomPackagesAsync(string[] packagePaths, NetworkDevice? device, CancellationToken cancellationToken, Action<string> onProgress, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null)
         {
