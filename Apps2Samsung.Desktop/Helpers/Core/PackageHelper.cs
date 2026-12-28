@@ -385,8 +385,8 @@ namespace Apps2Samsung.Helpers.Core
         {
             var name = string.IsNullOrWhiteSpace(device.DeviceName) ? device.IpAddress : device.DeviceName!;
             localIps ??= LocalIps();
-            // The address to type on the TV: the network card picked in Settings, else the first one.
-            var localIp = string.IsNullOrEmpty(AppSettings.Default.LocalIp) ? localIps.FirstOrDefault() : AppSettings.Default.LocalIp;
+            // The address to type on the TV: the route to this TV, not a saved VPN/tunnel card.
+            var localIp = LocalAddress.PreferredToward(device.IpAddress, localIps);
             return _dialogService.ShowDevModeGuideAsync(
                 device,
                 name,

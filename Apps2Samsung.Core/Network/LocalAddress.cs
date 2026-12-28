@@ -34,6 +34,20 @@ namespace Apps2Samsung.Services
         }
 
         /// <summary>
+        /// The address the OS routes toward <paramref name="remoteIp"/> when it is one of
+        /// <paramref name="candidates"/>, otherwise the first candidate. This keeps a saved VPN or
+        /// tunnel address from becoming the IP a TV should enter.
+        /// </summary>
+        public static string? PreferredToward(string? remoteIp, IReadOnlyCollection<string> candidates)
+        {
+            var toward = Toward(remoteIp);
+            if (toward is not null && candidates.Contains(toward, System.StringComparer.Ordinal))
+                return toward;
+
+            return candidates.FirstOrDefault();
+        }
+
+        /// <summary>
         /// Every IPv4 address on an interface that is up, loopback left out, as "address (interface)".
         /// Empty where the platform will not list interfaces.
         /// </summary>
