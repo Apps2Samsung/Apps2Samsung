@@ -138,6 +138,8 @@ public static class Help
                                 first). Goes the --via tvstore way: only TV-Store can install to a
                                 drive. It installs by itself; without the switch or a drive the file
                                 waits on the TV for OK instead
+                                Only a .wgt can go on a drive: for any other package (a .tpk)
+                                the run says so and installs on the TV's own storage the usual way
           -y, --yes             continue past pre-install warnings
           --allow-remove        allow removing the installed copy when only a remove-and-reinstall gets
                                 the new one on (erases the app's data on the TV)

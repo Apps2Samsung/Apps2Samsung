@@ -92,6 +92,8 @@ public sealed class CliOptions
     public string? Fingerprint { get; set; }
     /// <summary><c>install --via tvstore</c>: send the package to TV-Store's upload page instead of SDB.</summary>
     public bool ViaTvStore { get; set; }
+    /// <summary>True when <c>--via tvstore</c> itself was given, not only implied by <c>--usb</c>.</summary>
+    public bool ViaTvStoreAsked { get; set; }
     /// <summary>
     /// <c>install --usb</c> (#1275): ask TV-Store to put the app on a USB drive plugged into the TV.
     /// Only TV-Store can do that (it asks the TV's own installer on the TV itself), so this sends the
@@ -261,7 +263,7 @@ public sealed class CliOptions
                 case "--via":
                 {
                     var v = Next(arg)?.ToLowerInvariant();
-                    if (v is "tvstore" or "tv-store") o.ViaTvStore = true;
+                    if (v is "tvstore" or "tv-store") { o.ViaTvStore = true; o.ViaTvStoreAsked = true; }
                     else if (v is not "sdb") return (o, "--via needs sdb or tvstore");
                     break;
                 }
