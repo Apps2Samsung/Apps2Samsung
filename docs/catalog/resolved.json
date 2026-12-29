@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:04:20.3300974+00:00",
+  "generatedAt": "2026-12-29T17:42:12.5494481+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,34 +3257,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1384",
+      "latestTag": "community-1385",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502637455",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502776873",
           "name": "Tizen Community",
-          "tag_name": "community-1384",
-          "published_at": "2026-12-29T15:58:45Z",
+          "tag_name": "community-1385",
+          "published_at": "2026-12-29T17:41:26Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Abrar.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Abrar.wgt",
-              "size": 9735457,
-              "digest": "sha256:c89127df2f3bb1df4195f866a459d53d2e1673e1fd97399daf4a8d2067a8874b",
-              "package_version": "1.0.90",
-              "app_id": "abrarsalah.Abrar",
-              "package_id": "abrarsalah",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
-              "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
-            },
-            {
               "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/APLTV.wgt",
-              "size": 5631298,
-              "digest": "sha256:6bf009b09cc405878827a11af918f7728e50a095f7fd3f0e13f10b255c4d8cfe",
-              "package_version": "3.8.9",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/APLTV.wgt",
+              "size": 5630117,
+              "digest": "sha256:e731491c8d74d281cd73dc69f62bd4a54cd9d9674be03782a77e4a8efcf9c5c9",
+              "package_version": "3.8.10",
               "app_id": "APLTVMedia.TV",
               "package_id": "APLTVMedia",
               "required_version": "6.0",
@@ -3292,64 +3280,64 @@
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
-              "name": "Mdluex-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Mdluex-IPTV.wgt",
-              "size": 909142,
-              "digest": "sha256:f9b4a6b9272efb02ee500cb50bf30f3ea47d94174b4e25da677e16269bd00231",
-              "package_version": "1.8.0",
-              "app_id": "MdlxIPTV01.MdluexIPTV",
-              "package_id": "MdlxIPTV01",
+              "name": "MonoServer-Tizen2.4-3.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen2.4-3.wgt",
+              "size": 581293,
+              "digest": "sha256:41f088490b9b0aad283b03713dafb441fc89b2fdb278ffd23df8608870b80bf5",
+              "package_version": "0.2.0",
+              "app_id": "MonoSrvTz3.MonoServer",
+              "package_id": "MonoSrvTz3",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
-              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
-              "name": "OmarchyTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/OmarchyTV.wgt",
-              "size": 18592172,
-              "digest": "sha256:95f82f89467f26b9cd60e0c66319bd5b269698dc9111665f49b548563cec19b6",
-              "package_version": "2.27.0",
-              "app_id": "OmarchyTV0.OmarchyTV",
-              "package_id": "OmarchyTV0",
+              "name": "MonoServer-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen6.wgt",
+              "size": 15585383,
+              "digest": "sha256:39aa10b512904466972c18f94a9182748c826ac77d9f5eb50c1e3fa581e0254b",
+              "package_version": "2.0.21",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37.png",
-              "icon_digest": "sha256:0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37"
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Reelo.wgt",
-              "size": 16357279,
-              "digest": "sha256:c45289a3596f22e82ec277d71936923998caaf5dfbee5e28562d051347a5e26b",
-              "package_version": "0.17.74",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer.wgt",
+              "size": 5316966,
+              "digest": "sha256:30bed1a8b59db41b792de177e4363533d1a72f77d5f87bd8c490a8f2798e880c",
+              "package_version": "2.0.21",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
               "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/StremioK.wgt",
-              "size": 3826613,
-              "digest": "sha256:65f3349778322b931f03685492348d9f42c044267b0163db5645ff71b1f9c20a",
-              "package_version": "2.5.3",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/NuvioTV-Official.wgt",
+              "size": 19263703,
+              "digest": "sha256:dd82d95a4c2a3eb044ea772cfc2a13b49ae2296dc88a7058e7dd31ee5bd0390a",
+              "package_version": "1.9.0",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
-              "name": "TV-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/TV-IPTV.wgt",
-              "size": 158129,
-              "digest": "sha256:ec9ff6d68d97808a0bba1522a769ad15adf32924b014df97c405802d2d500925",
-              "package_version": "2.3.2",
-              "app_id": "TvIptv2026.tvapp",
-              "package_id": "TvIptv2026",
+              "name": "opencream-tv.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/opencream-tv.wgt",
+              "size": 2248672,
+              "digest": "sha256:f801e7a36cf64cab89e33855d4a1c404b0adc082263e40ed7163345494c2dcc1",
+              "package_version": "0.1.6",
+              "app_id": "OpnCrmTV01.opencreamtv",
+              "package_id": "OpnCrmTV01",
               "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2.png",
-              "icon_digest": "sha256:688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2"
+              "icon": "https://apps2samsung.com/catalog/icons/769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b.png",
+              "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3398,6 +3386,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/174b4dd2374f936e409843078712d879b61cbd580129d8f836503e64b4dc335e.png",
               "icon_digest": "sha256:174b4dd2374f936e409843078712d879b61cbd580129d8f836503e64b4dc335e"
+            },
+            {
+              "name": "Abrar.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Abrar.wgt",
+              "size": 9735457,
+              "digest": "sha256:c89127df2f3bb1df4195f866a459d53d2e1673e1fd97399daf4a8d2067a8874b",
+              "package_version": "1.0.90",
+              "app_id": "abrarsalah.Abrar",
+              "package_id": "abrarsalah",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2.png",
+              "icon_digest": "sha256:70b633f4c869f2ceb81493f713d8942a201f681312121440851293a09d06a2a2"
             },
             {
               "name": "AerialScreensaver.wgt",
@@ -4777,6 +4777,18 @@
               "icon_digest": "sha256:d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff"
             },
             {
+              "name": "Mdluex-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Mdluex-IPTV.wgt",
+              "size": 909142,
+              "digest": "sha256:f9b4a6b9272efb02ee500cb50bf30f3ea47d94174b4e25da677e16269bd00231",
+              "package_version": "1.8.0",
+              "app_id": "MdlxIPTV01.MdluexIPTV",
+              "package_id": "MdlxIPTV01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b.png",
+              "icon_digest": "sha256:5d4104857b5ec4be525b4071fc3e4d3643cbecdcaeb6c4e1b727c5ecd139f04b"
+            },
+            {
               "name": "Megatron.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1059/Megatron.wgt",
               "size": 515809,
@@ -4799,30 +4811,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f.png",
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
-            },
-            {
-              "name": "MonoServer-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1285/MonoServer-Tizen6.wgt",
-              "size": 15408581,
-              "digest": "sha256:2068da7d32f5cd0245c503339ea91fc9c756a8e6b75e60656aee49accdde5ecb",
-              "package_version": "2.0.19",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1285/MonoServer.wgt",
-              "size": 5243536,
-              "digest": "sha256:ed6bbdc967e669b356355491596c300cb7a86605f5cce63e0de639dc4a5a27d0",
-              "package_version": "2.0.19",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
             },
             {
               "name": "Moonfin-Lica-Fork.wgt",
@@ -5093,18 +5081,6 @@
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1350/NuvioTV-Official.wgt",
-              "size": 19244205,
-              "digest": "sha256:1ecc585e5de0a9c211739eae9663aeb55b32a7d4caff60bc8f6f310f54179c6d",
-              "package_version": "1.8.3",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1178/Nyx.wgt",
               "size": 132845,
@@ -5129,6 +5105,18 @@
               "icon_digest": "sha256:4ca356fa2d0a5313af54ecfa5de9770ead8413140b3a7d7a34b8c0afdc639d60"
             },
             {
+              "name": "OmarchyTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/OmarchyTV.wgt",
+              "size": 18592172,
+              "digest": "sha256:95f82f89467f26b9cd60e0c66319bd5b269698dc9111665f49b548563cec19b6",
+              "package_version": "2.27.0",
+              "app_id": "OmarchyTV0.OmarchyTV",
+              "package_id": "OmarchyTV0",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37.png",
+              "icon_digest": "sha256:0db961e9588248def956f064162a525c0dde342c479381553e851e351c494d37"
+            },
+            {
               "name": "OmegaTube.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1134/OmegaTube.tpk",
               "size": 2374048,
@@ -5139,18 +5127,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/aa01f15d56431611bf6d3d33006a898ef8e1d46057820febfdbe83b7a5c8e8db.png",
               "icon_digest": "sha256:aa01f15d56431611bf6d3d33006a898ef8e1d46057820febfdbe83b7a5c8e8db"
-            },
-            {
-              "name": "opencream-tv.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/opencream-tv.wgt",
-              "size": 2247236,
-              "digest": "sha256:7320c2d421965ae943caa611fcfbc5bf35cb7716f372d34cb59618c93a8b422e",
-              "package_version": "0.1.5",
-              "app_id": "OpnCrmTV01.opencreamtv",
-              "package_id": "OpnCrmTV01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b.png",
-              "icon_digest": "sha256:769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b"
             },
             {
               "name": "OpenIPTV.wgt",
@@ -5403,6 +5379,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9.png",
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
+            },
+            {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Reelo.wgt",
+              "size": 16357279,
+              "digest": "sha256:c45289a3596f22e82ec277d71936923998caaf5dfbee5e28562d051347a5e26b",
+              "package_version": "0.17.74",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
             },
             {
               "name": "Reiverr.wgt",
@@ -5981,6 +5969,18 @@
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/StremioK.wgt",
+              "size": 3826613,
+              "digest": "sha256:65f3349778322b931f03685492348d9f42c044267b0163db5645ff71b1f9c20a",
+              "package_version": "2.5.3",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+            },
+            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/SubTizen.wgt",
               "size": 73613,
@@ -6525,6 +6525,18 @@
               "icon_digest": "sha256:876c087ba79c1e8ef51a9d75bfb410fea69a1e86990eddd7037be84a1fd196c4"
             },
             {
+              "name": "TV-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/TV-IPTV.wgt",
+              "size": 158129,
+              "digest": "sha256:ec9ff6d68d97808a0bba1522a769ad15adf32924b014df97c405802d2d500925",
+              "package_version": "2.3.2",
+              "app_id": "TvIptv2026.tvapp",
+              "package_id": "TvIptv2026",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2.png",
+              "icon_digest": "sha256:688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2"
+            },
+            {
               "name": "TV-Lock.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1029/TV-Lock.wgt",
               "size": 46994,
@@ -6965,7 +6977,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/catalog.json"
         }
       ],
       "catalog": {
@@ -7406,14 +7418,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.9",
+            "version": "3.8.10",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/APLTV.wgt",
-            "size": 5631298,
-            "sha256": "6bf009b09cc405878827a11af918f7728e50a095f7fd3f0e13f10b255c4d8cfe",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/APLTV.wgt",
+            "size": 5630117,
+            "sha256": "e731491c8d74d281cd73dc69f62bd4a54cd9d9674be03782a77e4a8efcf9c5c9",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -9495,40 +9507,58 @@
             }
           },
           {
-            "file": "MonoServer-Tizen6.wgt",
+            "file": "MonoServer-Tizen2.4-3.wgt",
             "name": "MonoServer",
-            "description": "TorrServer-compatible torrent streaming server written in Rust (rqbit) that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Two packages: one for Tizen 4.0 to 5.5, one for Tizen 6 and newer.",
+            "description": "TorrServer-compatible torrent streaming server that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Three packages: Tizen 2.4-3 (JavaScript, experimental), Tizen 4-5.5 and Tizen 6\u002B (both written in Rust, rqbit).",
             "category": "tools",
             "group": "MonoServer",
-            "variant": "Tizen 6 and newer",
+            "variant": "Tizen 2.4-3",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.19",
+            "version": "0.2.0",
+            "app_id": "MonoSrvTz3.MonoServer",
+            "package_id": "MonoSrvTz3",
+            "required_version": "2.3",
+            "added": "2026-10-28",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen2.4-3.wgt",
+            "size": 581293,
+            "sha256": "41f088490b9b0aad283b03713dafb441fc89b2fdb278ffd23df8608870b80bf5"
+          },
+          {
+            "file": "MonoServer-Tizen6.wgt",
+            "name": "MonoServer",
+            "description": "TorrServer-compatible torrent streaming server that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Three packages: Tizen 2.4-3 (JavaScript, experimental), Tizen 4-5.5 and Tizen 6\u002B (both written in Rust, rqbit).",
+            "category": "tools",
+            "group": "MonoServer",
+            "variant": "Tizen 6\u002B",
+            "repo": "cash94/MonoServer",
+            "host": "github",
+            "version": "2.0.21",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1285/MonoServer-Tizen6.wgt",
-            "size": 15408581,
-            "sha256": "2068da7d32f5cd0245c503339ea91fc9c756a8e6b75e60656aee49accdde5ecb"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen6.wgt",
+            "size": 15585383,
+            "sha256": "39aa10b512904466972c18f94a9182748c826ac77d9f5eb50c1e3fa581e0254b"
           },
           {
             "file": "MonoServer.wgt",
             "name": "MonoServer",
-            "description": "TorrServer-compatible torrent streaming server written in Rust (rqbit) that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Two packages: one for Tizen 4.0 to 5.5, one for Tizen 6 and newer.",
+            "description": "TorrServer-compatible torrent streaming server that runs as a background service on the TV itself. TorrServer MatriX API and web interface on port 8099, with a small status launcher. Three packages: Tizen 2.4-3 (JavaScript, experimental), Tizen 4-5.5 and Tizen 6\u002B (both written in Rust, rqbit).",
             "category": "tools",
             "group": "MonoServer",
-            "variant": "Tizen 4.0 to 5.5",
+            "variant": "Tizen 4-5.5",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.19",
+            "version": "2.0.21",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1285/MonoServer.wgt",
-            "size": 5243536,
-            "sha256": "ed6bbdc967e669b356355491596c300cb7a86605f5cce63e0de639dc4a5a27d0"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer.wgt",
+            "size": 5316966,
+            "sha256": "30bed1a8b59db41b792de177e4363533d1a72f77d5f87bd8c490a8f2798e880c"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -9969,14 +9999,14 @@
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.8.3",
+            "version": "1.9.0",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1350/NuvioTV-Official.wgt",
-            "size": 19244205,
-            "sha256": "1ecc585e5de0a9c211739eae9663aeb55b32a7d4caff60bc8f6f310f54179c6d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/NuvioTV-Official.wgt",
+            "size": 19263703,
+            "sha256": "dd82d95a4c2a3eb044ea772cfc2a13b49ae2296dc88a7058e7dd31ee5bd0390a"
           },
           {
             "file": "Nyx.wgt",
@@ -10060,14 +10090,14 @@
             "variant": "opencream-tv",
             "repo": "opencream-ai/opencream-tv",
             "host": "github",
-            "version": "0.1.5",
+            "version": "0.1.6",
             "app_id": "OpnCrmTV01.opencreamtv",
             "package_id": "OpnCrmTV01",
             "required_version": "5.0",
             "added": "2026-11-02",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/opencream-tv.wgt",
-            "size": 2247236,
-            "sha256": "7320c2d421965ae943caa611fcfbc5bf35cb7716f372d34cb59618c93a8b422e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/opencream-tv.wgt",
+            "size": 2248672,
+            "sha256": "f801e7a36cf64cab89e33855d4a1c404b0adc082263e40ed7163345494c2dcc1",
             "user_settings": {
               "help_url": "https://github.com/opencream-ai/opencream-tv/blob/main/INSTALL.md",
               "file": "js/config.local.js",
