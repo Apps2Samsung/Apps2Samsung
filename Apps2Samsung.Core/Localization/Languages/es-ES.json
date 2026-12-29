@@ -539,7 +539,6 @@
   "lblToolboxAgentUnresponsive": "{0}: el lanzamiento salió y el agente dejó de responder, normalmente porque otra aplicación tomó la pantalla. Mira la TV y vuelve a conectar.",
   "lblToolboxAgentEvaluate": "Evaluar",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript que se ejecuta dentro del agente, p. ej. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Se ejecuta dentro del agente: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: preguntando qué operaciones de control de aplicaciones registra...",
   "lblToolboxAgentOperations": "{0} registra estas operaciones de control de aplicaciones: {1}",
   "lblToolboxAgentOperationsNone": "{0} no registra ninguna de las {1} operaciones de control de aplicaciones probadas, así que tampoco hay un punto de entrada de control de aplicaciones desde una aplicación de usuario.",

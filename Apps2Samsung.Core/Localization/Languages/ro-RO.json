@@ -533,7 +533,6 @@
   "lblToolboxAgentUnresponsive": "{0}: lansarea a fost trimisă, iar agentul nu mai răspunde - de obicei pentru că altă aplicație a preluat ecranul. Priviți televizorul, apoi atașați din nou.",
   "lblToolboxAgentEvaluate": "Evaluează",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript de rulat în agent, de ex. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Rulează în agent: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: se întreabă ce operații app control înregistrează...",
   "lblToolboxAgentOperations": "{0} înregistrează aceste operații app control: {1}",
   "lblToolboxAgentOperationsNone": "{0} nu înregistrează niciuna dintre cele {1} operații app control testate, deci nici dintr-o aplicație de utilizator nu există un punct de intrare app control.",

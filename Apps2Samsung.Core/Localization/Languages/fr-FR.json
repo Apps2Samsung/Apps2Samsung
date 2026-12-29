@@ -570,7 +570,6 @@
   "lblToolboxAgentUnresponsive": "{0} : le lancement a été envoyé et l'agent a cessé de répondre - généralement parce qu'une autre application a pris l'écran. Regardez le téléviseur, puis attachez à nouveau.",
   "lblToolboxAgentEvaluate": "Évaluer",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript à exécuter dans l'agent, par ex. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "S'exécute dans l'agent : A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0} : demande des opérations de contrôle d'application qu'elle enregistre...",
   "lblToolboxAgentOperations": "{0} enregistre ces opérations de contrôle d'application : {1}",
   "lblToolboxAgentOperationsNone": "{0} n'enregistre aucune des {1} opérations de contrôle d'application testées : il n'y a donc pas non plus de point d'entrée de contrôle d'application depuis une application utilisateur.",

@@ -536,7 +536,6 @@
   "lblToolboxAgentUnresponsive": "{0}: az indítás elment, és az ügynök nem válaszol többé - általában azért, mert egy másik alkalmazás vette át a képernyőt. Nézze meg a TV-t, majd csatlakozzon újra.",
   "lblToolboxAgentEvaluate": "Kiértékelés",
   "lblToolboxAgentEvaluatePlaceholder": "Az ügynökön belül futtatandó JavaScript, pl. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Az ügynökön belül fut: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: lekérdezés, hogy mely alkalmazásvezérlési műveleteket regisztrálja...",
   "lblToolboxAgentOperations": "A(z) {0} ezeket az alkalmazásvezérlési műveleteket regisztrálja: {1}",
   "lblToolboxAgentOperationsNone": "A(z) {0} egyet sem regisztrál a vizsgált {1} alkalmazásvezérlési műveletből, így felhasználói alkalmazásból sincs alkalmazásvezérlési belépési pont.",

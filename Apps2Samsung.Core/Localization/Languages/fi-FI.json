@@ -535,7 +535,6 @@
   "lblToolboxAgentUnresponsive": "{0}: käynnistys lähti ja agentti lakkasi vastaamasta - yleensä siksi, että toinen sovellus otti näytön. Katso TV:tä ja liitä sitten uudelleen.",
   "lblToolboxAgentEvaluate": "Suorita",
   "lblToolboxAgentEvaluatePlaceholder": "Agentissa suoritettava JavaScript, esim. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Suoritetaan agentin sisällä: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: kysytään, mitä sovelluksenohjaustoimintoja se rekisteröi...",
   "lblToolboxAgentOperations": "{0} rekisteröi nämä sovelluksenohjaustoiminnot: {1}",
   "lblToolboxAgentOperationsNone": "{0} ei rekisteröi yhtäkään tutkitusta {1} sovelluksenohjaustoiminnosta, joten myöskään käyttäjän sovelluksesta ei ole sovelluksenohjauksen sisäänkäyntiä.",

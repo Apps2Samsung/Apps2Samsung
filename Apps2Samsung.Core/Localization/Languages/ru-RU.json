@@ -549,7 +549,6 @@
   "lblToolboxAgentUnresponsive": "{0}: запуск завершился, и агент перестал отвечать — обычно это происходит из-за того, что другое приложение перекрыло экран. Посмотрите на экран телевизора, затем подключитесь снова.",
   "lblToolboxAgentEvaluate": "Выполнить",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript для работы внутри агента, например A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Запускается внутри агента: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearging().",
   "lblToolboxAgentProbing": "{0}: спрашивает, какие операции управления приложением регистрируются…",
   "lblToolboxAgentOperations": "{0} регистрирует эти операции контроля приложений: {1}",
   "lblToolboxAgentOperationsNone": "{0} не регистрирует ни один из контролирующих операций {1} и не имеет точки входа из пользовательского приложения.",

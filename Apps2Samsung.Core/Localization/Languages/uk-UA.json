@@ -537,7 +537,6 @@
   "lblToolboxAgentUnresponsive": "{0}: запуск надіслано, і агент перестав відповідати - зазвичай тому, що інша програма зайняла екран. Подивіться на телевізор, потім підключіться знову.",
   "lblToolboxAgentEvaluate": "Виконати",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript для виконання в агенті, наприклад A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Виконується всередині агента: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: запит, які операції керування програмою вона реєструє...",
   "lblToolboxAgentOperations": "{0} реєструє такі операції керування програмою: {1}",
   "lblToolboxAgentOperationsNone": "{0} не реєструє жодної з перевірених операцій керування програмою ({1}), тож і користувацька програма не має точки входу керування програмою.",

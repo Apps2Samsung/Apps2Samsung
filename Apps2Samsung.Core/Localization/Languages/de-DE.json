@@ -532,7 +532,6 @@
   "lblToolboxAgentUnresponsive": "{0}: Der Start wurde gesendet und der Agent antwortet nicht mehr - meist, weil eine andere App den Bildschirm übernommen hat. Schau auf den TV und binde den Agenten dann erneut an.",
   "lblToolboxAgentEvaluate": "Auswerten",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript, das im Agenten ausgeführt wird, z. B. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Wird im Agenten ausgeführt: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: Es wird gefragt, welche App-Steuerungsoperationen registriert sind...",
   "lblToolboxAgentOperations": "{0} registriert diese App-Steuerungsoperationen: {1}",
   "lblToolboxAgentOperationsNone": "{0} registriert keine der {1} geprüften App-Steuerungsoperationen, daher gibt es auch aus einer Benutzer-App keinen App-Steuerungs-Einstiegspunkt.",

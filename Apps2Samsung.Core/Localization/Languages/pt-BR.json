@@ -538,7 +538,6 @@
   "lblToolboxAgentUnresponsive": "{0}: o comando de abertura foi enviado, mas o agente parou de responder. Isso geralmente ocorre quando outro aplicativo assume a tela. Confira a TV e conecte o agente novamente.",
   "lblToolboxAgentEvaluate": "Executar expressão",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript a executar dentro do agente. Ex.: A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Executa dentro do agente: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: consultando as operações de controle de aplicativo registradas...",
   "lblToolboxAgentOperations": "{0} registra estas operações de controle de aplicativo: {1}",
   "lblToolboxAgentOperationsNone": "{0} não registra nenhuma das {1} operações de controle de aplicativo consultadas. Portanto, um aplicativo de usuário também não tem um ponto de entrada para controlá-lo.",

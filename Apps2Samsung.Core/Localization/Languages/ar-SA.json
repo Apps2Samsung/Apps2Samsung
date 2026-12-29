@@ -610,7 +610,6 @@
   "lblToolboxAgentUnresponsive": "{0}: تم إرسال أمر التشغيل وتوقف الوكيل عن الاستجابة - عادةً لأن تطبيقاً آخر استحوذ على الشاشة. انظر إلى التلفزيون، ثم اربط مرة أخرى.",
   "lblToolboxAgentEvaluate": "تقييم",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript للتشغيل داخل الوكيل، مثل A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "يعمل داخل الوكيل: A2S.apps()، A2S.app(id)، A2S.launch(id)، A2S.launchControl(id, operation)، A2S.appControls(id)، A2S.handlers(operation)، A2S.running()، A2S.staging()، A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: جارٍ السؤال عن عمليات التحكم بالتطبيق التي يسجلها...",
   "lblToolboxAgentOperations": "يسجل {0} عمليات التحكم بالتطبيق التالية: {1}",
   "lblToolboxAgentOperationsNone": "لا يسجل {0} أياً من عمليات التحكم بالتطبيق الـ {1} التي تم فحصها، لذلك لا توجد نقطة دخول للتحكم بالتطبيق من تطبيق مستخدم أيضاً.",

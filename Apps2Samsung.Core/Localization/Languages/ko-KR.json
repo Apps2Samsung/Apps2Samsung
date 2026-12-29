@@ -535,7 +535,6 @@
   "lblToolboxAgentUnresponsive": "{0}: 실행 요청을 보냈으나 에이전트가 응답을 멈췄습니다. 보통 다른 앱이 화면을 차지했기 때문입니다. TV를 확인한 뒤 다시 연결하세요.",
   "lblToolboxAgentEvaluate": "실행",
   "lblToolboxAgentEvaluatePlaceholder": "에이전트 안에서 실행할 JavaScript, 예: A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "에이전트 안에서 실행됩니다: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: 등록된 앱 제어 작업을 확인하는 중...",
   "lblToolboxAgentOperations": "{0}이(가) 등록한 앱 제어 작업: {1}",
   "lblToolboxAgentOperationsNone": "{0}은(는) 확인한 앱 제어 작업 {1}개 중 어느 것도 등록하지 않으므로, 사용자 앱에서도 앱 제어 진입점이 없습니다.",

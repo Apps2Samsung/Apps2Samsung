@@ -530,7 +530,6 @@
   "lblToolboxAgentUnresponsive": "{0}: η εκκίνηση στάλθηκε και ο agent σταμάτησε να απαντά - συνήθως επειδή άλλη εφαρμογή πήρε την οθόνη. Κοιτάξτε την τηλεόραση και μετά συνδεθείτε ξανά.",
   "lblToolboxAgentEvaluate": "Εκτέλεση",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript προς εκτέλεση μέσα στον agent, π.χ. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Εκτελείται μέσα στον agent: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: ερώτηση για το ποιες λειτουργίες app control καταχωρεί...",
   "lblToolboxAgentOperations": "Το {0} καταχωρεί αυτές τις λειτουργίες app control: {1}",
   "lblToolboxAgentOperationsNone": "Το {0} δεν καταχωρεί καμία από τις {1} λειτουργίες app control που ελέγχθηκαν, οπότε δεν υπάρχει σημείο εισόδου app-control ούτε από εφαρμογή χρήστη.",

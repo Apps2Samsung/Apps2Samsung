@@ -538,7 +538,6 @@
   "lblToolboxAgentUnresponsive": "{0}：啟動指令已送出，但代理程式停止回應 - 通常是因為另一個應用程式佔用了畫面。請查看電視，然後再次附加。",
   "lblToolboxAgentEvaluate": "評估",
   "lblToolboxAgentEvaluatePlaceholder": "要在代理程式內執行的 JavaScript，例如 A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "在代理程式內執行：A2S.apps()、A2S.app(id)、A2S.launch(id)、A2S.launchControl(id, operation)、A2S.appControls(id)、A2S.handlers(operation)、A2S.running()、A2S.staging()、A2S.clearStaging()。",
   "lblToolboxAgentProbing": "{0}：正在查詢它註冊了哪些應用程式控制操作...",
   "lblToolboxAgentOperations": "{0} 註冊了這些應用程式控制操作：{1}",
   "lblToolboxAgentOperationsNone": "{0} 在探測的 {1} 個應用程式控制操作中一個也沒有註冊，因此使用者應用程式也沒有應用程式控制的進入點。",
