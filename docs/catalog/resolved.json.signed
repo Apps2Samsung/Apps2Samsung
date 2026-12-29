@@ -1,7 +1,7 @@
-IHeot+39i/lQQyGkVHmTl08SUqa2i2fqQv1uVKcTbFQtPg/suJ/2P6QKRFxNi7mKS7IbSH9BK6jU0KAf8v1Xr8a6moTSpxdGZg2Mygo+LXF2L/ECS5Ique7VaTqItAMbbksP4Q0QT7Y56IgL6E37D5DoRoos85Tl/bOpezefJsRpyZEEupeM53QW7PjJ8NVFB+kM6VVCbyH7Cc+xThkrisIxxiQaLB0GB7Bd3Ks6yrJzA6S8m2/z8wAU94MK6zAKcGFRMCIbgPPLX3j4VE4ygJrvdT5hQc+KDHgpEOhR08DlUYrKnAll42Ib9Kyi6oh4Mf8rJa+sINDs5SJqRhYe7VPCXfwCVT95LvusLIsXliuwgNtPAItijRxMT9VXwc64isINm5BN3c1WO4LUROpJUDgsCYj+oo1tOldHKTITwRBea/patJD2o0FKVnw3ugTdvUirBN9GoNK4us7CpcnPW4eTAsKuUWA54iYBXwr1PBfvWXY5Z3xmD8/H0Yd5c+AM
+hxQq0MggFUwZdpDDgdYVtvPfpi00k1m6ASC8RkFOf/y5DKoTXTAPXNgI7suvXe0eaz04HZKPpp3vcD/oKPIdkjejpadynLtTWJem9n+OD2JbUK73SY5yTGtETO/hDlvZkXK+KZFzwaWhjo7bfapDkJ5GrKdC3ip2Lh2k8hyeqbRpN3ZZTm6NZ/BrnRWbVqFu1zVXN7T1HVIQGIYammryuMMyYPg34a0KqriV7Fw6TtGyPUiOHMTJTiLbxrNMhgg2wXqelNgkiD6hMiJ4CroWH6GE/LuDUosWEBm0p30T1uCe2U5uwfHun5U10TQZZSk18qGFllzUkT2GOZzk+9Xq4fP1m/2t/DOanC1qJw1qoOSZXaCWewN+L6yp/hoYoecJZRCrd5nRgl4zo7bgRQCXOC94fyx2JvXGNn41R6qGh+XD2tCfZuzlozRGhQd9YcS2OIZpoqDzLtdS0ad1AxtXoPER6rE6CFL1zp7J/SgB7zA7vC3Ha0Dey0Wc3GgIvRA5
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:45:58.8022865+00:00",
+  "generatedAt": "2026-12-29T17:52:11.794315+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,16 +3258,28 @@ IHeot+39i/lQQyGkVHmTl08SUqa2i2fqQv1uVKcTbFQtPg/suJ/2P6QKRFxNi7mKS7IbSH9BK6jU0KAf
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1386",
+      "latestTag": "community-1387",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502782009",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502789674",
           "name": "Tizen Community",
-          "tag_name": "community-1386",
-          "published_at": "2026-12-29T17:45:19Z",
+          "tag_name": "community-1387",
+          "published_at": "2026-12-29T17:51:27Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "LumierTVPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1387/LumierTVPlayer.wgt",
+              "size": 1390527,
+              "digest": "sha256:a53ca30a7134d64eb6b0d0656fc17e37d1de7bb83deb6c54fafe3160e58e8330",
+              "package_version": "1.0.7",
+              "app_id": "dkIhKH6hDw.LumierTVPlayer",
+              "package_id": "dkIhKH6hDw",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
+              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
+            },
             {
               "name": "1-MakkaIPTVPro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1241/1-MakkaIPTVPro.wgt",
@@ -4656,18 +4668,6 @@ IHeot+39i/lQQyGkVHmTl08SUqa2i2fqQv1uVKcTbFQtPg/suJ/2P6QKRFxNi7mKS7IbSH9BK6jU0KAf
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6.png",
               "icon_digest": "sha256:c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6"
-            },
-            {
-              "name": "LumierTVPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1259/LumierTVPlayer.wgt",
-              "size": 1388395,
-              "digest": "sha256:622932b5daf593903e87aebfb8b6a39d0ce59fc4b29afdefa49dc7c13024bfe7",
-              "package_version": "1.0.6",
-              "app_id": "dkIhKH6hDw.LumierTVPlayer",
-              "package_id": "dkIhKH6hDw",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
-              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
             },
             {
               "name": "Lumio-IPTV.wgt",
@@ -6978,7 +6978,7 @@ IHeot+39i/lQQyGkVHmTl08SUqa2i2fqQv1uVKcTbFQtPg/suJ/2P6QKRFxNi7mKS7IbSH9BK6jU0KAf
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1386/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1387/catalog.json"
         }
       ],
       "catalog": {
@@ -9347,20 +9347,20 @@ IHeot+39i/lQQyGkVHmTl08SUqa2i2fqQv1uVKcTbFQtPg/suJ/2P6QKRFxNi7mKS7IbSH9BK6jU0KAf
             "description": "IPTV player for your own M3U and Xtream playlists, with TV guide, catch-up, movies, series and subtitles",
             "category": "iptv",
             "variant": "LumierTVPlayer",
-            "repo": "lumiertv/lumiertv-tizen",
+            "repo": "lumiertv-dev/lumiertv-tizen",
             "host": "github",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "app_id": "dkIhKH6hDw.LumierTVPlayer",
             "package_id": "dkIhKH6hDw",
             "required_version": "3.0",
             "added": "2026-12-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1259/LumierTVPlayer.wgt",
-            "size": 1388395,
-            "sha256": "622932b5daf593903e87aebfb8b6a39d0ce59fc4b29afdefa49dc7c13024bfe7",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1387/LumierTVPlayer.wgt",
+            "size": 1390527,
+            "sha256": "a53ca30a7134d64eb6b0d0656fc17e37d1de7bb83deb6c54fafe3160e58e8330",
             "flags": [
               "closed-source"
             ],
-            "preview_image": "https://raw.githubusercontent.com/lumiertv/lumiertv-tizen/main/images/live-tv.png"
+            "preview_image": "https://raw.githubusercontent.com/lumiertv-dev/lumiertv-tizen/main/images/live-tv.png"
           },
           {
             "file": "Lumio-IPTV.wgt",
