@@ -539,7 +539,6 @@
   "lblToolboxAgentUnresponsive": "{0}: ההפעלה נשלחה והסוכן הפסיק להגיב - בדרך כלל כי אפליקציה אחרת תפסה את המסך. הביטו בטלוויזיה, ואז התחברו שוב.",
   "lblToolboxAgentEvaluate": "הרץ",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript להרצה בתוך הסוכן, למשל A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "רץ בתוך הסוכן: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: שואל אילו פעולות App control היא רושמת...",
   "lblToolboxAgentOperations": "{0} רושמת את פעולות ה-App control הבאות: {1}",
   "lblToolboxAgentOperationsNone": "{0} לא רושמת אף אחת מ-{1} פעולות ה-App control שנבדקו, ולכן אין גם נקודת כניסה של App control מאפליקציית משתמש.",

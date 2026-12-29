@@ -614,7 +614,6 @@
   "lblToolboxAgentUnresponsive": "{0}: příkaz ke spuštění byl odeslán, ale ladicí agent přestal odpovídat – obvykle proto, že obrazovku převzala jiná aplikace. Zkontrolujte televizor a potom agenta znovu připojte.",
   "lblToolboxAgentEvaluate": "Vyhodnotit",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript, který se má spustit uvnitř agenta, např. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Spouští se uvnitř agenta: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: dotazuje se, které operace ovládání aplikace registruje…",
   "lblToolboxAgentOperations": "{0} registruje tyto operace ovládání aplikace: {1}",
   "lblToolboxAgentOperationsNone": "{0} neregistruje žádnou z {1} prověřovaných operací ovládání aplikace, takže neexistuje ani žádný vstupní bod pro ovládání aplikace z uživatelské aplikace.",

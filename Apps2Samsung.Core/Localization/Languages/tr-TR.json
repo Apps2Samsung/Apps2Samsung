@@ -607,7 +607,6 @@
   "lblToolboxAgentUnresponsive": "{0}: başlatma gönderildi ve aracı yanıt vermeyi bıraktı - genellikle başka bir uygulama ekranı aldığı için. TV'ye bakın, sonra yeniden bağlayın.",
   "lblToolboxAgentEvaluate": "Değerlendir",
   "lblToolboxAgentEvaluatePlaceholder": "Aracının içinde çalıştırılacak JavaScript, örn. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Aracının içinde çalışır: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: hangi uygulama denetimi işlemlerini kaydettiği soruluyor...",
   "lblToolboxAgentOperations": "{0} şu uygulama denetimi işlemlerini kaydeder: {1}",
   "lblToolboxAgentOperationsNone": "{0}, yoklanan {1} uygulama denetimi işleminden hiçbirini kaydetmez, bu yüzden kullanıcı uygulamasından da uygulama denetimi giriş noktası yoktur.",

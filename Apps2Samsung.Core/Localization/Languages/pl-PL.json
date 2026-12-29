@@ -535,7 +535,6 @@
   "lblToolboxAgentUnresponsive": "{0}: uruchomienie zostało wysłane, a agent przestał odpowiadać - zwykle dlatego, że inna aplikacja przejęła ekran. Spójrz na telewizor, a potem podłącz ponownie.",
   "lblToolboxAgentEvaluate": "Wykonaj",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript do uruchomienia w agencie, np. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Uruchamiane w agencie: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: pytanie, jakie operacje sterowania aplikacją rejestruje...",
   "lblToolboxAgentOperations": "{0} rejestruje te operacje sterowania aplikacją: {1}",
   "lblToolboxAgentOperationsNone": "{0} nie rejestruje żadnej z {1} sprawdzonych operacji sterowania aplikacją, więc nie ma też punktu wejścia sterowania aplikacją z aplikacji użytkownika.",

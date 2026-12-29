@@ -535,7 +535,6 @@
   "lblToolboxAgentUnresponsive": "{0}: 起動を送信した後、エージェントが応答しなくなりました。多くの場合、別のアプリが画面を占有したためです。テレビを確認してから、もう一度接続してください。",
   "lblToolboxAgentEvaluate": "評価",
   "lblToolboxAgentEvaluatePlaceholder": "エージェント内で実行する JavaScript、例: A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "エージェント内で実行されます: A2S.apps()、A2S.app(id)、A2S.launch(id)、A2S.launchControl(id, operation)、A2S.appControls(id)、A2S.handlers(operation)、A2S.running()、A2S.staging()、A2S.clearStaging()。",
   "lblToolboxAgentProbing": "{0}: 登録しているアプリコントロールの操作を問い合わせています...",
   "lblToolboxAgentOperations": "{0} は次のアプリコントロール操作を登録しています: {1}",
   "lblToolboxAgentOperationsNone": "{0} は、調べた {1} 件のアプリコントロール操作のどれも登録していないため、ユーザーアプリからのアプリコントロールの入口もありません。",

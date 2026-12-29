@@ -531,7 +531,6 @@
   "lblToolboxAgentUnresponsive": "{0}: die loodsing is gestuur en die agent het opgehou antwoord - gewoonlik omdat 'n ander program die skerm oorgeneem het. Kyk na die TV en heg dan weer aan.",
   "lblToolboxAgentEvaluate": "Evalueer",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript om binne die agent uit te voer, bv. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Loop binne die agent: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: vra watter programbeheer-bewerkings dit registreer...",
   "lblToolboxAgentOperations": "{0} registreer hierdie programbeheer-bewerkings: {1}",
   "lblToolboxAgentOperationsNone": "{0} registreer geen van die {1} programbeheer-bewerkings wat getoets is nie, so daar is ook geen programbeheer-ingangspunt vanaf 'n gebruikerprogram nie.",

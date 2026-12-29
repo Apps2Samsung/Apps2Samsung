@@ -524,7 +524,6 @@
   "lblToolboxAgentUnresponsive": "{0}: starten blev sendt, og agenten holdt op med at svare - som regel fordi en anden app tog skærmen. Se på TV'et, og tilslut derefter igen.",
   "lblToolboxAgentEvaluate": "Evaluér",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript, der skal køres i agenten, f.eks. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Kører inde i agenten: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: spørger, hvilke app-kontroloperationer den registrerer...",
   "lblToolboxAgentOperations": "{0} registrerer disse app-kontroloperationer: {1}",
   "lblToolboxAgentOperationsNone": "{0} registrerer ingen af de {1} undersøgte app-kontroloperationer, så der er heller ikke noget app-kontrol-indgangspunkt fra en brugerapp.",

@@ -533,7 +533,6 @@
   "lblToolboxAgentUnresponsive": "{0}: lệnh khởi chạy đã được gửi đi và tác nhân ngừng phản hồi - thường vì một ứng dụng khác chiếm màn hình. Hãy nhìn vào TV, rồi gắn lại.",
   "lblToolboxAgentEvaluate": "Thực thi",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript chạy bên trong tác nhân, ví dụ A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Chạy bên trong tác nhân: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: đang hỏi nó đăng ký những thao tác điều khiển ứng dụng nào...",
   "lblToolboxAgentOperations": "{0} đăng ký các thao tác điều khiển ứng dụng sau: {1}",
   "lblToolboxAgentOperationsNone": "{0} không đăng ký thao tác nào trong {1} thao tác điều khiển ứng dụng đã dò, nên ứng dụng người dùng cũng không có điểm vào điều khiển ứng dụng nào.",

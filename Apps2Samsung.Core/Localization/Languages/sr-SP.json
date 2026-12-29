@@ -537,7 +537,6 @@
   "lblToolboxAgentUnresponsive": "{0}: покретање је послато и агент је престао да одговара - обично зато што је друга апликација заузела екран. Погледајте телевизор, па поново закачите.",
   "lblToolboxAgentEvaluate": "Изврши",
   "lblToolboxAgentEvaluatePlaceholder": "JavaScript који се извршава унутар агента, нпр. A2S.app('org.tizen.factory')",
-  "lblToolboxAgentEvaluateHint": "Извршава се унутар агента: A2S.apps(), A2S.app(id), A2S.launch(id), A2S.launchControl(id, operation), A2S.appControls(id), A2S.handlers(operation), A2S.running(), A2S.staging(), A2S.clearStaging().",
   "lblToolboxAgentProbing": "{0}: пита се које операције контроле апликације региструје...",
   "lblToolboxAgentOperations": "{0} региструје ове операције контроле апликације: {1}",
   "lblToolboxAgentOperationsNone": "{0} не региструје ниједну од {1} проверених операција контроле апликације, па нема улазне тачке контроле апликације ни из корисничке апликације.",
