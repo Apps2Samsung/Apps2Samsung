@@ -92,8 +92,10 @@ def stamp_build() -> None:
     path = REPO_ROOT / BUILD_INFO
     if not path.is_file():
         sys.exit(f"::error::{BUILD_INFO} not found: update {Path(__file__).name}")
-    commit = (os.environ.get("GITHUB_SHA") or git("rev-parse", "HEAD"))[:7]
-    date = git("log", "-1", "--format=%cs", "HEAD")
+    # A2S_BUILD_COMMIT and A2S_BUILD_DATE are for check-version.sh, whose dry run is a bare copy
+    # of two files with no git history to ask.
+    commit = (os.environ.get("A2S_BUILD_COMMIT") or os.environ.get("GITHUB_SHA") or git("rev-parse", "HEAD"))[:7]
+    date = os.environ.get("A2S_BUILD_DATE") or git("log", "-1", "--format=%cs", "HEAD")
     if not re.fullmatch(r"[0-9a-f]{7}", commit) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         sys.exit(f"::error::no usable commit or date for the build marker ({commit!r}, {date!r})")
 

@@ -80,8 +80,11 @@ trap 'rm -rf "$DRY"' EXIT
 mkdir -p "$DRY/.github/scripts" "$DRY/$(dirname "$SETTINGS")"
 cp "$STAMP" "$DRY/.github/scripts/"
 cp "$SETTINGS" "$DRY/$SETTINGS"
-python3 "$DRY/$STAMP" >/dev/null || fail "$STAMP no longer finds the version line in $SETTINGS"
+mkdir -p "$DRY/$(dirname "Apps2Samsung.Core/Diagnostics/BuildInfo.cs")"
+cp "Apps2Samsung.Core/Diagnostics/BuildInfo.cs" "$DRY/Apps2Samsung.Core/Diagnostics/BuildInfo.cs"
+A2S_BUILD_COMMIT=0000000 A2S_BUILD_DATE=2000-01-01 python3 "$DRY/$STAMP" >/dev/null || fail "$STAMP no longer finds the version line in $SETTINGS"
 grep -qF "\"$VERSION-beta\"" "$DRY/$SETTINGS" || fail "$STAMP ran but did not stamp $VERSION-beta"
+grep -qF 'Commit = "0000000"' "$DRY/Apps2Samsung.Core/Diagnostics/BuildInfo.cs" || fail "$STAMP ran but did not stamp the build marker in Apps2Samsung.Core/Diagnostics/BuildInfo.cs"
 echo "Beta stamp dry run: $VERSION-beta"
 
 echo "Version check passed: $VERSION, four fields agree, past stable ${STABLE:-n/a}"
