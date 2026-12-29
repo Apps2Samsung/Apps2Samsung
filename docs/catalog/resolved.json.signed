@@ -1,7 +1,7 @@
-oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTatGWlykRRZ+dxYgeBs6aAid8triOk68uP4Vc1OS0Ce2b1qh9UM8u+ETbVPWXRINirpPNgckfrD1WckRetrZTguJdKXhXWwaRvwJXpj57DEBg3u5CqtvKjJHiHkMLsEOvPltkKyVw177ZwXyXbn11yFGHBd3ZQ+4IU025oFGN9FrIWi912p6KlmIchJKaxL1zChMZhZkrMnqKmojr8KB7WPKM92FTNxJhvb0Bg+cUElLHLSW6TazFMXhZ+OCaGXrqWrg4gZ32LbTUGuI7py3mjBwtUpADN9RsdDrNmux0ffwWWayUwQg3ffdeU/rVxiTFZmm1Hendg53Xc3rrODU/EuX0IFT0iejtPuHfTi5rXOhnEwwgZ9OZ68QfxOmyCtFril2vJk1gw4JDg1ZIDXjNAzPpK8ihNlQt1HwuM8jxPZPqK8X3XY
+o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuMqBI1LTU4vg0iO+ludbWwkY1w6RXdrL5mCwJQYk2gXEAhFCrwLsmvsgR8fEzrwOZ6QsGevwtTunRAT1I/TycncXET/aQk8+pK2PRvWgQ3nPmrB2yYmlWA3OC8pclbh1wt2/9yCwB+hMC2eFFL7I3HedtgqccfnbRXXOhpbfaQ8Ow89lowp8t0tbQuJXxtNRLc/ZY0bx4uJokVFNPxe6yiIUKnRA3+UndFkWbpTFTHOcyrtznQGZ5/6qP7roX5GYtpP5gxn3JSsHhuyOe9jxDBVbp/xDMCU9xVj8vIpSrB6G4aTJCGmshKlF+rj2P1lGdpJp7Ldd29qGngLFvScOTBt3INTfv3xKPOCaD3c1v1iO//vtd37NQedC1hyOelEpp5urooosMWx/P6pWO7BxIXqb3u1LHmOvJ20g18GnvKjrZd/Kr+
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T11:04:32.9523812+00:00",
+  "generatedAt": "2026-12-29T11:58:55.7955036+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,51 +3258,27 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1380",
+      "latestTag": "community-1381",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502259709",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502320651",
           "name": "Tizen Community",
-          "tag_name": "community-1380",
-          "published_at": "2026-12-29T11:04:26Z",
+          "tag_name": "community-1381",
+          "published_at": "2026-12-29T11:57:53Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Luciole.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/Luciole.wgt",
-              "size": 234063,
-              "digest": "sha256:6b08e89f72c10145a7940570d86a9264e972617187588f15625e1ee2ec9e2e0f",
-              "package_version": "1.1.0",
-              "app_id": "LucioleApp.Luciole",
-              "package_id": "LucioleApp",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1.png",
-              "icon_digest": "sha256:ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1"
-            },
-            {
-              "name": "Telegram-Videos.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/Telegram-Videos.wgt",
-              "size": 2067104,
-              "digest": "sha256:71e7380bfe0420e3f5ca38d66fc0f3d117e3778c35120ecc74197a61eb2ca1d8",
-              "package_version": "1.5.0",
-              "app_id": "TgTvVideo0.TgVideo",
-              "package_id": "TgTvVideo0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
-              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
-            },
-            {
-              "name": "Vetro.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/Vetro.wgt",
-              "size": 2228414,
-              "digest": "sha256:010ec0fd04f196c5c79d5ae61bf4cbe86b89fe6f912065767101f0f4839e3059",
-              "package_version": "0.7.9",
-              "app_id": "vetrotvapp.app",
-              "package_id": "vetrotvapp",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
-              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/SalahLauncher.wgt",
+              "size": 28667457,
+              "digest": "sha256:0864b4324418148caade78252088d77131ba48d37e60190e9af7622859583004",
+              "package_version": "8.9.375",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4658,6 +4634,18 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
               "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
             },
             {
+              "name": "Luciole.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/Luciole.wgt",
+              "size": 234063,
+              "digest": "sha256:6b08e89f72c10145a7940570d86a9264e972617187588f15625e1ee2ec9e2e0f",
+              "package_version": "1.1.0",
+              "app_id": "LucioleApp.Luciole",
+              "package_id": "LucioleApp",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1.png",
+              "icon_digest": "sha256:ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1"
+            },
+            {
               "name": "Lumen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1250/Lumen.wgt",
               "size": 71677,
@@ -5610,18 +5598,6 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1360/SalahLauncher.wgt",
-              "size": 28660840,
-              "digest": "sha256:00cfacebef38d16afca6c0620b1f8b06d7cb805d1deb2639c0599e384f46582f",
-              "package_version": "8.9.374",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
-            },
-            {
               "name": "SameWavelength.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/SameWavelength.tpk",
               "size": 642071,
@@ -6028,6 +6004,18 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
               "required_version": "8.0",
               "icon": "https://apps2samsung.com/catalog/icons/3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5.png",
               "icon_digest": "sha256:3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5"
+            },
+            {
+              "name": "Telegram-Videos.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/Telegram-Videos.wgt",
+              "size": 2067104,
+              "digest": "sha256:71e7380bfe0420e3f5ca38d66fc0f3d117e3778c35120ecc74197a61eb2ca1d8",
+              "package_version": "1.5.0",
+              "app_id": "TgTvVideo0.TgVideo",
+              "package_id": "TgTvVideo0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
+              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
             },
             {
               "name": "Televis.wgt",
@@ -6718,6 +6706,18 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
               "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
+              "name": "Vetro.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/Vetro.wgt",
+              "size": 2228414,
+              "digest": "sha256:010ec0fd04f196c5c79d5ae61bf4cbe86b89fe6f912065767101f0f4839e3059",
+              "package_version": "0.7.9",
+              "app_id": "vetrotvapp.app",
+              "package_id": "vetrotvapp",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
+              "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
+            {
               "name": "VetroPhysmapPersist.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
               "size": 1614220,
@@ -6966,7 +6966,7 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1380/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/catalog.json"
         }
       ],
       "catalog": {
@@ -10854,14 +10854,14 @@ oeISUVF+IoLDvrioxQK9Q4JJT+PPc2lcjLTDThzHHdiqV5F0el+3N4Caoy7JUdEs8G/aT30Q+m5bnTat
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.374",
+            "version": "8.9.375",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1360/SalahLauncher.wgt",
-            "size": 28660840,
-            "sha256": "00cfacebef38d16afca6c0620b1f8b06d7cb805d1deb2639c0599e384f46582f"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/SalahLauncher.wgt",
+            "size": 28667457,
+            "sha256": "0864b4324418148caade78252088d77131ba48d37e60190e9af7622859583004"
           },
           {
             "file": "SameWavelength.tpk",
