@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T20:39:59.8517617+00:00",
+  "generatedAt": "2026-12-29T21:13:17.2172772+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1393",
+      "latestTag": "community-1394",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502997752",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503034839",
           "name": "Tizen Community",
-          "tag_name": "community-1393",
-          "published_at": "2026-12-29T20:39:16Z",
+          "tag_name": "community-1394",
+          "published_at": "2026-12-29T21:12:34Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "SaimoTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1393/SaimoTV.wgt",
-              "size": 2473374,
-              "digest": "sha256:5834e8491929c786ae51c35261dcd4479cea9e1d3e6afb1e31464ed225a5d896",
-              "package_version": "3.17.2",
-              "app_id": "SaimoTV001.SaimoTV",
-              "package_id": "SaimoTV001",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
-              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/APLTV.wgt",
+              "size": 5638636,
+              "digest": "sha256:bc502b46530a90767267f11bcaf7ff55d919785470d7c64b97bd4717f1a233cd",
+              "package_version": "3.8.12",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "GridLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/GridLauncher.wgt",
+              "size": 20223,
+              "digest": "sha256:6cc672cc32efab23795ef16f16c40a188dd7e97d905fdc0870df181b7b33a015",
+              "package_version": "1.0.11",
+              "app_id": "GridLaunch.Home",
+              "package_id": "GridLaunch",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/4c05e6bc625b4a0921c6cf252dea36954c7555e5eb7ee593cfe7d9ed87709dac.png",
+              "icon_digest": "sha256:4c05e6bc625b4a0921c6cf252dea36954c7555e5eb7ee593cfe7d9ed87709dac"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/Tessel-Lite.wgt",
+              "size": 111160,
+              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
+              "package_version": "1.1.2",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/Tessel.wgt",
+              "size": 5964886,
+              "digest": "sha256:c839070ed40ef33618cb6a0e2b3381df69ef334d174c53d83807cc1e10f034d8",
+              "package_version": "1.65.1",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3482,18 +3518,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/APLTV.wgt",
-              "size": 5630117,
-              "digest": "sha256:e731491c8d74d281cd73dc69f62bd4a54cd9d9674be03782a77e4a8efcf9c5c9",
-              "package_version": "3.8.10",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -5633,6 +5657,18 @@
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
+              "name": "SaimoTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1393/SaimoTV.wgt",
+              "size": 2473374,
+              "digest": "sha256:5834e8491929c786ae51c35261dcd4479cea9e1d3e6afb1e31464ed225a5d896",
+              "package_version": "3.17.2",
+              "app_id": "SaimoTV001.SaimoTV",
+              "package_id": "SaimoTV001",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
+              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
+            },
+            {
               "name": "SalahLauncher.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/SalahLauncher.wgt",
               "size": 28667457,
@@ -6075,30 +6111,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1366/Tessel-Lite.wgt",
-              "size": 111160,
-              "digest": "sha256:3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
-              "package_version": "1.1.2",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1366/Tessel.wgt",
-              "size": 5963638,
-              "digest": "sha256:be6f04232aa77d24c7e0f93e77c2682c56bb221733083cf16294de54d2a9c0fe",
-              "package_version": "1.65.0",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Timeline.tpk",
@@ -7025,7 +7037,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1393/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/catalog.json"
         }
       ],
       "catalog": {
@@ -7466,14 +7478,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.10",
+            "version": "3.8.12",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/APLTV.wgt",
-            "size": 5630117,
-            "sha256": "e731491c8d74d281cd73dc69f62bd4a54cd9d9674be03782a77e4a8efcf9c5c9",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/APLTV.wgt",
+            "size": 5638636,
+            "sha256": "bc502b46530a90767267f11bcaf7ff55d919785470d7c64b97bd4717f1a233cd",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -8668,6 +8680,24 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/go2rtc-tizen.wgt",
             "size": 55332,
             "sha256": "9c1ef0b817fad2141c43f09162b691e942e316141510cab55c3df52649c0fbc5"
+          },
+          {
+            "file": "GridLauncher.wgt",
+            "name": "Grid Launcher",
+            "description": "Minimal icon-grid home screen: your apps in a grid, HDMI inputs in the bottom row, optional photo screensaver from a NAS. Pairs with Vetro to take over the Home button.",
+            "category": "home",
+            "variant": "GridLauncher",
+            "repo": "mestela/grid-launcher-tizen",
+            "host": "github",
+            "version": "1.0.11",
+            "app_id": "GridLaunch.Home",
+            "package_id": "GridLaunch",
+            "required_version": "2.4",
+            "added": "2026-12-29",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/GridLauncher.wgt",
+            "size": 20223,
+            "sha256": "6cc672cc32efab23795ef16f16c40a188dd7e97d905fdc0870df181b7b33a015",
+            "preview_image": "https://raw.githubusercontent.com/mestela/grid-launcher-tizen/main/docs/screenshot.png"
           },
           {
             "file": "HackTV.wgt",
@@ -11743,7 +11773,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1366/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/Tessel-Lite.wgt",
             "size": 111160,
             "sha256": "3d51230c9d45b2f1b0778644665549d0644b605dd62e773ddc83544585174280",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -11757,14 +11787,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.65.0",
+            "version": "1.65.1",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1366/Tessel.wgt",
-            "size": 5963638,
-            "sha256": "be6f04232aa77d24c7e0f93e77c2682c56bb221733083cf16294de54d2a9c0fe",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1394/Tessel.wgt",
+            "size": 5964886,
+            "sha256": "c839070ed40ef33618cb6a0e2b3381df69ef334d174c53d83807cc1e10f034d8",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
