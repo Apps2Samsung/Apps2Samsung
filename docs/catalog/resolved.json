@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T23:58:54.6784155+00:00",
+  "generatedAt": "2026-12-29T02:00:45.9993318+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,22 +3257,34 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1368",
+      "latestTag": "community-1369",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/501638414",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/501739651",
           "name": "Tizen Community",
-          "tag_name": "community-1368",
-          "published_at": "2026-12-28T23:58:13Z",
+          "tag_name": "community-1369",
+          "published_at": "2026-12-29T01:59:52Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/APLTV.wgt",
+              "size": 5597913,
+              "digest": "sha256:7d909fa6a4241bf9f0fcbdb42535fdc0f409cbe4af1e01506eb0c1a2eed0237c",
+              "package_version": "3.8.7",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
               "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/Auger.wgt",
-              "size": 3575638,
-              "digest": "sha256:06cf2385a211fb5e94a36bcbbc88f50e9fa7a5f620d0bdc92f5df9a4542bfa8d",
-              "package_version": "1.16.4",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Auger.wgt",
+              "size": 3578433,
+              "digest": "sha256:b81e01e73dbf8ed4db696b63988bfbf42d3311d0adb938c665d756815aecf9c2",
+              "package_version": "1.16.5",
               "app_id": "AugerTv001.Auger",
               "package_id": "AugerTv001",
               "required_version": "4.0",
@@ -3281,10 +3293,10 @@
             },
             {
               "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/Kinora.wgt",
-              "size": 54702,
-              "digest": "sha256:ee721c67623c596e1867b03078d2f66c93c11557313d19e27a95083c0d1e6f12",
-              "package_version": "0.1.111",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Kinora.wgt",
+              "size": 55252,
+              "digest": "sha256:bfe4f74bf995beba0f4bc62cc9061119d15ac7b15cb12cb512326ac57cb2573a",
+              "package_version": "0.1.121",
               "app_id": "KinoraTV01.Kinora",
               "package_id": "KinoraTV01",
               "required_version": "4.0",
@@ -3292,28 +3304,76 @@
               "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/KMTV.wgt",
-              "size": 865031,
-              "digest": "sha256:b4b46cb916f68521dfac5e7a2aea3415420e8224e41e339c228eb657bd3f6f2e",
-              "package_version": "1.0.328",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c69f3cd72e0e48e6b4ba41a4c3ed8ddd6bdee6cc641cc39d4945b2ff4fa36dc7.png",
-              "icon_digest": "sha256:c69f3cd72e0e48e6b4ba41a4c3ed8ddd6bdee6cc641cc39d4945b2ff4fa36dc7"
+              "name": "Nuvio-Legacy-tizen4.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen4.tpk",
+              "size": 37478878,
+              "digest": "sha256:b910f86f24135df01786085aa891da92be72361fb7f13bd8417e77bcc3d08c95",
+              "package_version": "2.0.8",
+              "app_id": "NuvioTV002.Nuvio",
+              "package_id": "NuvioTV002.Nuvio",
+              "required_version": "4",
+              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
+              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/Pley.wgt",
-              "size": 540221,
-              "digest": "sha256:6bcdb34decca2aaf0181af20ea2d6bc7cc84a9469cd9bfd9771a4af3967e6ffc",
-              "package_version": "0.1.28",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "Nuvio-Legacy-tizen6.5.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen6.5.tpk",
+              "size": 41411262,
+              "digest": "sha256:d0007320e0e9cb69037420b155ffeb908c95da6264c09d05175c525c6b6f9fb7",
+              "package_version": "2.0.8",
+              "app_id": "NuvioTV002.Nuvio",
+              "package_id": "NuvioTV002.Nuvio",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
+              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
+            },
+            {
+              "name": "Nuvio-Legacy-tizen6.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen6.tpk",
+              "size": 41411178,
+              "digest": "sha256:de1590f1414212e386a88e4a43672136971314b239456812a925dcda7a813aef",
+              "package_version": "2.0.8",
+              "app_id": "NuvioTV002.Nuvio",
+              "package_id": "NuvioTV002.Nuvio",
+              "required_version": "6",
+              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
+              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
+            },
+            {
+              "name": "Nuvio-Legacy-tizen8.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen8.tpk",
+              "size": 41412122,
+              "digest": "sha256:5184fb3cccbfbb8b9399d209b4a5948dfea457246674f567c12345a6691c21d9",
+              "package_version": "2.0.8",
+              "app_id": "NuvioTV002.Nuvio",
+              "package_id": "NuvioTV002.Nuvio",
+              "required_version": "8",
+              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
+              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
+            },
+            {
+              "name": "Nuvio-Legacy.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy.wgt",
+              "size": 36586972,
+              "digest": "sha256:455af423eeedec619e52ef433d57427f9c57f5cbfe9d1f557cdb5913d904107a",
+              "package_version": "2.0.8",
+              "app_id": "NuvioTV002.NuvioNative",
+              "package_id": "NuvioTV002",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
+              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
+            },
+            {
+              "name": "ReCaption.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/ReCaption.wgt",
+              "size": 262606,
+              "digest": "sha256:4359f50d3beff85fa12f784548394b446dd3e01d0d812d6897d6ced489925c6d",
+              "package_version": "1.7.21",
+              "app_id": "ReCaption1.ReCaption",
+              "package_id": "ReCaption1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
+              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3518,18 +3578,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
               "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1366/APLTV.wgt",
-              "size": 5566947,
-              "digest": "sha256:ac1e2c4e629ad5d45e194f49859769a29bbd882a618b2c643cddfd220454985c",
-              "package_version": "3.8.6",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -4537,6 +4585,18 @@
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
             },
             {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/KMTV.wgt",
+              "size": 865031,
+              "digest": "sha256:b4b46cb916f68521dfac5e7a2aea3415420e8224e41e339c228eb657bd3f6f2e",
+              "package_version": "1.0.328",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c69f3cd72e0e48e6b4ba41a4c3ed8ddd6bdee6cc641cc39d4945b2ff4fa36dc7.png",
+              "icon_digest": "sha256:c69f3cd72e0e48e6b4ba41a4c3ed8ddd6bdee6cc641cc39d4945b2ff4fa36dc7"
+            },
+            {
               "name": "Kodi-Chorus.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Kodi-Chorus.wgt",
               "size": 2023846,
@@ -4985,66 +5045,6 @@
               "icon_digest": "sha256:330609ad779f2e78b4a8a1546946b9319f8e4ef78f0e2bb37ebe90716b3f0034"
             },
             {
-              "name": "Nuvio-Legacy-tizen4.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
-              "size": 37478878,
-              "digest": "sha256:b910f86f24135df01786085aa891da92be72361fb7f13bd8417e77bcc3d08c95",
-              "package_version": "2.0.8",
-              "app_id": "NuvioTV002.Nuvio",
-              "package_id": "NuvioTV002.Nuvio",
-              "required_version": "4",
-              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
-              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "Nuvio-Legacy-tizen6.5.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen6.5.tpk",
-              "size": 41411262,
-              "digest": "sha256:d0007320e0e9cb69037420b155ffeb908c95da6264c09d05175c525c6b6f9fb7",
-              "package_version": "2.0.8",
-              "app_id": "NuvioTV002.Nuvio",
-              "package_id": "NuvioTV002.Nuvio",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
-              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "Nuvio-Legacy-tizen6.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen6.tpk",
-              "size": 41411178,
-              "digest": "sha256:de1590f1414212e386a88e4a43672136971314b239456812a925dcda7a813aef",
-              "package_version": "2.0.8",
-              "app_id": "NuvioTV002.Nuvio",
-              "package_id": "NuvioTV002.Nuvio",
-              "required_version": "6",
-              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
-              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "Nuvio-Legacy-tizen8.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen8.tpk",
-              "size": 41412122,
-              "digest": "sha256:5184fb3cccbfbb8b9399d209b4a5948dfea457246674f567c12345a6691c21d9",
-              "package_version": "2.0.8",
-              "app_id": "NuvioTV002.Nuvio",
-              "package_id": "NuvioTV002.Nuvio",
-              "required_version": "8",
-              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
-              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "Nuvio-Legacy.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy.wgt",
-              "size": 36586972,
-              "digest": "sha256:455af423eeedec619e52ef433d57427f9c57f5cbfe9d1f557cdb5913d904107a",
-              "package_version": "2.0.8",
-              "app_id": "NuvioTV002.NuvioNative",
-              "package_id": "NuvioTV002",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
-              "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
               "name": "NuvioTV-Official.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1350/NuvioTV-Official.wgt",
               "size": 19244205,
@@ -5273,6 +5273,18 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/Pley.wgt",
+              "size": 540221,
+              "digest": "sha256:6bcdb34decca2aaf0181af20ea2d6bc7cc84a9469cd9bfd9771a4af3967e6ffc",
+              "package_version": "0.1.28",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5331,18 +5343,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44.png",
               "icon_digest": "sha256:0aa0eed498e01d2ff92d956728b56bd85990c57a086c187b9656ded6179a8f44"
-            },
-            {
-              "name": "ReCaption.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/ReCaption.wgt",
-              "size": 287472,
-              "digest": "sha256:dd4fdf1e6eec46608af93ee03662f5ec2e65c2a1b6d989e07bcb5a00b3ebc0af",
-              "package_version": "1.7.15",
-              "app_id": "ReCaption1.ReCaption",
-              "package_id": "ReCaption1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913.png",
-              "icon_digest": "sha256:872885f2a0bb1ed8f2eebfb6a002547cd06b24a5c3759508756da63b9de2a913"
             },
             {
               "name": "reel-samsung-tv.wgt",
@@ -6929,7 +6929,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/catalog.json"
         }
       ],
       "catalog": {
@@ -7367,14 +7367,14 @@
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.6",
+            "version": "3.8.7",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1366/APLTV.wgt",
-            "size": 5566947,
-            "sha256": "ac1e2c4e629ad5d45e194f49859769a29bbd882a618b2c643cddfd220454985c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/APLTV.wgt",
+            "size": 5597913,
+            "sha256": "7d909fa6a4241bf9f0fcbdb42535fdc0f409cbe4af1e01506eb0c1a2eed0237c",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -7531,14 +7531,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.16.4",
+            "version": "1.16.5",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/Auger.wgt",
-            "size": 3575638,
-            "sha256": "06cf2385a211fb5e94a36bcbbc88f50e9fa7a5f620d0bdc92f5df9a4542bfa8d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Auger.wgt",
+            "size": 3578433,
+            "sha256": "b81e01e73dbf8ed4db696b63988bfbf42d3311d0adb938c665d756815aecf9c2"
           },
           {
             "file": "Baloney.tpk",
@@ -9039,14 +9039,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.111",
+            "version": "0.1.121",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1368/Kinora.wgt",
-            "size": 54702,
-            "sha256": "ee721c67623c596e1867b03078d2f66c93c11557313d19e27a95083c0d1e6f12"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Kinora.wgt",
+            "size": 55252,
+            "sha256": "bfe4f74bf995beba0f4bc62cc9061119d15ac7b15cb12cb512326ac57cb2573a"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -9827,7 +9827,7 @@
             "package_id": "NuvioTV002.Nuvio",
             "required_version": "4",
             "added": "2026-10-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen4.tpk",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen4.tpk",
             "size": 37478878,
             "sha256": "b910f86f24135df01786085aa891da92be72361fb7f13bd8417e77bcc3d08c95"
           },
@@ -9845,7 +9845,7 @@
             "package_id": "NuvioTV002.Nuvio",
             "required_version": "6.5",
             "added": "2026-10-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen6.5.tpk",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen6.5.tpk",
             "size": 41411262,
             "sha256": "d0007320e0e9cb69037420b155ffeb908c95da6264c09d05175c525c6b6f9fb7"
           },
@@ -9863,7 +9863,7 @@
             "package_id": "NuvioTV002.Nuvio",
             "required_version": "6",
             "added": "2026-10-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen6.tpk",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen6.tpk",
             "size": 41411178,
             "sha256": "de1590f1414212e386a88e4a43672136971314b239456812a925dcda7a813aef"
           },
@@ -9881,7 +9881,7 @@
             "package_id": "NuvioTV002.Nuvio",
             "required_version": "8",
             "added": "2026-10-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy-tizen8.tpk",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy-tizen8.tpk",
             "size": 41412122,
             "sha256": "5184fb3cccbfbb8b9399d209b4a5948dfea457246674f567c12345a6691c21d9"
           },
@@ -9899,7 +9899,7 @@
             "package_id": "NuvioTV002",
             "required_version": "5.5",
             "added": "2026-10-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Nuvio-Legacy.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Nuvio-Legacy.wgt",
             "size": 36586972,
             "sha256": "455af423eeedec619e52ef433d57427f9c57f5cbfe9d1f557cdb5913d904107a"
           },
@@ -10410,14 +10410,14 @@
             "variant": "ReCaption",
             "repo": "ReCaptionAS/recaption-tv",
             "host": "github",
-            "version": "1.7.15",
+            "version": "1.7.21",
             "app_id": "ReCaption1.ReCaption",
             "package_id": "ReCaption1",
             "required_version": "2.3",
             "added": "2026-12-03",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1161/ReCaption.wgt",
-            "size": 287472,
-            "sha256": "dd4fdf1e6eec46608af93ee03662f5ec2e65c2a1b6d989e07bcb5a00b3ebc0af"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/ReCaption.wgt",
+            "size": 262606,
+            "sha256": "4359f50d3beff85fa12f784548394b446dd3e01d0d812d6897d6ced489925c6d"
           },
           {
             "file": "reel-samsung-tv.wgt",
