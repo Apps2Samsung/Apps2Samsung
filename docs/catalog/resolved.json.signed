@@ -1,7 +1,7 @@
-HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXOcAXE2qj8ZHnS7cNazbB/bcYpj8F6eYkbO6/RgkwNmRjdn6+/9FXMDRyIvCDjY7sWx0sCvzik3fYeaU/uzcuE6JDYxazWiFwejYtCg4tTgITxP3y2Y3rKZYpKsvECKXUimOfBM1n5Zx68ph2yHZ1NhBIoFgriLOhXfyDjepkWkVZXILqq1Sk9OZaASdhyCQJOxi4upcE9ymacQiJ8OUwykIor+i9gUFJBduckSo+GLbv9cUrNaQUTH3oXeRJQRRVImiRq4968MMS4pJ5b/neajvhmsY16gngZl+54SQwtTlKDFfLllNBUoxZnfp/CRfO/BBJ20tCmxaiXWJlVpsLVPpq4vUrvsPLw7KUVFxJQ+w6SUxfBBoyeF+DBUDYP3158c2LcnJluNrC7hHLDmfMEpQcLQF4mA2Qkc4iib81dnqevgrbM
+ns7oxNt4T+Jc5fDWDUWHWJWX8CXEis2sRch2iaD6Fg2Ciq7pRWPq3Q0rDMGq0MG50BItsQC1FvjVA6g6j7GF6zDl5784Gut2iumPB8yDz3TLpbKRkdLJBr7+XtcBIxf9DkawLNPoBBuCZ8ybaHC4ev0xAXXGL6HMWu1Vk4d38LehVvNN0GotOiLfMybHCU/Rfo1VeR87yqCHq1TVnaPwWy/a2SFNnOrqrplJSZ3iw3NQM5snF3zynpw1XrRFWXaWWlYKhg1IChv2sRqt5FFfyJ2RYwEj+7cQHGrDKTqvb1z9ns6SGXBS/E5YQmELTGY5/q3dX6pan12Z/902NYLC6UOVRt1pfu4Xyyt9/zB+RpI7TY+x8/Ll0QzgS0800OeKf37ekzqYH41nWUBvJkjHRAOEj9lCiujkiMy4rFmYY6PHxl19AT8WAWAvrmSjaaw0p74mw1xUt4/zPAqSoi2vpPmoDzLlpeBPdigE0HQDgpuzqijzbI/sUrm/gW01CsKF
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T03:59:03.2088674+00:00",
+  "generatedAt": "2026-12-29T05:55:43.3536144+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -2857,21 +2857,21 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
       "id": "jellyfin-avplay",
       "url": "https://api.github.com/repos/PatrickSt1991/tizen-jellyfin-avplay/releases",
       "ok": true,
-      "latestTag": "v0.1.0-2026-12-28-2159",
+      "latestTag": "v0.1.0-2026-12-29-0551",
       "releases": [
         {
-          "url": "https://api.github.com/repos/PatrickSt1991/tizen-jellyfin-avplay/releases/501530969",
+          "url": "https://api.github.com/repos/PatrickSt1991/tizen-jellyfin-avplay/releases/501931863",
           "name": "Jellyfin - AVPlay",
-          "tag_name": "v0.1.0-2026-12-28-2159",
-          "published_at": "2026-12-28T22:00:16Z",
+          "tag_name": "v0.1.0-2026-12-29-0551",
+          "published_at": "2026-12-29T05:51:30Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Jellyfin-AVPlay.wgt",
-              "browser_download_url": "https://github.com/PatrickSt1991/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-28-2159/Jellyfin-AVPlay.wgt",
-              "size": 36408111,
-              "digest": "sha256:56ee297dc9be05fe4920d0e262ce3f4efda7c92b86ba9d886fa5926eaf5aef1d",
+              "browser_download_url": "https://github.com/PatrickSt1991/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-29-0551/Jellyfin-AVPlay.wgt",
+              "size": 36408228,
+              "digest": "sha256:3e3b0e566046c8536e65563243e02556fb55cc19c7da52a8ba8709b1bed6b7fd",
               "package_version": "0.1.0",
               "app_id": "AprZAARz4r.Jellyfin",
               "package_id": "AprZAARz4r",
@@ -3258,27 +3258,63 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1371",
+      "latestTag": "community-1372",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/501839380",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/501934794",
           "name": "Tizen Community",
-          "tag_name": "community-1371",
-          "published_at": "2026-12-29T03:58:23Z",
+          "tag_name": "community-1372",
+          "published_at": "2026-12-29T05:55:09Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1371/Pley-native.tpk",
-              "size": 2115962,
-              "digest": "sha256:8a0e7383bb927d4ef303c85a1007d0ed445f9c8d609daeadf5231268381f89a0",
-              "package_version": "0.1.27",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/Auger.wgt",
+              "size": 3587047,
+              "digest": "sha256:9fd7bb8e033661b79ddbccc49934ade0780f83449199855e8ba97331bd826412",
+              "package_version": "1.17.1",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/OsmTwich.wgt",
+              "size": 390372,
+              "digest": "sha256:bd4efc2707a4baff218a2d417a6fe17b58aa0a90ab0a9c92484265f8e9d97e89",
+              "package_version": "4.5.0",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/Pley.wgt",
+              "size": 540514,
+              "digest": "sha256:1220332a41c107167e34667ff99aa2c97b20fd2e6c44a203615f39ee6889ea4b",
+              "package_version": "0.1.29",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "YesMusic.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/YesMusic.tpk",
+              "size": 2683483,
+              "digest": "sha256:199b90acb7d2d9e6f9826614c96c1fdb0a4acfc30a383ab45ce4ef69702d17a4",
+              "package_version": "1.0.4",
+              "app_id": "org.yesmusic.app",
+              "package_id": "org.yesmusic.app",
+              "required_version": "6",
+              "icon": "https://apps2samsung.com/catalog/icons/62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04.png",
+              "icon_digest": "sha256:62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3579,18 +3615,6 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Auger.wgt",
-              "size": 3578433,
-              "digest": "sha256:b81e01e73dbf8ed4db696b63988bfbf42d3311d0adb938c665d756815aecf9c2",
-              "package_version": "1.16.5",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -5130,18 +5154,6 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/OsmTwich.wgt",
-              "size": 383243,
-              "digest": "sha256:2d1bf8468beb131abbe5fcf309b67fd428a8b51ecc7ed20c2febeb17131c6aff",
-              "package_version": "4.3.0",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
-            },
-            {
               "name": "OTTplay-FOSS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/OTTplay-FOSS.wgt",
               "size": 10090,
@@ -5262,16 +5274,16 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1370/Pley.wgt",
-              "size": 540514,
-              "digest": "sha256:a712c911adbdd4f7ef00332a9a26c7868ba4b7d4e79ff7cf7a70741e3d32246b",
-              "package_version": "0.1.29",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1371/Pley-native.tpk",
+              "size": 2115962,
+              "digest": "sha256:8a0e7383bb927d4ef303c85a1007d0ed445f9c8d609daeadf5231268381f89a0",
+              "package_version": "0.1.27",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
               "name": "Prairie.tpk",
@@ -6930,7 +6942,7 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1371/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/catalog.json"
         }
       ],
       "catalog": {
@@ -7532,14 +7544,14 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.16.5",
+            "version": "1.17.1",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Auger.wgt",
-            "size": 3578433,
-            "sha256": "b81e01e73dbf8ed4db696b63988bfbf42d3311d0adb938c665d756815aecf9c2"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/Auger.wgt",
+            "size": 3587047,
+            "sha256": "9fd7bb8e033661b79ddbccc49934ade0780f83449199855e8ba97331bd826412"
           },
           {
             "file": "Baloney.tpk",
@@ -10084,14 +10096,14 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
             "variant": "OsmTwich",
             "repo": "josepvarela/OsmTwichPlayer",
             "host": "github",
-            "version": "4.3.0",
+            "version": "4.5.0",
             "app_id": "OsmTwichTV.OsmTwich",
             "package_id": "OsmTwichTV",
             "required_version": "2.3",
             "added": "2026-10-26",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1125/OsmTwich.wgt",
-            "size": 383243,
-            "sha256": "2d1bf8468beb131abbe5fcf309b67fd428a8b51ecc7ed20c2febeb17131c6aff",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/OsmTwich.wgt",
+            "size": 390372,
+            "sha256": "bd4efc2707a4baff218a2d417a6fe17b58aa0a90ab0a9c92484265f8e9d97e89",
             "preview_image": "https://raw.githubusercontent.com/josepvarela/OsmTwichPlayer/refs/heads/main/screenshots/01-featured-streams.png"
           },
           {
@@ -10307,9 +10319,9 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1370/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/Pley.wgt",
             "size": 540514,
-            "sha256": "a712c911adbdd4f7ef00332a9a26c7868ba4b7d4e79ff7cf7a70741e3d32246b"
+            "sha256": "1220332a41c107167e34667ff99aa2c97b20fd2e6c44a203615f39ee6889ea4b"
           },
           {
             "file": "Prairie.tpk",
@@ -13017,6 +13029,23 @@ HI1ok6XImujMc5P2RmQMgAzk6Ztu/WzO8xO0qHRF8U4v+wX8EXPD766j6kbpCT9cEcQa3PckEXYFvfXO
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1080/Xtivio-IPTV.wgt",
             "size": 2397249,
             "sha256": "37624e78864ff376a5b354e1fce6a508a65ab6053192dbfb1e79afb3ee6b7fbc"
+          },
+          {
+            "file": "YesMusic.tpk",
+            "name": "YesMusic",
+            "description": "Ad-free YouTube Music client for Samsung TVs with personalized mixes, mood \u0026 chart discovery, synced watch history \u0026 queue, lyrics, video toggle and audio visualizer (based on OmegaTube).",
+            "category": "streaming",
+            "variant": "YesMusic",
+            "repo": "sarthakpan/YesMusic",
+            "host": "github",
+            "version": "1.0.4",
+            "app_id": "org.yesmusic.app",
+            "package_id": "org.yesmusic.app",
+            "required_version": "6",
+            "added": "2026-12-29",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/YesMusic.tpk",
+            "size": 2683483,
+            "sha256": "199b90acb7d2d9e6f9826614c96c1fdb0a4acfc30a383ab45ce4ef69702d17a4"
           },
           {
             "file": "youtube-dummy.wgt",
