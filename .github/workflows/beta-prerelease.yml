@@ -130,6 +130,9 @@ jobs:
           {
             echo "## 📦 ${VERSION_TAG}: ${DATE}"
             echo ""
+            # The same marker the app shows (#1295): the rolling tag is reused, the commit is not.
+            echo "Build \`${GITHUB_SHA:0:7}\`, $(git log -1 --format=%cs HEAD)"
+            echo ""
             cat CHANGELOG.md
             echo ""
             echo ""
