@@ -1,7 +1,7 @@
-o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuMqBI1LTU4vg0iO+ludbWwkY1w6RXdrL5mCwJQYk2gXEAhFCrwLsmvsgR8fEzrwOZ6QsGevwtTunRAT1I/TycncXET/aQk8+pK2PRvWgQ3nPmrB2yYmlWA3OC8pclbh1wt2/9yCwB+hMC2eFFL7I3HedtgqccfnbRXXOhpbfaQ8Ow89lowp8t0tbQuJXxtNRLc/ZY0bx4uJokVFNPxe6yiIUKnRA3+UndFkWbpTFTHOcyrtznQGZ5/6qP7roX5GYtpP5gxn3JSsHhuyOe9jxDBVbp/xDMCU9xVj8vIpSrB6G4aTJCGmshKlF+rj2P1lGdpJp7Ldd29qGngLFvScOTBt3INTfv3xKPOCaD3c1v1iO//vtd37NQedC1hyOelEpp5urooosMWx/P6pWO7BxIXqb3u1LHmOvJ20g18GnvKjrZd/Kr+
+CxEVREcozo5hr/nXJTclQ8gUwXo096y/6k/dDG8EfPmKk3TMykKj30Hn3PjNe8xA4gzgnqfsVVWRxwpirefnB6hz/MhG0iWD9/Y0WVudVU8NB51J4se6k7ku/FpKAvCddCYCHERoO1VG6oQ1f+MCuPvLNMDMPMv6f5RZtCeO6dzmUL9RX/lAVK0xPmDYo6oNjneKAr9CvTR75NRw6xVJAorusv1R+NEj2FssyaphWNq63bYJ4Wr0Kt8TTZX1luP8bBuyqIML7MmEa+q1AhotTxfI1pIvc3Dod3d2MqOHqp7VGPppqOipWF6h4wiFz4juoogXIOAmuCZA1J3xmjbXxXlA9de8rDKUS6ZyptoD04Jx7C3EzjpI4WFFl182qh4dCjlNKXW1wUCH4QvNo2Z1ZvDxhEKkTdD8kOw9GXLADzFmu9tocZnDtx6cSlQMRQpymuToJDy8St6cpFwpphQD9yEWJBUbq9rFWdPk6nyhQLFWKD3m8Ev2iWhlinJQXM1c
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T11:58:55.7955036+00:00",
+  "generatedAt": "2026-12-29T12:48:17.3290481+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,27 +3258,39 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1381",
+      "latestTag": "community-1382",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502320651",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502379767",
           "name": "Tizen Community",
-          "tag_name": "community-1381",
-          "published_at": "2026-12-29T11:57:53Z",
+          "tag_name": "community-1382",
+          "published_at": "2026-12-29T12:47:37Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/SalahLauncher.wgt",
-              "size": 28667457,
-              "digest": "sha256:0864b4324418148caade78252088d77131ba48d37e60190e9af7622859583004",
-              "package_version": "8.9.375",
-              "app_id": "APLMusalla.Home",
-              "package_id": "APLMusalla",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
-              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+              "name": "YesMusic.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1382/YesMusic.tpk",
+              "size": 2875925,
+              "digest": "sha256:0dadd03329b70e76751f2aab2b7ababe8457ccdc58d98f1148c996800c03533b",
+              "package_version": "1.0.6",
+              "app_id": "org.yesmusic.app",
+              "package_id": "org.yesmusic.app",
+              "required_version": "6",
+              "icon": "https://apps2samsung.com/catalog/icons/62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04.png",
+              "icon_digest": "sha256:62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04"
+            },
+            {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1382/youtube-mod-rust.wgt",
+              "size": 65730,
+              "digest": "sha256:bdcf6494d116c25b9a1fedd61457867f2500866197ef52134f452ab0031b98db",
+              "package_version": "2.5.5",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -5598,6 +5610,18 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
+              "name": "SalahLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/SalahLauncher.wgt",
+              "size": 28667457,
+              "digest": "sha256:0864b4324418148caade78252088d77131ba48d37e60190e9af7622859583004",
+              "package_version": "8.9.375",
+              "app_id": "APLMusalla.Home",
+              "package_id": "APLMusalla",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc.png",
+              "icon_digest": "sha256:92104bb990b1c47b106305b299bb4739dbc659cfaddb09bb8cb6aa33e47d56cc"
+            },
+            {
               "name": "SameWavelength.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1327/SameWavelength.tpk",
               "size": 642071,
@@ -6898,18 +6922,6 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
               "icon_digest": "sha256:fe467d61e34d6f7da09d29aff4cbce6a0811d66a3d1585dcd256ece06ddb113b"
             },
             {
-              "name": "YesMusic.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/YesMusic.tpk",
-              "size": 2683483,
-              "digest": "sha256:199b90acb7d2d9e6f9826614c96c1fdb0a4acfc30a383ab45ce4ef69702d17a4",
-              "package_version": "1.0.4",
-              "app_id": "org.yesmusic.app",
-              "package_id": "org.yesmusic.app",
-              "required_version": "6",
-              "icon": "https://apps2samsung.com/catalog/icons/62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04.png",
-              "icon_digest": "sha256:62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04"
-            },
-            {
               "name": "youtube-dummy.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/youtube-dummy.wgt",
               "size": 20385,
@@ -6920,18 +6932,6 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/youtube-mod-rust.wgt",
-              "size": 62400,
-              "digest": "sha256:f77648e55caf81d2f0559e5c95e21451b5152566be81442ac300bf7425b6daa5",
-              "package_version": "2.5.4",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "Zencast.tpk",
@@ -6966,7 +6966,7 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1381/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1382/catalog.json"
         }
       ],
       "catalog": {
@@ -13103,14 +13103,14 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
             "variant": "YesMusic",
             "repo": "sarthakpan/YesMusic",
             "host": "github",
-            "version": "1.0.4",
+            "version": "1.0.6",
             "app_id": "org.yesmusic.app",
             "package_id": "org.yesmusic.app",
             "required_version": "6",
             "added": "2026-12-29",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/YesMusic.tpk",
-            "size": 2683483,
-            "sha256": "199b90acb7d2d9e6f9826614c96c1fdb0a4acfc30a383ab45ce4ef69702d17a4"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1382/YesMusic.tpk",
+            "size": 2875925,
+            "sha256": "0dadd03329b70e76751f2aab2b7ababe8457ccdc58d98f1148c996800c03533b"
           },
           {
             "file": "youtube-dummy.wgt",
@@ -13140,14 +13140,14 @@ o6kYcx5fJGWS1GLzpfh+MHU/TeY2/1Mh2BJ/vc0HXAhpGje1yel+w+zgRM1W+ORcwIEa9OYAdYNYmXuM
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.5.4",
+            "version": "2.5.5",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
             "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1362/youtube-mod-rust.wgt",
-            "size": 62400,
-            "sha256": "f77648e55caf81d2f0559e5c95e21451b5152566be81442ac300bf7425b6daa5",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1382/youtube-mod-rust.wgt",
+            "size": 65730,
+            "sha256": "bdcf6494d116c25b9a1fedd61457867f2500866197ef52134f452ab0031b98db",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
