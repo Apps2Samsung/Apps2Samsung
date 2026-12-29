@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:52:11.794315+00:00",
+  "generatedAt": "2026-12-29T17:58:43.4259786+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1387",
+      "latestTag": "community-1388",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502789674",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502798615",
           "name": "Tizen Community",
-          "tag_name": "community-1387",
-          "published_at": "2026-12-29T17:51:27Z",
+          "tag_name": "community-1388",
+          "published_at": "2026-12-29T17:58:07Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "LumierTVPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1387/LumierTVPlayer.wgt",
-              "size": 1390527,
-              "digest": "sha256:a53ca30a7134d64eb6b0d0656fc17e37d1de7bb83deb6c54fafe3160e58e8330",
-              "package_version": "1.0.7",
-              "app_id": "dkIhKH6hDw.LumierTVPlayer",
-              "package_id": "dkIhKH6hDw",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
-              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1388/Pley.wgt",
+              "size": 540515,
+              "digest": "sha256:bae0b4b25a6858c3e4da9cc8335350186b1bf11b84366cc6c1e3c5d78b1e3b32",
+              "package_version": "0.1.29",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
+              "name": "Seedpipe.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1388/Seedpipe.tpk",
+              "size": 15004603,
+              "digest": "sha256:a7baa3e918ae238c1389f86612d5b19345e816094a7905c857b6a2e7efdd4c5a",
+              "package_version": "1.9.0",
+              "app_id": "io.seedpipe.tizen",
+              "package_id": "io.seedpipe.tizen",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/5c89092f173a50e2a69ce5ab00c17384e02d56f412160a9f7a755bce3922505d.png",
+              "icon_digest": "sha256:5c89092f173a50e2a69ce5ab00c17384e02d56f412160a9f7a755bce3922505d"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4669,6 +4681,18 @@
               "icon_digest": "sha256:c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6"
             },
             {
+              "name": "LumierTVPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1387/LumierTVPlayer.wgt",
+              "size": 1390527,
+              "digest": "sha256:a53ca30a7134d64eb6b0d0656fc17e37d1de7bb83deb6c54fafe3160e58e8330",
+              "package_version": "1.0.7",
+              "app_id": "dkIhKH6hDw.LumierTVPlayer",
+              "package_id": "dkIhKH6hDw",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
+              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
+            },
+            {
               "name": "Lumio-IPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Lumio-IPTV.wgt",
               "size": 7542606,
@@ -5285,18 +5309,6 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1379/Pley.wgt",
-              "size": 540515,
-              "digest": "sha256:d2750d32a504d8b925aec4f9b00f59af30b83a01543d756e1f4a90c049c28b01",
-              "package_version": "0.1.29",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1078/Prairie.tpk",
               "size": 10797989,
@@ -5703,18 +5715,6 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/992fc7578479d919dabac766116598e67b8d82a98f4aadbe730d711e7b803a16.png",
               "icon_digest": "sha256:992fc7578479d919dabac766116598e67b8d82a98f4aadbe730d711e7b803a16"
-            },
-            {
-              "name": "Seedpipe.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1364/Seedpipe.tpk",
-              "size": 14914347,
-              "digest": "sha256:7944e43dc1570acfaf5397d68795428387effa20de7f0ad1a55efe548c3497db",
-              "package_version": "1.8.0",
-              "app_id": "io.seedpipe.tizen",
-              "package_id": "io.seedpipe.tizen",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/5c89092f173a50e2a69ce5ab00c17384e02d56f412160a9f7a755bce3922505d.png",
-              "icon_digest": "sha256:5c89092f173a50e2a69ce5ab00c17384e02d56f412160a9f7a755bce3922505d"
             },
             {
               "name": "Sendspin-Cinema.wgt",
@@ -6977,7 +6977,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1387/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1388/catalog.json"
         }
       ],
       "catalog": {
@@ -10392,9 +10392,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1379/Pley.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1388/Pley.wgt",
             "size": 540515,
-            "sha256": "d2750d32a504d8b925aec4f9b00f59af30b83a01543d756e1f4a90c049c28b01"
+            "sha256": "bae0b4b25a6858c3e4da9cc8335350186b1bf11b84366cc6c1e3c5d78b1e3b32"
           },
           {
             "file": "Prairie.tpk",
@@ -11042,14 +11042,14 @@
             "variant": "Seedpipe",
             "repo": "lieranderl/seedpipe",
             "host": "github",
-            "version": "1.8.0",
+            "version": "1.9.0",
             "app_id": "io.seedpipe.tizen",
             "package_id": "io.seedpipe.tizen",
             "required_version": "6.0",
             "added": "2026-12-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1364/Seedpipe.tpk",
-            "size": 14914347,
-            "sha256": "7944e43dc1570acfaf5397d68795428387effa20de7f0ad1a55efe548c3497db"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1388/Seedpipe.tpk",
+            "size": 15004603,
+            "sha256": "a7baa3e918ae238c1389f86612d5b19345e816094a7905c857b6a2e7efdd4c5a"
           },
           {
             "file": "Sendspin-Cinema.wgt",
