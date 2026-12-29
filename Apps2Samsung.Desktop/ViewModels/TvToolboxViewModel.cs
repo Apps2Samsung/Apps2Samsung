@@ -838,6 +838,37 @@ namespace Apps2Samsung.ViewModels
         }
 
         /// <summary>
+        /// Reads the app list of the TV's own installer (127.0.0.1:9013) once per app type, through
+        /// the agent, and shows the report where an evaluation's answer goes. Reads only.
+        /// </summary>
+        [RelayCommand]
+        private async Task ProbeInstaller()
+        {
+            var agent = _agent;
+            if (agent is null)
+            {
+                AgentExpressionResult = "lblToolboxAgentNotAttached".Localized();
+                return;
+            }
+
+            try
+            {
+                DebugAgentPlatform? platform = null;
+                try { platform = await agent.PlatformAsync(); }
+                catch (Exception ex) when (ex is not ObjectDisposedException) { }
+                var rows = await InstallerProbe.RunAsync(agent, (done, total) =>
+                    Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                        AgentExpressionResult = string.Format("lblToolboxInstallerProbeProgress".Localized(), done + 1, total)));
+                var report = InstallerProbe.Report(rows, platform);
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => AgentExpressionResult = report);
+            }
+            catch (Exception ex)
+            {
+                AgentExpressionResult = ex.Message;
+            }
+        }
+
+        /// <summary>
         /// Walks one documented combination through the channel, reporting each press as it goes. What
         /// comes back is delivery, not effect: nothing on this channel says whether the TV acted on the
         /// combination, so the status line says what was sent and leaves the verdict to the screen.

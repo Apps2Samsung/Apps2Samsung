@@ -50,6 +50,13 @@ namespace Apps2Samsung.Agent
     public sealed record DebugAgentStagingClearResult(
         IReadOnlyList<DebugAgentStagedFile> Deleted, IReadOnlyList<string> Failed, long FreedBytes);
 
+    /// <summary>
+    /// The app list of the TV's own app service (127.0.0.1:9013) under one type mask, as the agent
+    /// read it. <see cref="Error"/> is set when the request did not get an answer; then
+    /// <see cref="Status"/> is null and <see cref="Body"/> empty.
+    /// </summary>
+    public sealed record DebugAgentInstallerList(int Type, int? Status, string Body, string? Error);
+
     /// <summary>What the agent knows about the set it runs on.</summary>
     public sealed record DebugAgentPlatform(string Agent, string? Tizen, string? Model, string? Firmware, string UserAgent);
 
@@ -174,6 +181,12 @@ namespace Apps2Samsung.Agent
 
         /// <summary>Whether the agent on the TV can delete a single staged file, package or not.</summary>
         public bool SupportsStagedDelete => Version.TryParse(AgentVersion, out var onTv) && onTv >= StagedDeleteSince;
+
+        /// <summary>The first agent with <c>A2S.installerApps()</c>, the app list of the TV's own app service.</summary>
+        public static readonly Version InstallerProbeSince = new(0, 6, 0);
+
+        /// <summary>Whether the agent on the TV can read the app list of the TV's own app service.</summary>
+        public bool SupportsInstallerProbe => Version.TryParse(AgentVersion, out var onTv) && onTv >= InstallerProbeSince;
 
         /// <summary>
         /// True when the TV runs an agent older than the one this build embeds
@@ -450,6 +463,25 @@ namespace Apps2Samsung.Agent
                 // turn a platform quirk in getAppsContext() into a refused launch.
                 return new DebugAgentLaunchResult(DebugAgentLaunchState.LaunchedNoContext, "ContextListingFailed", ex.Message, Array.Empty<DebugAgentContext>());
             }
+        }
+
+        /// <summary>
+        /// The app list of the TV's own app service on 127.0.0.1:9013 under one type mask
+        /// (65535 is every type). Read-only: the agent asks for the list and nothing else.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">The agent predates this.</exception>
+        public async Task<DebugAgentInstallerList> InstallerAppsAsync(int type, CancellationToken ct = default)
+        {
+            if (!SupportsInstallerProbe)
+                throw new InvalidOperationException(
+                    $"The debug agent on the TV is v{AgentVersion}; reading the TV's installer needs v{InstallerProbeSince} or later.");
+            var node = await CallAsync($"A2S.installerApps({type.ToString(System.Globalization.CultureInfo.InvariantCulture)})", ct).ConfigureAwait(false);
+            var error = node?["error"];
+            if (node is null || error is not null)
+                return new DebugAgentInstallerList(type, null, string.Empty,
+                    error is null ? "no answer" : $"{Str(error["name"]) ?? "Error"}: {Str(error["message"]) ?? error.ToJsonString()}");
+            int? status = node["status"] is JsonValue v && v.TryGetValue<int>(out var code) ? code : null;
+            return new DebugAgentInstallerList(type, status, Str(node["body"]) ?? string.Empty, null);
         }
 
         /// <summary>

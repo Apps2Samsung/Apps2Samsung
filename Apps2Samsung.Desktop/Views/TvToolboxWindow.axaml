@@ -168,8 +168,15 @@
                                             Content="{l:Localize lblToolboxAgentEvaluate}"
                                             Command="{Binding EvaluateAgentCommand}"/>
                                 </Grid>
-                                <SelectableTextBlock Text="{Binding AgentExpressionResult}" FontSize="11" FontFamily="Consolas,Menlo,monospace"
-                                                     TextWrapping="Wrap" MaxHeight="160"/>
+                                <!-- The installer's report is some seventeen lines: it scrolls, so all of it can be selected. -->
+                                <ScrollViewer MaxHeight="160" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                    <SelectableTextBlock Text="{Binding AgentExpressionResult}" FontSize="11" FontFamily="Consolas,Menlo,monospace"
+                                                         TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                                <Button Classes="soft" HorizontalAlignment="Left"
+                                        Content="{l:Localize lblToolboxInstallerProbe}"
+                                        ToolTip.Tip="{l:Localize lblToolboxInstallerProbeHint}"
+                                        Command="{Binding ProbeInstallerCommand}"/>
                                 <Button Classes="soft" HorizontalAlignment="Left"
                                         Content="{l:Localize lblToolboxAgentDetach}"
                                         Command="{Binding DetachAgentCommand}"/>

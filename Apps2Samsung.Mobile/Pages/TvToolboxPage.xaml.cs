@@ -465,7 +465,7 @@ public partial class TvToolboxPage : ContentPage
 	/// </summary>
 	/// <summary>
 	/// The agent's chip (#1041): attaches when there is no agent; once attached it offers what the
-	/// agent itself does, Evaluate and Detach.
+	/// agent itself does: Evaluate, Probe the TV's installer and Detach.
 	/// </summary>
 	private async void OnAgentChipClicked(object? sender, EventArgs e)
 	{
@@ -476,10 +476,13 @@ public partial class TvToolboxPage : ContentPage
 		}
 
 		var evaluate = L10n.Get("lblToolboxAgentEvaluate");
+		var probe = L10n.Get("lblToolboxInstallerProbe");
 		var detach = L10n.Get("lblToolboxAgentDetach");
-		var chosen = await DisplayActionSheet(AgentStatusLabel.Text, L10n.Get("lblCancel"), null, evaluate, detach);
+		var chosen = await DisplayActionSheet(AgentStatusLabel.Text, L10n.Get("lblCancel"), null, evaluate, probe, detach);
 		if (chosen == evaluate)
 			await EvaluateAgentAsync();
+		else if (chosen == probe)
+			await ProbeInstallerAsync();
 		else if (chosen == detach)
 			OnDetachAgentClicked(sender, e);
 	}
@@ -817,6 +820,40 @@ public partial class TvToolboxPage : ContentPage
 			result = ex.Message;
 		}
 		await DisplayAlert(expression, result, L10n.Get("lblOk"));
+	}
+
+	/// <summary>
+	/// Reads the app list of the TV's own installer (127.0.0.1:9013) once per app type, through the
+	/// agent, and shows the report with a way to copy it. Reads only.
+	/// </summary>
+	private async Task ProbeInstallerAsync()
+	{
+		var agent = _agent;
+		if (agent is null)
+		{
+			SetAgentStatus(L10n.Get("lblToolboxAgentNotAttached"));
+			return;
+		}
+
+		var before = AgentStatusLabel.Text;
+		string report;
+		try
+		{
+			DebugAgentPlatform? platform = null;
+			try { platform = await agent.PlatformAsync(); }
+			catch (Exception ex) when (ex is not ObjectDisposedException) { }
+			var rows = await InstallerProbe.RunAsync(agent, (done, total) =>
+				MainThread.BeginInvokeOnMainThread(() =>
+					SetAgentStatus(string.Format(L10n.Get("lblToolboxInstallerProbeProgress"), done + 1, total))));
+			report = InstallerProbe.Report(rows, platform);
+		}
+		catch (Exception ex)
+		{
+			report = ex.Message;
+		}
+		MainThread.BeginInvokeOnMainThread(() => SetAgentStatus(before ?? string.Empty));
+		if (await DisplayAlert(L10n.Get("lblToolboxInstallerProbe"), report, L10n.Get("lblToolboxInstallerProbeCopy"), L10n.Get("lblOk")))
+			await Clipboard.Default.SetTextAsync(report);
 	}
 
 	private void SetAgentStatus(string message)
