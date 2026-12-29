@@ -19,9 +19,9 @@ public partial class SettingsPage : ContentPage
 	public SettingsPage()
 	{
 		InitializeComponent();
-		AppVersionLabel.Text = $"{L10n.Get("lblVersion")} {AppInfo.Current.VersionString}";
+		AppVersionLabel.Text = $"{L10n.Get("lblVersion")} {Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppInfo.Current.VersionString)}";
 		// Shows the app version (ApplicationDisplayVersion), so it stays in sync with the build.
-		VersionLabel.Text = $"v{AppInfo.Current.VersionString}";
+		VersionLabel.Text = $"v{Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppInfo.Current.VersionString)}";
 	}
 
 	protected override void OnAppearing()

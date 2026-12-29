@@ -28,7 +28,7 @@ if (options.Command == "help")
 }
 if (options.ShowVersion)
 {
-    Console.Out.WriteLine(Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0");
+    Console.Out.WriteLine(Apps2Samsung.Diagnostics.BuildInfo.WithMarker(Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0"));
     return Output.Ok;
 }
 if (options.Help || options.Command.Length == 0)

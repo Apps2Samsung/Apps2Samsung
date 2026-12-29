@@ -729,10 +729,13 @@ namespace Apps2Samsung.ViewModels
         public string lblCustomWgt => _localizationService.GetString("lblCustomWgt");
         public string SelectWGT => _localizationService.GetString("SelectWGT");
         public static string FooterText =>
-            $"{AppSettings.Default.AppVersion} " +
+            $"{Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppSettings.Default.AppVersion)} " +
             $"- Copyright (c) {DateTime.Now.Year} - GPL-3.0 License - Patrick Stel";
         // The sidebar footer: the version, and the licence line (LicenseFooter) under it.
         public static string VersionText => $"Apps2Samsung {AppSettings.Default.AppVersion}";
+        // A beta's commit and date (#1295) on a line of its own: the sidebar is too narrow for both.
+        public static string BuildText => Apps2Samsung.Diagnostics.BuildInfo.Marker;
+        public static bool HasBuildText => BuildText.Length > 0;
 
         private readonly Apps2Samsung.Catalog.Repositories.SignedRepositories _repositories;
 
