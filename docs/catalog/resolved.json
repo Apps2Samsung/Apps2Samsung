@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T18:15:47.3525795+00:00",
+  "generatedAt": "2026-12-29T19:33:02.5764272+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1390",
+      "latestTag": "community-1391",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502820163",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/502917533",
           "name": "Tizen Community",
-          "tag_name": "community-1390",
-          "published_at": "2026-12-29T18:15:12Z",
+          "tag_name": "community-1391",
+          "published_at": "2026-12-29T19:33:00Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Hallawar-Via-Samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1390/Hallawar-Via-Samsung.wgt",
-              "size": 1544159,
-              "digest": "sha256:231ac7b290fda50d2109efc746941aa0e689985892dbc2ee409249d4aff78393",
-              "package_version": "4.0.1",
-              "app_id": "HALLAWARTV.Via",
-              "package_id": "HALLAWARTV",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8b2a17c6a6f465b773010632816d7afb259101817ea606041f14bb82c1bb118b.png",
-              "icon_digest": "sha256:8b2a17c6a6f465b773010632816d7afb259101817ea606041f14bb82c1bb118b"
+              "name": "OcheTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/OcheTV.wgt",
+              "size": 336998,
+              "digest": "sha256:4a02a5a268a3d428de9ee0236948f44d1764dfc82dc6c604e955e8654900aec5",
+              "package_version": "0.3.1",
+              "app_id": "OcheTvApp1.OcheTV",
+              "package_id": "OcheTvApp1",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/c333d7a030f916c631ecb1b4e9526c570dded8cd819416301d54130eca94012a.png",
+              "icon_digest": "sha256:c333d7a030f916c631ecb1b4e9526c570dded8cd819416301d54130eca94012a"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/TV-Store.wgt",
+              "size": 339012,
+              "digest": "sha256:11f61519b599e2e6e2317f1206702ddffa9c9d19fb3e9b0c70ae94302ce39262",
+              "package_version": "0.3.64",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+            },
+            {
+              "name": "Velvet-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/Velvet-TV.wgt",
+              "size": 94343,
+              "digest": "sha256:2f2bf86c91b5eb4937f7fdee196ef934919502effb5a8445f2f501fb5971981a",
+              "package_version": "__VELVET_TV_VERSION__",
+              "app_id": "VelvetTV00.VelvetTV",
+              "package_id": "VelvetTV00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
+              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4234,6 +4258,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9.png",
               "icon_digest": "sha256:bcf8f18cea6939177a867f41c38b21d3a82ab43a09ce815b57ff1ef45c8876f9"
+            },
+            {
+              "name": "Hallawar-Via-Samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1390/Hallawar-Via-Samsung.wgt",
+              "size": 1544159,
+              "digest": "sha256:231ac7b290fda50d2109efc746941aa0e689985892dbc2ee409249d4aff78393",
+              "package_version": "4.0.1",
+              "app_id": "HALLAWARTV.Via",
+              "package_id": "HALLAWARTV",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8b2a17c6a6f465b773010632816d7afb259101817ea606041f14bb82c1bb118b.png",
+              "icon_digest": "sha256:8b2a17c6a6f465b773010632816d7afb259101817ea606041f14bb82c1bb118b"
             },
             {
               "name": "HatGame.tpk",
@@ -6561,18 +6597,6 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1367/TV-Store.wgt",
-              "size": 338371,
-              "digest": "sha256:4bebb8ae20019e026f4409e5f1b209f00d8105aa508dff348d0e7de60dc853f6",
-              "package_version": "0.3.62",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
               "size": 320859,
@@ -6703,18 +6727,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
               "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
-            },
-            {
-              "name": "Velvet-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1356/Velvet-TV.wgt",
-              "size": 94343,
-              "digest": "sha256:392da38fc0dd49a0cde9ce8395d485e8eab347ee72b5e64163c061a0b08b4a48",
-              "package_version": "__VELVET_TV_VERSION__",
-              "app_id": "VelvetTV00.VelvetTV",
-              "package_id": "VelvetTV00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7.png",
-              "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
               "name": "Vemm.wgt",
@@ -7001,7 +7013,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1390/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/catalog.json"
         }
       ],
       "catalog": {
@@ -10072,6 +10084,24 @@
             ]
           },
           {
+            "file": "OcheTV.wgt",
+            "name": "Oche TV",
+            "description": "Unofficial PDCTV darts client: live sessions with rewind, replays, highlights and search. REQUIRES your own active PDCTV subscription from pdc.tv; sign in on the TV with your PDC account. French and English menus.",
+            "category": "streaming",
+            "variant": "OcheTV",
+            "repo": "Balgio-ca/oche-tv",
+            "host": "github",
+            "version": "0.3.1",
+            "app_id": "OcheTvApp1.OcheTV",
+            "package_id": "OcheTvApp1",
+            "required_version": "5.5",
+            "added": "2026-12-29",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/OcheTV.wgt",
+            "size": 336998,
+            "sha256": "4a02a5a268a3d428de9ee0236948f44d1764dfc82dc6c604e955e8654900aec5",
+            "preview_image": "https://raw.githubusercontent.com/Balgio-ca/oche-tv/main/docs/images/home.jpg"
+          },
+          {
             "file": "Oddword-Samsung-TV.wgt",
             "name": "Oddword",
             "description": "Local party game for 3 to 16 players: scan a QR code to join from your phone, get secret words, give clues, bluff and vote out the impostors. The TV hosts the game on your own Wi-Fi, no account or server. Tizen 8.0 or newer.",
@@ -12551,14 +12581,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.62",
+            "version": "0.3.64",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1367/TV-Store.wgt",
-            "size": 338371,
-            "sha256": "4bebb8ae20019e026f4409e5f1b209f00d8105aa508dff348d0e7de60dc853f6"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/TV-Store.wgt",
+            "size": 339012,
+            "sha256": "11f61519b599e2e6e2317f1206702ddffa9c9d19fb3e9b0c70ae94302ce39262"
           },
           {
             "file": "TV_Hub.wgt",
@@ -12795,9 +12825,9 @@
             "package_id": "VelvetTV00",
             "required_version": "5.5",
             "added": "2026-08-09",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1356/Velvet-TV.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1391/Velvet-TV.wgt",
             "size": 94343,
-            "sha256": "392da38fc0dd49a0cde9ce8395d485e8eab347ee72b5e64163c061a0b08b4a48"
+            "sha256": "2f2bf86c91b5eb4937f7fdee196ef934919502effb5a8445f2f501fb5971981a"
           },
           {
             "file": "Vemm.wgt",
