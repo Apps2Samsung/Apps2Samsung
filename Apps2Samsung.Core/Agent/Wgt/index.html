@@ -48,7 +48,7 @@ h1 { margin: 0 0 4px 0; font-size: 30px; color: #ecf0f1; }
    then read as "0 apps installed".
    ------------------------------------------------------------------------------------------ */
 
-var VERSION = "0.5.0";
+var VERSION = "0.6.0";
 
 /* Operations an app may register an app control for. A bare launch() that the platform refuses can
    still go through as an app control aimed at an operation the target actually handles, so these are
@@ -389,6 +389,35 @@ window.A2S = {
         return deleteStagedFile(path).then(function (r) {
             log("deleteStaged " + path, r.deleted ? "deleted" : r, r.deleted ? "ok" : "err");
             return r;
+        });
+    },
+
+    /* The TV's own app service on 127.0.0.1:9013 (the one its store installs through), asked for its
+       app list under one type mask: {type, status, body} or {type, error:{name, message}}. A read:
+       this asks for the list and for nothing else, whatever the caller passes. Never throws. */
+    installerApps: function (type) {
+        type = parseInt(type, 10);
+        if (!(type >= 0 && type <= 65535)) type = 65535;
+        return new Promise(function (resolve) {
+            var done = false;
+            function end(out) {
+                if (done) return;
+                done = true;
+                log("installerApps " + type, out.error ? out.error : "status " + out.status + ", " + out.body.length + " characters", out.error ? "warn" : "dim");
+                resolve(out);
+            }
+            try {
+                var r = new XMLHttpRequest();
+                r.open("GET", "http://127.0.0.1:9013/?module=Was&func=getAppList&feature=65535&premium=1&type=" + type + "&viewmode=1&index=0&count=200", true);
+                r.setRequestHeader("id", "rcr-device");
+                r.timeout = 6000;
+                r.onload = function () { end({ type: type, status: r.status, body: String(r.responseText || "").slice(0, 20000) }); };
+                r.onerror = function () { end({ type: type, error: { name: "NetworkError", message: "the request did not get through: the page may not reach 127.0.0.1:9013, or nothing listens there" } }); };
+                r.ontimeout = function () { end({ type: type, error: { name: "TimeoutError", message: "no answer in 6 s" } }); };
+                r.send();
+            } catch (e) {
+                end({ type: type, error: { name: e && e.name || "Error", message: e && e.message || String(e) } });
+            }
         });
     },
 

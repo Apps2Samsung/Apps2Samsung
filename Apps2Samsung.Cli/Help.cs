@@ -31,6 +31,8 @@ public static class Help
           tvstore sources --tv <ip>    hand your signed repositories to TV-Store; the TV asks before adding each
           leftovers --tv <ip>          the packages left in the TV's install staging folder; --clear deletes
                                        them, --delete <file> one file (the toolbox's Install leftovers)
+          installer-probe --tv <ip>    which app type the TV's own installer gives each kind of app (reads
+                                       only; the toolbox's Probe the TV's installer)
           login | logout               sign in to GitHub, for installing the build of a pull request; logout
                                        forgets the sign-in
           logs [show]                  where the session logs are; `logs show` prints the newest, for a bug report
@@ -313,6 +315,22 @@ public static class Help
         <file>. TV-Store has to be open on the TV; Developer Mode is not needed.
         """;
 
+    private const string InstallerProbe = """
+        usage: apps2samsung-cli installer-probe --tv <ip> [--json]
+
+        Samsung TVs run an app service of their own on the TV (127.0.0.1:9013), the one the TV's
+        store installs through. Its app list is asked with a type that reads as a mask of sixteen
+        bits. This reads that list once with every type and once per bit, and prints one line per
+        read: how many apps came back, a few of their ids and the app types the answer names. The
+        bit that brings back the native apps is the type a .tpk would be installed under; when no
+        bit does, that installer does not know native apps.
+
+        Nothing is installed, launched or changed. The reads go through the Apps2Samsung Debug
+        agent, a small app on the TV, installed or replaced as `leftovers` does (Developer Mode and
+        a developer connection from this machine). The same as the desktop and phone apps' TV
+        toolbox, "Probe the TV's installer".
+        """;
+
     private const string Leftovers = """
         usage: apps2samsung-cli leftovers --tv <ip> [--json]
                apps2samsung-cli leftovers --tv <ip> --clear [--json]
@@ -553,6 +571,7 @@ public static class Help
         "cert" or "certificate" => Cert,
         "tvstore" or "tv-store" => TvStore,
         "leftovers" or "staging" => Leftovers,
+        "installer-probe" or "probe-installer" => InstallerProbe,
         "logs" or "log" => Logs,
         "connection" => Connection,
         "self-update" or "selfupdate" => SelfUpdate,
