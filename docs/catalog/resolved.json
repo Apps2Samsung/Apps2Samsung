@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:38:31.7169888+00:00",
+  "generatedAt": "2026-12-30T21:58:31.6701666+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,16 +3257,34 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1418",
+      "latestTag": "community-1419",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504481155",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504566851",
           "name": "Tizen Community",
-          "tag_name": "community-1418",
-          "published_at": "2026-12-30T20:37:52Z",
+          "tag_name": "community-1419",
+          "published_at": "2026-12-30T21:57:50Z",
           "draft": false,
           "prerelease": false,
           "assets": [
+            {
+              "name": "Luciole.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/Luciole.wgt",
+              "size": 236801,
+              "digest": "sha256:6072dc62d380e86bf0cd2ff5471b60dd42ba40f6f0d32f91548e5f6214b7ab7b"
+            },
+            {
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/TV-Store.wgt",
+              "size": 360746,
+              "digest": "sha256:50239781444faf5b1e27d35dfdc2d119d8496f951a8031c6d65ef1b7473c09ec"
+            },
             {
               "name": "1-MakkaIPTVPro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/1-MakkaIPTVPro.wgt",
@@ -4681,18 +4699,6 @@
               "icon_digest": "sha256:8cd75282113aa006f5cf7d5c90f35796edf47f7595ec326766532c253abf2d3c"
             },
             {
-              "name": "Luciole.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Luciole.wgt",
-              "size": 234063,
-              "digest": "sha256:6b08e89f72c10145a7940570d86a9264e972617187588f15625e1ee2ec9e2e0f",
-              "package_version": "1.1.0",
-              "app_id": "LucioleApp.Luciole",
-              "package_id": "LucioleApp",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1.png",
-              "icon_digest": "sha256:ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1"
-            },
-            {
               "name": "Lumen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Lumen.wgt",
               "size": 71677,
@@ -5357,6 +5363,18 @@
               "icon_digest": "sha256:af7e7e65dfc3c43d1da3a5c9b4a208b820e12e1a72d026348b45d1bebe2b8d3b"
             },
             {
+              "name": "Pley-native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1371/Pley-native.tpk",
+              "size": 2115962,
+              "digest": "sha256:8a0e7383bb927d4ef303c85a1007d0ed445f9c8d609daeadf5231268381f89a0",
+              "package_version": "0.1.27",
+              "app_id": "app.pley.tizen",
+              "package_id": "app.pley.tizen",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
+              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
               "name": "Pley.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Pley.wgt",
               "size": 540515,
@@ -5885,6 +5903,30 @@
               "icon_digest": "sha256:e87a2dad827e080fe8c12b628de52fadc6fa46998012ea349cc35073dd93980e"
             },
             {
+              "name": "Sonance3-Oblong.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Sonance3-Oblong.wgt",
+              "size": 164002,
+              "digest": "sha256:bac36304bcc8e14fc51d1f66b466718cf55bcd9bb246bb56c360dabf65c96d10",
+              "package_version": "3.14.0",
+              "app_id": "S0nance003.Sonance",
+              "package_id": "S0nance003",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/13775c373642a2217bd1bc804083be149879fb1f0cfc92fe7f1bbaa679fe3dc5.png",
+              "icon_digest": "sha256:13775c373642a2217bd1bc804083be149879fb1f0cfc92fe7f1bbaa679fe3dc5"
+            },
+            {
+              "name": "Sonance3.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Sonance3.wgt",
+              "size": 108631,
+              "digest": "sha256:f4d52649e3941e62d11697a71822b6f6507a6da709a08de44b54fed66355ca5c",
+              "package_version": "3.14.0",
+              "app_id": "S0nance003.Sonance",
+              "package_id": "S0nance003",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d5cf6faeaf31c0de48f2b541d608203b38ebb69ff9eb63d742840357df8ba067.png",
+              "icon_digest": "sha256:d5cf6faeaf31c0de48f2b541d608203b38ebb69ff9eb63d742840357df8ba067"
+            },
+            {
               "name": "SOVideoPlayer.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/SOVideoPlayer.wgt",
               "size": 26831,
@@ -5979,6 +6021,30 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/0e8f7c702a6cce030de53fc2fbebdb1fb105363a9089f64bba4819bb83d69286.png",
               "icon_digest": "sha256:0e8f7c702a6cce030de53fc2fbebdb1fb105363a9089f64bba4819bb83d69286"
+            },
+            {
+              "name": "StreamVault-tizen5.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/StreamVault-tizen5.wgt",
+              "size": 537010,
+              "digest": "sha256:4458db46a0f6625d114b8cd1909da0a07fff7f14369d1c4922c2bc66efb2ea19",
+              "package_version": "1.0.0",
+              "app_id": "StrmVault0.StreamVault",
+              "package_id": "StrmVault0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5.png",
+              "icon_digest": "sha256:c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5"
+            },
+            {
+              "name": "StreamVault.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/StreamVault.wgt",
+              "size": 448733,
+              "digest": "sha256:4b81deb61d4bf1c8d54a5db1467e28822d1be210bbbbf9d23f12ae567a393c54",
+              "package_version": "1.0.0",
+              "app_id": "StrmVault0.StreamVault",
+              "package_id": "StrmVault0",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5.png",
+              "icon_digest": "sha256:c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5"
             },
             {
               "name": "Stremio-Origin.tpk",
@@ -6585,16 +6651,16 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV-Store.wgt",
-              "size": 345934,
-              "digest": "sha256:565377dc4cab150c14e3a29dad7cc56af029c6eb32815bb8d7ed9e3c89b57368",
-              "package_version": "0.3.72",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+              "name": "TV_Hub.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV_Hub.wgt",
+              "size": 320859,
+              "digest": "sha256:9cb9f97133712bbcebb3c22ddb033def516ec74ee57fe5cdf84949d62114f736",
+              "package_version": "2.1.0",
+              "app_id": "TvHubApp01.TVHub",
+              "package_id": "TvHubApp01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91.png",
+              "icon_digest": "sha256:1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91"
             },
             {
               "name": "TVApp.wgt",
@@ -6619,18 +6685,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a.png",
               "icon_digest": "sha256:015bab6290fa054f273acce1771f3e6c96882796875d8348757dc9d23efb7e3a"
-            },
-            {
-              "name": "TV_Hub.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV_Hub.wgt",
-              "size": 320859,
-              "digest": "sha256:9cb9f97133712bbcebb3c22ddb033def516ec74ee57fe5cdf84949d62114f736",
-              "package_version": "2.1.0",
-              "app_id": "TvHubApp01.TVHub",
-              "package_id": "TvHubApp01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91.png",
-              "icon_digest": "sha256:1b8cdd7719dda2b89359435dec00d04b469a99db274634ccadbae675074a1a91"
             },
             {
               "name": "Twitch-Old-Tizen.wgt",
@@ -6763,6 +6817,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc.png",
               "icon_digest": "sha256:18c94bb01f33bfe79d430f428fb813e36f69cf6ff103d360dc1213d55645fcbc"
+            },
+            {
+              "name": "VetroPhysmapPersist.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
+              "size": 1614220,
+              "digest": "sha256:9675e6b648256a88ca143fd5547ddf46ad9de53313cd152e9e6ee7e7679d76e0",
+              "package_version": "2.12.32",
+              "app_id": "org.vetro.physmap",
+              "package_id": "org.vetro.physmap",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa.png",
+              "icon_digest": "sha256:2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa"
             },
             {
               "name": "VexonTV.wgt",
@@ -7003,90 +7069,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8.png",
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
-            },
-            {
-              "name": "Pley-native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1371/Pley-native.tpk",
-              "size": 2115962,
-              "digest": "sha256:8a0e7383bb927d4ef303c85a1007d0ed445f9c8d609daeadf5231268381f89a0",
-              "package_version": "0.1.27",
-              "app_id": "app.pley.tizen",
-              "package_id": "app.pley.tizen",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
-              "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
-            },
-            {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1410/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
-            },
-            {
-              "name": "Sonance3-Oblong.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Sonance3-Oblong.wgt",
-              "size": 164002,
-              "digest": "sha256:bac36304bcc8e14fc51d1f66b466718cf55bcd9bb246bb56c360dabf65c96d10",
-              "package_version": "3.14.0",
-              "app_id": "S0nance003.Sonance",
-              "package_id": "S0nance003",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/13775c373642a2217bd1bc804083be149879fb1f0cfc92fe7f1bbaa679fe3dc5.png",
-              "icon_digest": "sha256:13775c373642a2217bd1bc804083be149879fb1f0cfc92fe7f1bbaa679fe3dc5"
-            },
-            {
-              "name": "Sonance3.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/Sonance3.wgt",
-              "size": 108631,
-              "digest": "sha256:f4d52649e3941e62d11697a71822b6f6507a6da709a08de44b54fed66355ca5c",
-              "package_version": "3.14.0",
-              "app_id": "S0nance003.Sonance",
-              "package_id": "S0nance003",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d5cf6faeaf31c0de48f2b541d608203b38ebb69ff9eb63d742840357df8ba067.png",
-              "icon_digest": "sha256:d5cf6faeaf31c0de48f2b541d608203b38ebb69ff9eb63d742840357df8ba067"
-            },
-            {
-              "name": "StreamVault-tizen5.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/StreamVault-tizen5.wgt",
-              "size": 537010,
-              "digest": "sha256:4458db46a0f6625d114b8cd1909da0a07fff7f14369d1c4922c2bc66efb2ea19",
-              "package_version": "1.0.0",
-              "app_id": "StrmVault0.StreamVault",
-              "package_id": "StrmVault0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5.png",
-              "icon_digest": "sha256:c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5"
-            },
-            {
-              "name": "StreamVault.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-995/StreamVault.wgt",
-              "size": 448733,
-              "digest": "sha256:4b81deb61d4bf1c8d54a5db1467e28822d1be210bbbbf9d23f12ae567a393c54",
-              "package_version": "1.0.0",
-              "app_id": "StrmVault0.StreamVault",
-              "package_id": "StrmVault0",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5.png",
-              "icon_digest": "sha256:c23c3b60c7db389425cdc526c6a2112ef50471261f3f9bbb6f6f8df620ccd2a5"
-            },
-            {
-              "name": "VetroPhysmapPersist.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1220/VetroPhysmapPersist.tpk",
-              "size": 1614220,
-              "digest": "sha256:9675e6b648256a88ca143fd5547ddf46ad9de53313cd152e9e6ee7e7679d76e0",
-              "package_version": "2.12.32",
-              "app_id": "org.vetro.physmap",
-              "package_id": "org.vetro.physmap",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa.png",
-              "icon_digest": "sha256:2adbae22ddeba69da81f7e15c5ae0f939a561da4909cceb1c517fa9784eb81aa"
             }
           ],
           "beta_assets": [
@@ -7097,7 +7079,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/catalog.json"
         }
       ],
       "catalog": {
@@ -9509,14 +9491,14 @@
             "variant": "Luciole",
             "repo": "EmmaDuch/luciole-tv",
             "host": "github",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "app_id": "LucioleApp.Luciole",
             "package_id": "LucioleApp",
             "required_version": "5.0",
             "added": "2026-12-29",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Luciole.wgt",
-            "size": 234063,
-            "sha256": "6b08e89f72c10145a7940570d86a9264e972617187588f15625e1ee2ec9e2e0f",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/Luciole.wgt",
+            "size": 236801,
+            "sha256": "6072dc62d380e86bf0cd2ff5471b60dd42ba40f6f0d32f91548e5f6214b7ab7b",
             "preview_image": "https://raw.githubusercontent.com/EmmaDuch/luciole-tv/main/images/presentation-en.png"
           },
           {
@@ -10942,7 +10924,7 @@
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1410/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
@@ -12805,14 +12787,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.72",
+            "version": "0.3.74",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV-Store.wgt",
-            "size": 345934,
-            "sha256": "565377dc4cab150c14e3a29dad7cc56af029c6eb32815bb8d7ed9e3c89b57368"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/TV-Store.wgt",
+            "size": 360746,
+            "sha256": "50239781444faf5b1e27d35dfdc2d119d8496f951a8031c6d65ef1b7473c09ec"
           },
           {
             "file": "TV_Hub.wgt",
