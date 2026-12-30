@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T19:45:16.0342572+00:00",
+  "generatedAt": "2026-12-30T19:59:21.3079847+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1416",
+      "latestTag": "community-1417",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504433346",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504447875",
           "name": "Tizen Community",
-          "tag_name": "community-1416",
-          "published_at": "2026-12-30T19:44:36Z",
+          "tag_name": "community-1417",
+          "published_at": "2026-12-30T19:58:49Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Chouette-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1416/Chouette-TV.wgt",
-              "size": 583651,
-              "digest": "sha256:66c1e170d2e049f98158bd861006cd5900e6fee2984ebb9410f1d94f869d3db4",
-              "package_version": "1.1.6",
-              "app_id": "ChouetteTV.iptv",
-              "package_id": "ChouetteTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
-              "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
-            },
-            {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1416/TV-Store.wgt",
-              "size": 345934,
-              "digest": "sha256:565377dc4cab150c14e3a29dad7cc56af029c6eb32815bb8d7ed9e3c89b57368",
-              "package_version": "0.3.72",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1417/Kinora.wgt",
+              "size": 55421,
+              "digest": "sha256:82b519fa374f908a5dc416f47f220edb3a65480b643fd90d03b4ce110043bbe7",
+              "package_version": "0.1.124",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3768,6 +3756,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7.png",
               "icon_digest": "sha256:651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7"
+            },
+            {
+              "name": "Chouette-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1416/Chouette-TV.wgt",
+              "size": 583651,
+              "digest": "sha256:66c1e170d2e049f98158bd861006cd5900e6fee2984ebb9410f1d94f869d3db4",
+              "package_version": "1.1.6",
+              "app_id": "ChouetteTV.iptv",
+              "package_id": "ChouetteTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415.png",
+              "icon_digest": "sha256:13918ccfb95e87c7a9dcea1aaa2f2b2ba1d54bb989250a65906137ebcb1fb415"
             },
             {
               "name": "Codewords.tpk",
@@ -4559,18 +4559,6 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
-            },
-            {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Kinora.wgt",
-              "size": 55252,
-              "digest": "sha256:bfe4f74bf995beba0f4bc62cc9061119d15ac7b15cb12cb512326ac57cb2573a",
-              "package_version": "0.1.121",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "KLC-IPTV-Player.wgt",
@@ -6669,6 +6657,18 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1416/TV-Store.wgt",
+              "size": 345934,
+              "digest": "sha256:565377dc4cab150c14e3a29dad7cc56af029c6eb32815bb8d7ed9e3c89b57368",
+              "package_version": "0.3.72",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+            },
+            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
               "size": 320859,
@@ -7097,7 +7097,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1416/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1417/catalog.json"
         }
       ],
       "catalog": {
@@ -9300,14 +9300,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.121",
+            "version": "0.1.124",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1369/Kinora.wgt",
-            "size": 55252,
-            "sha256": "bfe4f74bf995beba0f4bc62cc9061119d15ac7b15cb12cb512326ac57cb2573a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1417/Kinora.wgt",
+            "size": 55421,
+            "sha256": "82b519fa374f908a5dc416f47f220edb3a65480b643fd90d03b4ce110043bbe7"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
