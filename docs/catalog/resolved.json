@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T08:08:10.2217537+00:00",
+  "generatedAt": "2026-12-30T09:58:35.7475643+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1404",
+      "latestTag": "community-1405",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503611354",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503728948",
           "name": "Tizen Community",
-          "tag_name": "community-1404",
-          "published_at": "2026-12-30T08:07:29Z",
+          "tag_name": "community-1405",
+          "published_at": "2026-12-30T09:58:01Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1404/CouchTV.wgt",
-              "size": 36401409,
-              "digest": "sha256:2566d49ff6b3feb77234647237d6aee8ce35cb1caf0747ffb34eb2b8a8fb9f3a",
-              "package_version": "0.13.46",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/NuvioTV-Official.wgt",
+              "size": 19287132,
+              "digest": "sha256:3d781b82e235d63ad370219030f10d730fecab1afb847b4a1ccf00ed5dea5573",
+              "package_version": "1.9.4",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1404/RevoPlayer.wgt",
-              "size": 1056149,
-              "digest": "sha256:ab3d5447a62dce544da61b4e54d07b3e28097ea239e0cfe41fc270fb425f2272",
-              "package_version": "1.26.76",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
               "app_id": "RevoTz3Tv1.RevoPlayer",
               "package_id": "RevoTz3Tv1",
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
               "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/TV-Store.wgt",
+              "size": 341695,
+              "digest": "sha256:19e295f996707d0b6245edb9480c0f4a62731745f701cb6eb28990829007e9ac",
+              "package_version": "0.3.68",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3816,6 +3828,18 @@
               "required_version": "10.0",
               "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1404/CouchTV.wgt",
+              "size": 36401409,
+              "digest": "sha256:2566d49ff6b3feb77234647237d6aee8ce35cb1caf0747ffb34eb2b8a8fb9f3a",
+              "package_version": "0.13.46",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -5091,18 +5115,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/NuvioTV-Official.wgt",
-              "size": 19287134,
-              "digest": "sha256:3f66e00c88f3021aff73a1bb794cd42d657354214a796801f8be9e8fc61f9a0a",
-              "package_version": "1.9.3",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "Nyx.wgt",
@@ -6609,18 +6621,6 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/TV-Store.wgt",
-              "size": 340540,
-              "digest": "sha256:adfd3dde081ee2bc657b5ebd87fdd2891dcb8181ec595a61f7c1ca8ee7671759",
-              "package_version": "0.3.67",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
               "size": 320859,
@@ -7049,7 +7049,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1404/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/catalog.json"
         }
       ],
       "catalog": {
@@ -10108,14 +10108,14 @@
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.9.3",
+            "version": "1.9.4",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/NuvioTV-Official.wgt",
-            "size": 19287134,
-            "sha256": "3f66e00c88f3021aff73a1bb794cd42d657354214a796801f8be9e8fc61f9a0a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/NuvioTV-Official.wgt",
+            "size": 19287132,
+            "sha256": "3d781b82e235d63ad370219030f10d730fecab1afb847b4a1ccf00ed5dea5573"
           },
           {
             "file": "Nyx.wgt",
@@ -10809,14 +10809,14 @@
             "variant": "RevoPlayer",
             "repo": "revocoder00/revoplayer-samsung",
             "host": "github",
-            "version": "1.26.76",
+            "version": "1.26.77",
             "app_id": "RevoTz3Tv1.RevoPlayer",
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1404/RevoPlayer.wgt",
-            "size": 1056149,
-            "sha256": "ab3d5447a62dce544da61b4e54d07b3e28097ea239e0cfe41fc270fb425f2272",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/RevoPlayer.wgt",
+            "size": 1056406,
+            "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
               "closed-source",
               "paid"
@@ -12677,14 +12677,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.67",
+            "version": "0.3.68",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/TV-Store.wgt",
-            "size": 340540,
-            "sha256": "adfd3dde081ee2bc657b5ebd87fdd2891dcb8181ec595a61f7c1ca8ee7671759"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1405/TV-Store.wgt",
+            "size": 341695,
+            "sha256": "19e295f996707d0b6245edb9480c0f4a62731745f701cb6eb28990829007e9ac"
           },
           {
             "file": "TV_Hub.wgt",
