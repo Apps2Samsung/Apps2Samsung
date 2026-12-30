@@ -1,7 +1,7 @@
-h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg6kVvs5ytnkba0hvQ8X9g0sU79bW3cy66HFTOZ/BA4vgAaBS40pwkOFoPfdkdxAJfsyPnw2N12CAEPU7RkCM8ccMaxTUjL/wZomDPhyetVySG2qwS870Q8z2pv94lDdoSzsKu7GNgzj02pIU44CG3Bqgmh4dWIThltZSiNpF1vm0vkMPB9ZXP5MFp0I1QZA1f8PzFln1iT+NX9hlCSFWajoUXsW9pHhVz4AdYXyNNKEvzK8cN0Njr/3WiGt3kcq3uNJP1BivqMw9Dsgz0g2KPbiDio33GrBXCb2bHNo6zIBjRuVRvccCZBJ5E+G/G2bD8ql59BYhcRVmPOrh234r8UWhj8TdrGR5/g49K+M6MiHGr9Og8RcKk+/6PLKT1LdzO+hGk628PJH8RdiVt8yqFsCjBoMEcQuBZK33NIHoG6DdkzKtP
+N6WFWYgf33QB7EZaa+iDyVLwVkbNo3TibixsvmRup3ct7mUcT2UeXesqBg9EN9rWFNBAR0xSOXxOJzTsH5rXIGz5f0+AHqsVIAy+FNj7vHJZGEfhfbY4N2WI1wvhoAyQ0+7T8pVOTfNcRgRUT04sbMKBeMGssWjrQgfGQTft/mW94DnXv6Gy8oxMK9gt2rlnZtLP5Hd28/k0O51b/mueLvTdhzmST7TiqplXuOx4FbyfRP746iDkKl1bYZn2Os5AZzNpeQXkDphhAjDUXH3TPaqWWvK86h5RnWWjraDlcQV0a+7uViwhk/C5gbLmypta1DHhCEg7dF3SEUQqWpHmDEZD/6x68vA9bzEE/hoJSNaCvj+4mFGc/UvO12e2Y6Rtr/GHTFhqahcitENdWtM/k+rv/iJB5Bf564nz2H5pPnXN4Obx/x2/rxukJ5z/xwnBCrfhSJFGJDmFS+bG4zSBnmcHNbX9fiuwf1qptJHVh9NYuJC97AAai2J0W84Ogwbi
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T12:03:59.4076371+00:00",
+  "generatedAt": "2026-12-30T14:02:37.039534+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,34 +3258,166 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1407",
+      "latestTag": "community-1408",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503868605",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504012338",
           "name": "Tizen Community",
-          "tag_name": "community-1407",
-          "published_at": "2026-12-30T12:03:16Z",
+          "tag_name": "community-1408",
+          "published_at": "2026-12-30T14:02:03Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1407/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
+              "name": "APLLauncher-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/APLLauncher-Tizen6.wgt",
+              "size": 9758278,
+              "digest": "sha256:87d2d7baeb4d734506242d57df01a8405fdfd6642868203f4bc30c3632f8f3f7",
+              "package_version": "2.1.3",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/APLLauncher.wgt",
+              "size": 10156429,
+              "digest": "sha256:cb911a80ed1feaf8bf7b59c21a884b86b65b63f9348998123c88b6b6e0a7edd9",
+              "package_version": "2.1.3",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/APLTV.wgt",
+              "size": 5665169,
+              "digest": "sha256:5c0578156b558700681d0218ebf39272a7e8cf99c8fab059167b8b2f1f96e14e",
+              "package_version": "3.9.0",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
+              "name": "Couchly-tizen6.5_9.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Couchly-tizen6.5_9.tpk",
+              "size": 36154772,
+              "digest": "sha256:6932a378f45668c6206ad75c300c7367b611d1ad6844708b1a6a6432d3f94f20",
+              "package_version": "1.1.3",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "Couchly-tizen6.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Couchly-tizen6.tpk",
+              "size": 36151949,
+              "digest": "sha256:88cdce63201fd9cf275e17503155b869d3da1e3b524f260edfed8c5713b3c382",
+              "package_version": "1.1.3",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "Couchly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Couchly.tpk",
+              "size": 36257006,
+              "digest": "sha256:1f1e83a96a9005741d0f004e14af2ab87e9a1f0ba59a015ea95d4237369520b9",
+              "package_version": "1.1.3",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "10.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "DeAmbient.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/DeAmbient.wgt",
+              "size": 935835,
+              "digest": "sha256:e43bf23478c424af274580b5a90f9f4b8a9e5214c6fdb0f2745a14f8696b5182",
+              "package_version": "1.11.0",
+              "app_id": "AmbFrame01.Ambiente",
+              "package_id": "AmbFrame01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
+              "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
+            },
+            {
+              "name": "Douyin.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Douyin.wgt",
+              "size": 326634,
+              "digest": "sha256:039cd0e7faedbad253e25502e5f1b02d58becbae6091ec18e7fb673929d5027f",
+              "package_version": "1.4.21",
+              "app_id": "DouYinTv00.DouyinTv",
+              "package_id": "DouYinTv00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa.png",
+              "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
+            },
+            {
+              "name": "MonoServer-Tizen2.4-3.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/MonoServer-Tizen2.4-3.wgt",
+              "size": 581293,
+              "digest": "sha256:41f088490b9b0aad283b03713dafb441fc89b2fdb278ffd23df8608870b80bf5",
+              "package_version": "0.2.0",
+              "app_id": "MonoSrvTz3.MonoServer",
+              "package_id": "MonoSrvTz3",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "MonoServer-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/MonoServer-Tizen6.wgt",
+              "size": 15636128,
+              "digest": "sha256:0e36216516b85a3c6acdd2ccf317151836f10b9f2ae84d9a36892d6d5d6422cf",
+              "package_version": "2.0.22",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "MonoServer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/MonoServer.wgt",
+              "size": 5329431,
+              "digest": "sha256:6400e34d91d980c3ced44cd83d60dfb500d3cea3cbfec4ba799ce0698b4765aa",
+              "package_version": "2.0.22",
+              "app_id": "TorrServr1.TorrServer",
+              "package_id": "TorrServr1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
+              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
+            },
+            {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/NuvioTV-Official.wgt",
+              "size": 19287131,
+              "digest": "sha256:7ba26be827398f6b24e6539938d1728159fdd8c1fdb270c207d496b89cde4f70",
+              "package_version": "1.9.6",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "SalahLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1407/SalahLauncher.wgt",
-              "size": 28685540,
-              "digest": "sha256:76292d380d64848a4b4c81765eda642808439a05381e8060a1f72e512859a6c5",
-              "package_version": "8.9.376",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/SalahLauncher.wgt",
+              "size": 28693475,
+              "digest": "sha256:f6ec274b8c57e98c26ccb3113b4c06ce5e32c3087a7e1799a0d6476d1ee9f4d6",
+              "package_version": "8.9.377",
               "app_id": "APLMusalla.Home",
               "package_id": "APLMusalla",
               "required_version": "6.5",
@@ -3471,42 +3603,6 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7.png",
               "icon_digest": "sha256:d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7"
-            },
-            {
-              "name": "APLLauncher-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher-Tizen6.wgt",
-              "size": 9736571,
-              "digest": "sha256:bd260f87034c6edb1ba81085625a442cec165074017c60d8e8c73353a0d5681f",
-              "package_version": "2.1.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher.wgt",
-              "size": 10134711,
-              "digest": "sha256:eb66c70eb7ddb6ce77d0f1ce2e86c6d4750a4ff146d5c091762263e6abb586b8",
-              "package_version": "2.1.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
-            },
-            {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1406/APLTV.wgt",
-              "size": 5648128,
-              "digest": "sha256:00f9ef7e1e3670861ee2bb238c04f552a181aa9298d8e73c22d6bc0b352287ed",
-              "package_version": "3.8.15",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
               "name": "AppManager.wgt",
@@ -3783,42 +3879,6 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
             },
             {
-              "name": "Couchly-tizen6.5_9.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.5_9.tpk",
-              "size": 36872252,
-              "digest": "sha256:b879588c7fc2ed274f9b28c3f359529982a5bfcdf16771db4c0f517bf701ab17",
-              "package_version": "1.1.2",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "Couchly-tizen6.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.tpk",
-              "size": 36869552,
-              "digest": "sha256:2b9c1e372a6c17a4b432ac89b25d6ce978ee9f610ca024fdfd48b3f9f1add553",
-              "package_version": "1.1.2",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "Couchly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly.tpk",
-              "size": 36978978,
-              "digest": "sha256:689221aba3ded673963134e8a3d140f51ba877b940f4ee31a4b8a684cce3715a",
-              "package_version": "1.1.2",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "10.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
               "name": "CouchTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1404/CouchTV.wgt",
               "size": 36401409,
@@ -3853,18 +3913,6 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809.png",
               "icon_digest": "sha256:9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809"
-            },
-            {
-              "name": "DeAmbient.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1401/DeAmbient.wgt",
-              "size": 935835,
-              "digest": "sha256:1204d8410934b74e56bbcb0a90be139db4b8a2f1558e0314070d2985a9a3359e",
-              "package_version": "1.11.0",
-              "app_id": "AmbFrame01.Ambiente",
-              "package_id": "AmbFrame01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5.png",
-              "icon_digest": "sha256:c4c3aa15697c5f7f07adde0a543b231783fd2fa19743157cfec8f5fbaac185b5"
             },
             {
               "name": "DefinitiveTV.wgt",
@@ -3937,18 +3985,6 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/1e781ba9ca11597718f8f87f4b6869e72810b24d2f09d80ab74e962cf4823cbf.png",
               "icon_digest": "sha256:1e781ba9ca11597718f8f87f4b6869e72810b24d2f09d80ab74e962cf4823cbf"
-            },
-            {
-              "name": "Douyin.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/Douyin.wgt",
-              "size": 323563,
-              "digest": "sha256:077e8920d837f40b22e3596e6368af55fc31071a3595daa0c82a311f19684071",
-              "package_version": "1.4.20",
-              "app_id": "DouYinTv00.DouyinTv",
-              "package_id": "DouYinTv00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa.png",
-              "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
             },
             {
               "name": "DRSAT-PRO.wgt",
@@ -4802,42 +4838,6 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "icon_digest": "sha256:748a4b7d5aa638cbed1ae183f594834fd4aaa4443afc47b0c8316069096aed6f"
             },
             {
-              "name": "MonoServer-Tizen2.4-3.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen2.4-3.wgt",
-              "size": 581293,
-              "digest": "sha256:41f088490b9b0aad283b03713dafb441fc89b2fdb278ffd23df8608870b80bf5",
-              "package_version": "0.2.0",
-              "app_id": "MonoSrvTz3.MonoServer",
-              "package_id": "MonoSrvTz3",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
-              "name": "MonoServer-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen6.wgt",
-              "size": 15585383,
-              "digest": "sha256:39aa10b512904466972c18f94a9182748c826ac77d9f5eb50c1e3fa581e0254b",
-              "package_version": "2.0.21",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
-              "name": "MonoServer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer.wgt",
-              "size": 5316966,
-              "digest": "sha256:30bed1a8b59db41b792de177e4363533d1a72f77d5f87bd8c490a8f2798e880c",
-              "package_version": "2.0.21",
-              "app_id": "TorrServr1.TorrServer",
-              "package_id": "TorrServr1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4.png",
-              "icon_digest": "sha256:9787b09c89ee4d6e0b6172a69ea56292463ad4c5c1dc2b20778d4f3a26ee1de4"
-            },
-            {
               "name": "Moonfin-Lica-Fork.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1024/Moonfin-Lica-Fork.wgt",
               "size": 15125659,
@@ -5104,18 +5104,6 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
-            },
-            {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1406/NuvioTV-Official.wgt",
-              "size": 19287133,
-              "digest": "sha256:8df69f0ddd89684942251b9d1abd6802a1e82dc3aedc0aeac7dd8b1af70a6f43",
-              "package_version": "1.9.5",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
               "name": "Nyx.wgt",
@@ -5536,6 +5524,18 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
+            },
+            {
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1407/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -7050,7 +7050,7 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1407/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/catalog.json"
         }
       ],
       "catalog": {
@@ -7376,14 +7376,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 6 (launcher alone)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher-Tizen6.wgt",
-            "size": 9736571,
-            "sha256": "bd260f87034c6edb1ba81085625a442cec165074017c60d8e8c73353a0d5681f",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/APLLauncher-Tizen6.wgt",
+            "size": 9758278,
+            "sha256": "87d2d7baeb4d734506242d57df01a8405fdfd6642868203f4bc30c3632f8f3f7",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -7434,14 +7434,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 7 and newer (full package)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "app_id": "APLauncher.Home",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher.wgt",
-            "size": 10134711,
-            "sha256": "eb66c70eb7ddb6ce77d0f1ce2e86c6d4750a4ff146d5c091762263e6abb586b8",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/APLLauncher.wgt",
+            "size": 10156429,
+            "sha256": "cb911a80ed1feaf8bf7b59c21a884b86b65b63f9348998123c88b6b6e0a7edd9",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-Launcher/blob/main/docs/installation.md#optional-api-keys",
               "file": "res/wgt/js/keys.local.js",
@@ -7491,14 +7491,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "APLTV",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.15",
+            "version": "3.9.0",
             "app_id": "APLTVMedia.TV",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1406/APLTV.wgt",
-            "size": 5648128,
-            "sha256": "00f9ef7e1e3670861ee2bb238c04f552a181aa9298d8e73c22d6bc0b352287ed",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/APLTV.wgt",
+            "size": 5665169,
+            "sha256": "5c0578156b558700681d0218ebf39272a7e8cf99c8fab059167b8b2f1f96e14e",
             "user_settings": {
               "help_url": "https://github.com/Knikt/APL-TV#samsung-tizen",
               "file": "js/keys.local.js",
@@ -7995,14 +7995,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 6.5 to 9",
             "repo": "Anostraca/couchly",
             "host": "github",
-            "version": "1.1.2",
+            "version": "1.1.3",
             "app_id": "io.github.anostraca.couchly",
             "package_id": "io.github.anostraca.couchly",
             "required_version": "6.5",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.5_9.tpk",
-            "size": 36872252,
-            "sha256": "b879588c7fc2ed274f9b28c3f359529982a5bfcdf16771db4c0f517bf701ab17"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Couchly-tizen6.5_9.tpk",
+            "size": 36154772,
+            "sha256": "6932a378f45668c6206ad75c300c7367b611d1ad6844708b1a6a6432d3f94f20"
           },
           {
             "file": "Couchly-tizen6.tpk",
@@ -8013,14 +8013,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 6: 2021 TVs",
             "repo": "Anostraca/couchly",
             "host": "github",
-            "version": "1.1.2",
+            "version": "1.1.3",
             "app_id": "io.github.anostraca.couchly",
             "package_id": "io.github.anostraca.couchly",
             "required_version": "6.0",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.tpk",
-            "size": 36869552,
-            "sha256": "2b9c1e372a6c17a4b432ac89b25d6ce978ee9f610ca024fdfd48b3f9f1add553"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Couchly-tizen6.tpk",
+            "size": 36151949,
+            "sha256": "88cdce63201fd9cf275e17503155b869d3da1e3b524f260edfed8c5713b3c382"
           },
           {
             "file": "Couchly.tpk",
@@ -8031,14 +8031,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 10",
             "repo": "Anostraca/couchly",
             "host": "github",
-            "version": "1.1.2",
+            "version": "1.1.3",
             "app_id": "io.github.anostraca.couchly",
             "package_id": "io.github.anostraca.couchly",
             "required_version": "10.0",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly.tpk",
-            "size": 36978978,
-            "sha256": "689221aba3ded673963134e8a3d140f51ba877b940f4ee31a4b8a684cce3715a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Couchly.tpk",
+            "size": 36257006,
+            "sha256": "1f1e83a96a9005741d0f004e14af2ab87e9a1f0ba59a015ea95d4237369520b9"
           },
           {
             "file": "CouchTV.wgt",
@@ -8107,9 +8107,9 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "package_id": "AmbFrame01",
             "required_version": "2.3",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1401/DeAmbient.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/DeAmbient.wgt",
             "size": 935835,
-            "sha256": "1204d8410934b74e56bbcb0a90be139db4b8a2f1558e0314070d2985a9a3359e",
+            "sha256": "e43bf23478c424af274580b5a90f9f4b8a9e5214c6fdb0f2745a14f8696b5182",
             "preview_image": "https://raw.githubusercontent.com/dropdream/DeAmbient-Mode/main/docs/screenshots/home.jpg"
           },
           {
@@ -8229,14 +8229,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Douyin",
             "repo": "titlog/douyin-tizen",
             "host": "github",
-            "version": "1.4.20",
+            "version": "1.4.21",
             "app_id": "DouYinTv00.DouyinTv",
             "package_id": "DouYinTv00",
             "required_version": "5.5",
             "added": "2026-10-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/Douyin.wgt",
-            "size": 323563,
-            "sha256": "077e8920d837f40b22e3596e6368af55fc31071a3595daa0c82a311f19684071",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/Douyin.wgt",
+            "size": 326634,
+            "sha256": "039cd0e7faedbad253e25502e5f1b02d58becbae6091ec18e7fb673929d5027f",
             "flags": [
               "self-updating"
             ]
@@ -9630,7 +9630,7 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "package_id": "MonoSrvTz3",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen2.4-3.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/MonoServer-Tizen2.4-3.wgt",
             "size": 581293,
             "sha256": "41f088490b9b0aad283b03713dafb441fc89b2fdb278ffd23df8608870b80bf5"
           },
@@ -9643,14 +9643,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 6\u002B",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.21",
+            "version": "2.0.22",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer-Tizen6.wgt",
-            "size": 15585383,
-            "sha256": "39aa10b512904466972c18f94a9182748c826ac77d9f5eb50c1e3fa581e0254b"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/MonoServer-Tizen6.wgt",
+            "size": 15636128,
+            "sha256": "0e36216516b85a3c6acdd2ccf317151836f10b9f2ae84d9a36892d6d5d6422cf"
           },
           {
             "file": "MonoServer.wgt",
@@ -9661,14 +9661,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Tizen 4-5.5",
             "repo": "cash94/MonoServer",
             "host": "github",
-            "version": "2.0.21",
+            "version": "2.0.22",
             "app_id": "TorrServr1.TorrServer",
             "package_id": "TorrServr1",
             "required_version": "2.3",
             "added": "2026-10-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1385/MonoServer.wgt",
-            "size": 5316966,
-            "sha256": "30bed1a8b59db41b792de177e4363533d1a72f77d5f87bd8c490a8f2798e880c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/MonoServer.wgt",
+            "size": 5329431,
+            "sha256": "6400e34d91d980c3ced44cd83d60dfb500d3cea3cbfec4ba799ce0698b4765aa"
           },
           {
             "file": "Moonfin-Lica-Fork.wgt",
@@ -10109,14 +10109,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.9.5",
+            "version": "1.9.6",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1406/NuvioTV-Official.wgt",
-            "size": 19287133,
-            "sha256": "8df69f0ddd89684942251b9d1abd6802a1e82dc3aedc0aeac7dd8b1af70a6f43"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/NuvioTV-Official.wgt",
+            "size": 19287131,
+            "sha256": "7ba26be827398f6b24e6539938d1728159fdd8c1fdb270c207d496b89cde4f70"
           },
           {
             "file": "Nyx.wgt",
@@ -11053,14 +11053,14 @@ h4CjW2E0rodAkwjlKr52S07mE0y2/PkD/bQQq2jONZ5j2JN04tefvnat0u4CC9iA2gi17vlH5Jvn6TAg
             "variant": "SalahLauncher",
             "repo": "abdok30303-coder/apl-plus-musalla",
             "host": "github",
-            "version": "8.9.376",
+            "version": "8.9.377",
             "app_id": "APLMusalla.Home",
             "package_id": "APLMusalla",
             "required_version": "6.5",
             "added": "2026-11-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1407/SalahLauncher.wgt",
-            "size": 28685540,
-            "sha256": "76292d380d64848a4b4c81765eda642808439a05381e8060a1f72e512859a6c5"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1408/SalahLauncher.wgt",
+            "size": 28693475,
+            "sha256": "f6ec274b8c57e98c26ccb3113b4c06ce5e32c3087a7e1799a0d6476d1ee9f4d6"
           },
           {
             "file": "SameWavelength.tpk",
