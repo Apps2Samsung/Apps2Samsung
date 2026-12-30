@@ -111,6 +111,7 @@
 				<ScrollViewer>
 					<Panel Margin="20,0,20,20">
 						<settings:SettingsInstallingView DataContext="{Binding Application}" IsVisible="{Binding $parent[UserControl].((viewModels:SettingsViewModel)DataContext).IsInstallingPage}"/>
+						<settings:SettingsPluginsView DataContext="{Binding Plugins}" IsVisible="{Binding $parent[UserControl].((viewModels:SettingsViewModel)DataContext).IsPluginsPage}"/>
 						<settings:SettingsLanguageView DataContext="{Binding Application}" IsVisible="{Binding $parent[UserControl].((viewModels:SettingsViewModel)DataContext).IsLanguagePage}"/>
 						<settings:SettingsBackupView DataContext="{Binding Application}" IsVisible="{Binding $parent[UserControl].((viewModels:SettingsViewModel)DataContext).IsBackupPage}"/>
 						<settings:SettingsAdvancedView DataContext="{Binding Application}" IsVisible="{Binding $parent[UserControl].((viewModels:SettingsViewModel)DataContext).IsAdvancedPage}"/>

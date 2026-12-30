@@ -105,6 +105,7 @@ public partial class SettingsPage : ContentPage
 
 	private async void OnAppsTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsAppsPage());
 
+	private async void OnPluginsTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsPluginsPage());
 	private async void OnLanguageTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsLanguagePage());
 
 	private async void OnBackupTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsBackupPage());

@@ -219,6 +219,7 @@ namespace Apps2Samsung
             services.AddTransient<TvLogsViewModel>();
             services.AddSingleton<AppSettingsViewModel>();
             services.AddSingleton<AppIconsViewModel>();
+            services.AddSingleton<PluginsViewModel>();
             services.AddSingleton<JellyfinSettingsViewModel>();
             services.AddSingleton<TvAppSettingsViewModel>();
             services.AddSingleton<ImmiTvSettingsViewModel>();

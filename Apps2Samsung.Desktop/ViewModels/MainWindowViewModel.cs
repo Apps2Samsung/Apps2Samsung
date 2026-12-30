@@ -218,6 +218,55 @@ namespace Apps2Samsung.ViewModels
         /// <summary>True while one category fills the Install screen: its header shows, the TV card
         /// and the other groups do not.</summary>
         public bool IsCategoryOpen => _openCategoryId is not null;
+
+        // Plugins (TV-Store#206): a plugin that is on stands in the Hubs row as a card, and its
+        // category opens as a space of its own, in its maker's words and colours. Its apps are
+        // behind the card, not among the groups. The list and the switches are Settings > Plugins.
+        private PluginsViewModel Plugins => _settingsViewModel.Plugins;
+        public ObservableCollection<PluginCard> PluginCards { get; } = new();
+        public bool HasPluginCards => PluginCards.Count > 0;
+
+        /// <summary>The plugin whose space is open; null on the groups and on an ordinary category.</summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsSpaceOpen), nameof(LblCloseCategory))]
+        private PluginCard? openSpace;
+        public bool IsSpaceOpen => OpenSpace is not null;
+        /// <summary>The way back from a category's page: "Show less", or out of a plugin's space.</summary>
+        public string LblCloseCategory => L(IsSpaceOpen ? "lblPluginBack" : "lblShowLess");
+
+        /// <summary>A plugin as the catalog draws it: the card in the Hubs row and the head of its space.</summary>
+        public sealed record PluginCard(Apps2Samsung.Plugins.StorePlugin Plugin, int Apps, string CountText, string RuntimeText)
+        {
+            public string Name => Plugin.Name;
+            public string Mark => Plugin.Mark.Length > 0 ? Plugin.Mark : Plugin.Name[..1].ToUpperInvariant();
+            public string Line => Plugin.Tagline.Length > 0 ? Plugin.Tagline + " · " + CountText : CountText;
+            public string Badge => Plugin.Badge;
+            public bool HasBadge => Plugin.Badge.Length > 0;
+            public string Description => Plugin.Description;
+            public bool HasDescription => Plugin.Description.Length > 0;
+            public bool HasRuntime => RuntimeText.Length > 0;
+            public bool HasCode => Plugin.HasScript;
+            public IBrush Ground => PluginsViewModel.Brush(Plugin, "ground");
+            public IBrush Panel => PluginsViewModel.Brush(Plugin, "panel");
+            public IBrush PanelFocus => PluginsViewModel.Brush(Plugin, "panelFocus");
+            public IBrush Accent => PluginsViewModel.Brush(Plugin, "accent");
+            public IBrush Ink => PluginsViewModel.Brush(Plugin, "text");
+            public IBrush Body => PluginsViewModel.Brush(Plugin, "body");
+            public IBrush Muted => PluginsViewModel.Brush(Plugin, "muted");
+            public IBrush MarkGround => PluginsViewModel.Brush(Plugin, "markGround");
+        }
+
+        private PluginCard CardFor(Apps2Samsung.Plugins.StorePlugin plugin, int apps) => new(plugin, apps,
+            string.Format(L("lblPluginApps"), apps),
+            plugin.Runtime is { } runtime ? string.Format(L("lblPluginNeedsRuntime"), runtime.Name) : string.Empty);
+
+        /// <summary>A card in the Hubs row: opens the plugin's space.</summary>
+        [RelayCommand]
+        private void EnterSpace(PluginCard? card)
+        {
+            if (card is not null)
+                ShowCategory(card.Plugin.Category);
+        }
         [ObservableProperty]
         private string openCategoryTitle = string.Empty;
         [ObservableProperty]
@@ -525,10 +574,30 @@ namespace Apps2Samsung.ViewModels
                 _openCategoryId = null;
                 OnCategoryChanged();
             }
+            // A plugin's apps stand behind its card, not among the groups; a search finds them all.
+            var spaces = Apps2Samsung.Plugins.StorePlugins.Spaces(Plugins.Entries);
+            var behind = spaces.Select(s => s.Plugin!.Category).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var searching = !string.IsNullOrWhiteSpace(SearchText);
+            var grouped = searching || behind.Count == 0 ? all : all.Where(r => !behind.Contains(AppCategories.Clean(r.Category))).ToList();
             var groups = category is not null
                 ? new[] { category }
-                : CatalogGroups.Build(all, SearchText, NoExpandedCategories, L, _favorites);
-            var any = false;
+                : CatalogGroups.Build(grouped, SearchText, NoExpandedCategories, L, _favorites);
+            PluginCards.Clear();
+            PluginCard? space = null;
+            foreach (var entry in spaces)
+            {
+                var apps = all.Count(r => string.Equals(AppCategories.Clean(r.Category), entry.Plugin!.Category, StringComparison.OrdinalIgnoreCase));
+                if (apps == 0)
+                    continue;
+                var card = CardFor(entry.Plugin!, apps);
+                if (category is null && !searching)
+                    PluginCards.Add(card);
+                else if (category is not null && string.Equals(_openCategoryId, entry.Plugin!.Category, StringComparison.OrdinalIgnoreCase))
+                    space = card;
+            }
+            OnPropertyChanged(nameof(HasPluginCards));
+            OpenSpace = space;
+            var any = PluginCards.Count > 0;
             foreach (var group in groups)
             {
                 var rows = group.Rows.Select(CachedRowFor).ToList();
@@ -537,7 +606,7 @@ namespace Apps2Samsung.ViewModels
             }
             if (category is not null)
             {
-                OpenCategoryTitle = category.Title;
+                OpenCategoryTitle = space is null ? category.Title : space.Plugin.Heading.Length > 0 ? space.Plugin.Heading : space.Name;
                 OpenCategoryCount = category.Count.ToString();
                 OnPropertyChanged(nameof(LblSearchApps));
             }
@@ -772,6 +841,8 @@ namespace Apps2Samsung.ViewModels
             _updateDialogService = updateDialogService;
             _fileHelper = fileHelper;
             _settingsViewModel = settingsViewModel;
+            // A plugin switched, added or removed in Settings: the catalog draws itself again.
+            _settingsViewModel.Plugins.Changed += () => Dispatcher.UIThread.Post(ApplyCategoryFilter);
             _settingsViewModel.Application.NetworkCardChoiceChanged += () =>
             {
                 RefreshPreferredLocalIp();
@@ -2446,6 +2517,8 @@ namespace Apps2Samsung.ViewModels
                 if (_catalogSavedAt is { } saved)
                     Trace.WriteLine($"[Catalog] Showing the copy saved on disk, generated {saved:u}: the catalog could not be reached.");
                 ShowCatalogNotice(nothingLoaded: list.Count == 0 && providers.Count > 0);
+                // The catalog just named its plugins: read their files before the list is drawn.
+                await Plugins.RefreshAsync();
                 RebuildCategories();
                 ApplyCategoryFilter();
                 _catalogWatcher.MarkShown();
@@ -2480,9 +2553,12 @@ namespace Apps2Samsung.ViewModels
         // root ones while "Show root apps" is off: what the category dropdown, the counts, the
         // grouped list and the search are built from. With "Show closed-source apps" off a grouped
         // app shows only its open-source variants (#1016).
+        // The apps of a catalog plugin that is turned off are out as well (TV-Store#206).
         private List<GitHubRelease> VisibleReleases =>
-            CommunityAppList.Visible(_allReleases, AppSettings.Default.ShowAdultApps, AppSettings.Default.ShowRootApps,
-                AppSettings.Default.ShowClosedSourceApps).ToList();
+            Apps2Samsung.Plugins.StorePlugins.Visible(
+                CommunityAppList.Visible(_allReleases, AppSettings.Default.ShowAdultApps, AppSettings.Default.ShowRootApps,
+                    AppSettings.Default.ShowClosedSourceApps),
+                Apps2Samsung.Plugins.StorePlugins.HiddenCategories(Plugins.Entries)).ToList();
 
         // The synthetic "Custom WGT / TPK" row: one instance, so the selection survives a re-filter.
         private GitHubRelease CustomEntry => _customEntry ??= new GitHubRelease

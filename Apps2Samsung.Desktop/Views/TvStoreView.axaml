@@ -150,6 +150,20 @@
 
                         <Border Classes="rowline"/>
 
+                        <!-- Send plugins to TV (TV-Store#206): the plugins added by address on Settings > Plugins;
+                             the TV shows what each is and asks before adding it. -->
+                        <StackPanel Classes="groupbody">
+                            <TextBlock Classes="rowtext" FontWeight="SemiBold" Text="{l:Localize lblSendPlugins}"/>
+                            <TextBlock Classes="hint" Text="{l:Localize hintSendPlugins}"/>
+                            <TextBlock Classes="hint" Text="{Binding TvPluginsText}"/>
+                            <Button Classes="soft" HorizontalAlignment="Left" IsEnabled="{Binding HasSdb}"
+                                    Content="{l:Localize lblSendPluginsButton}"
+                                    Command="{Binding SendPluginsToTvCommand}"/>
+                            <TextBlock Classes="report" Text="{Binding PluginsStatus}"/>
+                        </StackPanel>
+
+                        <Border Classes="rowline"/>
+
                         <!-- A package of the user's own (#979): to TV-Store's upload page on the TV, which
                              asks on the screen and signs it itself. No developer connection on this side. -->
                         <StackPanel Classes="groupbody">

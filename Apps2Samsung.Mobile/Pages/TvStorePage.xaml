@@ -101,6 +101,17 @@
                             <Label x:Name="SourcesStatusLabel" Style="{StaticResource Report}" />
                         </VerticalStackLayout>
                         <BoxView Style="{StaticResource RowDivider}" />
+                        <!-- Send plugins to TV (TV-Store#206): the plugins added by address on Settings > Plugins;
+                             the TV shows what each is and asks before adding it. -->
+                        <VerticalStackLayout Spacing="8" Padding="16,12">
+                            <Label Style="{StaticResource RowTitle}" Text="{l:Localize lblSendPlugins}" />
+                            <Label Style="{StaticResource RowHint}" Text="{l:Localize hintSendPlugins}" />
+                            <Label x:Name="TvPluginsLabel" Style="{StaticResource RowHint}" />
+                            <Button x:Name="SendPluginsBtn" Style="{StaticResource SoftButton}" HeightRequest="44" MinimumHeightRequest="44"
+                                    Text="{l:Localize lblSendPluginsButton}" Clicked="OnSendPluginsClicked" />
+                            <Label x:Name="PluginsStatusLabel" Style="{StaticResource Report}" />
+                        </VerticalStackLayout>
+                        <BoxView Style="{StaticResource RowDivider}" />
                         <!-- A package of the user's own (#979): to TV-Store's upload page on the TV, which asks
                              on the screen and signs it itself. No developer connection on this side. -->
                         <VerticalStackLayout Spacing="8" Padding="16,12">
