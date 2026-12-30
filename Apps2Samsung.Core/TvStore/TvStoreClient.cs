@@ -24,6 +24,9 @@ namespace Apps2Samsung.TvStore
     /// <summary>What the TV answered for one source sent with <see cref="TvStoreClient.AddSourcesAsync"/>.</summary>
     public sealed record TvStoreSourceResult(string Url, string? RepositoryId, bool Added, string? Name, string? Error);
 
+    /// <summary>What the TV answered for one plugin sent with <see cref="TvStoreClient.AddPluginsAsync"/>.</summary>
+    public sealed record TvStorePluginResult(string Url, bool Added, string? Id, string? Name, string? Error);
+
     /// <summary>
     /// A head's end of the TV-Store app (#844): the way to hand it the signing certificate. TV-Store's
     /// service only listens on the TV's loopback, so a head cannot post to it; the page can, and the
@@ -270,6 +273,45 @@ namespace Apps2Samsung.TvStore
                 .ToList();
             Trace.WriteLine("[tvstore] the TV answered: " + string.Join("; ", results.Select(r => $"{r.RepositoryId} {(r.Added ? "added" : r.Error)}")));
             return results;
+        }
+
+        /// <summary>
+        /// Send plugins to TV (TV-Store#206): hands TV-Store the addresses of the plugins the user
+        /// added here. TV-Store reads each file itself, shows the person at the TV what the plugin is
+        /// and adds it only on a yes; this waits for those answers. A plugin of the catalog needs no
+        /// sending: every TV-Store reads the same catalog.
+        /// </summary>
+        /// <exception cref="NotSupportedException">This TV-Store has no plugins yet (before 0.3.73): update it.</exception>
+        /// <exception cref="InvalidOperationException">The service refused or did not answer.</exception>
+        public async Task<System.Collections.Generic.IReadOnlyList<TvStorePluginResult>> AddPluginsAsync(
+            System.Collections.Generic.IReadOnlyList<string> urls, CancellationToken ct = default)
+        {
+            var supported = await CallAsync("typeof A2SStore.addPlugins === 'function'", EvaluateTimeout, ct).ConfigureAwait(false);
+            if (supported?.GetValueKind() != JsonValueKind.True)
+                throw new NotSupportedException("This TV-Store cannot take plugins yet: update TV-Store on the TV first.");
+            Trace.WriteLine($"[tvstore] sending {urls.Count} plugin(s) to {AppId} v{Version}: {string.Join(", ", urls)}");
+            var node = await CallAsync($"A2SStore.addPlugins({PluginsPayload(urls)})", SourcesTimeout, ct).ConfigureAwait(false);
+            if (node?["ok"]?.GetValue<bool>() != true)
+                throw new InvalidOperationException($"TV-Store did not take the plugins: {node?["error"]?.ToString() ?? "no reply"}");
+            var results = (node["results"] as JsonArray ?? new JsonArray())
+                .Select(r => new TvStorePluginResult(
+                    r?["url"]?.ToString() ?? string.Empty,
+                    r?["added"]?.GetValueKind() == JsonValueKind.True,
+                    r?["id"]?.ToString(),
+                    r?["name"]?.ToString(),
+                    r?["error"]?.ToString()))
+                .ToList();
+            Trace.WriteLine("[tvstore] the TV answered: " + string.Join("; ", results.Select(r => $"{r.Name ?? r.Url} {(r.Added ? "added" : r.Error)}")));
+            return results;
+        }
+
+        /// <summary>The array A2SStore.addPlugins takes: one https address per plugin, nothing else.</summary>
+        public static string PluginsPayload(System.Collections.Generic.IReadOnlyList<string> urls)
+        {
+            var good = urls.Select(Apps2Samsung.Plugins.StorePluginFile.HttpsUrl).Where(u => u.Length > 0).Distinct().ToList();
+            if (good.Count == 0)
+                throw new ArgumentException("A plugin's address must start with https://.", nameof(urls));
+            return JsonSerializer.Serialize(good.Select(u => new { url = u }).ToList());
         }
 
         /// <summary>How long the person at the TV may take over the restore question: it shows what the backup holds first.</summary>

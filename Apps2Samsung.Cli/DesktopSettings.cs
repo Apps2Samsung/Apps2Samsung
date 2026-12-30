@@ -14,6 +14,7 @@ public sealed class DesktopSettings
 {
     private const string RenamesKey = "PackageIdRenamesJson";
     private const string UserSourcesKey = "UserSourcesJson";
+    private const string PluginsKey = "PluginsJson";
     private const string InstalledVariantsKey = "InstalledVariantsJson";
 
     private readonly string _path;
@@ -91,6 +92,14 @@ public sealed class DesktopSettings
     {
         get => Get(UserSourcesKey);
         set => Set(UserSourcesKey, value ?? string.Empty, "the source");
+    }
+
+    /// <summary>The plugins added by address and the switches (Core <c>StorePluginSettings</c>), the
+    /// desktop's list: a plugin turned off here is off there and the other way round.</summary>
+    public string PluginsJson
+    {
+        get => Get(PluginsKey);
+        set => Set(PluginsKey, value ?? string.Empty, "the plugin");
     }
 
     /// <summary>The launcher icon chosen per app (Core <c>CustomIconPackagePatcher</c>): the desktop's

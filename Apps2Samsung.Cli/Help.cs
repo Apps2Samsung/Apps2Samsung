@@ -29,6 +29,7 @@ public static class Help
           tvstore status --tv <ip>     TV-Store's setup check: installed, version, what Host PC IP means for it
           tvstore log --tv <ip>        save TV-Store's own log from the TV (TV-Store open on the TV)
           tvstore sources --tv <ip>    hand your signed repositories to TV-Store; the TV asks before adding each
+          tvstore plugins --tv <ip>    hand the plugins you added to TV-Store; the TV asks before adding each
           leftovers --tv <ip>          the packages left in the TV's install staging folder; --clear deletes
                                        them, --delete <file> one file (the toolbox's Install leftovers)
           installer-probe --tv <ip>    which app type the TV's own installer gives each kind of app (reads
@@ -41,6 +42,8 @@ public static class Help
                                        there is one, --channel stable|beta picks which releases count
           sources [add|remove ...]     your own sources: a GitHub repository, a release, a .wgt/.tpk link or a
                                        .json feed, listed by `catalog` next to the community apps
+          plugins [on|off|add|remove]  plugins: a space of its own in the catalog, made by its maker; from the
+                                       catalog (on until turned off) or added by the address of its file
           icons [set|reset ...]        your own launcher icon for an app: a PNG that goes into the package at
                                        every install of it
           apk <file.apk|code>          what an Android app is, who signed it and whether it can run on a TV
@@ -404,6 +407,29 @@ public static class Help
         here too.
         """;
 
+    private const string Plugins = """
+        usage: apps2samsung-cli plugins [--json]
+               apps2samsung-cli plugins on <id> [--yes]
+               apps2samsung-cli plugins off <id>
+               apps2samsung-cli plugins add <https address of a plugin file>
+               apps2samsung-cli plugins remove <id>
+               apps2samsung-cli tvstore plugins --tv <ip> [id ...]
+
+        A plugin gives one catalog category a space of its own, in its maker's words and colours.
+        The maker keeps one JSON file at an address of their own; nothing about any one plugin is
+        built into Apps2Samsung. The list and the switches are the desktop app's (Settings >
+        Plugins, shared through its settings.json).
+
+        A plugin of the catalog is on until you turn it off. Off leaves its apps out of `catalog`.
+        A plugin you add by its address is off until you turn it on, and `plugins on` asks for
+        --yes: nobody at Apps2Samsung has looked at it. Turned off, an added plugin changes nothing.
+
+        A plugin may bring code of its own. That code never runs here: only on the TV, in TV-Store,
+        in a closed frame. `tvstore plugins` hands the plugins you added to TV-Store by their
+        address; the TV shows what each is and asks the person at it before adding it. The catalog's
+        plugins need no sending: TV-Store reads the same catalog.
+        """;
+
     private const string Sources = """
         usage: apps2samsung-cli sources [--json]
                apps2samsung-cli sources add <link> [--name <name>] [--category <id>] [--partner]
@@ -572,6 +598,7 @@ public static class Help
         "menu" => Menu,
         "catalog" or "search" or "apps" => Catalog,
         "sources" or "source" => Sources,
+        "plugins" or "plugin" => Plugins,
         "icons" or "icon" => Icons,
         "apk" => Apk,
         "tv" => Tv,
