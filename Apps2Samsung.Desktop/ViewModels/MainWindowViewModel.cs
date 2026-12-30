@@ -564,7 +564,7 @@ namespace Apps2Samsung.ViewModels
             if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
                 return;
             var found = AvailableDevices.Where(d => !string.IsNullOrWhiteSpace(d.IpAddress) && d.IpAddress != L("lblOther")).ToList();
-            var result = await new Views.TvPickerWindow(found, SelectedDevice, L, _localIps, PreferredLocalIp).ShowDialog<Views.TvPickerResult?>(desktop.MainWindow);
+            var result = await new Views.TvPickerWindow(found, SelectedDevice, L, _localIps, d => _packageHelper.PreferredLocalIp(d.IpAddress)).ShowDialog<Views.TvPickerResult?>(desktop.MainWindow);
             if (result is null)
                 return;
             if (result.Rescan)
@@ -772,6 +772,11 @@ namespace Apps2Samsung.ViewModels
             _updateDialogService = updateDialogService;
             _fileHelper = fileHelper;
             _settingsViewModel = settingsViewModel;
+            _settingsViewModel.Application.NetworkCardChoiceChanged += () =>
+            {
+                RefreshPreferredLocalIp();
+                UpdateTvCard();
+            };
             SubscribeToNetworkChanges();
             // Settings > Check: the same check as at startup, but it always speaks.
             _settingsViewModel.CheckForUpdatesHandler = () => CheckForUpdatesAsync(manual: true);
@@ -963,6 +968,10 @@ namespace Apps2Samsung.ViewModels
         partial void OnSelectedDeviceChanged(NetworkDevice? value)
         {
             _packageHelper.ClearInstallFailure();
+            // Read once per TV, not on every status line: the guide's Diagnose compares against them.
+            // Before the status line below, which names this machine's address toward this TV.
+            _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
             if (value?.IpAddress == L("lblOther"))
                 _ = PromptForManualIpAsync();
             else if (value != null && !value.DebugPortOpen && !string.IsNullOrWhiteSpace(value.IpAddress))
@@ -971,8 +980,6 @@ namespace Apps2Samsung.ViewModels
                 _ = ProbeTizenVersionAsync(value.IpAddress);
             RebuildCatalogRows();
 
-            // Read once per TV, not on every status line: the guide's Diagnose compares against them.
-            _localIps = _packageHelper.LocalIps();
             RefreshCanExecuteChanged();
             AppSettings.Default.TvIp = value?.IpAddress ?? string.Empty;
             AppSettings.Default.Save();
@@ -994,7 +1001,7 @@ namespace Apps2Samsung.ViewModels
         /// </summary>
         private void UpdateTvCard()
         {
-            var localIp = PreferredLocalIp;
+            var localIp = _preferredLocalIp;
             var device = SelectedDevice;
             TvCardState state;
             if (IsLoadingDevices)
@@ -1028,11 +1035,34 @@ namespace Apps2Samsung.ViewModels
             OpenTvGuideCommand.NotifyCanExecuteChanged();
         }
 
-        // The address to name in a message: the card the user picked in Settings, else the first
-        // interface we have. Empty only means "say nothing about the IP", never 127.0.0.1.
-        private string? PreferredLocalIp => string.IsNullOrEmpty(AppSettings.Default.LocalIp)
-            ? _localIps.FirstOrDefault()
-            : AppSettings.Default.LocalIp;
+        private string? _preferredLocalIp;
+
+        private void RefreshPreferredLocalIp()
+        {
+            _preferredLocalIp = _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
+            // What Core is given as this machine's address (the Jellyfin dev-logs shim): the same one.
+            AppSettings.Default.LocalIp = _preferredLocalIp ?? string.Empty;
+            RefreshLocalIpHint();
+        }
+
+        // Settings, Advanced: the line under the network card choice.
+        private void RefreshLocalIpHint()
+        {
+            var settings = _settingsViewModel?.Application;
+            if (settings is null)
+                return;
+            var device = SelectedDevice;
+            var tvIp = device is null || device.IpAddress == L("lblOther") ? null : device.IpAddress;
+            var picked = AppSettings.Default.LocalIpPicked == true;
+            var pickedIp = AppSettings.Default.PickedLocalIp;
+            var onPickedNetwork = string.IsNullOrEmpty(tvIp) || string.IsNullOrEmpty(pickedIp)
+                || !_networkService.IsDifferentSubnet(pickedIp, tvIp);
+            var (text, warn) = Apps2Samsung.Services.NetworkCardHint.Describe(new(
+                picked, AppSettings.Default.SavedNetworkInterfaceName, pickedIp, tvIp, device?.DeviceName,
+                _preferredLocalIp, settings.CardNameOf(_preferredLocalIp), onPickedNetwork), L);
+            settings.LocalIpHint = text;
+            settings.LocalIpHintWarn = warn;
+        }
 
         /// <summary>The route pill on the card: "via TV-Store relay" / "relay off"; empty for a direct TV.</summary>
         [ObservableProperty]
@@ -1077,6 +1107,7 @@ namespace Apps2Samsung.ViewModels
                 case TvCardAction.CheckAgain:
                 case TvCardAction.Restarted:
                     _localIps = _packageHelper.LocalIps();
+                    RefreshPreferredLocalIp();
                     await _packageHelper.RefreshDeviceAsync(device);
                     _packageHelper.ClearInstallFailure();
                     SetStatus(IsSelectedDeviceReady ? "Ready" : DeviceNotReadyStatusKey(device));
@@ -1145,6 +1176,8 @@ namespace Apps2Samsung.ViewModels
         {
             await _settingsViewModel.Application.RefreshNetworkInterfacesAsync();
             _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
+            UpdateTvCard();
         }
 
         // The SDB engine reuses one connection per TV; after a sleep that connection follows a route
@@ -1163,7 +1196,7 @@ namespace Apps2Samsung.ViewModels
             try
             {
                 Trace.WriteLine(ScanDiagnostics.Describe(
-                    AppSettings.Default.LocalIp,
+                    _preferredLocalIp,
                     _networkService.GetLocalIPAddress(),
                     _localIps,
                     AvailableDevices.Where(d => d.IpAddress != L("lblOther"))));
@@ -1921,13 +1954,7 @@ namespace Apps2Samsung.ViewModels
                 var label = string.IsNullOrWhiteSpace(SelectedDevice.DisplayText)
                     ? SelectedDevice.IpAddress
                     : SelectedDevice.DisplayText;
-                // This computer's IP: the interface chosen in Settings, else whatever the OS routes out of.
-                var localIp = AppSettings.Default.LocalIp;
-                if (string.IsNullOrWhiteSpace(localIp))
-                {
-                    try { localIp = _networkService.GetLocalIPAddress(); }
-                    catch { localIp = null; }
-                }
+                var localIp = _packageHelper.PreferredLocalIp(SelectedDevice.IpAddress);
                 var vm = new DeviceInfoViewModel(_tizenInstaller, SelectedDevice.IpAddress, label, SelectedDevice.DebugPortOpen, localIp);
                 var window = new Views.DeviceInfoWindow(vm);
                 await window.ShowDialog(desktop.MainWindow);
@@ -2198,9 +2225,12 @@ namespace Apps2Samsung.ViewModels
 
         // Actionable status-bar message for a TV that was detected but isn't installable yet
         // (debug port closed). The classification is shared with the mobile head (Core).
-        private static string DeviceNotReadyStatusKey(NetworkDevice device) =>
+        // Compared with the address this machine has toward that TV, the one its card and guide name.
+        private string DeviceNotReadyStatusKey(NetworkDevice device) =>
             TizenDeviceReadiness.MessageKey(
-                TizenDeviceReadiness.WhyNotReady(device, AppSettings.Default.LocalIp));
+                TizenDeviceReadiness.WhyNotReady(device, ReferenceEquals(device, SelectedDevice)
+                    ? _preferredLocalIp
+                    : _packageHelper.PreferredLocalIp(device.IpAddress)));
 
 
         // True once the release list holds something other than the always-present
