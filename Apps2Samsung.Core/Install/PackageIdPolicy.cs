@@ -69,6 +69,15 @@ namespace Apps2Samsung.Install
             }
 
             var remembered = hasTv ? PackageIdRenameStore.Find(config.PackageIdRenamesJson, policy.TvDuid, originalPackageId) : null;
+            // The record is kept per TV and original package id, and an app and its forks share that
+            // id. A rename made for one catalog file is not the other's: the original reinstalled
+            // under the id derived for a fork's file is then taken for that fork, and offered its updates.
+            if (remembered is not null && !PackageIdRenameStore.IsFor(remembered, policy.CatalogKey, Path.GetFileName(wgtPath)))
+            {
+                Trace.WriteLine($"[PackageId] The rename {remembered.OriginalPackageId} -> {remembered.NewPackageId} on this TV was made for " +
+                                $"{remembered.CatalogKey ?? remembered.PackageFile}, not for {policy.CatalogKey}; not reused.");
+                remembered = null;
+            }
             PackageIdRename? rename;
             if (remembered is not null)
             {
@@ -99,7 +108,8 @@ namespace Apps2Samsung.Install
 
             var (newAppId, _) = await WgtManifest.ReadIdsAsync(wgtPath);
             progress?.Invoke(ProgressText.Key("statusPackageIdRenamed", rename.OldId, rename.NewId));
-            if (hasTv && (remembered is null || !string.Equals(remembered.NewPackageId, rename.NewId, StringComparison.Ordinal) || string.IsNullOrEmpty(remembered.NewAppId)))
+            if (hasTv && (remembered is null || !string.Equals(remembered.NewPackageId, rename.NewId, StringComparison.Ordinal) || string.IsNullOrEmpty(remembered.NewAppId) ||
+                          (string.IsNullOrWhiteSpace(remembered.CatalogKey) && !string.IsNullOrWhiteSpace(policy.CatalogKey))))
             {
                 config.PackageIdRenamesJson = PackageIdRenameStore.Set(config.PackageIdRenamesJson, new PackageIdRenameRecord
                 {
@@ -109,6 +119,7 @@ namespace Apps2Samsung.Install
                     OriginalAppId = originalAppId,
                     NewAppId = newAppId,
                     PackageFile = Path.GetFileName(wgtPath),
+                    CatalogKey = string.IsNullOrWhiteSpace(policy.CatalogKey) ? null : policy.CatalogKey.Trim(),
                     RenamedAtUtc = DateTimeOffset.UtcNow,
                 });
             }
