@@ -1653,7 +1653,10 @@ namespace Apps2Samsung.ViewModels
                                 onSamsungLoginStarted: OnSamsungLoginStarted,
                                 installProgress: InstallProgressSink,
                                 catalogKey: Apps2Samsung.Install.PackageIdCollisions.CatalogKey(
-                                    SelectedRelease, SelectedAsset ?? SelectedRelease.Assets.FirstOrDefault()));
+                                    SelectedRelease, SelectedAsset ?? SelectedRelease.Assets.FirstOrDefault()),
+                                recordedInstallUtc: Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(
+                                    SelectedRelease, SelectedAsset ?? SelectedRelease.Assets.FirstOrDefault(),
+                                    AppSettings.Default.InstalledVariantsJson, SelectedDevice.IpAddress));
                         }
                         finally
                         {
@@ -1719,6 +1722,7 @@ namespace Apps2Samsung.ViewModels
                     icons: _catalogIcons);
                 vm.OnRequestClose += () => SelectedSection = Section.Install;
                 vm.UseUpdateAll((items, onItem, stop) => UpdateAllFromCatalogAsync(items, onItem, stop));
+                vm.UseMove(MoveToOwnIdAsync);
                 // Restore a TV (#1069) is the same queue; an app that is not on the TV installs the way an update does.
                 vm.UseRestore(UpdateAllFromCatalogAsync, (release, asset) => CollectUserSettingsAsync(release, asset));
                 InstalledAppsVm = vm;
@@ -1823,7 +1827,9 @@ namespace Apps2Samsung.ViewModels
                         onSamsungLoginStarted: OnSamsungLoginStarted,
                         installProgress: InstallProgressSink,
                         catalogKey: Apps2Samsung.Install.PackageIdCollisions.CatalogKey(release, asset),
-                        reportFailure: m => failure = m);
+                        reportFailure: m => failure = m,
+                        recordedInstallUtc: Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(
+                            release, asset, AppSettings.Default.InstalledVariantsJson, device.IpAddress));
                 }
                 finally
                 {
@@ -1867,6 +1873,66 @@ namespace Apps2Samsung.ViewModels
             SelectedAsset = asset;
             if (DownloadAndInstallCommand.CanExecute(null))
                 await DownloadAndInstallAsync();
+        }
+
+        /// <summary>
+        /// "Move to its own package id" from On the TV (#1276, Core <c>OwnIdMove</c>): the catalog file
+        /// is installed under the id its package declares, and only once the TV lists it there is the
+        /// old copy removed. A failed install leaves the TV and the remembered rename as they were.
+        /// </summary>
+        private async Task MoveToOwnIdAsync(Apps2Samsung.Install.OwnIdMove.Plan plan, string appName)
+        {
+            if (SelectedDevice is not { } device || string.IsNullOrWhiteSpace(device.IpAddress))
+                return;
+
+            var renamesBefore = AppSettings.Default.PackageIdRenamesJson;
+            AppSettings.Default.InstallUnderOwnPackageId = true;
+            try
+            {
+                await UpdateFromCatalogAsync(plan.Release, plan.Asset);
+            }
+            finally
+            {
+                AppSettings.Default.InstallUnderOwnPackageId = false;
+            }
+
+            IReadOnlyList<InstalledApp>? onTv = null;
+            try
+            {
+                onTv = await _tizenInstaller.GetInstalledAppsAsync(device.IpAddress);
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[OwnIdMove] The TV's list could not be read after the install: {ex.Message}");
+            }
+
+            if (!Apps2Samsung.Install.OwnIdMove.Landed(plan, onTv))
+            {
+                // Not there under its own id: the old copy stays, and so does what says which app it is.
+                Trace.WriteLine($"[OwnIdMove] {plan.OwnAppId} is not on the TV after the install; {plan.OldAppId} is left where it is.");
+                AppSettings.Default.PackageIdRenamesJson = renamesBefore;
+                AppSettings.Default.Save();
+                // A failed install has said why on this line; only the unread list is news.
+                if (onTv is null)
+                    StatusBar = string.Format(L("statusOwnIdMoveUnchecked"), appName);
+                else
+                    Trace.WriteLine("[OwnIdMove] " + string.Format(L("statusOwnIdMoveNotInstalled"), appName));
+                return;
+            }
+
+            try
+            {
+                var verdict = await _tizenInstaller.UninstallAndCheckAsync(device.IpAddress, plan.OldAppId);
+                Trace.WriteLine($"[OwnIdMove] {plan.OwnAppId} is on the TV; the old copy {plan.OldAppId}: {verdict.Outcome} {verdict.Reply}");
+                StatusBar = verdict.Outcome == Apps2Samsung.Sdb.UninstallOutcome.Kept
+                    ? string.Format(L("statusOwnIdMoveOldKept"), appName, plan.OldAppId)
+                    : string.Format(L("statusOwnIdMoved"), appName);
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[OwnIdMove] Removing the old copy {plan.OldAppId} failed: {ex.Message}");
+                StatusBar = string.Format(L("statusOwnIdMoveOldKept"), appName, plan.OldAppId);
+            }
         }
 
         [RelayCommand]

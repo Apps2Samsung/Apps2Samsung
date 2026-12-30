@@ -80,11 +80,14 @@ namespace Apps2Samsung.Helpers.Core
                 return null;
             }
         }
+        /// <param name="recordedInstallUtc">When this app last installed this catalog file on this TV
+        /// (InstalledAppUpdates.RecordedInstallOf): an update then lands on the copy the TV has, also
+        /// when that copy sits under another file's package id.</param>
         /// <param name="catalogKey">The catalog entry the package is from (PackageIdCollisions.CatalogKey), which a
         /// colliding package's new id is derived from (#1028); null for a picked file.</param>
         /// <param name="reportFailure">Update all (#1067): no Installation complete window, and a failure goes here
         /// instead of an error dialog, so the run goes on to the next app. Questions (Developer Mode, removing a copy) still ask.</param>
-        public async Task<bool> InstallPackageAsync(string? packagePath, NetworkDevice selectedDevice, CancellationToken cancellationToken, ProgressCallback? progress = null, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null, string? catalogKey = null, Action<string>? reportFailure = null)
+        public async Task<bool> InstallPackageAsync(string? packagePath, NetworkDevice selectedDevice, CancellationToken cancellationToken, ProgressCallback? progress = null, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null, string? catalogKey = null, Action<string>? reportFailure = null, DateTimeOffset? recordedInstallUtc = null)
         {
             if (string.IsNullOrEmpty(packagePath) || !File.Exists(packagePath))
             {
@@ -224,7 +227,8 @@ namespace Apps2Samsung.Helpers.Core
                     progress,
                     onSamsungLoginStarted,
                     installProgress: installProgress,
-                    catalogKey: catalogKey);
+                    catalogKey: catalogKey,
+                    recordedInstallUtc: recordedInstallUtc);
 
                 if (result.Success && reportFailure is not null)
                     return true;

@@ -27,6 +27,13 @@ public static class CatalogStore
 	public static Func<IReadOnlyList<(GitHubRelease Release, Asset Asset)>, Task<IReadOnlyList<UpdateAllOutcome>>>? UpdateAll { get; set; }
 
 	/// <summary>
+	/// "Move to its own package id" (#1276): installs this file under the id its package declares,
+	/// forgetting the rename remembered for the TV, and answers whether the install went through;
+	/// set by the Install tab once it is up. Removing the old copy is On the TV's part.
+	/// </summary>
+	public static Func<GitHubRelease, Asset, Task<(bool Installed, string? Why)>>? InstallUnderOwnId { get; set; }
+
+	/// <summary>
 	/// Restore a TV (#1069): the same run as <see cref="UpdateAll"/>, worded as a restore; set by the
 	/// Install tab once it is up.
 	/// </summary>

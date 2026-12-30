@@ -164,6 +164,7 @@ public partial class InstallerPage : ContentPage
 		InstallLinkInbox.Subscribe(link => _ = InstallLinkHandler.HandleAsync(link, Navigation, this));
 		CatalogStore.UpdateAll = items => UpdateAllAsync(items);
 		CatalogStore.Restore = items => UpdateAllAsync(items, restore: true);
+		CatalogStore.InstallUnderOwnId = InstallUnderOwnIdAsync;
 		CatalogStore.UpdatesChanged += () => MainThread.BeginInvokeOnMainThread(ShowUpdatesRow);
 
 		await MobileSettings.InitAsync();
@@ -1173,7 +1174,8 @@ public partial class InstallerPage : ContentPage
 				{
 					await _installer.InstallAsync(tvIp, wgtPath, cert, SetStatus, SetStep, cancel.Token,
 						confirmRemove: () => ConfirmRemoveAsync(appName),
-						packageId: new PackageIdPolicy(cert.Duid, newPackageId, ownPackageId, catalogKey),
+						packageId: new PackageIdPolicy(cert.Duid, newPackageId, ownPackageId, catalogKey,
+							custom ? null : Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(release, asset, MobileSettings.InstalledVariantsJson, tvIp, cert.Duid)),
 						confirmReplace: ConfirmReplaceAsync,
 						renamed: r => rename = r);
 					break;
@@ -1316,6 +1318,26 @@ public partial class InstallerPage : ContentPage
 	/// that app. A package that gains root is left for its own Update (it needs its confirmation).
 	/// Ends with one alert that says what was updated and why anything was not.
 	/// </summary>
+	// One install under the package's own id, for On the TV's "Move to its own package id" (#1276).
+	// Run as a queue of one, so it answers whether it went through instead of ending on its own sheet.
+	private async Task<(bool Installed, string? Why)> InstallUnderOwnIdAsync(GitHubRelease release, Asset asset)
+	{
+		// A queue leaves out the question a root package asks first; such an app is moved from its catalog sheet.
+		if (_busy || _tv.Selected is null || release.IsRoot)
+			return (false, null);
+		var run = new BatchRun { Index = 0, Count = 1 };
+		_batch = run;
+		try
+		{
+			await InstallAsync(release, asset, null, ownPackageId: true);
+		}
+		finally
+		{
+			_batch = null;
+		}
+		return (run.Succeeded, run.Failure);
+	}
+
 	private async Task<IReadOnlyList<UpdateAllOutcome>> UpdateAllAsync(IReadOnlyList<(GitHubRelease Release, Asset Asset)> items, bool restore = false)
 	{
 		var outcomes = new List<UpdateAllOutcome>();

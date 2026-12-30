@@ -654,4 +654,43 @@ public class InstalledJellyfinUpdatesTests
         Assert.Equal(CatalogVersionState.UpdateAvailable, match!.State);
         Assert.Null(match.VariantName);
     }
+    // When this head installed exactly this catalog file on this TV: what an install is given so
+    // it lands on the copy the TV has under another file's id (PackageIdPolicy.RecordedInstallUtc).
+    [Fact]
+    public void RecordedInstallOf_IsThisFileOnThisTv_AndNotAForksFileOfTheSameName()
+    {
+        const string id = "xvvl3S1TT1.TizenTubeStandalone";
+        var original = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "v2.1.2", SourceUrl = "https://github.com/reisxd/TizenTube",
+            Assets = new List<Asset> { new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.1.2", AppId = id } },
+        };
+        var forks = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "community-1402", HasVariants = true, SourceUrl = "https://github.com/numbereleven-a/TizenTube-old-tizen",
+            Assets = new List<Asset> { new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 6+", CatalogRepo = "whoisjayd/TizenTube" } },
+        };
+        var at = DateTimeOffset.Parse("2026-12-26T01:08:00+00:00");
+        var installs = Apps2Samsung.Packaging.InstalledVariantStore.Set(null, new Apps2Samsung.Packaging.InstalledVariantRecord
+        {
+            TvIp = "192.168.1.233", TvDuid = "ZPCB2NS2NOFBY", AppId = id, CatalogApp = "TizenTube", PackageFile = "TizenTubeCobalt.wgt", Source = "official", InstalledAtUtc = at,
+        });
+
+        Assert.Equal(at, InstalledAppUpdates.RecordedInstallOf(original, original.Assets[0], installs, "192.168.1.233"));
+        // The TV changed address: its DUID still names it.
+        Assert.Equal(at, InstalledAppUpdates.RecordedInstallOf(original, original.Assets[0], installs, "192.168.1.9", "ZPCB2NS2NOFBY"));
+        // The fork's file has the same name and id; the record has no variant label, the fork's app has variants.
+        Assert.Null(InstalledAppUpdates.RecordedInstallOf(forks, forks.Assets[0], installs, "192.168.1.233"));
+        // Another TV's record says nothing about this one.
+        Assert.Null(InstalledAppUpdates.RecordedInstallOf(original, original.Assets[0], installs, "192.168.1.50"));
+        Assert.Null(InstalledAppUpdates.RecordedInstallOf(original, original.Assets[0], null, "192.168.1.233"));
+        Assert.Null(InstalledAppUpdates.RecordedInstallOf(null, null, installs, "192.168.1.233"));
+
+        // A record from another source (a signed repository) is not the official catalog's file.
+        var fromRepo = Apps2Samsung.Packaging.InstalledVariantStore.Set(null, new Apps2Samsung.Packaging.InstalledVariantRecord
+        {
+            TvIp = "192.168.1.233", AppId = id, CatalogApp = "TizenTube", PackageFile = "TizenTubeCobalt.wgt", Source = "repo-1", InstalledAtUtc = at,
+        });
+        Assert.Null(InstalledAppUpdates.RecordedInstallOf(original, original.Assets[0], fromRepo, "192.168.1.233"));
+    }
 }

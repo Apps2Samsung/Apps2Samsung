@@ -228,7 +228,8 @@ namespace Apps2Samsung.Services
             Action? onSamsungLoginStarted = null,
             bool? wasAlreadyInstalled = null,
             IProgress<int>? installProgress = null,
-            string? catalogKey = null)
+            string? catalogKey = null,
+            DateTimeOffset? recordedInstallUtc = null)
         {
             // wasAlreadyInstalled is no longer needed: PackageInstaller reads the TV's app list itself
             // before it decides what a failed install may clean up.
@@ -241,6 +242,7 @@ namespace Apps2Samsung.Services
                 SourcePackage = packageUrl,
                 InstallProgress = installProgress,
                 CatalogKey = catalogKey,
+                RecordedInstallUtc = recordedInstallUtc,
             };
 
             try
@@ -326,7 +328,8 @@ namespace Apps2Samsung.Services
                             deviceInfo.Duid,
                             AppSettings.Default.InstallUnderNewPackageId,
                             AppSettings.Default.InstallUnderOwnPackageId,
-                            run.CatalogKey),
+                            run.CatalogKey,
+                            run.RecordedInstallUtc),
                         confirmReplace: collision => ConfirmReplaceAsync(run, collision),
                         renamed: rename =>
                         {
@@ -1370,6 +1373,9 @@ namespace Apps2Samsung.Services
 
             /// <summary>The catalog entry the package is from, which a colliding package's new id is derived from (#1028).</summary>
             public string? CatalogKey { get; init; }
+
+            /// <summary>When this app last installed this catalog file on this TV (PackageIdPolicy.RecordedInstallUtc).</summary>
+            public DateTimeOffset? RecordedInstallUtc { get; init; }
 
             /// <summary>The rename the first attempt applied, if any; the result says why when another app had the id (#1028).</summary>
             public Apps2Samsung.Packaging.PackageIdRename? Rename { get; set; }

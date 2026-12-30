@@ -344,7 +344,8 @@ public static class InstallCommand
                 stage: null,
                 ct: ct,
                 confirmRemove: () => Task.FromResult(s.Options.AllowRemove),
-                packageId: new PackageIdPolicy(duid, s.Options.NewId, s.Options.OwnId, PackageIdCollisions.CatalogKey(release, asset)),
+                packageId: new PackageIdPolicy(duid, s.Options.NewId, s.Options.OwnId, PackageIdCollisions.CatalogKey(release, asset),
+                    Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(release, asset, s.Desktop.InstalledVariantsJson, tvIp, duid)),
                 confirmReplace: _ => Task.FromResult(s.Options.Replace),
                 renamed: r => rename = r);
 

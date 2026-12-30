@@ -27,8 +27,17 @@ namespace Apps2Samsung.Install
     /// <see cref="TvDuid"/> (a TV that does not hand its DUID out) still gets the automatic rename,
     /// only nothing is remembered; the derived id finds the renamed copy again by itself.
     /// </para>
+    /// <para>
+    /// <see cref="RecordedInstallUtc"/> is when this head last installed this very catalog file on
+    /// this TV (<c>InstalledAppUpdates.RecordedInstallOf</c>), null when it has no record of that. An
+    /// Apps2Samsung from before 3.3.4 put every file of a package id under the id it had remembered
+    /// for the first, so the original of an app can sit under the id made for a fork's file. With
+    /// the record, an install of the original lands on that copy again: its tile, its data. Without
+    /// it the install would go under the package's own id, as a second tile next to the old copy.
+    /// </para>
     /// </summary>
-    public sealed record PackageIdPolicy(string TvDuid, bool NewId = false, bool OwnId = false, string? CatalogKey = null);
+    public sealed record PackageIdPolicy(string TvDuid, bool NewId = false, bool OwnId = false, string? CatalogKey = null,
+        DateTimeOffset? RecordedInstallUtc = null);
 
     public static class PackageIds
     {
@@ -72,7 +81,18 @@ namespace Apps2Samsung.Install
             // The record is kept per TV and original package id, and an app and its forks share that
             // id. A rename made for one catalog file is not the other's: the original reinstalled
             // under the id derived for a fork's file is then taken for that fork, and offered its updates.
-            if (remembered is not null && !PackageIdRenameStore.IsFor(remembered, policy.CatalogKey, Path.GetFileName(wgtPath)))
+            var landsOnMisplacedCopy = false;
+            if (remembered is not null && !PackageIdRenameStore.IsFor(remembered, policy.CatalogKey, Path.GetFileName(wgtPath)) &&
+                await IsMisplacedCopyOfAsync(wgtPath, remembered, policy, installed))
+            {
+                // The copy the TV has under that id is this file, put there before a rename was kept
+                // to its own catalog file. The update goes onto it: one tile, and the app keeps its
+                // data. The record stays as it is, so the TV's list goes on reading it the same way.
+                Trace.WriteLine($"[PackageId] The copy under {remembered.NewPackageId} on this TV is {policy.CatalogKey} (installed {policy.RecordedInstallUtc:u}, " +
+                                $"after the rename of {remembered.RenamedAtUtc:u} made for {remembered.PackageFile}); installing onto that copy.");
+                landsOnMisplacedCopy = true;
+            }
+            else if (remembered is not null && !PackageIdRenameStore.IsFor(remembered, policy.CatalogKey, Path.GetFileName(wgtPath)))
             {
                 Trace.WriteLine($"[PackageId] The rename {remembered.OriginalPackageId} -> {remembered.NewPackageId} on this TV was made for " +
                                 $"{remembered.CatalogKey ?? remembered.PackageFile}, not for {policy.CatalogKey}; not reused.");
@@ -115,6 +135,8 @@ namespace Apps2Samsung.Install
 
             var (newAppId, _) = await WgtManifest.ReadIdsAsync(wgtPath);
             progress?.Invoke(ProgressText.Key("statusPackageIdRenamed", rename.OldId, rename.NewId));
+            if (landsOnMisplacedCopy)
+                return rename;
             if (hasTv && (remembered is null || !string.Equals(remembered.NewPackageId, rename.NewId, StringComparison.Ordinal) || string.IsNullOrEmpty(remembered.NewAppId) ||
                           (string.IsNullOrWhiteSpace(remembered.CatalogKey) && !string.IsNullOrWhiteSpace(policy.CatalogKey))))
             {
@@ -131,6 +153,31 @@ namespace Apps2Samsung.Install
                 });
             }
             return rename;
+        }
+
+        /// <summary>
+        /// Whether the app the TV has under <paramref name="remembered"/>'s id is the file now being
+        /// installed, although the rename was made for another catalog file. The same reading as
+        /// <c>InstalledAppUpdates</c> makes for the TV's app list: an old record (no catalog file on
+        /// it, never left out for another file yet), this head's own record of installing this file
+        /// on this TV after that rename, and a copy on the TV that is not newer than this file (a
+        /// newer one is another build that went over it since, the fork).
+        /// </summary>
+        private static async Task<bool> IsMisplacedCopyOfAsync(string wgtPath, PackageIdRenameRecord remembered, PackageIdPolicy policy,
+            IReadOnlyList<InstalledApp>? installed)
+        {
+            if (policy.OwnId || policy.NewId || installed is null || policy.RecordedInstallUtc is not { } recorded)
+                return false;
+            if (!string.IsNullOrWhiteSpace(remembered.CatalogKey) || remembered.DeclinedAtUtc is not null || recorded <= remembered.RenamedAtUtc)
+                return false;
+            var copy = installed.FirstOrDefault(a => string.Equals(OwnIdMove.PackageOf(a.TizenId), remembered.NewPackageId, StringComparison.Ordinal));
+            if (copy is null)
+                return false;
+            // The TV has an app under the package's own id as well: that is where this file goes.
+            if (installed.Any(a => string.Equals(OwnIdMove.PackageOf(a.TizenId), remembered.OriginalPackageId, StringComparison.Ordinal)))
+                return false;
+            var version = (await WgtManifest.ReadPackageInfoAsync(wgtPath)).Version;
+            return !Apps2Samsung.Catalog.InstalledAppUpdates.IsHigher(copy.Version, version);
         }
 
         private sealed record Automatic(string NewId, string? CollidedWith);

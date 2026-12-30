@@ -256,6 +256,15 @@ namespace Apps2Samsung.ViewModels
                     viewModels.Add(new InstalledAppViewModel(apps[i]));
                 }
 
+                // An app under another catalog file's id can be moved to its own (#1276). Asked once
+                // every row is known: the move is not offered while another app holds that id.
+                if (_move is not null)
+                {
+                    foreach (var row in viewModels)
+                        row.CanMoveToOwnId = _matches.TryGetValue(row.App.TizenId, out var rowMatch) &&
+                                             Apps2Samsung.Install.OwnIdMove.For(row.App, rowMatch, apps) is not null;
+                }
+
                 // The list as it is now, written down for this TV; apps gone since last time are offered again (#1069).
                 SnapshotTv(apps, catalog, removed);
 
@@ -351,6 +360,33 @@ namespace Apps2Samsung.ViewModels
                 return;
             // A TV on the beta line (#1191) is updated to the beta, not back to the stable version.
             await _update(match.Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(match));
+        }
+
+        private Func<Apps2Samsung.Install.OwnIdMove.Plan, string, Task>? _move;
+
+        /// <summary>How "Move to its own package id" (#1276) installs and removes: the main window's install flow.</summary>
+        public void UseMove(Func<Apps2Samsung.Install.OwnIdMove.Plan, string, Task> move) => _move = move;
+
+        /// <summary>
+        /// Installs an app that sits under another catalog file's package id again under its own,
+        /// then removes the old copy. The TV keeps an app's data with its package id, so the app
+        /// starts empty: asked first, with that said.
+        /// </summary>
+        [RelayCommand]
+        private async Task MoveToOwnId(InstalledApp? app)
+        {
+            if (app is null || IsBusy || _move is null || !_matches.TryGetValue(app.TizenId, out var match))
+                return;
+            if (Apps2Samsung.Install.OwnIdMove.For(app, match, Apps.Select(a => a.App)) is not { } plan)
+                return;
+
+            var confirm = await _dialogService.ShowConfirmationAsync(
+                string.Format("lblMoveToOwnIdTitle".Localized(), app.DisplayName),
+                string.Format("lblMoveToOwnIdBody".Localized(), app.DisplayName, TvLabel,
+                    Apps2Samsung.Install.OwnIdMove.PackageOf(plan.OldAppId), Apps2Samsung.Install.OwnIdMove.PackageOf(plan.OwnAppId)),
+                "lblMoveToOwnIdYes".Localized(), "lblCancel".Localized(), destructive: true);
+            if (confirm)
+                await _move(plan, app.DisplayName);
         }
 
         /// <summary>Reloads the catalog and the TV's list, then says how many apps have a newer version (#820).</summary>
@@ -602,6 +638,10 @@ namespace Apps2Samsung.ViewModels
         {
             App = app;
         }
+
+        /// <summary>The app sits under another catalog file's package id and its own is free: the row's menu offers the move (#1276).</summary>
+        [ObservableProperty]
+        private bool canMoveToOwnId;
 
         // ---- a removed app (#1033): what the line under its name opens ----
         public bool IsRemoved => App.IsRemoved;
