@@ -54,7 +54,7 @@
 				<StackPanel Margin="16,14" Spacing="10">
 					<TextBlock Classes="hint" Text="{l:Localize hintPluginAdd}" TextWrapping="Wrap"/>
 					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-						<TextBox Classes="clean" Text="{Binding Address}" Watermark="https://"/>
+						<TextBox Classes="clean" Text="{Binding Address}"/>
 						<Button Grid.Column="1" Classes="soft" Content="{l:Localize lblPluginAdd}" Command="{Binding AddCommand}"/>
 					</Grid>
 					<TextBlock Classes="hint" Text="{Binding Status}" TextWrapping="Wrap"

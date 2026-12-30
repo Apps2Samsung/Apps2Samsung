@@ -37,7 +37,7 @@
                     <VerticalStackLayout Spacing="8">
                         <Label Text="{l:Localize lblPluginAddTitle}" FontSize="16" FontAttributes="Bold" />
                         <Label Style="{StaticResource RowHint}" Text="{l:Localize hintPluginAdd}" FontSize="12" LineBreakMode="WordWrap" />
-                        <Border Style="{StaticResource Field}"><Entry x:Name="AddressEntry" Keyboard="Url" Placeholder="https://" /></Border>
+                        <Border Style="{StaticResource Field}"><Entry x:Name="AddressEntry" Keyboard="Url" /></Border>
                         <Button x:Name="AddBtn" Text="{l:Localize lblPluginAdd}" Style="{StaticResource SoftButton}"
                                 HeightRequest="44" MinimumHeightRequest="44" Clicked="OnAddClicked" />
                         <Label x:Name="StatusLabel" Style="{StaticResource RowHint}" FontSize="12" LineBreakMode="WordWrap" IsVisible="False" />
