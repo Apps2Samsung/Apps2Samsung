@@ -98,6 +98,12 @@ whole thing.
   until you opt in.
 - **Your own sources**: add a GitHub repository, a release, a direct `.wgt`/`.tpk` link or a `.json`
   feed, and its apps sit in the catalog next to the community ones.
+- **Plugins**: a plugin gives one category of the catalog a space of its own, in its maker's words
+  and colours: a card in the catalog, and its apps behind it. Plugins of the catalog are on until
+  you turn them off under Settings > Plugins; add another by the address of its file. A maker
+  keeps one JSON file and needs no release of ours to change it:
+  [how to make one](https://github.com/Apps2Samsung/TV-Store/blob/main/docs/plugins.md), from a
+  [template](https://github.com/Apps2Samsung/plugin-template).
 - **Asks what an app needs**: an API key, a server address, a port, in a short form before the
   install, remembered for the next update. Jellyfin gets its server, auto-login, themes and plugins.
 - **Handles the certificate**: one Samsung sign-in, reused per TV; Public or Partner picked by what
@@ -152,6 +158,7 @@ apps2samsung-cli self-update                            # replace the CLI with t
 
 - [Quick start](../../wiki), [FAQ](../../wiki/FAQ), [Configuration and Jellyfin settings](../../wiki/Configuration),
   [Screenshots](../../wiki/Screenshots), [Alternative install methods](../../wiki/Alternatives), [Uninstall](../../wiki/Remove)
+- Plugins, for makers: [the file, the template and getting listed](https://github.com/Apps2Samsung/TV-Store/blob/main/docs/plugins.md)
 - Community `.wgt` builds and the catalog's manifests: [tizen-community-packages](https://github.com/Apps2Samsung/tizen-community-packages)
 - Orsay-based TVs (before 2015) are not supported.
 

@@ -812,7 +812,7 @@
       }
       .open-catalog {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 32px;
         margin-top: 64px;
       }
@@ -976,7 +976,8 @@
           text-align: left;
         }
         .setup-fields,
-        .tvstore-points {
+        .tvstore-points,
+        .open-catalog {
           grid-template-columns: 1fr 1fr;
           gap: 32px;
         }
@@ -1753,6 +1754,20 @@
               >Request or add an app</a
             >
           </div>
+          <div id="plugins">
+            <h3>A space of your own</h3>
+            <p>
+              A plugin gives your apps their own card and space in the catalog,
+              in your words and colours, on the TV, the desktop and the phone.
+              It is one JSON file you keep at your own address. People switch
+              plugins on or off under Settings &rarr; Plugins.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/Apps2Samsung/plugin-template"
+              >Make a plugin from the template</a
+            >
+          </div>
           <div>
             <h3>Your own repository</h3>
             <p>
@@ -2085,7 +2100,8 @@
             <p>
               The full catalog with search, pinned apps and what was added
               recently. Pick a version, press OK, and open the app when it's
-              done.
+              done. <a href="#plugins">Plugins</a> give a maker's apps a space
+              of their own.
             </p>
           </div>
           <div>
