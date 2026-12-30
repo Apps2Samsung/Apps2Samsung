@@ -772,13 +772,10 @@ namespace Apps2Samsung.ViewModels
             _updateDialogService = updateDialogService;
             _fileHelper = fileHelper;
             _settingsViewModel = settingsViewModel;
-            _settingsViewModel.Application.PropertyChanged += (_, e) =>
+            _settingsViewModel.Application.NetworkCardChoiceChanged += () =>
             {
-                if (e.PropertyName == nameof(AppSettingsViewModel.LocalIP))
-                {
-                    RefreshPreferredLocalIp();
-                    UpdateTvCard();
-                }
+                RefreshPreferredLocalIp();
+                UpdateTvCard();
             };
             SubscribeToNetworkChanges();
             // Settings > Check: the same check as at startup, but it always speaks.
@@ -1045,6 +1042,26 @@ namespace Apps2Samsung.ViewModels
             _preferredLocalIp = _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
             // What Core is given as this machine's address (the Jellyfin dev-logs shim): the same one.
             AppSettings.Default.LocalIp = _preferredLocalIp ?? string.Empty;
+            RefreshLocalIpHint();
+        }
+
+        // Settings, Advanced: the line under the network card choice.
+        private void RefreshLocalIpHint()
+        {
+            var settings = _settingsViewModel?.Application;
+            if (settings is null)
+                return;
+            var device = SelectedDevice;
+            var tvIp = device is null || device.IpAddress == L("lblOther") ? null : device.IpAddress;
+            var picked = AppSettings.Default.LocalIpPicked == true;
+            var pickedIp = AppSettings.Default.PickedLocalIp;
+            var onPickedNetwork = string.IsNullOrEmpty(tvIp) || string.IsNullOrEmpty(pickedIp)
+                || !_networkService.IsDifferentSubnet(pickedIp, tvIp);
+            var (text, warn) = Apps2Samsung.Services.NetworkCardHint.Describe(new(
+                picked, AppSettings.Default.SavedNetworkInterfaceName, pickedIp, tvIp, device?.DeviceName,
+                _preferredLocalIp, settings.CardNameOf(_preferredLocalIp), onPickedNetwork), L);
+            settings.LocalIpHint = text;
+            settings.LocalIpHintWarn = warn;
         }
 
         /// <summary>The route pill on the card: "via TV-Store relay" / "relay off"; empty for a direct TV.</summary>

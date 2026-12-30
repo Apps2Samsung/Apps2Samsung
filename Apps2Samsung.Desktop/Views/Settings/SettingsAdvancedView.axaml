@@ -15,6 +15,10 @@
 				          ItemsSource="{Binding NetworkInterfaces}"
 				          SelectedItem="{Binding SelectedNetworkInterface, Mode=TwoWay}"
 				          DisplayMemberBinding="{Binding DisplayText}"/>
+				<!-- which address this PC has for the selected TV; amber when it needs a look -->
+				<TextBlock Classes="hint" Text="{Binding LocalIpHint}" IsVisible="{Binding !LocalIpHintWarn}"/>
+				<TextBlock Classes="hint" Text="{Binding LocalIpHint}" IsVisible="{Binding LocalIpHintWarn}"
+				           Foreground="{DynamicResource WarnBrush}"/>
 			</StackPanel>
 			<Border Classes="rowline"/>
 			<StackPanel Spacing="6" Margin="14,10">

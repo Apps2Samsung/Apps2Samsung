@@ -413,6 +413,22 @@ namespace Apps2Samsung.ViewModels
             InstallToUsb = AppSettings.Default.InstallToUsb;
         }
 
+        /// <summary>The line under the network card choice: this PC's address for the selected TV.</summary>
+        [ObservableProperty]
+        private string localIpHint = string.Empty;
+
+        [ObservableProperty]
+        private bool localIpHintWarn;
+
+        /// <summary>Raised when the list of cards was read again or the user picked an entry: the
+        /// main window then works out this PC's address for the selected TV and the line above.</summary>
+        public event Action? NetworkCardChoiceChanged;
+
+        /// <summary>The name of the card an address is on, empty when it is on none of the listed ones.</summary>
+        public string CardNameOf(string? address) =>
+            string.IsNullOrEmpty(address) ? string.Empty
+                : NetworkInterfaces.FirstOrDefault(i => i.IpAddress == address)?.Name ?? string.Empty;
+
         // True while LoadNetworkInterfacesAsync restores the selection: a programmatic pick must
         // not overwrite the card the user chose (see OnSelectedNetworkInterfaceChanged).
         private bool _restoringNetworkInterfaces;
@@ -484,6 +500,7 @@ namespace Apps2Samsung.ViewModels
                     {
                         _restoringNetworkInterfaces = false;
                     }
+                    NetworkCardChoiceChanged?.Invoke();
                 });
             }
             catch (Exception ex)
@@ -846,6 +863,7 @@ namespace Apps2Samsung.ViewModels
             AppSettings.Default.PickedLocalIp = value.IpAddress;
             AppSettings.Default.Save();
             LocalIP = value.IpAddress;
+            NetworkCardChoiceChanged?.Invoke();
         }
 
         partial void OnSelectedLanguageChanged(LanguageOption? value)
