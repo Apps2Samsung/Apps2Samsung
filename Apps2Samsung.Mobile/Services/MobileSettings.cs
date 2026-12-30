@@ -21,6 +21,7 @@ public static class MobileSettings
 	private const string KeyShowBeta = "show_beta_versions";
 	private const string KeyShowClosedSource = "show_closed_source_apps";
 	private const string KeyUserSources = "user_sources_json";
+	private const string KeyPlugins = "plugins_json";
 	private const string KeyInstalledOrder = "installed_apps_order";
 	private const string KeyManualDuids = "manual_duids";
 	private const string KeySkipDevModeChecks = "skip_devmode_checks";
@@ -107,6 +108,14 @@ public static class MobileSettings
 	{
 		get => Preferences.Get(KeyUserSources, string.Empty);
 		set => Preferences.Set(KeyUserSources, value ?? string.Empty);
+	}
+
+	/// <summary>Plugins (TV-Store#206): the ones added by address and the switches, Core
+	/// <c>StorePluginSettings</c> as JSON.</summary>
+	public static string PluginsJson
+	{
+		get => Preferences.Get(KeyPlugins, string.Empty);
+		set => Preferences.Set(KeyPlugins, value ?? string.Empty);
 	}
 
 	/// <summary>How On the TV orders the apps (#888); largest first until the user picks another.</summary>

@@ -127,6 +127,12 @@ public partial class InstallerPage : ContentPage
 				_ = LoadCatalogAsync();
 				return;
 			}
+			// A plugin switched, added or removed under Settings > Plugins while this tab was hidden.
+			if (_drawnPlugins != MobileSettings.PluginsJson)
+			{
+				await MobilePlugins.RefreshAsync();
+				RebuildCatalog();
+			}
 			// Show adult (18+) apps / Show root apps changed from another tab's ⋯ while this one was hidden (#850).
 			if (_listedAdult != MobileSettings.ShowAdultApps || _listedRoot != MobileSettings.ShowRootApps
 				|| _listedClosedSource != MobileSettings.ShowClosedSourceApps || _listedBeta != MobileSettings.ShowBetaVersions)
@@ -242,6 +248,7 @@ public partial class InstallerPage : ContentPage
 			_catalogFailed = result.Failed;
 			_catalogSavedAt = result.SavedAt;
 			_catalogWatcher.MarkShown();
+			await MobilePlugins.RefreshAsync();
 			RebuildCatalog();
 			if (changes.Any)
 				SetStatus(changes.Describe(L10n.Get));
@@ -287,6 +294,8 @@ public partial class InstallerPage : ContentPage
 		try { _manifest = await _catalog.GetManifestAsync(); }
 		catch (Exception ex) { System.Diagnostics.Trace.WriteLine($"[installer] Manifest for previews failed: {ex.Message}"); }
 
+		// The catalog just named its plugins: their files are read before the list is drawn.
+		await MobilePlugins.RefreshAsync();
 		RebuildCatalog();
 		_uiReady = true;
 		return result;
@@ -312,6 +321,11 @@ public partial class InstallerPage : ContentPage
 	private bool _listedBeta;
 	// The user's own sources (UserSources) the catalog was last read with; a change reloads it.
 	private string _loadedSources = string.Empty;
+
+	// Plugins (TV-Store#206): the settings the list was last drawn with, and the category of the
+	// plugin whose space is open (null on the groups).
+	private string _drawnPlugins = string.Empty;
+	private string? _openSpace;
 	// The last install on the selected TV failed: the card stays amber until the TV changes or the next install starts.
 	private bool _installFailed;
 
@@ -342,7 +356,9 @@ public partial class InstallerPage : ContentPage
 		_listedClosedSource = MobileSettings.ShowClosedSourceApps;
 		_listedBeta = MobileSettings.ShowBetaVersions;
 		// With Show closed-source apps off a grouped app keeps only its open-source variants (#1016).
-		foreach (var release in CommunityAppList.Visible(_allReleases, _listedAdult, _listedRoot, _listedClosedSource))
+		// The apps of a catalog plugin that is turned off are out as well (TV-Store#206).
+		var hidden = Apps2Samsung.Plugins.StorePlugins.HiddenCategories(MobilePlugins.Entries);
+		foreach (var release in Apps2Samsung.Plugins.StorePlugins.Visible(CommunityAppList.Visible(_allReleases, _listedAdult, _listedRoot, _listedClosedSource), hidden))
 		{
 			if (!HasSeveralReleases(release.Name))
 				listed.Add(release);
@@ -372,8 +388,44 @@ public partial class InstallerPage : ContentPage
 		}
 
 		var listed = ListedReleases();
-		var groups = CatalogGroups.Build(listed, _query, _expanded, L10n.Get, _favorites);
+		_drawnPlugins = MobileSettings.PluginsJson;
+
+		// Plugins (TV-Store#206): a plugin that is on stands in the Hubs row as a card and its apps
+		// are behind it, not among the groups. A search finds them all, and leaves an open space.
+		var spaces = Apps2Samsung.Plugins.StorePlugins.Spaces(MobilePlugins.Entries)
+			.Select(e => (Plugin: e.Plugin!, Apps: listed.Where(r => string.Equals(AppCategories.Clean(r.Category), e.Plugin!.Category, StringComparison.OrdinalIgnoreCase)).ToList()))
+			.Where(s => s.Apps.Count > 0)
+			.ToList();
+		var searching = _query.Length > 0;
+		if (searching)
+			_openSpace = null;
+		if (_openSpace is not null)
+		{
+			var open = spaces.FirstOrDefault(s => s.Plugin.Category == _openSpace);
+			if (open.Plugin is not null)
+			{
+				CatalogList.Add(SpaceView(open.Plugin, open.Apps));
+				CatalogFoot.Text = string.Empty;
+				return;
+			}
+			// The plugin was turned off or left the catalog: back to the groups.
+			_openSpace = null;
+		}
+		var behind = spaces.Select(s => s.Plugin.Category).ToHashSet(StringComparer.OrdinalIgnoreCase);
+		var grouped = searching || behind.Count == 0 ? listed : listed.Where(r => !behind.Contains(AppCategories.Clean(r.Category))).ToList();
+		var groups = CatalogGroups.Build(grouped, _query, _expanded, L10n.Get, _favorites);
 		var any = false;
+		if (!searching && spaces.Count > 0)
+		{
+			any = true;
+			CatalogList.Add(new Label
+			{
+				Text = L10n.Get("lblHubs"), FontSize = 15, FontAttributes = FontAttributes.Bold,
+				TextColor = DesignTheme.ColorOf("Muted"), Margin = new Thickness(4, 8, 4, 0),
+			});
+			foreach (var space in spaces)
+				CatalogList.Add(PluginCard(space.Plugin, space.Apps.Count));
+		}
 		foreach (var group in groups)
 		{
 			if (group.Rows.Count == 0)
@@ -417,6 +469,146 @@ public partial class InstallerPage : ContentPage
 			CatalogFoot.Text += " " + newer;
 		if (SavedCatalogCopy.Notice(_catalogSavedAt, L10n.Get) is { } savedCopy)
 			CatalogFoot.Text += " " + savedCopy;
+	}
+
+	// A plugin's card in the Hubs row, in its maker's colours: a tap opens its space.
+	private View PluginCard(Apps2Samsung.Plugins.StorePlugin plugin, int apps)
+	{
+		var count = string.Format(L10n.Get("lblPluginApps"), apps);
+		var text = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center };
+		text.Add(new Label { Text = plugin.Name, FontSize = 16, FontAttributes = FontAttributes.Bold, TextColor = MobilePlugins.ColorOf(plugin, "text"), LineBreakMode = LineBreakMode.TailTruncation });
+		text.Add(new Label
+		{
+			Text = plugin.Tagline.Length > 0 ? plugin.Tagline + " · " + count : count, FontSize = 12,
+			TextColor = MobilePlugins.ColorOf(plugin, "muted"), LineBreakMode = LineBreakMode.WordWrap,
+		});
+		if (plugin.Badge.Length > 0)
+			text.Add(new Border
+			{
+				StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 999 },
+				BackgroundColor = MobilePlugins.ColorOf(plugin, "panel"), Padding = new Thickness(8, 2), Margin = new Thickness(0, 4, 0, 0),
+				HorizontalOptions = LayoutOptions.Start,
+				Content = new Label { Text = plugin.Badge, FontSize = 11, TextColor = MobilePlugins.ColorOf(plugin, "accent") },
+			});
+		var grid = new Grid
+		{
+			ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) },
+			ColumnSpacing = 12,
+		};
+		grid.Add(MobilePlugins.MarkTile(plugin, plugin.Mark.Length > 0 ? plugin.Mark : plugin.Name[..1].ToUpperInvariant(), 44), 0, 0);
+		grid.Add(text, 1, 0);
+		var card = new Border
+		{
+			Stroke = new SolidColorBrush(MobilePlugins.ColorOf(plugin, "accent")), StrokeThickness = 1.5,
+			StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "ground"), Padding = new Thickness(14), Content = grid,
+		};
+		var tap = new TapGestureRecognizer();
+		tap.Tapped += (_, _) =>
+		{
+			_openSpace = plugin.Category;
+			RebuildCatalog();
+		};
+		card.GestureRecognizers.Add(tap);
+		return card;
+	}
+
+	// A plugin's space: the way back, its mark, name and words, and its apps, all in its maker's
+	// colours. A row opens the app's sheet, as anywhere in the catalog.
+	private View SpaceView(Apps2Samsung.Plugins.StorePlugin plugin, List<GitHubRelease> apps)
+	{
+		var ink = MobilePlugins.ColorOf(plugin, "text");
+		var muted = MobilePlugins.ColorOf(plugin, "muted");
+		var accent = MobilePlugins.ColorOf(plugin, "accent");
+
+		var back = new Border
+		{
+			StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 999 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "panel"), Padding = new Thickness(14, 8), HorizontalOptions = LayoutOptions.Start,
+			Content = new Label { Text = "‹ " + L10n.Get("lblPluginBack"), FontSize = 13, TextColor = ink },
+		};
+		var leave = new TapGestureRecognizer();
+		leave.Tapped += (_, _) =>
+		{
+			_openSpace = null;
+			RebuildCatalog();
+		};
+		back.GestureRecognizers.Add(leave);
+
+		var words = new VerticalStackLayout { Spacing = 4 };
+		words.Add(new Label { Text = L10n.Get("lblPluginInApps2Samsung"), FontSize = 11, TextColor = muted });
+		words.Add(new Label { Text = plugin.Name, FontSize = 24, FontAttributes = FontAttributes.Bold, TextColor = ink });
+		if (plugin.Description.Length > 0)
+			words.Add(new Label { Text = plugin.Description, FontSize = 13, LineBreakMode = LineBreakMode.WordWrap, TextColor = MobilePlugins.ColorOf(plugin, "body") });
+		if (plugin.Runtime is { } runtime)
+			words.Add(new Label { Text = string.Format(L10n.Get("lblPluginNeedsRuntime"), runtime.Name), FontSize = 13, LineBreakMode = LineBreakMode.WordWrap, TextColor = accent });
+		if (plugin.HasScript)
+			words.Add(new Label { Text = L10n.Get("lblPluginCodeTvOnly"), FontSize = 12, LineBreakMode = LineBreakMode.WordWrap, TextColor = muted });
+		var head = new Grid
+		{
+			ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) },
+			ColumnSpacing = 14,
+		};
+		head.Add(MobilePlugins.MarkTile(plugin, plugin.Mark.Length > 0 ? plugin.Mark : plugin.Name[..1].ToUpperInvariant(), 56), 0, 0);
+		head.Add(words, 1, 0);
+
+		var rows = new VerticalStackLayout();
+		var first = true;
+		foreach (var release in apps.OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase))
+		{
+			if (!first)
+				rows.Add(new BoxView { HeightRequest = 1, Margin = new Thickness(16, 0, 0, 0), Color = MobilePlugins.ColorOf(plugin, "panelFocus") });
+			first = false;
+			var subline = SublineFor(release);
+			var text = new VerticalStackLayout
+			{
+				Spacing = 1, VerticalOptions = LayoutOptions.Center,
+				Children =
+				{
+					new Label { Text = release.Name, FontAttributes = FontAttributes.Bold, TextColor = ink, LineBreakMode = LineBreakMode.TailTruncation },
+					new Label { Text = subline, FontSize = 12, TextColor = muted, LineBreakMode = LineBreakMode.TailTruncation },
+				},
+			};
+			var row = new Grid
+			{
+				ColumnDefinitions = { new ColumnDefinition(44), new ColumnDefinition(GridLength.Star) },
+				ColumnSpacing = 12, Padding = new Thickness(16, 11), MinimumHeightRequest = 52,
+			};
+			row.Add(AppTile(release, _icons), 0, 0);
+			row.Add(text, 1, 0);
+			var open = new TapGestureRecognizer();
+			open.Tapped += async (_, _) => await OpenAppAsync(release, subline);
+			row.GestureRecognizers.Add(open);
+			rows.Add(row);
+		}
+
+		var body = new VerticalStackLayout { Spacing = 14 };
+		body.Add(back);
+		body.Add(head);
+		body.Add(new Label
+		{
+			Text = $"{(plugin.Heading.Length > 0 ? plugin.Heading : plugin.Name)} · {apps.Count}", FontSize = 13, FontAttributes = FontAttributes.Bold, TextColor = muted,
+		});
+		body.Add(new Border
+		{
+			StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "panel"), Content = rows,
+		});
+		return new Border
+		{
+			StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 14 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "ground"), Padding = new Thickness(16), Content = body,
+		};
+	}
+
+	// The phone's back button inside a plugin's space leaves the space, not the app.
+	protected override bool OnBackButtonPressed()
+	{
+		if (_openSpace is null)
+			return base.OnBackButtonPressed();
+		_openSpace = null;
+		RebuildCatalog();
+		return true;
 	}
 
 	private static Border GroupBorder(View content) => new()

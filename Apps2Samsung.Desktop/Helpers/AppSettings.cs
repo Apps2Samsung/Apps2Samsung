@@ -149,6 +149,9 @@ namespace Apps2Samsung.Helpers
         // Sources the user added themselves (UserSources): JSON array of { name, url, category, partner },
         // listed in the catalog next to the manifest's providers on every load.
         public string UserSourcesJson { get; set; } = "";
+        // Plugins (TV-Store#206): the ones added by address and the switches, Core StorePluginSettings
+        // as JSON. The CLI reads and writes the same key.
+        public string PluginsJson { get; set; } = "";
         // When on, the in-app update check offers beta (pre-release) versions too, and downloads that
         // beta, not the older stable. Off by default on desktop (stable channel).
         public bool IncludeBetaUpdates { get; set; } = false;

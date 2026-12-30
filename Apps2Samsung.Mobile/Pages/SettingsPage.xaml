@@ -148,6 +148,21 @@
                             <shapes:Path Grid.Column="2" Style="{StaticResource Chevron}" Data="M1,1 L7,6.5 L1,12" />
                         </Grid>
                         <BoxView Style="{StaticResource HubDivider}" />
+                        <!-- Plugins (TV-Store#206): the spaces made by their makers, each with its switch -->
+                        <Grid Style="{StaticResource HubRow}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPluginsTapped" />
+                            </Grid.GestureRecognizers>
+                            <Border Style="{StaticResource HubTile}" BackgroundColor="{DynamicResource TileIptvColor}">
+                                <shapes:Path Style="{StaticResource HubIcon}" Data="M9,3 L9,7 M15,3 L15,7 M6,7 L18,7 L18,12 A6,6 0 0 1 6,12 Z M12,18 L12,21" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                <Label Text="{l:Localize lblPlugins}" FontSize="16" />
+                                <Label Text="{l:Localize summaryPlugins}" Style="{StaticResource HubSummary}" />
+                            </VerticalStackLayout>
+                            <shapes:Path Grid.Column="2" Style="{StaticResource Chevron}" Data="M1,1 L7,6.5 L1,12" />
+                        </Grid>
+                        <BoxView Style="{StaticResource HubDivider}" />
                         <Grid Style="{StaticResource HubRow}">
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnLanguageTapped" />

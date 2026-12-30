@@ -64,6 +64,8 @@ namespace Apps2Samsung.Views
             MainWindowViewModel? watched = null;
             void OnVmChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
             {
+                if (e.PropertyName == nameof(MainWindowViewModel.OpenSpace) && sender is MainWindowViewModel spaceVm)
+                    PaintSpace(spaceVm.OpenSpace);
                 if (e.PropertyName != nameof(MainWindowViewModel.IsCategoryOpen) || sender is not MainWindowViewModel vm)
                     return;
                 if (vm.IsCategoryOpen)
@@ -84,6 +86,32 @@ namespace Apps2Samsung.Views
             // While the Remote section is up the keyboard is the remote: tunnel, so the arrows and
             // Enter reach the TV before a focused sidebar or toolbar button takes them.
             AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
+        }
+
+        // The brushes a catalog row reads, and the plugin colour each becomes inside a space.
+        private static readonly string[] SpaceBrushes = { "SurfaceBrush", "InkBrush", "MutedBrush", "HairBrush" };
+
+        /// <summary>
+        /// A plugin's space (TV-Store#206) in its maker's colours: the ground behind the list, and
+        /// the brushes the rows inside read, set as resources on the border around the catalog.
+        /// Leaving the space takes them away again, and the theme's own show through.
+        /// </summary>
+        private void PaintSpace(MainWindowViewModel.PluginCard? space)
+        {
+            foreach (var key in SpaceBrushes)
+                SpaceGround.Resources.Remove(key);
+            if (space is null)
+            {
+                SpaceGround.Background = null;
+                SpaceGround.Padding = default;
+                return;
+            }
+            SpaceGround.Background = space.Ground;
+            SpaceGround.Padding = new Avalonia.Thickness(16);
+            SpaceGround.Resources["SurfaceBrush"] = space.Panel;
+            SpaceGround.Resources["InkBrush"] = space.Ink;
+            SpaceGround.Resources["MutedBrush"] = space.Muted;
+            SpaceGround.Resources["HairBrush"] = space.PanelFocus;
         }
 
         /// <summary>

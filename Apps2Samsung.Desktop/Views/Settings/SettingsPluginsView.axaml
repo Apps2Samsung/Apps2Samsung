@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Apps2Samsung.Extensions"
+             xmlns:viewModels="clr-namespace:Apps2Samsung.ViewModels"
+             x:Class="Apps2Samsung.Views.Settings.SettingsPluginsView"
+             x:DataType="viewModels:PluginsViewModel">
+	<!-- Settings > Plugins (TV-Store#206): every plugin with its switch, and adding one by the
+	     address of its file. A plugin that is on has a card and a space of its own in the catalog.
+	     Its own code is never run here: only on the TV, in TV-Store. -->
+	<StackPanel Spacing="16">
+		<TextBlock Classes="hint" Text="{l:Localize hintPlugins}" TextWrapping="Wrap"/>
+
+		<StackPanel Spacing="6">
+			<TextBlock Classes="grouptitle" Text="{l:Localize lblPlugins}"/>
+			<Border Classes="group">
+				<StackPanel>
+					<TextBlock Classes="hint" Margin="16,14" Text="{l:Localize lblPluginsNone}" TextWrapping="Wrap" IsVisible="{Binding HasNoPlugins}"/>
+					<ItemsControl ItemsSource="{Binding Rows}" IsVisible="{Binding HasPlugins}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="viewModels:PluginRow">
+								<StackPanel>
+									<Grid Classes="setting" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+										<Border Width="38" Height="38" CornerRadius="9" Background="{Binding MarkGround}" VerticalAlignment="Top">
+											<TextBlock Text="{Binding Mark}" FontWeight="Bold" FontSize="15" Foreground="{Binding MarkInk}"
+											           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+										</Border>
+										<StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+											<TextBlock Classes="settinglabel" Text="{Binding Name}"/>
+											<TextBlock Classes="hint" Text="{Binding Line}" TextWrapping="Wrap"/>
+											<TextBlock Classes="hint" Text="{Binding Tagline}" TextWrapping="Wrap" IsVisible="{Binding HasTagline}"/>
+											<TextBlock Classes="hint" Text="{l:Localize lblPluginCodeTvOnly}" TextWrapping="Wrap" IsVisible="{Binding HasCode}"/>
+											<TextBlock Classes="hint" Text="{Binding Error}" TextWrapping="Wrap" IsVisible="{Binding HasError}"/>
+											<TextBlock Classes="hint" Text="{Binding Url}" TextTrimming="CharacterEllipsis" Opacity="0.7" ToolTip.Tip="{Binding Url}"/>
+										</StackPanel>
+										<Button Grid.Column="2" Classes="link" Content="{l:Localize lblPluginRemove}" VerticalAlignment="Center"
+										        IsVisible="{Binding CanRemove}"
+										        Command="{Binding $parent[UserControl].((viewModels:PluginsViewModel)DataContext).RemoveCommand}"
+										        CommandParameter="{Binding}"/>
+										<ToggleSwitch Grid.Column="3" MinWidth="0" VerticalAlignment="Center" OnContent="" OffContent=""
+										              IsChecked="{Binding IsOn, Mode=TwoWay}" IsEnabled="{Binding CanSwitch}"/>
+									</Grid>
+									<Border Classes="rowline"/>
+								</StackPanel>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</StackPanel>
+			</Border>
+		</StackPanel>
+
+		<StackPanel Spacing="6">
+			<TextBlock Classes="grouptitle" Text="{l:Localize lblPluginAddTitle}"/>
+			<Border Classes="group">
+				<StackPanel Margin="16,14" Spacing="10">
+					<TextBlock Classes="hint" Text="{l:Localize hintPluginAdd}" TextWrapping="Wrap"/>
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+						<TextBox Classes="clean" Text="{Binding Address}"/>
+						<Button Grid.Column="1" Classes="soft" Content="{l:Localize lblPluginAdd}" Command="{Binding AddCommand}"/>
+					</Grid>
+					<TextBlock Classes="hint" Text="{Binding Status}" TextWrapping="Wrap"
+					           IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+				</StackPanel>
+			</Border>
+		</StackPanel>
+	</StackPanel>
+</UserControl>
