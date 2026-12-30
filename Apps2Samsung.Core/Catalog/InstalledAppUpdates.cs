@@ -122,7 +122,7 @@ namespace Apps2Samsung.Catalog
             // forks that share the original id are then told apart: tacplayer's derived id is not the
             // Jellyfin client's.
             var derived = DerivedMatches(app.TizenId, catalog);
-            if (derived.Count > 0)
+            if (derived.Count > 0 && !RecordedAsAnotherFile(app, catalogId, derived, candidates, packageIdRenamesJson, installedVariantsJson, tvIp, tvDuid))
                 candidates = derived;
             if (candidates.Count == 0)
                 return null;
@@ -232,6 +232,35 @@ namespace Apps2Samsung.Catalog
 
             var ownProvider = pool.Where(a => a.All(c => string.IsNullOrWhiteSpace(c.Asset.CatalogRepo))).ToList();
             return (ownProvider.Count > 0 ? ownProvider : pool).SelectMany(a => a).ToList();
+        }
+
+        /// <summary>
+        /// An app that sits under the id derived for one catalog file but is another file of the same
+        /// package id (a tester's TV, 2026-12: the original TizenTube under the id of a fork's file).
+        /// Before a rename record kept its catalog file, every install of a package id on a TV went
+        /// under the remembered id, whatever file it was. So with such a record, the install written
+        /// down after the rename says what is under that id. When that names a file of the candidates
+        /// by application id and none of the derived ones, the derived id says the wrong thing.
+        /// Not once the record was left out for another file (<c>DeclinedAtUtc</c>): an install after
+        /// that went under another id, and the one written down is no longer about this copy.
+        /// </summary>
+        private static bool RecordedAsAnotherFile(InstalledApp app, string catalogId,
+            List<(GitHubRelease Release, Asset Asset)> derived, List<(GitHubRelease Release, Asset Asset)> byId,
+            string? packageIdRenamesJson, string? installedVariantsJson, string? tvIp, string? tvDuid)
+        {
+            var rename = Apps2Samsung.Packaging.PackageIdRenameStore.RecordOf(packageIdRenamesJson, app.TizenId);
+            if (rename is null || !string.IsNullOrWhiteSpace(rename.CatalogKey))
+                return false;
+            var installed = Apps2Samsung.Packaging.InstalledVariantStore.Find(installedVariantsJson, tvIp, catalogId, tvDuid);
+            if (installed is null || string.IsNullOrWhiteSpace(installed.PackageFile) || installed.InstalledAtUtc <= rename.RenamedAtUtc)
+                return false;
+            if (rename.DeclinedAtUtc is { } declined && installed.InstalledAtUtc >= declined)
+                return false;
+
+            bool IsIt((GitHubRelease Release, Asset Asset) c) =>
+                (string.IsNullOrWhiteSpace(installed.CatalogApp) || string.Equals(c.Release.Name, installed.CatalogApp, StringComparison.OrdinalIgnoreCase)) &&
+                Apps2Samsung.Packaging.InstalledVariantStore.IsSameVariant(installed, c.Asset.FileName, c.Asset.Variant);
+            return !derived.Any(IsIt) && byId.Any(IsIt);
         }
 
         // What makes two catalog entries releases of one app: the same name from the same repository.
