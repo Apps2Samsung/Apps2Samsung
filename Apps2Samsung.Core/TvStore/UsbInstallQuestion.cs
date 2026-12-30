@@ -21,9 +21,9 @@ namespace Apps2Samsung.TvStore
     public static class UsbInstallQuestion
     {
         /// <summary>
-        /// A .wgt or a .tpk: both are handed to TV-Store for the drive. A .tpk there is an experiment
-        /// (TV-Store 0.3.61 and newer try it); when the TV does not take it, TV-Store installs it on
-        /// the TV's own storage and says so.
+        /// A .wgt or a .tpk: both are handed to TV-Store for the drive. TV-Store 0.3.67 and newer hand
+        /// a .tpk to the TV's installer the way a .wgt goes (appType 0), which is what a TV takes;
+        /// when the TV does not take it, TV-Store installs it on the TV's own storage and says so.
         /// </summary>
         public static bool CanGoOnUsb(string? fileName)
         {

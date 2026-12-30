@@ -514,7 +514,7 @@ public static class InstallCommand
 
         await s.Installer.CustomizeAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)));
 
-        // Only a .wgt is sent for the drive; the caller has already said so for anything else.
+        // A .wgt or a .tpk is sent for the drive; the caller has already said so for anything else.
         var usb = s.Options.Usb && UsbInstallQuestion.CanGoOnUsb(packagePath);
         TvStoreHandoffResult sent;
         try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: usb, install: usb); }
@@ -539,7 +539,9 @@ public static class InstallCommand
                     {
                         end.OnUsb
                             ? (end.Confirmed == true ? $"{appName} is installed on the USB drive of {tvIp}." : $"The TV took {appName} for the USB drive. Look for it on the TV's home screen: TV-Store could not check that it arrived.")
-                            : $"{appName} is installed on {tvIp}, but on the TV's own storage: the USB drive did not take it. TV-Store's log on the TV says why.",
+                            : upload.TpkOnOlderTvStore
+                                ? $"{appName} is installed on {tvIp}, but on the TV's own storage. TV-Store on this TV is older than 0.3.67, the first version that puts a .tpk on a USB drive. Update TV-Store on the TV, then install it again."
+                                : $"{appName} is installed on {tvIp}, but on the TV's own storage: the USB drive did not take it. TV-Store's log on the TV says why.",
                     });
             return s.Out.Fail($"TV-Store did not finish installing {appName} in time. Look at the TV: TV-Store has to stay open there while it installs.");
         }
@@ -595,7 +597,7 @@ public static class InstallCommand
         TvStoreUsbOffer.TvStoreTooOld => "--usb: TV-Store on this TV is too old to install to a USB drive (it needs 0.3.59 or newer), so the file installs on the TV's own storage. Update TV-Store and send it again.",
         TvStoreUsbOffer.SwitchedOff => "--usb: installing to a USB drive is off on this TV, so the file installs on the TV's own storage. In TV-Store on the TV, open Settings and turn on \"Install apps to a USB drive (experiment)\", then send it again.",
         TvStoreUsbOffer.NoDrive => "--usb: TV-Store sees no USB drive on this TV. Plug one in; TV-Store then offers it for the file that is waiting.",
-        TvStoreUsbOffer.NotAWgt => "--usb: TV-Store on this TV cannot put this package on a USB drive (a .tpk needs TV-Store 0.3.61 or newer), so it installs on the TV's own storage. Update TV-Store and send it again.",
+        TvStoreUsbOffer.NotAWgt => "--usb: TV-Store on this TV cannot put this package on a USB drive (a .tpk needs TV-Store 0.3.67 or newer), so it installs on the TV's own storage. Update TV-Store and send it again.",
         _ => null,
     };
 

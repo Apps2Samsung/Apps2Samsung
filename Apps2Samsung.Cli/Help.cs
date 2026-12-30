@@ -140,8 +140,9 @@ public static class Help
                                 first). Goes the --via tvstore way: only TV-Store can install to a
                                 drive. It installs by itself; without the switch or a drive the file
                                 waits on the TV for OK instead
-                                A .tpk on a drive is new and untried (TV-Store 0.3.61 or newer):
-                                when the TV does not take it there it installs on the TV's own storage
+                                A .tpk on a drive needs TV-Store 0.3.67 or newer on the TV: with an
+                                older one, or when the TV does not take it there, it installs on the
+                                TV's own storage
           -y, --yes             continue past pre-install warnings
           --allow-remove        allow removing the installed copy when only a remove-and-reinstall gets
                                 the new one on (erases the app's data on the TV)

@@ -6,7 +6,7 @@ namespace Apps2Samsung.Core.Tests.TvStore;
 public sealed class TvStoreUsbInstallTests
 {
     // The key itself stands in for its text, so a test reads which sentence was picked.
-    private static string Key(string k) => k.StartsWith("tvStoreSentBody", StringComparison.Ordinal) || k is "usbInstalledBody" or "usbInstalledUnchecked" or "usbInstalledInternal" or "usbInstallTimeout" ? k + " {0}" : k == "usbInstallFailed" ? k + " {0} {1}" : k;
+    private static string Key(string k) => k.StartsWith("tvStoreSentBody", StringComparison.Ordinal) || k is "usbInstalledBody" or "usbInstalledUnchecked" or "usbInstalledInternal" or "usbInstalledInternalTpkOld" or "usbInstallTimeout" ? k + " {0}" : k == "usbInstallFailed" ? k + " {0} {1}" : k;
 
     private static TvStoreHandoffResult Sent(bool? starts, string? why = null, bool opened = true) =>
         new(new TvStoreUploadResult("abc", "x.wgt", 1, "00", null, null, UsbEnabled: true, UsbDrives: 1, InstallStarts: starts, InstallWhyNot: why), opened);
@@ -27,6 +27,21 @@ public sealed class TvStoreUsbInstallTests
         var r = TvStoreUsbInstall.Describe(Sent(true), new TvStoreUploadOutcome("done", "usb", false, null), "App", Key);
         Assert.True(r.Installed);
         Assert.Equal("usbInstalledUnchecked App", r.Body);
+    }
+
+    private static TvStoreHandoffResult SentFile(string name, bool? tpk) =>
+        new(new TvStoreUploadResult("abc", name, 1, "00", null, null, UsbEnabled: true, UsbDrives: 1, InstallStarts: true, UsbTpk: tpk), true);
+
+    [Theory]
+    [InlineData("x.tpk", null, "usbInstalledInternalTpkOld App")]   // a TV-Store before 0.3.67: it never sent a .tpk the way a TV takes it
+    [InlineData("X.TPK", null, "usbInstalledInternalTpkOld App")]
+    [InlineData("x.tpk", true, "usbInstalledInternal App")]         // 0.3.67 and newer tried it the right way: the drive itself did not take it
+    [InlineData("x.wgt", null, "usbInstalledInternal App")]         // a .wgt went to a drive on the older ones too
+    public void A_tpk_that_ended_on_the_TVs_storage_names_an_older_TV_Store(string name, bool? tpk, string body)
+    {
+        var r = TvStoreUsbInstall.Describe(SentFile(name, tpk), new TvStoreUploadOutcome("done", "internal", null, null), "App", Key);
+        Assert.True(r.Installed);
+        Assert.Equal(body, r.Body);
     }
 
     [Fact]
