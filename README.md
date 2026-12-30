@@ -103,7 +103,7 @@ whole thing.
   you turn them off under Settings > Plugins; add another by the address of its file. A maker
   keeps one JSON file and needs no release of ours to change it:
   [how to make one](https://github.com/Apps2Samsung/TV-Store/blob/main/docs/plugins.md), from a
-  [template](https://github.com/Apps2Samsung/TV-Store/tree/main/docs/plugin-template).
+  [template](https://github.com/Apps2Samsung/plugin-template).
 - **Asks what an app needs**: an API key, a server address, a port, in a short form before the
   install, remembered for the next update. Jellyfin gets its server, auto-login, themes and plugins.
 - **Handles the certificate**: one Samsung sign-in, reused per TV; Public or Partner picked by what
