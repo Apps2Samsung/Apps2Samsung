@@ -24,6 +24,8 @@
   <!-- The test APKs of the TizenForge APK wrapper (#1262); see Apk/Fixtures/README.md. -->
   <ItemGroup>
     <None Include="Apk\Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The first plugin's file (TV-Store#206); TV-Store tests against the same one. -->
+    <None Include="Plugins\tizenforge.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Apps2Samsung.Core\Apps2Samsung.Core.csproj" />

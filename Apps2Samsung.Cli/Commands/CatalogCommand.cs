@@ -41,7 +41,9 @@ public static class CatalogCommand
 
         // Adult-only entries are left out unless asked for, as the apps do until the user opts in (#850).
         // Closed-source apps are listed, as in the apps by default (#1016), with a "closed source" flag.
-        IEnumerable<GitHubRelease> entries = CommunityAppList.Visible(catalog.Entries, s.Options.Adult);
+        // The apps of a plugin that was turned off are left out too (`plugins`).
+        IEnumerable<GitHubRelease> entries = Apps2Samsung.Plugins.StorePlugins.Visible(
+            CommunityAppList.Visible(catalog.Entries, s.Options.Adult), await PluginsCommand.HiddenAsync(s, ct));
         if (!string.IsNullOrWhiteSpace(s.Options.Category))
         {
             var id = AppCategories.Normalize(s.Options.Category);

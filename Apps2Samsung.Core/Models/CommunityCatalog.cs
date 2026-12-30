@@ -46,6 +46,15 @@ namespace Apps2Samsung.Models
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public Dictionary<string, string>? CategoryColors { get; set; }
 
+        /// <summary>
+        /// The plugins the catalog vouches for (TV-Store#206): each a space of its own for one
+        /// category, described by its maker in the file at its address. Null in a bundle built before
+        /// the field existed; written only when present, so the snapshot round-trips it into
+        /// resolved.json, where TV-Store reads it.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<CommunityCatalogPlugin>? Plugins { get; set; }
+
         public List<CommunityCatalogEntry> Apps { get; set; } = new();
 
         /// <summary>
@@ -57,6 +66,13 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public List<CommunityCatalogRemoved>? Removed { get; set; }
+    }
+
+    /// <summary>One entry of <c>plugins</c> in <c>catalog.json</c>: a plugin's id and where its maker keeps its file.</summary>
+    public sealed class CommunityCatalogPlugin
+    {
+        public string Id { get; set; } = "";
+        public string Url { get; set; } = "";
     }
 
     /// <summary>The <c>attribution</c> block of <c>catalog.json</c>: the name and link to credit the catalog with.</summary>

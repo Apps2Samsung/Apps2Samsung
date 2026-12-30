@@ -699,7 +699,7 @@ internal sealed class Menu
             _s.Out.Warn($"{catalog.FailedProviders} source(s) could not be read; their apps are missing from this list");
         _s.Out.Idle();
 
-        var apps = CommunityAppList.Visible(catalog.Entries, _s.Options.Adult)
+        var apps = Apps2Samsung.Plugins.StorePlugins.Visible(CommunityAppList.Visible(catalog.Entries, _s.Options.Adult), await PluginsCommand.HiddenAsync(_s, _ct))
             .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 

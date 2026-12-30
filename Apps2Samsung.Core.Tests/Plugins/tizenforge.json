@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "tizenforge",
+  "name": "TizenForge",
+  "by": "the TizenForge contributors",
+  "mark": "TF",
+  "tagline": "Android apps on your TV",
+  "description": "Android apps on your Samsung TV, and the tools around them. TizenForge is an independent project by the TizenForge contributors; TV-Store lists what they publish. It is experimental and tested on few TVs.",
+  "badge": "Experimental",
+  "category": "tizenforge",
+  "heading": "Tizen apps by TizenForge",
+  "colors": {
+    "ground": "#0D0F13",
+    "panel": "#1B1F27",
+    "panelFocus": "#262B36",
+    "accent": "#FF753A",
+    "accentStrong": "#FF591A",
+    "text": "#FFFFFF",
+    "body": "#C3C8D1",
+    "muted": "#A3A9B5",
+    "markGround": "#16181C"
+  },
+  "runtime": {
+    "packageId": "io.github.tizenforge.atl",
+    "name": "Android runtime",
+    "missing": "not on this TV yet. Android apps need it."
+  }
+}

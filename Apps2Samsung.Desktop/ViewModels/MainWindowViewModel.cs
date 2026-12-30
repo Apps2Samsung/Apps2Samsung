@@ -2407,6 +2407,7 @@ namespace Apps2Samsung.ViewModels
                             AppCategories.Use(catalog);
                             CatalogPreviews.Use(catalog);
                             CatalogSchema.Use(catalog);
+                            Apps2Samsung.Plugins.StorePlugins.Use(catalog);
                         }
                         DownloadStatsService.Stamp(apps, provider, await stats);
                         list.AddRange(apps);

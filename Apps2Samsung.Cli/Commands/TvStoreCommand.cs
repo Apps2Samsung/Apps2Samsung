@@ -19,6 +19,8 @@ public static class TvStoreCommand
             return await LogAsync(s, ct);
         if (s.Options.Arguments.FirstOrDefault() is "sources" or "source")
             return await SourcesAsync(s, ct);
+        if (s.Options.Arguments.FirstOrDefault() is "plugins" or "plugin")
+            return await PluginsCommand.SendAsync(s, ct);
         if (s.Options.Arguments.FirstOrDefault() is "status" or "check")
             return await StatusAsync(s, ct);
 

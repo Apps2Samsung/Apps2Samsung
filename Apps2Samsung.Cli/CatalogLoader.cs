@@ -85,6 +85,7 @@ public sealed class CatalogLoader
                     AppCategories.Use(catalog);
                     CatalogPreviews.Use(catalog);
                     CatalogSchema.Use(catalog);
+                    Apps2Samsung.Plugins.StorePlugins.Use(catalog);
                 }
             }
             else
