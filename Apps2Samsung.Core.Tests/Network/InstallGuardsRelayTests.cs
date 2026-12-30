@@ -92,6 +92,20 @@ public class InstallGuardsRelayTests
     }
 
     [Fact]
+    public void AutomaticAddressAndHostOnAnotherSubnetWarns()
+    {
+        var result = InstallGuards.Evaluate(Tv("192.168.2.99"), ThisPc, new SubnetsDiffer());
+        Assert.Contains(result.Guards, g => g.Kind == InstallGuardKind.SubnetMismatch);
+    }
+
+    [Fact]
+    public void AutomaticAddressMatchingHostDoesNotWarn()
+    {
+        var result = InstallGuards.Evaluate(Tv("192.168.1.20"), ThisPc, new SameSubnet());
+        Assert.Empty(result.Guards);
+    }
+
+    [Fact]
     public void NotReadyWithLoopbackIsTheTvsOwnServiceNotAMismatch()
     {
         var tv = Tv("127.0.0.1");

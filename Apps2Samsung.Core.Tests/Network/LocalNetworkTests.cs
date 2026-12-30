@@ -52,6 +52,15 @@ public class LocalNetworkTests
     }
 
     [Fact]
+    public void ATunnelWithAWideMaskDoesNotWinOverTheNetworkTheTvIsOn()
+    {
+        // Listed first, and 10.0.0.0/8 also contains the TV: the home network is the narrower one.
+        var networks = new[] { Net("10.8.0.2", 8, "tun0"), Net("10.0.1.20", 24, "wlan0"), Net("10.0.1.99", 24, "eth0") };
+        Assert.Equal("10.0.1.20", LocalNetwork.LocalIpFor(networks, "10.0.1.50"));
+        Assert.Equal("10.8.0.2", LocalNetwork.LocalIpFor(networks, "10.9.9.9"));
+    }
+
+    [Fact]
     public void LocalIpForPicksTheNetworkTheTvIsOn()
     {
         // Phone on home Wi-Fi and hosting a hotspot at the same time (Wi-Fi sharing).

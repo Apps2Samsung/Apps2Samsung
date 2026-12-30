@@ -21,6 +21,33 @@ public sealed class CliServices : IAsyncDisposable
     public HttpClient Http { get; }
     public InProcessSdbEngine Sdb { get; }
     public INetworkService Network { get; }
+    private string? _pickedCardIp;
+    /// <summary>
+    /// The address of the network card picked in the desktop's Settings, as that card is on this
+    /// machine now; empty when the desktop is on automatic, was never used, or the card is gone.
+    /// Read once per run.
+    /// </summary>
+    public string PickedCardIp
+    {
+        get
+        {
+            if (_pickedCardIp is not null)
+                return _pickedCardIp;
+            try
+            {
+                var cards = Desktop.SavedNetworkInterfaceName.Length == 0 || Desktop.LocalIpPicked == false
+                    ? Array.Empty<Apps2Samsung.Models.NetworkInterfaceOption>()
+                    : Network.GetNetworkInterfaceOptionsAsync().GetAwaiter().GetResult();
+                _pickedCardIp = Apps2Samsung.Services.NetworkCardChoice
+                    .Resolve(Desktop.LocalIpPicked, Desktop.SavedNetworkInterfaceName, cards).Address;
+            }
+            catch (Exception ex) when (ex is System.Net.NetworkInformation.NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or System.Net.Sockets.SocketException)
+            {
+                _pickedCardIp = string.Empty;
+            }
+            return _pickedCardIp;
+        }
+    }
     public CatalogLoader Catalog { get; }
     /// <summary>Signed repositories (#1018): adding one; the catalog loads them through <see cref="Catalog"/>.</summary>
     public Apps2Samsung.Catalog.Repositories.SignedRepositories Repositories { get; }
@@ -75,7 +102,7 @@ public sealed class CliServices : IAsyncDisposable
             ShowAllJellyfinVersions = options.AllVersions,
             ForceSamsungLogin = options.ForceLogin,
             ManualDuids = string.IsNullOrWhiteSpace(options.ManualDuids) ? Desktop.ManualDuids : options.ManualDuids,
-            LocalIp = options.LocalIp ?? Desktop.LocalIp,
+            LocalIp = options.LocalIp ?? string.Empty,
         };
 
         // Connections through Core's race (#1267): both address families, and a dead host known in seconds.

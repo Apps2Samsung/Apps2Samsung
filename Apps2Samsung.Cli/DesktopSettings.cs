@@ -28,6 +28,13 @@ public sealed class DesktopSettings
     /// <summary>The adapter IP picked in Settings, empty for "automatic".</summary>
     public string LocalIp => Get("LocalIp");
 
+    /// <summary>The name of the network card picked in the desktop's Settings (Advanced); see <see cref="LocalIpPicked"/>.</summary>
+    public string SavedNetworkInterfaceName => Get("SavedNetworkInterfaceName");
+
+    /// <summary>True: that card was picked. False: automatic. Null: a settings file from before the
+    /// choice existed (Core <c>NetworkCardChoice</c> then tells from the card's place in the list).</summary>
+    public bool? LocalIpPicked => Root["LocalIpPicked"] is JsonValue v && v.TryGetValue<bool>(out var picked) ? picked : null;
+
     /// <summary>The extra IP the desktop folds into its scan.</summary>
     public string UserCustomIp => Get("UserCustomIP");
 

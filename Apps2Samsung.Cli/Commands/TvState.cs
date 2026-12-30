@@ -1,6 +1,10 @@
 using Apps2Samsung.Design;
 using Apps2Samsung.Models;
 using Apps2Samsung.Sdb;
+using Apps2Samsung.Services;
+using Apps2Samsung.Interfaces;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 
 namespace Apps2Samsung.Cli.Commands;
 
@@ -25,6 +29,9 @@ public sealed record TvState(
     bool RelayDown = false,
     string? Problem = null)
 {
+    /// <summary>This machine's address toward this TV: what to type as Host PC IP on it.</summary>
+    public string? LocalIp { get; init; }
+
     public static TvState From(NetworkDevice d, string? localIp, IReadOnlyCollection<string>? localIps = null)
     {
         var ips = localIps ?? (localIp is null ? Array.Empty<string>() : new[] { localIp });
@@ -52,7 +59,7 @@ public sealed record TvState(
             string.Equals(d.DeveloperMode, "1", StringComparison.Ordinal), d.DeveloperIP,
             d.DebugPortOpen, ready, reason, d.MacAddress,
             card.ViaRelay ? "relay" : "direct", card.RelayDown,
-            ready ? null : problem.ToString());
+            ready ? null : problem.ToString()) { LocalIp = localIp };
     }
 
     public string Line()
@@ -70,23 +77,45 @@ public sealed record TvState(
 internal static class LocalIp
 {
     /// <summary>
-    /// This machine's LAN address, or null when it cannot be told: --local-ip, else the adapter picked
-    /// in the desktop app's Settings, else the default route (which on a VPN is the tunnel's address).
+    /// The explicit CLI address, otherwise the card picked in the desktop's Settings if present, or the address toward the TV.
     /// </summary>
-    public static string? Of(CliServices s)
+    public static string? Of(CliServices s, string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
-        if (!string.IsNullOrWhiteSpace(s.Config.LocalIp))
-            return s.Config.LocalIp;
-        try { return s.Network.GetLocalIPAddress(); } catch { return null; }
+        return Of(s.Network, s.Options.LocalIp, s.PickedCardIp, s.Desktop.UserCustomIp, tvIp, localIps);
     }
 
-    /// <summary>Every address this machine answers on, plus <see cref="Of"/>: what a TV's Host PC IP is compared against.</summary>
-    public static IReadOnlyCollection<string> All(CliServices s)
+    internal static string? Of(INetworkService network, string? typed, string? saved, string? customTvIp,
+        string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
-        var list = new List<string>();
-        try { list.AddRange(s.Network.GetRelevantLocalIPs().Select(ip => ip.ToString())); } catch { /* the one address below still counts */ }
-        if (Of(s) is { } one && !list.Contains(one))
-            list.Add(one);
-        return list;
+        typed = string.IsNullOrWhiteSpace(typed) ? null : typed.Trim();
+        if (typed is not null)
+            return typed;
+        var candidates = (localIps ?? All(network, typed, customTvIp)).ToList();
+        try
+        {
+            candidates.AddRange(network.GetRelevantLocalIPs(virtualScan: true)
+                .Select(ip => ip.ToString()).Where(ip => ip != customTvIp));
+        }
+        catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException) { }
+        return LocalAddress.ForTv(tvIp, saved, candidates, network.GetLocalIpOnSubnetOf);
+    }
+
+    /// <summary>Local addresses and the explicit CLI override, excluding the extra TV scan address.</summary>
+    public static IReadOnlyCollection<string> All(CliServices s) =>
+        All(s.Network, s.Options.LocalIp, s.Desktop.UserCustomIp);
+
+    internal static IReadOnlyCollection<string> All(INetworkService network, string? typed, string? customTvIp)
+    {
+        var addresses = new List<string>();
+        try
+        {
+            addresses.AddRange(network.GetRelevantLocalIPs().Select(ip => ip.ToString())
+                .Where(ip => ip != customTvIp));
+        }
+        catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException) { }
+        typed = string.IsNullOrWhiteSpace(typed) ? null : typed.Trim();
+        if (typed is not null && !addresses.Contains(typed))
+            addresses.Add(typed);
+        return addresses;
     }
 }

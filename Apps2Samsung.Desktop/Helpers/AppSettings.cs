@@ -56,8 +56,24 @@ namespace Apps2Samsung.Helpers
         // install to Partner signing even when the global PartnerSigning toggle is off. Runtime-only.
         [JsonIgnore]
         public bool RequiresPartnerSigning { get; set; }
+        /// <summary>
+        /// Runtime: this machine's address as the selected TV reaches it (the card picked in
+        /// Settings, else the network the TV is on). The main window keeps it up to date; the
+        /// Jellyfin dev-logs shim is built with it.
+        /// </summary>
         [JsonIgnore]
         public string LocalIp { get; set; } = "";
+
+        /// <summary>
+        /// Settings, Advanced, the network card: true for one card (its name is
+        /// <see cref="SavedNetworkInterfaceName"/>), false for automatic. Null in a settings file
+        /// from before the choice existed, until <c>NetworkCardChoice.Resolve</c> can tell.
+        /// </summary>
+        public bool? LocalIpPicked { get; set; }
+
+        /// <summary>Runtime: the picked card's address now; empty when automatic or while that card is gone.</summary>
+        [JsonIgnore]
+        public string PickedLocalIp { get; set; } = "";
         [JsonIgnore]
         public string TvIp { get; set; } = "";
         /// <summary>The catalog apps the user starred, by name, ';'-separated (#755 favorites).</summary>

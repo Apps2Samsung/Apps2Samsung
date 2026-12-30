@@ -7,7 +7,6 @@ public static class ScanCommand
     public static async Task<int> RunAsync(CliServices s, CancellationToken ct)
     {
         s.Out.Progress("Scanning the network for Samsung TVs…");
-        var localIp = LocalIp.Of(s);
         var found = await TizenDeveloperInfo.ScanAsync(s.Network, ct, s.Options.Virtual);
         if (found.Count == 0 && !s.Options.Virtual)
         {
@@ -16,7 +15,10 @@ public static class ScanCommand
             found = await TizenDeveloperInfo.ScanAsync(s.Network, ct, virtualScan: true);
         }
         var localIps = LocalIp.All(s);
-        var tvs = found.Select(d => TvState.From(d, localIp, localIps)).OrderBy(t => t.Ip, StringComparer.Ordinal).ToList();
+        var perTv = found.Select(d => (Device: d, LocalIp: LocalIp.Of(s, d.IpAddress, localIps))).ToList();
+        var addresses = perTv.Select(t => t.LocalIp).Distinct().ToList();
+        var localIp = addresses.Count == 1 ? addresses[0] : null;
+        var tvs = perTv.Select(t => TvState.From(t.Device, t.LocalIp, localIps)).OrderBy(t => t.Ip, StringComparer.Ordinal).ToList();
 
         var text = new List<string>();
         if (tvs.Count == 0)

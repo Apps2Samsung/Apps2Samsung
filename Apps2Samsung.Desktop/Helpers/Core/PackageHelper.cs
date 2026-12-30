@@ -14,6 +14,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -148,7 +150,7 @@ namespace Apps2Samsung.Helpers.Core
                 new InstallGuardOptions
                 {
                     LocalIps = localIps,
-                    ConfiguredLocalIp = AppSettings.Default.LocalIp,
+                    ConfiguredLocalIp = PreferredLocalIp(selectedDevice.IpAddress),
                     ReversedIpReading = AppSettings.Default.RTLReading,
                     SkipDevModeChecks = AppSettings.Default.SkipDevModeChecks,
                 },
@@ -385,8 +387,7 @@ namespace Apps2Samsung.Helpers.Core
         {
             var name = string.IsNullOrWhiteSpace(device.DeviceName) ? device.IpAddress : device.DeviceName!;
             localIps ??= LocalIps();
-            // The address to type on the TV: the network card picked in Settings, else the first one.
-            var localIp = string.IsNullOrEmpty(AppSettings.Default.LocalIp) ? localIps.FirstOrDefault() : AppSettings.Default.LocalIp;
+            var localIp = PreferredLocalIp(device.IpAddress);
             return _dialogService.ShowDevModeGuideAsync(
                 device,
                 name,
@@ -403,6 +404,29 @@ namespace Apps2Samsung.Helpers.Core
             .Select(ip => ip.ToString())
             .Where(ip => ip != AppSettings.Default.UserCustomIP)
             .ToList();
+
+        /// <summary>
+        /// Use the address of the card picked in Settings if still present, then the TV's subnet
+        /// address, the OS route, or the first local candidate. With Settings on "Automatic", or
+        /// while the picked card is gone, there is no picked address.
+        /// </summary>
+        public string? PreferredLocalIp(string? tvIp)
+        {
+            List<string> candidates;
+            try
+            {
+                candidates = LocalIps().Concat(_networkService.GetRelevantLocalIPs(virtualScan: true)
+                    .Select(ip => ip.ToString())
+                    .Where(ip => ip != AppSettings.Default.UserCustomIP))
+                    .Distinct()
+                    .ToList();
+            }
+            catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException)
+            {
+                candidates = new List<string>();
+            }
+            return LocalAddress.ForTv(tvIp, AppSettings.Default.PickedLocalIp, candidates, _networkService.GetLocalIpOnSubnetOf);
+        }
 
         public async Task<bool> InstallCustomPackagesAsync(string[] packagePaths, NetworkDevice? device, CancellationToken cancellationToken, Action<string> onProgress, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null)
         {
