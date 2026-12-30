@@ -37,5 +37,4 @@ public sealed class TroubleshootingLogTests
         Assert.Null(LocalAddress.Toward("not an ip"));
         Assert.Null(LocalAddress.Toward(null));
     }
-
 }

@@ -54,8 +54,8 @@ public static class Help
                                        overwriting a file, replacing a certificate, trusting a repository key,
                                        removing one of the TV's own apps
           --tv <ip>                    the TV's IP address (from `scan`)
-          --local-ip <ip>              this machine's address on the TV's network (default: the desktop app's
-                                       network setting, else the address toward the TV)
+          --local-ip <ip>              Host PC IP seen by the TV; use on a VPN or behind NAT (WSL, Docker,
+                                       a VM). Default: the desktop network setting, else the address toward the TV
           --data-dir <path>            where certificates and caches live (default: the desktop app's folder)
           --github-token <token>       GitHub token for the catalog's API calls (or GITHUB_TOKEN)
           --source <link>              a source for this run only (repeatable): a GitHub repository, a release,

@@ -2,6 +2,10 @@ using Apps2Samsung.Design;
 using Apps2Samsung.Models;
 using Apps2Samsung.Sdb;
 using Apps2Samsung.Services;
+using Apps2Samsung.Interfaces;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.Text.Json.Serialization;
 
 namespace Apps2Samsung.Cli.Commands;
 
@@ -26,6 +30,9 @@ public sealed record TvState(
     bool RelayDown = false,
     string? Problem = null)
 {
+    [JsonIgnore]
+    public string? LocalIp { get; init; }
+
     public static TvState From(NetworkDevice d, string? localIp, IReadOnlyCollection<string>? localIps = null)
     {
         var ips = localIps ?? (localIp is null ? Array.Empty<string>() : new[] { localIp });
@@ -53,7 +60,7 @@ public sealed record TvState(
             string.Equals(d.DeveloperMode, "1", StringComparison.Ordinal), d.DeveloperIP,
             d.DebugPortOpen, ready, reason, d.MacAddress,
             card.ViaRelay ? "relay" : "direct", card.RelayDown,
-            ready ? null : problem.ToString());
+            ready ? null : problem.ToString()) { LocalIp = localIp };
     }
 
     public string Line()
@@ -71,28 +78,43 @@ public sealed record TvState(
 internal static class LocalIp
 {
     /// <summary>
-    /// The chosen address if still present, otherwise the address toward this TV or the first adapter.
+    /// The explicit CLI address, otherwise the saved choice if present, or the address toward the TV.
     /// </summary>
     public static string? Of(CliServices s, string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
-        var candidates = (localIps ?? All(s)).ToList();
-        try
-        {
-            candidates.AddRange(s.Network.GetRelevantLocalIPs(virtualScan: true)
-                .Select(ip => ip.ToString()).Where(ip => ip != s.Desktop.UserCustomIp));
-        }
-        catch { }
-        return LocalAddress.ForTv(tvIp, s.Config.LocalIp, candidates, s.Network.GetLocalIpOnSubnetOf);
+        return Of(s.Network, s.Options.LocalIp, s.Config.LocalIp, s.Desktop.UserCustomIp, tvIp, localIps);
     }
 
-    /// <summary>Every address this machine answers on, excluding the extra TV scan address.</summary>
-    public static IReadOnlyCollection<string> All(CliServices s)
+    internal static string? Of(INetworkService network, string? typed, string? saved, string? customTvIp,
+        string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
+        if (typed is not null)
+            return typed;
+        var candidates = (localIps ?? All(network, typed, customTvIp)).ToList();
         try
         {
-            return s.Network.GetRelevantLocalIPs().Select(ip => ip.ToString())
-                .Where(ip => ip != s.Desktop.UserCustomIp).ToList();
+            candidates.AddRange(network.GetRelevantLocalIPs(virtualScan: true)
+                .Select(ip => ip.ToString()).Where(ip => ip != customTvIp));
         }
-        catch { return Array.Empty<string>(); }
+        catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException) { }
+        return LocalAddress.ForTv(tvIp, saved, candidates, network.GetLocalIpOnSubnetOf);
+    }
+
+    /// <summary>Local addresses and the explicit CLI override, excluding the extra TV scan address.</summary>
+    public static IReadOnlyCollection<string> All(CliServices s) =>
+        All(s.Network, s.Options.LocalIp, s.Desktop.UserCustomIp);
+
+    internal static IReadOnlyCollection<string> All(INetworkService network, string? typed, string? customTvIp)
+    {
+        var addresses = new List<string>();
+        try
+        {
+            addresses.AddRange(network.GetRelevantLocalIPs().Select(ip => ip.ToString())
+                .Where(ip => ip != customTvIp));
+        }
+        catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException) { }
+        if (typed is not null && !addresses.Contains(typed))
+            addresses.Add(typed);
+        return addresses;
     }
 }

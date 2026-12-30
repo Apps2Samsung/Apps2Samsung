@@ -158,7 +158,7 @@ internal sealed class Menu
             "No Samsung TV found on this network.",
             "A TV must be on, on the same network, and answer on port 8001. \"Another address\" below checks one directly.",
         };
-        var addresses = _tvs.Select(t => LocalIp.Of(_s, t.State.Ip)).Distinct().ToList();
+        var addresses = _tvs.Select(t => t.State.LocalIp).Distinct().ToList();
         Show(Views.Tvs(_tvs.Select(t => t.State).ToList(), addresses.Count == 1 ? addresses[0] : null, none, _unicode));
     }
 
@@ -981,7 +981,7 @@ internal sealed class Menu
     private IRenderable Guide(Tv tv, DevModeProblem problem)
     {
         string L(string key) => _s.Strings.GetString(key);
-        var localIp = LocalIp.Of(_s, tv.State.Ip);
+        var localIp = tv.State.LocalIp;
         var rows = new List<IRenderable>
         {
             new Markup($"[bold]{E(L(DevModeGuide.TitleKey(problem)))}[/]"),

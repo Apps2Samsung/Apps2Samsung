@@ -54,7 +54,12 @@ namespace Apps2Samsung.Services
             if (IsUsable(subnet))
                 return subnet;
 
-            var route = (routeAddress ?? (ip => Toward(ip)))(remoteIp);
+            string? route;
+            try { route = (routeAddress ?? (ip => Toward(ip)))(remoteIp); }
+            catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException)
+            {
+                route = null;
+            }
             return IsUsable(route) ? route : local.FirstOrDefault();
         }
 

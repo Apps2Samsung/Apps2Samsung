@@ -14,6 +14,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -403,6 +405,10 @@ namespace Apps2Samsung.Helpers.Core
             .Where(ip => ip != AppSettings.Default.UserCustomIP)
             .ToList();
 
+        /// <summary>
+        /// Use the saved address if still present, then the TV's subnet address, the OS route,
+        /// or the first local candidate.
+        /// </summary>
         public string? PreferredLocalIp(string? tvIp)
         {
             List<string> candidates;
@@ -414,7 +420,10 @@ namespace Apps2Samsung.Helpers.Core
                     .Distinct()
                     .ToList();
             }
-            catch { candidates = new List<string>(); }
+            catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException)
+            {
+                candidates = new List<string>();
+            }
             return LocalAddress.ForTv(tvIp, AppSettings.Default.LocalIp, candidates, _networkService.GetLocalIpOnSubnetOf);
         }
 

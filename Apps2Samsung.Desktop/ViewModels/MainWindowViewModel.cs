@@ -772,6 +772,14 @@ namespace Apps2Samsung.ViewModels
             _updateDialogService = updateDialogService;
             _fileHelper = fileHelper;
             _settingsViewModel = settingsViewModel;
+            _settingsViewModel.Application.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(AppSettingsViewModel.LocalIP))
+                {
+                    RefreshPreferredLocalIp();
+                    UpdateTvCard();
+                }
+            };
             SubscribeToNetworkChanges();
             // Settings > Check: the same check as at startup, but it always speaks.
             _settingsViewModel.CheckForUpdatesHandler = () => CheckForUpdatesAsync(manual: true);
@@ -973,6 +981,7 @@ namespace Apps2Samsung.ViewModels
 
             // Read once per TV, not on every status line: the guide's Diagnose compares against them.
             _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
             RefreshCanExecuteChanged();
             AppSettings.Default.TvIp = value?.IpAddress ?? string.Empty;
             AppSettings.Default.Save();
@@ -994,7 +1003,7 @@ namespace Apps2Samsung.ViewModels
         /// </summary>
         private void UpdateTvCard()
         {
-            var localIp = PreferredLocalIp;
+            var localIp = _preferredLocalIp;
             var device = SelectedDevice;
             TvCardState state;
             if (IsLoadingDevices)
@@ -1028,7 +1037,10 @@ namespace Apps2Samsung.ViewModels
             OpenTvGuideCommand.NotifyCanExecuteChanged();
         }
 
-        private string? PreferredLocalIp => _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
+        private string? _preferredLocalIp;
+
+        private void RefreshPreferredLocalIp() =>
+            _preferredLocalIp = _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
 
         /// <summary>The route pill on the card: "via TV-Store relay" / "relay off"; empty for a direct TV.</summary>
         [ObservableProperty]
@@ -1073,6 +1085,7 @@ namespace Apps2Samsung.ViewModels
                 case TvCardAction.CheckAgain:
                 case TvCardAction.Restarted:
                     _localIps = _packageHelper.LocalIps();
+                    RefreshPreferredLocalIp();
                     await _packageHelper.RefreshDeviceAsync(device);
                     _packageHelper.ClearInstallFailure();
                     SetStatus(IsSelectedDeviceReady ? "Ready" : DeviceNotReadyStatusKey(device));
@@ -1141,6 +1154,8 @@ namespace Apps2Samsung.ViewModels
         {
             await _settingsViewModel.Application.RefreshNetworkInterfacesAsync();
             _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
+            UpdateTvCard();
         }
 
         // The SDB engine reuses one connection per TV; after a sleep that connection follows a route

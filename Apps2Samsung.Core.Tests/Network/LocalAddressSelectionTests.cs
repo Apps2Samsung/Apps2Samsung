@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.NetworkInformation;
 using Apps2Samsung.Models;
 using Apps2Samsung.Services;
 
@@ -44,4 +45,14 @@ public sealed class LocalAddressSelectionTests
     [InlineData("::1")]
     public void InvalidAddressesNeverWin(string invalid) =>
         Assert.Null(LocalAddress.ForTv(null, invalid, new[] { invalid }, _ => invalid, _ => invalid));
+
+    [Fact]
+    public void RouteLookupNetworkFailureFallsBackToCandidate() =>
+        Assert.Equal("10.0.0.5", LocalAddress.ForTv(null, null, Candidates, _ => null,
+            _ => throw new NetworkInformationException()));
+
+    [Fact]
+    public void UnexpectedRouteLookupFailureIsNotSwallowed() =>
+        Assert.Throws<ArgumentException>(() => LocalAddress.ForTv(null, null, Candidates, _ => null,
+            _ => throw new ArgumentException()));
 }

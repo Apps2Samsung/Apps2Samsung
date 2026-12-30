@@ -186,7 +186,7 @@ public static class InstallCommand
         var localIp = LocalIp.Of(s, device.IpAddress);
         var guards = InstallGuards.Evaluate(device, new InstallGuardOptions
         {
-            LocalIps = SafeLocalIps(s),
+            LocalIps = LocalIp.All(s),
             ConfiguredLocalIp = localIp,
             SkipDevModeChecks = s.Options.SkipDevModeCheck,
         }, s.Network);
@@ -699,12 +699,6 @@ public static class InstallCommand
         if (age < TimeSpan.FromHours(2)) return $"{(int)age.TotalMinutes} minutes ago";
         if (age < TimeSpan.FromDays(2)) return $"{(int)age.TotalHours} hours ago";
         return $"{(int)age.TotalDays} days ago";
-    }
-
-    private static IReadOnlyCollection<string> SafeLocalIps(CliServices s)
-    {
-        try { return s.Network.GetRelevantLocalIPs().Select(a => a.ToString()).ToList(); }
-        catch { return Array.Empty<string>(); }
     }
 
     private static async Task DownloadAsync(CliServices s, string url, string dest, CancellationToken ct, string? step = null)

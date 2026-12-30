@@ -231,14 +231,14 @@ internal static class Views
             return new Rows(rows);
         }
         foreach (var tv in tvs)
-            rows.Add(TvCard(tv, unicode, tizen, duid));
+            rows.Add(TvCard(tv, unicode, tizen, duid, showLocalIp: localIp is null));
         var count = tvs.Count == 1 ? "1 TV" : $"{tvs.Count} TVs";
         rows.Add(new Markup(Muted(localIp is null ? count : $"{count} {Dot(unicode)} this machine is {localIp}")));
         return new Rows(rows);
     }
 
     /// <summary>One TV as a card: LED and address in the border, name and model, the Developer Mode state and why it is not ready.</summary>
-    public static Panel TvCard(TvState tv, bool unicode, string? tizen = null, string? duid = null)
+    public static Panel TvCard(TvState tv, bool unicode, string? tizen = null, string? duid = null, bool showLocalIp = false)
     {
         var led = tv.Ready ? OkHex : WarnHex;
         var lines = new List<string>();
@@ -254,6 +254,8 @@ internal static class Views
         var route = tv.Route == "relay" ? (tv.RelayDown ? $" {Dot(unicode)} via TV-Store relay, relay off" : $" {Dot(unicode)} via TV-Store relay") : "";
         var dev = tv.DeveloperMode ? $"developer mode on {Dot(unicode)} host {tv.DeveloperIp ?? "?"}{route}" : "developer mode off";
         lines.Add($"[{led} bold]{(tv.Ready ? "Ready" : "Not ready")}[/]  {Muted(dev)}");
+        if (showLocalIp && tv.LocalIp is not null)
+            lines.Add(Muted($"Host PC IP for this TV: {tv.LocalIp}"));
         if (duid is not null)
             lines.Add(Muted($"DUID {duid}"));
         if (tv.NotReadyReason is not null)
