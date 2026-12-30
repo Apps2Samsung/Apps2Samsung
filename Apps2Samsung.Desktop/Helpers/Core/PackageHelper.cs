@@ -406,8 +406,9 @@ namespace Apps2Samsung.Helpers.Core
             .ToList();
 
         /// <summary>
-        /// Use the saved address if still present, then the TV's subnet address, the OS route,
-        /// or the first local candidate.
+        /// Use the address of the card picked in Settings if still present, then the TV's subnet
+        /// address, the OS route, or the first local candidate. A card that Settings selected by
+        /// itself (the first of the list) is not a pick and does not go first.
         /// </summary>
         public string? PreferredLocalIp(string? tvIp)
         {
@@ -424,7 +425,7 @@ namespace Apps2Samsung.Helpers.Core
             {
                 candidates = new List<string>();
             }
-            return LocalAddress.ForTv(tvIp, AppSettings.Default.LocalIp, candidates, _networkService.GetLocalIpOnSubnetOf);
+            return LocalAddress.ForTv(tvIp, AppSettings.Default.PickedLocalIp, candidates, _networkService.GetLocalIpOnSubnetOf);
         }
 
         public async Task<bool> InstallCustomPackagesAsync(string[] packagePaths, NetworkDevice? device, CancellationToken cancellationToken, Action<string> onProgress, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null)

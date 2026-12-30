@@ -971,6 +971,10 @@ namespace Apps2Samsung.ViewModels
         partial void OnSelectedDeviceChanged(NetworkDevice? value)
         {
             _packageHelper.ClearInstallFailure();
+            // Read once per TV, not on every status line: the guide's Diagnose compares against them.
+            // Before the status line below, which names this machine's address toward this TV.
+            _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
             if (value?.IpAddress == L("lblOther"))
                 _ = PromptForManualIpAsync();
             else if (value != null && !value.DebugPortOpen && !string.IsNullOrWhiteSpace(value.IpAddress))
@@ -979,9 +983,6 @@ namespace Apps2Samsung.ViewModels
                 _ = ProbeTizenVersionAsync(value.IpAddress);
             RebuildCatalogRows();
 
-            // Read once per TV, not on every status line: the guide's Diagnose compares against them.
-            _localIps = _packageHelper.LocalIps();
-            RefreshPreferredLocalIp();
             RefreshCanExecuteChanged();
             AppSettings.Default.TvIp = value?.IpAddress ?? string.Empty;
             AppSettings.Default.Save();
@@ -1174,7 +1175,7 @@ namespace Apps2Samsung.ViewModels
             try
             {
                 Trace.WriteLine(ScanDiagnostics.Describe(
-                    AppSettings.Default.LocalIp,
+                    _preferredLocalIp,
                     _networkService.GetLocalIPAddress(),
                     _localIps,
                     AvailableDevices.Where(d => d.IpAddress != L("lblOther"))));
@@ -2137,9 +2138,12 @@ namespace Apps2Samsung.ViewModels
 
         // Actionable status-bar message for a TV that was detected but isn't installable yet
         // (debug port closed). The classification is shared with the mobile head (Core).
-        private static string DeviceNotReadyStatusKey(NetworkDevice device) =>
+        // Compared with the address this machine has toward that TV, the one its card and guide name.
+        private string DeviceNotReadyStatusKey(NetworkDevice device) =>
             TizenDeviceReadiness.MessageKey(
-                TizenDeviceReadiness.WhyNotReady(device, AppSettings.Default.LocalIp));
+                TizenDeviceReadiness.WhyNotReady(device, ReferenceEquals(device, SelectedDevice)
+                    ? _preferredLocalIp
+                    : _packageHelper.PreferredLocalIp(device.IpAddress)));
 
 
         // True once the release list holds something other than the always-present

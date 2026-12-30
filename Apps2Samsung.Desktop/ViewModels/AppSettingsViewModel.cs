@@ -824,6 +824,10 @@ namespace Apps2Samsung.ViewModels
             if (value == null)
                 return;
 
+            // A card set while the list is being restored is not a pick: with nothing saved that is
+            // the first card, and it must not go before the address this machine reaches a TV from.
+            if (!_restoringNetworkInterfaces)
+                AppSettings.Default.LocalIpPicked = true;
             LocalIP = value.IpAddress;
             AppSettings.Default.LocalIp = value.IpAddress;
             // Remember the card only when the user picked it (or nothing was remembered yet). A

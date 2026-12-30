@@ -28,6 +28,15 @@ public sealed class DesktopSettings
     /// <summary>The adapter IP picked in Settings, empty for "automatic".</summary>
     public string LocalIp => Get("LocalIp");
 
+    /// <summary>
+    /// The adapter IP when the user picked that card in the desktop's Settings, else empty. The
+    /// desktop always saves the address of the selected card, and with nothing picked that is the
+    /// first card of its list, which can be a tunnel or VPN card. Only a picked card goes before
+    /// the address this machine reaches a TV from.
+    /// </summary>
+    public string PickedLocalIp =>
+        Root["LocalIpPicked"] is JsonValue v && v.TryGetValue<bool>(out var picked) && picked ? LocalIp : string.Empty;
+
     /// <summary>The extra IP the desktop folds into its scan.</summary>
     public string UserCustomIp => Get("UserCustomIP");
 
