@@ -25,7 +25,7 @@ namespace Apps2Samsung.Install
                 InstallFailure.ResignFailed =>
                     Format("statusResignFailed", failure.Output ?? failure.Message),
                 InstallFailure.TvStoreNotBack =>
-                    Format("statusTvStoreNotBack", failure.InstalledVersion is null ? "" : Format("statusTvStoreNotBackVersion", failure.InstalledVersion)),
+                    failure.InstalledVersion is null ? Format("statusTvStoreNotBack", "") : Format("statusTvStoreNotUpdated", failure.InstalledVersion),
                 InstallFailure.TransportLost =>
                     Text(Constants.LocalizationKeys.ConnectionInterrupted),
                 InstallFailure.OperationNotAllowed =>

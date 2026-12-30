@@ -61,6 +61,12 @@ public class TvStoreSelfUpdateTests
     {
         Assert.Contains("still lists version 0.3.19", TvStoreSelfUpdate.NotBackMessage(new TvStoreRestart(false, "0.3.19", true)));
         Assert.DoesNotContain("still lists", TvStoreSelfUpdate.NotBackMessage(new TvStoreRestart(false, null, false)));
+        // A listed version means TV-Store is there and was not updated: storage is named, not "Connect from Apps2Samsung".
+        var listed = TvStoreSelfUpdate.NotBackMessage(new TvStoreRestart(false, "0.3.68", false));
+        Assert.Contains("was not updated", listed);
+        Assert.Contains("storage", listed);
+        Assert.DoesNotContain("Connect from Apps2Samsung", listed);
+        Assert.Contains("Connect from Apps2Samsung", TvStoreSelfUpdate.NotBackMessage(new TvStoreRestart(false, null, false)));
         Assert.Contains("install completed", TvStoreSelfUpdate.CompletedOutput(new TvStoreRestart(true, "0.3.20", true)));
     }
 }

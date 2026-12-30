@@ -1352,6 +1352,7 @@
   "lblOnTvRelayNotUp": "TV-Store did not open, or its relay did not start. Open TV-Store with the remote, check that \"Connect from Apps2Samsung\" is on in its Settings, then refresh.",
   "statusTvStoreRestarted": "TV-Store restarted at version {0}.",
   "statusTvStoreNotBack": "TV-Store did not come back after the update{0}. Open TV-Store on the TV: if it is there, turn on \"Connect from Apps2Samsung\" in its Settings; if it is not, install it again.",
+  "statusTvStoreNotUpdated": "TV-Store was not updated: the TV still lists version {0}. The TV gave no reason, because it closes TV-Store during the update. A TV that is out of storage does this: free space on the TV (remove an app, or Settings > Support > Device Care > Manage Storage) and update again.",
   "statusTvStoreNotBackVersion": " (the TV still lists version {0})",
   "lblToolboxTvStoreWaitingRelay": "Waiting for TV-Store's relay…",
   "statusSendingToTvStore": "Sending {0} to TV-Store on the TV…",
