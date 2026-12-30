@@ -116,6 +116,28 @@ public class DownloadStatsTests
         Assert.Equal(new[] { "Jellyfin", "B", "C", "A" }, expanded[0].Rows.Select(r => r.Name));
     }
 
+    // A tester's Install page: TizenTube itself and the group "TizenTube" of its forks are two apps
+    // of one name, and only one of them had a card in "Most downloaded" and "Recently added".
+    [Fact]
+    public void TwoAppsOfOneName_BothKeepTheirCard_WhileOneAppsReleasesStillFold()
+    {
+        var day = new DateOnly(2026, 12, 1);
+        var apps = new List<GitHubRelease>
+        {
+            new() { Name = "TizenTube", Category = "media", Downloads = 900, Added = day, SourceUrl = "https://github.com/maker/app" },
+            new() { Name = "TizenTube", Category = "media", Downloads = 900, Added = day, SourceUrl = "https://github.com/maker/app" },
+            new() { Name = "TizenTube", Category = "media", Downloads = 40, Added = day, SourceUrl = "https://github.com/fork/app" },
+        };
+        var all = new HashSet<string> { CatalogGroups.PopularId, CatalogGroups.RecentId };
+
+        var groups = CatalogGroups.Build(apps, null, all, Localize);
+
+        var popular = groups.Single(g => g.CategoryId == CatalogGroups.PopularId);
+        Assert.Equal(new[] { "https://github.com/maker/app", "https://github.com/fork/app" }, popular.Rows.Select(r => r.SourceUrl));
+        var recent = groups.Single(g => g.CategoryId == CatalogGroups.RecentId);
+        Assert.Equal(2, recent.Rows.Count);
+    }
+
     // #1226: "Recently added" follows "Most downloaded": dated apps only, newest first, the name on a tie.
     [Fact]
     public void RecentlyAdded_FollowsMostDownloaded_NewestFirst_AndIsLeftOutWithoutDates()
