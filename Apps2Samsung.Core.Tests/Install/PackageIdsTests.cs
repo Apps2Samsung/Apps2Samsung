@@ -81,6 +81,11 @@ public sealed class PackageIdsTests : IDisposable
 
         Assert.Null(await PackageIds.ApplyAsync(wgt, new PackageIdPolicy(Tv, CatalogKey: OriginalKey), config));
         Assert.Equal(($"{OwnId}.Jellyfin", OwnId), await WgtManifest.ReadIdsAsync(wgt));
+        // Written on the record once: installs from here on are not under its id.
+        var left = PackageIdRenameStore.Find(config.PackageIdRenamesJson, Tv, OwnId)!.DeclinedAtUtc;
+        Assert.NotNull(left);
+        await PackageIds.ApplyAsync(Package("Newer.wgt"), new PackageIdPolicy(Tv, CatalogKey: OriginalKey), config);
+        Assert.Equal(left, PackageIdRenameStore.Find(config.PackageIdRenamesJson, Tv, OwnId)!.DeclinedAtUtc);
     }
 
     [Fact]

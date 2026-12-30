@@ -76,6 +76,13 @@ namespace Apps2Samsung.Install
             {
                 Trace.WriteLine($"[PackageId] The rename {remembered.OriginalPackageId} -> {remembered.NewPackageId} on this TV was made for " +
                                 $"{remembered.CatalogKey ?? remembered.PackageFile}, not for {policy.CatalogKey}; not reused.");
+                // An old record: from here on the install record of this package id is no longer
+                // about the renamed copy (InstalledAppUpdates reads that).
+                if (string.IsNullOrWhiteSpace(remembered.CatalogKey) && remembered.DeclinedAtUtc is null)
+                {
+                    remembered.DeclinedAtUtc = DateTimeOffset.UtcNow;
+                    config.PackageIdRenamesJson = PackageIdRenameStore.Set(config.PackageIdRenamesJson, remembered);
+                }
                 remembered = null;
             }
             PackageIdRename? rename;

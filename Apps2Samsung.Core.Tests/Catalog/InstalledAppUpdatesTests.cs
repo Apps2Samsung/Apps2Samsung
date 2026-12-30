@@ -433,6 +433,69 @@ public class InstalledJellyfinUpdatesTests
         Assert.Null(match.VariantName);
     }
 
+    // A tester's TV and settings, 2026-12-30. On 24 December the fork's TizenTubeOld.wgt went on under
+    // the id derived for it, QPFjkXv25Y, and the rename was remembered. On 26 December the original
+    // was installed again and, sharing the package id, went under that id too. The TV then lists the
+    // original 2.1.1 under the fork's id, and it was offered the fork's 2.4.1.
+    [Theory]
+    [InlineData("2026-12-26T01:08:56+00:00", null, null, true)]                          // his records as they are: the original
+    [InlineData("2026-12-23T00:00:00+00:00", null, null, false)]                         // written down before the rename: says nothing of this copy
+    [InlineData("2026-12-26T01:08:56+00:00", "whoisjayd/TizenTube/TizenTubeOld.wgt", null, false)]   // a record that knows its file: the id is right
+    [InlineData("2026-12-31T00:00:00+00:00", null, "2026-12-30T12:00:00+00:00", false)]  // installed after the record was left out: under another id
+    [InlineData("2026-12-26T01:08:56+00:00", null, "2026-12-30T12:00:00+00:00", true)]   // left out later: the earlier install is still this copy
+    public void TheOriginalUnderAForksDerivedId_IsReadFromWhatWasWrittenDown(string installedAt, string? renameKey, string? declinedAt, bool original)
+    {
+        const string id = "xvvl3S1TT1.TizenTubeStandalone";
+        const string onTvId = "QPFjkXv25Y.TizenTubeStandalone";
+        var reisxd = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "v2.1.1", PublishedAt = "2026-09-13T18:48:04Z",
+            SourceUrl = "https://github.com/reisxd/TizenTube",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.1.1", AppId = id },
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.1.1", AppId = id },
+            },
+        };
+        var forks = new GitHubRelease
+        {
+            Name = "TizenTube", TagName = "community-1402", PublishedAt = "2026-12-30T00:00:00Z", HasVariants = true,
+            SourceUrl = "https://github.com/numbereleven-a/TizenTube-old-tizen",
+            Assets = new List<Asset>
+            {
+                new() { FileName = "TizenTubeOld.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 3 to 5.5", CatalogRepo = "whoisjayd/TizenTube" },
+                new() { FileName = "TizenTubeCobalt.wgt", PackageVersion = "2.4.1", AppId = id, Variant = "whoisjayd · Tizen 6+", CatalogRepo = "whoisjayd/TizenTube" },
+            },
+        };
+        Assert.Equal("QPFjkXv25Y", Apps2Samsung.Install.PackageIdCollisions.DerivedId(Apps2Samsung.Install.PackageIdCollisions.CatalogKey(forks, forks.Assets[0])!));
+
+        var renames = Apps2Samsung.Packaging.PackageIdRenameStore.Set(null, new Apps2Samsung.Packaging.PackageIdRenameRecord
+        {
+            TvDuid = "ZPCB2NS2NOFBY", OriginalPackageId = "xvvl3S1TT1", NewPackageId = "QPFjkXv25Y", OriginalAppId = id, NewAppId = onTvId,
+            PackageFile = "TizenTubeOld.wgt", RenamedAtUtc = DateTimeOffset.Parse("2026-12-24T14:02:19+00:00"),
+            CatalogKey = renameKey, DeclinedAtUtc = declinedAt is null ? null : DateTimeOffset.Parse(declinedAt),
+        });
+        var installs = Apps2Samsung.Packaging.InstalledVariantStore.Set(null, new Apps2Samsung.Packaging.InstalledVariantRecord
+        {
+            TvIp = "192.168.1.233", AppId = id, CatalogApp = "TizenTube", PackageFile = "TizenTubeCobalt.wgt", Source = "official",
+            InstalledAtUtc = DateTimeOffset.Parse(installedAt),
+        });
+
+        var match = InstalledAppUpdates.Find(new InstalledApp("TizenTube", null, onTvId, "2.1.1", "2026-12-26", true),
+            new[] { forks, reisxd }, renames, installs, "192.168.1.233");
+
+        if (original)
+        {
+            Assert.Same(reisxd, match!.Release);
+            Assert.Equal(CatalogVersionState.UpToDate, match.State);
+        }
+        else
+        {
+            Assert.Same(forks, match!.Release);
+            Assert.Equal(CatalogVersionState.UpdateAvailable, match.State);
+        }
+    }
+
     // The same two apps, on a TV whose install was written down: the record says "TizenTube" and
     // "TizenTubeCobalt.wgt" with no variant label, which names the original's file and, by name
     // and file alone, the fork's too. A record without a label is of an app without variants.
