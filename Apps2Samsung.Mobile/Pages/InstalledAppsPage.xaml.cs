@@ -677,7 +677,8 @@ public partial class InstalledAppsPage : ContentPage
 	{
 		if ((sender as BindableObject)?.BindingContext is not InstalledApp app)
 			return;
-		var sheet = new AppActionsSheetPage(app, _matches.ContainsKey(app.TizenId), app.Removed);
+		var sheet = new AppActionsSheetPage(app, _matches.ContainsKey(app.TizenId), app.Removed,
+			canMoveToOwnId: CatalogStore.InstallUnderOwnId is not null && MovePlanOf(app) is not null);
 		await Navigation.PushModalAsync(sheet);
 		switch (await sheet.Result)
 		{
@@ -686,7 +687,75 @@ public partial class InstalledAppsPage : ContentPage
 			case AppAction.Debug: await DebugAsync(app); break;
 			case AppAction.Uninstall: await UninstallAsync(app); break;
 			case AppAction.ViewInCatalog: await OpenInCatalogAsync(app); break;
+			case AppAction.MoveToOwnId: await MoveToOwnIdAsync(app); break;
 		}
+	}
+
+	// ---- Move to its own package id (#1276, Core OwnIdMove) ----
+
+	private Apps2Samsung.Install.OwnIdMove.Plan? MovePlanOf(InstalledApp app) =>
+		_matches.TryGetValue(app.TizenId, out var match)
+			? Apps2Samsung.Install.OwnIdMove.For(app, match, AppsList.ItemsSource as IEnumerable<InstalledApp>) is { Release.IsRoot: false } plan ? plan : null
+			: null;
+
+	// The install runs on the Install tab under the package's own id; only once the TV lists the
+	// app there is the old copy removed. A failed install leaves the TV, and the rename remembered
+	// for it, as they were.
+	private async Task MoveToOwnIdAsync(InstalledApp app)
+	{
+		if (CatalogStore.InstallUnderOwnId is not { } install || MovePlanOf(app) is not { } plan)
+			return;
+		var confirm = await DisplayAlert(
+			string.Format(L10n.Get("lblMoveToOwnIdTitle"), app.DisplayName),
+			string.Format(L10n.Get("lblMoveToOwnIdBody"), app.DisplayName, _tvLabel,
+				Apps2Samsung.Install.OwnIdMove.PackageOf(plan.OldAppId), Apps2Samsung.Install.OwnIdMove.PackageOf(plan.OwnAppId)),
+			L10n.Get("lblMoveToOwnIdYes"), L10n.Get("lblCancel"));
+		if (!confirm)
+			return;
+
+		var tvIp = _tvIp;
+		var renamesBefore = MobileSettings.PackageIdRenamesJson;
+		await Shell.Current.GoToAsync("//install");
+		var (installed, why) = await install(plan.Release, plan.Asset);
+		await Shell.Current.GoToAsync("//apps");
+
+		List<InstalledApp>? onTv = null;
+		try
+		{
+			onTv = TizenInstalledApps.ParseOrThrow(await _sdb.AppsAsync(tvIp)).ToList();
+		}
+		catch (Exception ex)
+		{
+			System.Diagnostics.Trace.WriteLine($"[OwnIdMove] The TV's list could not be read after the install: {ex.Message}");
+		}
+
+		string message;
+		if (!installed || !Apps2Samsung.Install.OwnIdMove.Landed(plan, onTv))
+		{
+			MobileSettings.PackageIdRenamesJson = renamesBefore;
+			message = string.Format(L10n.Get(installed && onTv is null ? "statusOwnIdMoveUnchecked" : "statusOwnIdMoveNotInstalled"), app.DisplayName);
+			if (!installed && !string.IsNullOrWhiteSpace(why))
+				message += "\n\n" + why;
+		}
+		else
+		{
+			SetBusy(true, string.Format(L10n.Get("statusUninstalling"), app.DisplayName));
+			var kept = true;
+			try
+			{
+				kept = (await AppUninstall.RunAsync(_sdb, tvIp, plan.OldAppId)).Outcome == UninstallOutcome.Kept;
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Trace.WriteLine($"[OwnIdMove] Removing the old copy {plan.OldAppId} failed: {ex.Message}");
+			}
+			SetBusy(false);
+			message = kept
+				? string.Format(L10n.Get("statusOwnIdMoveOldKept"), app.DisplayName, plan.OldAppId)
+				: string.Format(L10n.Get("statusOwnIdMoved"), app.DisplayName);
+		}
+		await LoadAsync();
+		await DisplayAlert(L10n.Get("lblMoveToOwnId"), message, L10n.Get("lblOk"));
 	}
 
 	private void SetBusy(bool busy, string? status = null)

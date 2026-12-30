@@ -260,6 +260,10 @@
                                                             <MenuItem Header="{l:Localize lblDebug}"
                                                                       Command="{ReflectionBinding $parent[UserControl].DataContext.DebugCommand}"
                                                                       CommandParameter="{Binding App}"/>
+                                                            <MenuItem Header="{l:Localize lblMoveToOwnId}"
+                                                                      IsVisible="{Binding CanMoveToOwnId}"
+                                                                      Command="{ReflectionBinding $parent[UserControl].DataContext.MoveToOwnIdCommand}"
+                                                                      CommandParameter="{Binding App}"/>
                                                             <MenuItem Header="{l:Localize lblUninstall}"
                                                                       Foreground="{DynamicResource BadBrush}"
                                                                       Command="{ReflectionBinding $parent[UserControl].DataContext.UninstallCommand}"

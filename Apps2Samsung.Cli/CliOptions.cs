@@ -60,6 +60,8 @@ public sealed class CliOptions
     public bool NewId { get; set; }
     /// <summary>Back to the package's own id on this TV (#839): forget the rename remembered for it.</summary>
     public bool OwnId { get; set; }
+    /// <summary>`update <app> --move-to-own-id` (#1276): install an app that sits under another file's package id under its own, then remove the old copy.</summary>
+    public bool MoveToOwnId { get; set; }
 
     // Certificate
     public bool Prepare { get; set; }
@@ -217,6 +219,7 @@ public sealed class CliOptions
                 }
                 case "--new-id": o.NewId = true; break;
                 case "--own-id": o.OwnId = true; break;
+                case "--move-to-own-id": o.MoveToOwnId = true; break;
                 case "--launch": o.Launch = true; break;
                 // Not launching is the default now, as in the apps; still accepted so older scripts keep working.
                 case "--no-launch": o.Launch = false; break;

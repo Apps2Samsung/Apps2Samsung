@@ -128,7 +128,8 @@ public static class Help
           --new-id              install under a fresh package id, for a TV that refuses this app's own id
                                 ([118, -22]); remembered per TV, so later installs update the same tile
           --own-id              back to the app's own package id on this TV: forget the id remembered by
-                                --new-id (the TV then shows a new tile next to the renamed copy)
+                                --new-id (the TV then shows a new tile next to the renamed copy; to
+                                remove that copy as well: `update <app> --move-to-own-id`)
           --launch              open the app on the TV afterwards
           --remove-first        uninstall the installed copy before installing (erases its data on the TV)
           --keep                keep the downloaded package in the cache folder
@@ -200,6 +201,7 @@ public static class Help
     private const string Update = """
         usage: apps2samsung-cli update --all --tv <ip> [install options] [--json]
                apps2samsung-cli update <app>... --tv <ip> [install options] [--json]
+               apps2samsung-cli update <app> --tv <ip> --move-to-own-id [--yes] [--json]
 
         Installs the catalog's newer version of apps on the TV, one after the other, each exactly as
         `install <app> --file <the file this TV got> --from <its source>` would: the same certificate
@@ -212,6 +214,12 @@ public static class Help
         With --beta an app that runs its beta version is updated to the next beta; an app on its
         stable version is never moved to a beta by an update.
         With --json: one document with each app's result and its install answer.
+
+        An app can sit on a TV under the package id made for another build (the original under the id
+        of one of its forks); `installed` then says so. An update lands on that copy and keeps its data.
+        --move-to-own-id installs the app again under its own package id and then removes the old copy.
+        The TV keeps an app's data with its package id, so the app starts empty: without --yes this
+        only says what it would do. The old copy is removed only once the TV lists the new one.
         """;
 
     private const string Tv = """

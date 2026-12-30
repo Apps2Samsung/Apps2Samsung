@@ -278,6 +278,41 @@ namespace Apps2Samsung.Catalog
             return !derived.Any(IsIt) && named.Any(CanBe);
         }
 
+        /// <summary>
+        /// When this head last installed exactly this catalog file on this TV, as it wrote down, or
+        /// null when it has no such record. For <c>PackageIdPolicy.RecordedInstallUtc</c>: with it an
+        /// install knows that the copy the TV has under another file's package id is this file, and
+        /// lands on that copy (<see cref="CatalogMatch.UnderAnotherFilesId"/> is the same reading for
+        /// the TV's app list).
+        /// </summary>
+        /// <remarks>
+        /// The record is this TV's own, never the one other TVs agree on. It is told apart from a
+        /// fork's file of the same name the way the match above does: by the app's name, the source,
+        /// the variant, and by whether the record has a variant label where the app has variants.
+        /// </remarks>
+        public static DateTimeOffset? RecordedInstallOf(GitHubRelease? release, Asset? asset, string? installedVariantsJson, string? tvIp, string? tvDuid = null)
+        {
+            if (release is null || asset is null || string.IsNullOrWhiteSpace(asset.AppId) || string.IsNullOrWhiteSpace(asset.FileName))
+                return null;
+            var record = Apps2Samsung.Packaging.InstalledVariantStore.Read(installedVariantsJson).LastOrDefault(r =>
+                string.Equals(r.AppId, asset.AppId, StringComparison.OrdinalIgnoreCase) &&
+                ((!string.IsNullOrWhiteSpace(tvDuid) && string.Equals(r.TvDuid, tvDuid, StringComparison.OrdinalIgnoreCase)) ||
+                 (!string.IsNullOrWhiteSpace(tvIp) && string.Equals(r.TvIp, tvIp, StringComparison.OrdinalIgnoreCase))));
+            if (record is null)
+                return null;
+            if (!string.IsNullOrWhiteSpace(record.CatalogApp) && !string.Equals(record.CatalogApp, release.Name, StringComparison.OrdinalIgnoreCase))
+                return null;
+            if (!string.IsNullOrWhiteSpace(record.Source) && !string.Equals(record.Source, release.Source.Key, StringComparison.Ordinal))
+                return null;
+            if (!Apps2Samsung.Packaging.InstalledVariantStore.IsSameVariant(record, asset.FileName, asset.Variant))
+                return null;
+            return release.HasVariants == !string.IsNullOrWhiteSpace(record.Variant) ? record.InstalledAtUtc : null;
+        }
+
+        /// <summary>Whether <paramref name="left"/> is a higher version than <paramref name="right"/>; false when either does not read as one.</summary>
+        internal static bool IsHigher(string? left, string? right) =>
+            TryParse(Normalize(left), out var a) && TryParse(Normalize(right), out var b) && a > b;
+
         // What makes two catalog entries releases of one app: the same name from the same repository.
         private static string AppKey(GitHubRelease release) => (release.Name ?? string.Empty) + "\n" + (release.SourceUrl ?? string.Empty);
 

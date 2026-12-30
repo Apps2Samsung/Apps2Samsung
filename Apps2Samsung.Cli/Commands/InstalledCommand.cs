@@ -10,9 +10,11 @@ public static class InstalledCommand
     /// one this machine installed on this TV (<paramref name="VariantRemembered"/>), else the catalog's pick.</param>
     /// <param name="Removed">Set when the app is one the catalog stopped distributing (#1033): the
     /// catalog's name for it, why, a note and since when. Such a row has no catalog comparison and no update.</param>
+    /// <param name="OwnAppId">Set when the app sits under the package id of another catalog file and can
+    /// be moved to its own (#1276, `update <app> --move-to-own-id`): the application id it would get.</param>
     public sealed record Row(string Title, string AppId, string? Version, string InstallDate, bool Removable,
         string? CatalogApp, string? CatalogFile, string? CatalogVersion, string? State,
-        string? CatalogVariant = null, bool VariantRemembered = false, RemovedInfo? Removed = null);
+        string? CatalogVariant = null, bool VariantRemembered = false, RemovedInfo? Removed = null, string? OwnAppId = null);
 
     /// <param name="Reason">The catalog's reason id (unlicensed-content, takedown, ...).</param>
     /// <param name="Text">What the reason means, in English.</param>
@@ -151,6 +153,11 @@ public static class InstalledCommand
         // An app under another catalog file's id (the original under a fork's): TV-Store on the TV has
         // only the id to go by, so it is told what this client has written down.
         await Apps2Samsung.TvStore.TvStoreTold.SendAsync(ip, apps.Select((a, i) => Apps2Samsung.TvStore.TvStoreTold.For(a, matches[i])).ToList());
+        // And the user is told too (#1276): it works where it is, and there is a way to its own id.
+        for (var i = 0; i < apps.Count; i++)
+            if (Apps2Samsung.Install.OwnIdMove.For(apps[i], matches[i], apps) is { } move)
+                s.Out.Warn($"{move.Release.Name} is on this TV under the package id of another build ({Apps2Samsung.Install.OwnIdMove.PackageOf(move.OldAppId)}). " +
+                    $"Updates land on that copy. To put it under its own id (erases its data on the TV): apps2samsung-cli update \"{move.Release.Name}\" --tv {ip} --move-to-own-id");
         // Apps that moved to their author's repository (#1018): the command that adds it, with the key the official catalog names.
         foreach (var hint in Apps2Samsung.Catalog.Repositories.MovedApps.Hints(matches, UserSources.Parse(s.Desktop.UserSourcesJson)))
             s.Out.Warn($"{string.Join(", ", hint.AppNames)} moved to its author's repository at {hint.Domain}. Keep getting updates with: " +
@@ -171,7 +178,8 @@ public static class InstalledCommand
                 },
                 match is { Release.Assets.Count: > 1 } ? match.Asset.VariantLabel : null,
                 match?.VariantRemembered ?? false,
-                gone[i] is { } r ? Removal(s, r) : null);
+                gone[i] is { } r ? Removal(s, r) : null,
+                Apps2Samsung.Install.OwnIdMove.For(a, match, apps)?.OwnAppId);
         }).ToList();
     }
 }

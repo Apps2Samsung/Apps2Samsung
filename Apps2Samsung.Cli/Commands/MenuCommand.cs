@@ -862,6 +862,9 @@ internal sealed class Menu
             var items = new List<Item>();
             foreach (var r in rows.Where(r => r.State == "update-available"))
                 items.Add(new Item($"{A("Update")} {E(r.Title)}{(r.CatalogVariant is null ? "" : $" {M(E(r.CatalogVariant))}")} {M($"v{E(r.Version ?? "?")} {(_unicode ? "→" : "->")} v{E(r.CatalogVersion ?? "?")}")}", ("update", r)));
+            // An app under another catalog file's package id (#1276): back under its own, the old copy removed.
+            foreach (var r in rows.Where(r => r.OwnAppId is not null && r.CatalogApp is not null))
+                items.Add(new Item($"{A("Move")} {E(r.Title)} {M("to its own package id")}", ("move", r)));
             items.Add(new Item($"{A("Open an app on the TV")}{Ellipsis}", "launch"));
             items.Add(new Item($"{A("Remove an app")}{Ellipsis}", "remove"));
             items.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
@@ -874,6 +877,15 @@ internal sealed class Menu
                     var args = InstalledCommand.InstallArgs(r, ip).ToArray();
                     ShowLine(args);
                     if (await ConfirmAsync($"Update {E(r.Title)}{(r.CatalogVariant is null ? "" : $" ({E(r.CatalogVariant)})")} to v{E(r.CatalogVersion ?? "?")}?"))
+                        await RunAsync(args);
+                    return;
+                }
+                case ("move", InstalledCommand.Row r):
+                {
+                    var args = new[] { "update", r.CatalogApp!, "--tv", ip, "--move-to-own-id", "--yes" };
+                    ShowLine(args);
+                    _con.MarkupLine($"[{Views.WarnHex}]{E($"{r.Title} is installed again under its own package id ({Apps2Samsung.Install.OwnIdMove.PackageOf(r.OwnAppId)}) and the old copy is removed. The TV keeps an app's data with its package id, so it starts empty: you sign in and set it up again on the TV.")}[/]");
+                    if (await ConfirmAsync($"Move {E(r.Title)} and erase its data on the TV?", defaultValue: false))
                         await RunAsync(args);
                     return;
                 }
