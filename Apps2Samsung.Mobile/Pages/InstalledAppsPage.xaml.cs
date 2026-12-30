@@ -452,6 +452,9 @@ public partial class InstalledAppsPage : ContentPage
 				_matches[apps[i].TizenId] = match;
 				apps[i] = apps[i] with { CatalogLine = CatalogLine(match), HasUpdate = match.HasUpdate };
 			}
+			// An app under another catalog file's id (the original under a fork's): TV-Store on the TV
+			// has only the id to go by, so it is told what this head has written down.
+			_ = Apps2Samsung.TvStore.TvStoreTold.SendAsync(_tvIp, apps.Select(a => Apps2Samsung.TvStore.TvStoreTold.For(a, _matches.TryGetValue(a.TizenId, out var m) ? m : null)).ToList());
 			AppsList.ItemsSource = InstalledAppSort.Sort(apps, MobileSettings.InstalledAppOrder).ToList();
 			_ = ShowCatalogIconsAsync(apps, _tvIp);
 			// The list as it is now, written down for this TV; apps gone since last time are offered again (#1069).

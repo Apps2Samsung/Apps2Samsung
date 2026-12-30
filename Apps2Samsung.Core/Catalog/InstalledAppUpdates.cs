@@ -31,8 +31,11 @@ namespace Apps2Samsung.Catalog
     /// is <see cref="CatalogVersionState.Unknown"/> and one more install settles it.</param>
     /// <param name="OnBeta">The TV runs the file's beta line (#1191), and "Show beta versions" is on:
     /// the comparison is with the beta, and an update installs the beta.</param>
+    /// <param name="UnderAnotherFilesId">The app sits on the TV under the package id derived for another
+    /// catalog file (the original under a fork's id), and this head's install record says which file
+    /// it is. TV-Store reads the id alone, so it is told (<c>TvStoreTold</c>).</param>
     public sealed record CatalogMatch(GitHubRelease Release, Asset Asset, CatalogVersionState State, bool VariantRemembered = false,
-        string? InstalledVersion = null, bool InstalledVersionUnknown = false, bool OnBeta = false)
+        string? InstalledVersion = null, bool InstalledVersionUnknown = false, bool OnBeta = false, bool UnderAnotherFilesId = false)
     {
         public bool HasUpdate => State is CatalogVersionState.UpdateAvailable or CatalogVersionState.Different;
         /// <summary>The version the comparison is with: a Jellyfin build's jellyfin-web version, the beta's on the beta line, else the manifest's.</summary>
@@ -122,7 +125,8 @@ namespace Apps2Samsung.Catalog
             // forks that share the original id are then told apart: tacplayer's derived id is not the
             // Jellyfin client's.
             var derived = DerivedMatches(app.TizenId, catalog);
-            if (derived.Count > 0 && !RecordedAsAnotherFile(app, catalogId, derived, candidates, packageIdRenamesJson, installedVariantsJson, tvIp, tvDuid))
+            var misplaced = derived.Count > 0 && RecordedAsAnotherFile(app, catalogId, derived, candidates, packageIdRenamesJson, installedVariantsJson, tvIp, tvDuid);
+            if (derived.Count > 0 && !misplaced)
                 candidates = derived;
             if (candidates.Count == 0)
                 return null;
@@ -181,7 +185,7 @@ namespace Apps2Samsung.Catalog
                     .OrderByDescending(c => c.Release.HasVariants == labelled)
                     .FirstOrDefault();
                 if (same.Asset is not null)
-                    return new CatalogMatch(same.Release, same.Asset, Compare(app.Version, same.Asset.PackageVersion), VariantRemembered: true);
+                    return new CatalogMatch(same.Release, same.Asset, Compare(app.Version, same.Asset.PackageVersion), VariantRemembered: true, UnderAnotherFilesId: misplaced);
             }
 
             candidates = OfOneApp(app.Version, candidates);
@@ -260,7 +264,18 @@ namespace Apps2Samsung.Catalog
             bool IsIt((GitHubRelease Release, Asset Asset) c) =>
                 (string.IsNullOrWhiteSpace(installed.CatalogApp) || string.Equals(c.Release.Name, installed.CatalogApp, StringComparison.OrdinalIgnoreCase)) &&
                 Apps2Samsung.Packaging.InstalledVariantStore.IsSameVariant(installed, c.Asset.FileName, c.Asset.Variant);
-            return !derived.Any(IsIt) && byId.Any(IsIt);
+            // A copy newer than everything the written-down app offers is not that app's: another
+            // build went over it since (the fork, installed from TV-Store or another device).
+            bool CanBe((GitHubRelease Release, Asset Asset) c) =>
+                !(TryParse(Normalize(app.Version), out var tv) && TryParse(Normalize(c.Asset.PackageVersion), out var offered) && tv > offered);
+            // By name and file alone the record names the fork's file of that name too; a record without
+            // a variant label is of an app without variants (as the match below reads it).
+            var named = byId.Where(IsIt).ToList();
+            var labelled = !string.IsNullOrWhiteSpace(installed.Variant);
+            var agreeing = named.Where(c => c.Release.HasVariants == labelled).ToList();
+            if (agreeing.Count > 0)
+                named = agreeing;
+            return !derived.Any(IsIt) && named.Any(CanBe);
         }
 
         // What makes two catalog entries releases of one app: the same name from the same repository.

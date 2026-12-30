@@ -259,6 +259,10 @@ namespace Apps2Samsung.ViewModels
                 // The list as it is now, written down for this TV; apps gone since last time are offered again (#1069).
                 SnapshotTv(apps, catalog, removed);
 
+                // An app under another catalog file's id (the original under a fork's): TV-Store on the
+                // TV has only the id to go by, so it is told what this head has written down.
+                _ = Apps2Samsung.TvStore.TvStoreTold.SendAsync(_tvIp, apps.Select(a => Apps2Samsung.TvStore.TvStoreTold.For(a, _matches.TryGetValue(a.TizenId, out var m) ? m : null)).ToList());
+
                 var hints = Apps2Samsung.Catalog.Repositories.MovedApps.Hints(_matches.Values,
                     Apps2Samsung.Catalog.UserSources.Parse(Apps2Samsung.Helpers.AppSettings.Default.UserSourcesJson));
                 await Dispatcher.UIThread.InvokeAsync(() =>

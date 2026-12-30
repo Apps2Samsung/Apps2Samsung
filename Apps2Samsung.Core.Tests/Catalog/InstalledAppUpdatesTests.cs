@@ -488,11 +488,22 @@ public class InstalledJellyfinUpdatesTests
         {
             Assert.Same(reisxd, match!.Release);
             Assert.Equal(CatalogVersionState.UpToDate, match.State);
+            // And TV-Store, which has only the id to go by, is told which file it is and at which version.
+            Assert.True(match.UnderAnotherFilesId);
+            Assert.Equal(new Apps2Samsung.TvStore.TvStoreToldApp("QPFjkXv25Y", "reisxd/TizenTube/TizenTubeCobalt.wgt", "2.1.1"),
+                Apps2Samsung.TvStore.TvStoreTold.For(new InstalledApp("TizenTube", null, onTvId, "2.1.1", "2026-12-26", true), match));
+
+            // The fork installed over it since, from TV-Store: 2.4.1 is newer than the original ever was, so the id is right again.
+            var later = InstalledAppUpdates.Find(new InstalledApp("TizenTube", null, onTvId, "2.4.1", "2026-12-31", true),
+                new[] { forks, reisxd }, renames, installs, "192.168.1.233");
+            Assert.Same(forks, later!.Release);
+            Assert.False(later.UnderAnotherFilesId);
         }
         else
         {
             Assert.Same(forks, match!.Release);
             Assert.Equal(CatalogVersionState.UpdateAvailable, match.State);
+            Assert.Null(Apps2Samsung.TvStore.TvStoreTold.For(new InstalledApp("TizenTube", null, onTvId, "2.1.1", "2026-12-26", true), match));
         }
     }
 
