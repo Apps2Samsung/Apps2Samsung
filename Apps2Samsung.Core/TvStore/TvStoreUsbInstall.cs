@@ -63,7 +63,7 @@ namespace Apps2Samsung.TvStore
             if (end.State == "failed")
                 return new TvStoreUsbResult(false, false, text("usbInstallFailedTitle"), string.Format(text("usbInstallFailed"), appName, end.Error ?? "?"));
             if (!end.OnUsb)
-                return new TvStoreUsbResult(true, false, text("usbInstalledInternalTitle"), string.Format(text("usbInstalledInternal"), appName));
+                return new TvStoreUsbResult(true, false, text("usbInstalledInternalTitle"), string.Format(text(up.TpkOnOlderTvStore ? "usbInstalledInternalTpkOld" : "usbInstalledInternal"), appName));
             return new TvStoreUsbResult(true, false, text("usbInstalledTitle"), string.Format(text(end.Confirmed == true ? "usbInstalledBody" : "usbInstalledUnchecked"), appName));
         }
     }

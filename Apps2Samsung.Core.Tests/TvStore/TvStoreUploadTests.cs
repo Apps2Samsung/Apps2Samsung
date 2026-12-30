@@ -65,6 +65,19 @@ public sealed class TvStoreUploadTests : IDisposable
     private static string Waiting(byte[] body, string name, string? usb) =>
         "{\"ok\":true,\"upload\":{\"id\":\"abc\",\"name\":\"" + name + "\",\"size\":" + body.Length + ",\"sha256\":\"" + Hex(body) + "\",\"ids\":{}}" + (usb is null ? "" : ",\"usb\":" + usb) + "}";
 
+    [Theory]
+    [InlineData("""{"enabled":true,"drives":1,"tpk":true}""", "x.tpk", false)]   // TV-Store 0.3.67 and newer say they put a .tpk on a drive
+    [InlineData("""{"enabled":true,"drives":1}""", "x.tpk", true)]              // 0.3.59 to 0.3.66 do not
+    [InlineData("""{"enabled":true,"drives":1}""", "x.wgt", false)]             // a .wgt needs no such word
+    [InlineData(null, "x.tpk", false)]                                          // before USB drives at all: said elsewhere as too old
+    public async Task A_tpk_on_a_TV_Store_that_does_not_say_it_takes_one(string? usb, string name, bool older)
+    {
+        var server = Serve(200, body => Waiting(body, name, usb));
+        var result = await TvStoreUpload.SendAsync("127.0.0.1", _file, port: _port, usb: true);
+        await server;
+        Assert.Equal(older, result.TpkOnOlderTvStore);
+    }
+
     [Fact]
     public async Task Without_the_wish_the_address_says_nothing_of_a_drive()
     {

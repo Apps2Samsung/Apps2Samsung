@@ -10,8 +10,17 @@ namespace Apps2Samsung.TvStore
 {
     /// <summary>What TV-Store's service answered to an upload: the file waiting for OK on the TV.</summary>
     /// <param name="UsbEnabled">Whether installing to a USB drive is switched on in TV-Store's Settings on that TV; null from a TV-Store that does not know USB drives (before 0.3.59).</param>
+    /// <param name="UsbTpk">True from a TV-Store that puts a .tpk on a USB drive (0.3.67 and newer); null from an older one.</param>
     /// <param name="UsbDrives">How many USB drives that TV-Store sees plugged in; null as for <paramref name="UsbEnabled"/>.</param>
-    public sealed record TvStoreUploadResult(string Id, string Name, long Size, string Sha256, string? AppId, string? PackageId, bool? UsbEnabled = null, int? UsbDrives = null, bool? InstallStarts = null, string? InstallWhyNot = null);
+    public sealed record TvStoreUploadResult(string Id, string Name, long Size, string Sha256, string? AppId, string? PackageId, bool? UsbEnabled = null, int? UsbDrives = null, bool? InstallStarts = null, string? InstallWhyNot = null, bool? UsbTpk = null)
+    {
+        /// <summary>
+        /// A .tpk sent to a TV-Store that knows USB drives but does not say it puts a .tpk on one
+        /// (<see cref="UsbTpk"/>, TV-Store 0.3.67 and newer, which hands it to the TV's installer as
+        /// appType 0 like a .wgt). The older ones tried other values that no TV took.
+        /// </summary>
+        public bool TpkOnOlderTvStore => UsbEnabled is not null && UsbTpk != true && Name.Trim().EndsWith(".tpk", StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>
     /// How a file sent to TV-Store fared (#1275): <paramref name="State"/> is waiting, installing, done
@@ -190,6 +199,7 @@ namespace Apps2Samsung.TvStore
                 PackageId: up?["ids"]?["packageId"]?.GetValue<string>(),
                 UsbEnabled: Flag((answer["usb"] as JsonObject)?["enabled"]),
                 UsbDrives: Count((answer["usb"] as JsonObject)?["drives"]),
+                UsbTpk: Flag((answer["usb"] as JsonObject)?["tpk"]),
                 InstallStarts: Flag((answer["install"] as JsonObject)?["auto"]),
                 InstallWhyNot: Text((answer["install"] as JsonObject)?["why"]));
             if (result.Sha256 != local)
