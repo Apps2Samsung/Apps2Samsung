@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T23:59:53.1817166+00:00",
+  "generatedAt": "2026-12-30T02:00:09.2431929+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,82 +3257,82 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1397",
+      "latestTag": "community-1398",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503198060",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503298453",
           "name": "Tizen Community",
-          "tag_name": "community-1397",
-          "published_at": "2026-12-29T23:59:23Z",
+          "tag_name": "community-1398",
+          "published_at": "2026-12-30T01:59:12Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "APLLauncher-Tizen6.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher-Tizen6.wgt",
-              "size": 9736571,
-              "digest": "sha256:bd260f87034c6edb1ba81085625a442cec165074017c60d8e8c73353a0d5681f",
-              "package_version": "2.1.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Auger.wgt",
+              "size": 3587929,
+              "digest": "sha256:8fd9f2c1b766003433ef721e27d796a462fd81509f40ec788ad3f24c834d4626",
+              "package_version": "1.17.2",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
-              "name": "APLLauncher.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher.wgt",
-              "size": 10134711,
-              "digest": "sha256:eb66c70eb7ddb6ce77d0f1ce2e86c6d4750a4ff146d5c091762263e6abb586b8",
-              "package_version": "2.1.1",
-              "app_id": "APLauncher.Home",
-              "package_id": "APLauncher",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
-              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+              "name": "Couchly-tizen6.5_9.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.5_9.tpk",
+              "size": 36872252,
+              "digest": "sha256:b879588c7fc2ed274f9b28c3f359529982a5bfcdf16771db4c0f517bf701ab17",
+              "package_version": "1.1.2",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
-              "name": "APLTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLTV.wgt",
-              "size": 5643782,
-              "digest": "sha256:18552b0ccbebf182deecb9198590da264eb76317400b920576dec4c6ceb01dec",
-              "package_version": "3.8.14",
-              "app_id": "APLTVMedia.TV",
-              "package_id": "APLTVMedia",
+              "name": "Couchly-tizen6.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.tpk",
+              "size": 36869552,
+              "digest": "sha256:2b9c1e372a6c17a4b432ac89b25d6ce978ee9f610ca024fdfd48b3f9f1add553",
+              "package_version": "1.1.2",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
               "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
-              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
-              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "size": 8613356,
-              "digest": "sha256:2ed8a454ba02906a2603a4189076a1c24c970c9e5ad2416803a7887cdfc35e0e",
-              "package_version": "2.1.2",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+              "name": "Couchly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly.tpk",
+              "size": 36978978,
+              "digest": "sha256:689221aba3ded673963134e8a3d140f51ba877b940f4ee31a4b8a684cce3715a",
+              "package_version": "1.1.2",
+              "app_id": "io.github.anostraca.couchly",
+              "package_id": "io.github.anostraca.couchly",
+              "required_version": "10.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
+              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
-              "name": "Moonlight-AC3-fidoboy.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Moonlight-AC3-fidoboy.wgt",
-              "size": 8613338,
-              "digest": "sha256:83a2cd1e9ac32cebe6a297976d8691603698ae3149cb222055ad1c74d463ed0d",
-              "package_version": "2.1.2",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+              "name": "j-flix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/j-flix.wgt",
+              "size": 1347986,
+              "digest": "sha256:3fb134dd1fe9ee4c4404542f49f4c62586fba2f1e81d147646e5385be8450db9",
+              "package_version": "1.1.8",
+              "app_id": "JFlixApp01.jflix",
+              "package_id": "JFlixApp01",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
+              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
             },
             {
               "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/NuvioTV-Official.wgt",
-              "size": 19268235,
-              "digest": "sha256:a3fbb484d2b606ee28aa8163de33a049ee6655f6e4ccb9e873913df71429862a",
-              "package_version": "1.9.1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/NuvioTV-Official.wgt",
+              "size": 19287134,
+              "digest": "sha256:3f66e00c88f3021aff73a1bb794cd42d657354214a796801f8be9e8fc61f9a0a",
+              "package_version": "1.9.3",
               "app_id": "NuvioTV001.NuvioTV",
               "package_id": "NuvioTV001",
               "required_version": "3.0",
@@ -3340,22 +3340,10 @@
               "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
-              "name": "Nyx.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Nyx.wgt",
-              "size": 133899,
-              "digest": "sha256:251dbc81bdaece89c9b72e1337b72fccc0aabc55eff15b5a913e629536d53358",
-              "package_version": "1.16.1",
-              "app_id": "NyxTvApp01.Nyx",
-              "package_id": "NyxTvApp01",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
-              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
-            },
-            {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Pley.wgt",
-              "size": 540514,
-              "digest": "sha256:83af524417aa063e8360c6d40456815263ce851bcaf1637a5a1987712283a1e1",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Pley.wgt",
+              "size": 540515,
+              "digest": "sha256:31a0cd791eeca07594c104b849b2ae234bab0c20b541f08429629e1d110c9167",
               "package_version": "0.1.29",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -3364,11 +3352,35 @@
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Reelo.wgt",
+              "size": 16360215,
+              "digest": "sha256:490c32c1a9ec1bc77edb8239fa94b5b47615686f1a1d85961a9fad8137cc939f",
+              "package_version": "0.17.75",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+            },
+            {
+              "name": "SaimoTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/SaimoTV.wgt",
+              "size": 2469758,
+              "digest": "sha256:fcecf06b543e59b5a730d95b4d801d94d58061ef18a32b7baedb774a42604bb9",
+              "package_version": "3.17.3",
+              "app_id": "SaimoTV001.SaimoTV",
+              "package_id": "SaimoTV001",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
+              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
+            },
+            {
               "name": "TzPlay.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/TzPlay.wgt",
-              "size": 2777449,
-              "digest": "sha256:52598ff3eed84c5f42b8546cefc01af70e3130fe249a6f5fda55f4379d722024",
-              "package_version": "1.3.5",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/TzPlay.wgt",
+              "size": 2778373,
+              "digest": "sha256:ac5756f4f285756cb6582db9f6efbf4e01c07e46b2c5d0870c7b1c83c42b65d4",
+              "package_version": "1.3.6",
               "app_id": "TzPlayIPTV.TzPlay",
               "package_id": "TzPlayIPTV",
               "required_version": "6.0",
@@ -3556,6 +3568,42 @@
               "icon_digest": "sha256:d72cc4d3d3c266b6f5c976dc852517849617a6c9d38f682ebf26988fc02f2ea7"
             },
             {
+              "name": "APLLauncher-Tizen6.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher-Tizen6.wgt",
+              "size": 9736571,
+              "digest": "sha256:bd260f87034c6edb1ba81085625a442cec165074017c60d8e8c73353a0d5681f",
+              "package_version": "2.1.1",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLLauncher.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLLauncher.wgt",
+              "size": 10134711,
+              "digest": "sha256:eb66c70eb7ddb6ce77d0f1ce2e86c6d4750a4ff146d5c091762263e6abb586b8",
+              "package_version": "2.1.1",
+              "app_id": "APLauncher.Home",
+              "package_id": "APLauncher",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647.png",
+              "icon_digest": "sha256:acedd3230c289bcb1115a627b2198420898e342df95a2e0d14b86a1f4f7c2647"
+            },
+            {
+              "name": "APLTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/APLTV.wgt",
+              "size": 5643782,
+              "digest": "sha256:18552b0ccbebf182deecb9198590da264eb76317400b920576dec4c6ceb01dec",
+              "package_version": "3.8.14",
+              "app_id": "APLTVMedia.TV",
+              "package_id": "APLTVMedia",
+              "required_version": "6.0",
+              "icon": "https://apps2samsung.com/catalog/icons/95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1.png",
+              "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
+            },
+            {
               "name": "AppManager.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/AppManager.wgt",
               "size": 12004,
@@ -3638,18 +3686,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/Auger.wgt",
-              "size": 3587047,
-              "digest": "sha256:9fd7bb8e033661b79ddbccc49934ade0780f83449199855e8ba97331bd826412",
-              "package_version": "1.17.1",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -3828,42 +3864,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e.png",
               "icon_digest": "sha256:6dba9dcc850a7cc5cfa1cf84f1751e286a5c3b3e1ca05dc0ae444dab58a1fa7e"
-            },
-            {
-              "name": "Couchly-tizen6.5_9.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.5_9.tpk",
-              "size": 36872871,
-              "digest": "sha256:db57c5a3bb94767057ce9cd4ba9eaf9f6bcb16f59bc5a9abd5f30fe570f58438",
-              "package_version": "1.1.1",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "Couchly-tizen6.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.tpk",
-              "size": 36870187,
-              "digest": "sha256:c12936bace12143c0475ae7af93dc0fc2b84bffd6448b8fbfffebde739934922",
-              "package_version": "1.1.1",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "Couchly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly.tpk",
-              "size": 36979608,
-              "digest": "sha256:aaa91045d6a4cfe244842fa8d17e62f520f1a04c1d0afa11eab65f9a461fb8a8",
-              "package_version": "1.1.1",
-              "app_id": "io.github.anostraca.couchly",
-              "package_id": "io.github.anostraca.couchly",
-              "required_version": "10.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
-              "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
             },
             {
               "name": "CouchTV.wgt",
@@ -4500,18 +4500,6 @@
               "icon_digest": "sha256:e5cdd6f8b009f10fd3e6bdda04ec20ff505cb0da859f746168005a927292cf3e"
             },
             {
-              "name": "j-flix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/j-flix.wgt",
-              "size": 1327995,
-              "digest": "sha256:52d24dab11a0999503667e72f6aaec96decb8cce96f88f6ab6209a997d2b7f65",
-              "package_version": "1.1.7",
-              "app_id": "JFlixApp01.jflix",
-              "package_id": "JFlixApp01",
-              "required_version": "6.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273.png",
-              "icon_digest": "sha256:8bd02204777d41c91df0d925dceaa0e6dc64bdcc0a2d481275bd795a9db74273"
-            },
-            {
               "name": "Jellyfin-Bonfire.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1260/Jellyfin-Bonfire.wgt",
               "size": 10556831,
@@ -4897,6 +4885,30 @@
               "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
             },
             {
+              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "size": 8613356,
+              "digest": "sha256:2ed8a454ba02906a2603a4189076a1c24c970c9e5ad2416803a7887cdfc35e0e",
+              "package_version": "2.1.2",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Moonlight-AC3-fidoboy.wgt",
+              "size": 8613338,
+              "digest": "sha256:83a2cd1e9ac32cebe6a297976d8691603698ae3149cb222055ad1c74d463ed0d",
+              "package_version": "2.1.2",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
               "name": "Moonlight-Chrome-NoGame.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Moonlight-Chrome-NoGame.wgt",
               "size": 1291214,
@@ -5127,6 +5139,18 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385.png",
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
+            },
+            {
+              "name": "Nyx.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Nyx.wgt",
+              "size": 133899,
+              "digest": "sha256:251dbc81bdaece89c9b72e1337b72fccc0aabc55eff15b5a913e629536d53358",
+              "package_version": "1.16.1",
+              "app_id": "NyxTvApp01.Nyx",
+              "package_id": "NyxTvApp01",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d.png",
+              "icon_digest": "sha256:fb54a5f6934c360c7f6090905d6014a4d7c6d33b9d16052629f076bf8555329d"
             },
             {
               "name": "OcheTV.wgt",
@@ -5429,18 +5453,6 @@
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
             },
             {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Reelo.wgt",
-              "size": 16357279,
-              "digest": "sha256:c45289a3596f22e82ec277d71936923998caaf5dfbee5e28562d051347a5e26b",
-              "package_version": "0.17.74",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
               "name": "Reiverr.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/Reiverr.wgt",
               "size": 3827364,
@@ -5643,18 +5655,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
-            },
-            {
-              "name": "SaimoTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1393/SaimoTV.wgt",
-              "size": 2473374,
-              "digest": "sha256:5834e8491929c786ae51c35261dcd4479cea9e1d3e6afb1e31464ed225a5d896",
-              "package_version": "3.17.2",
-              "app_id": "SaimoTV001.SaimoTV",
-              "package_id": "SaimoTV001",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
-              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
             },
             {
               "name": "SalahLauncher.wgt",
@@ -7037,7 +7037,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/catalog.json"
         }
       ],
       "catalog": {
@@ -7642,14 +7642,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.17.1",
+            "version": "1.17.2",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1372/Auger.wgt",
-            "size": 3587047,
-            "sha256": "9fd7bb8e033661b79ddbccc49934ade0780f83449199855e8ba97331bd826412"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Auger.wgt",
+            "size": 3587929,
+            "sha256": "8fd9f2c1b766003433ef721e27d796a462fd81509f40ec788ad3f24c834d4626"
           },
           {
             "file": "Baloney.tpk",
@@ -7982,14 +7982,14 @@
             "variant": "Tizen 6.5 to 9",
             "repo": "Anostraca/couchly",
             "host": "github",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "app_id": "io.github.anostraca.couchly",
             "package_id": "io.github.anostraca.couchly",
             "required_version": "6.5",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.5_9.tpk",
-            "size": 36872871,
-            "sha256": "db57c5a3bb94767057ce9cd4ba9eaf9f6bcb16f59bc5a9abd5f30fe570f58438"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.5_9.tpk",
+            "size": 36872252,
+            "sha256": "b879588c7fc2ed274f9b28c3f359529982a5bfcdf16771db4c0f517bf701ab17"
           },
           {
             "file": "Couchly-tizen6.tpk",
@@ -8000,14 +8000,14 @@
             "variant": "Tizen 6: 2021 TVs",
             "repo": "Anostraca/couchly",
             "host": "github",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "app_id": "io.github.anostraca.couchly",
             "package_id": "io.github.anostraca.couchly",
             "required_version": "6.0",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly-tizen6.tpk",
-            "size": 36870187,
-            "sha256": "c12936bace12143c0475ae7af93dc0fc2b84bffd6448b8fbfffebde739934922"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly-tizen6.tpk",
+            "size": 36869552,
+            "sha256": "2b9c1e372a6c17a4b432ac89b25d6ce978ee9f610ca024fdfd48b3f9f1add553"
           },
           {
             "file": "Couchly.tpk",
@@ -8018,14 +8018,14 @@
             "variant": "Tizen 10",
             "repo": "Anostraca/couchly",
             "host": "github",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "app_id": "io.github.anostraca.couchly",
             "package_id": "io.github.anostraca.couchly",
             "required_version": "10.0",
             "added": "2026-12-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1340/Couchly.tpk",
-            "size": 36979608,
-            "sha256": "aaa91045d6a4cfe244842fa8d17e62f520f1a04c1d0afa11eab65f9a461fb8a8"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Couchly.tpk",
+            "size": 36978978,
+            "sha256": "689221aba3ded673963134e8a3d140f51ba877b940f4ee31a4b8a684cce3715a"
           },
           {
             "file": "CouchTV.wgt",
@@ -9062,14 +9062,14 @@
             "variant": "j-flix",
             "repo": "ChickenTenderer/j-flix",
             "host": "github",
-            "version": "1.1.7",
+            "version": "1.1.8",
             "app_id": "JFlixApp01.jflix",
             "package_id": "JFlixApp01",
             "required_version": "6.0",
             "added": "2026-12-11",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1093/j-flix.wgt",
-            "size": 1327995,
-            "sha256": "52d24dab11a0999503667e72f6aaec96decb8cce96f88f6ab6209a997d2b7f65",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/j-flix.wgt",
+            "size": 1347986,
+            "sha256": "3fb134dd1fe9ee4c4404542f49f4c62586fba2f1e81d147646e5385be8450db9",
             "preview_image": "https://raw.githubusercontent.com/ChickenTenderer/j-flix/main/docs/media/home.jpg"
           },
           {
@@ -10096,14 +10096,14 @@
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.9.1",
+            "version": "1.9.3",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/NuvioTV-Official.wgt",
-            "size": 19268235,
-            "sha256": "a3fbb484d2b606ee28aa8163de33a049ee6655f6e4ccb9e873913df71429862a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/NuvioTV-Official.wgt",
+            "size": 19287134,
+            "sha256": "3f66e00c88f3021aff73a1bb794cd42d657354214a796801f8be9e8fc61f9a0a"
           },
           {
             "file": "Nyx.wgt",
@@ -10508,9 +10508,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/Pley.wgt",
-            "size": 540514,
-            "sha256": "83af524417aa063e8360c6d40456815263ce851bcaf1637a5a1987712283a1e1"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Pley.wgt",
+            "size": 540515,
+            "sha256": "31a0cd791eeca07594c104b849b2ae234bab0c20b541f08429629e1d110c9167"
           },
           {
             "file": "Prairie.tpk",
@@ -10647,14 +10647,14 @@
             "variant": "Reelo",
             "repo": "ihovsky/Reelo",
             "host": "github",
-            "version": "0.17.74",
+            "version": "0.17.75",
             "app_id": "ReeloTVapp.Reelo",
             "package_id": "ReeloTVapp",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1384/Reelo.wgt",
-            "size": 16357279,
-            "sha256": "c45289a3596f22e82ec277d71936923998caaf5dfbee5e28562d051347a5e26b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/Reelo.wgt",
+            "size": 16360215,
+            "sha256": "490c32c1a9ec1bc77edb8239fa94b5b47615686f1a1d85961a9fad8137cc939f",
             "flags": [
               "closed-source"
             ]
@@ -10998,14 +10998,14 @@
             "variant": "SaimoTV",
             "repo": "SaimoTV/saimo-downloads",
             "host": "github",
-            "version": "3.17.2",
+            "version": "3.17.3",
             "app_id": "SaimoTV001.SaimoTV",
             "package_id": "SaimoTV001",
             "required_version": "5.5",
             "added": "2026-12-29",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1393/SaimoTV.wgt",
-            "size": 2473374,
-            "sha256": "5834e8491929c786ae51c35261dcd4479cea9e1d3e6afb1e31464ed225a5d896",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/SaimoTV.wgt",
+            "size": 2469758,
+            "sha256": "fcecf06b543e59b5a730d95b4d801d94d58061ef18a32b7baedb774a42604bb9",
             "flags": [
               "closed-source"
             ],
@@ -12736,14 +12736,14 @@
             "variant": "TzPlay",
             "repo": "michaellrz/TzPlay-app",
             "host": "github",
-            "version": "1.3.5",
+            "version": "1.3.6",
             "app_id": "TzPlayIPTV.TzPlay",
             "package_id": "TzPlayIPTV",
             "required_version": "6.0",
             "added": "2026-12-28",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1397/TzPlay.wgt",
-            "size": 2777449,
-            "sha256": "52598ff3eed84c5f42b8546cefc01af70e3130fe249a6f5fda55f4379d722024",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1398/TzPlay.wgt",
+            "size": 2778373,
+            "sha256": "ac5756f4f285756cb6582db9f6efbf4e01c07e46b2c5d0870c7b1c83c42b65d4",
             "flags": [
               "closed-source"
             ]
