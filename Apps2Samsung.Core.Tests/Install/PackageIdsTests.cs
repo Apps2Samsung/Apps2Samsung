@@ -17,9 +17,9 @@ public sealed class PackageIdsTests : IDisposable
 
     public void Dispose() => Directory.Delete(_dir, recursive: true);
 
-    private string Package()
+    private string Package(string file = "app.wgt")
     {
-        var path = Path.Combine(_dir, "app.wgt");
+        var path = Path.Combine(_dir, file);
         using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
         using (var writer = new StreamWriter(zip.CreateEntry("config.xml").Open()))
             writer.Write($"""
@@ -40,6 +40,73 @@ public sealed class PackageIdsTests : IDisposable
         OriginalAppId = $"{OwnId}.Jellyfin",
         NewAppId = $"{RenamedId}.Jellyfin",
     });
+
+    // A tester's TV (2026-12): the fork's TizenTubeOld.wgt went on under the id derived for it, and the
+    // original, built with the same package id, was reinstalled under that id too. Both apps then
+    // took the original for the fork and offered the fork's update.
+    private const string ForkKey = "fork/app/Old.wgt";
+    private const string OriginalKey = "maker/app/New.wgt";
+
+    private static string RememberedFor(string? catalogKey, string newId, string? file) => PackageIdRenameStore.Set(null, new PackageIdRenameRecord
+    {
+        TvDuid = Tv,
+        OriginalPackageId = OwnId,
+        NewPackageId = newId,
+        OriginalAppId = $"{OwnId}.Jellyfin",
+        NewAppId = $"{newId}.Jellyfin",
+        PackageFile = file,
+        CatalogKey = catalogKey,
+    });
+
+    [Fact]
+    public async Task RememberedRename_OfAnotherCatalogFile_IsNotReused()
+    {
+        var config = RenamesConfig.With(RememberedFor(ForkKey, PackageIdCollisions.DerivedId(ForkKey), "Old.wgt"));
+        var wgt = Package("New.wgt");
+
+        var rename = await PackageIds.ApplyAsync(wgt, new PackageIdPolicy(Tv, CatalogKey: OriginalKey), config);
+
+        Assert.Null(rename);
+        Assert.Equal(($"{OwnId}.Jellyfin", OwnId), await WgtManifest.ReadIdsAsync(wgt));
+        // The fork's record stays: its own next install still lands on its tile.
+        Assert.Equal(ForkKey, PackageIdRenameStore.Find(config.PackageIdRenamesJson, Tv, OwnId)!.CatalogKey);
+    }
+
+    // The tester's record as it is in his settings: no key yet, the fork's derived id, the fork's file name.
+    [Fact]
+    public async Task RememberedRename_WithoutAKey_OfAnotherFile_IsNotReused()
+    {
+        var config = RenamesConfig.With(RememberedFor(null, PackageIdCollisions.DerivedId(ForkKey), "Old.wgt"));
+        var wgt = Package("New.wgt");
+
+        Assert.Null(await PackageIds.ApplyAsync(wgt, new PackageIdPolicy(Tv, CatalogKey: OriginalKey), config));
+        Assert.Equal(($"{OwnId}.Jellyfin", OwnId), await WgtManifest.ReadIdsAsync(wgt));
+    }
+
+    [Fact]
+    public async Task RememberedRename_OfTheSameCatalogFile_IsReused_AndAnOldRecordGetsItsKey()
+    {
+        var config = RenamesConfig.With(RememberedFor(null, PackageIdCollisions.DerivedId(ForkKey), "Old.wgt"));
+        var wgt = Package("Old.wgt");
+
+        var rename = await PackageIds.ApplyAsync(wgt, new PackageIdPolicy(Tv, CatalogKey: ForkKey), config);
+
+        Assert.Equal(PackageIdCollisions.DerivedId(ForkKey), rename!.NewId);
+        Assert.Equal(ForkKey, PackageIdRenameStore.Find(config.PackageIdRenamesJson, Tv, OwnId)!.CatalogKey);
+    }
+
+    [Theory]
+    [InlineData(null, "Old.wgt", OriginalKey, "New.wgt", false)]       // no key, another file name: another file's
+    [InlineData(null, "New.wgt", OriginalKey, "New.wgt", true)]        // no key, the same file name: cannot be told apart, reused as before
+    [InlineData(null, null, OriginalKey, "New.wgt", true)]             // no key, no file name: reused as before
+    [InlineData(ForkKey, "New.wgt", OriginalKey, "New.wgt", false)]    // a key decides, whatever the file is called
+    [InlineData("MAKER/app/New.wgt", "x.wgt", OriginalKey, "New.wgt", true)]
+    [InlineData(ForkKey, "Old.wgt", null, "anything.wgt", true)]       // a file from no catalog takes the record as it always did
+    public void IsFor_TellsTheCatalogFilesApart(string? recordKey, string? recordFile, string? key, string file, bool expected)
+    {
+        var record = new PackageIdRenameRecord { TvDuid = Tv, OriginalPackageId = OwnId, NewPackageId = RenamedId, PackageFile = recordFile, CatalogKey = recordKey };
+        Assert.Equal(expected, PackageIdRenameStore.IsFor(record, key, file));
+    }
 
     [Fact]
     public async Task RememberedRename_AppliesWithoutBeingAsked()
