@@ -77,17 +77,18 @@ namespace Apps2Samsung.Catalog
                     groups.Add(new CatalogGroup(FavoritesId, localize("lblFavorites"), starred.Count, starred, false, false));
             }
             // An app with several releases listed (the Jellyfin history) carries one count: rank it once.
+            // Two apps of one name are not that: TizenTube and the group "TizenTube" of its forks are both listed.
             var popular = all.Where(r => r.Downloads > 0)
                 .OrderByDescending(r => r.Downloads)
                 .ThenBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
-                .GroupBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(AppKey, StringComparer.OrdinalIgnoreCase)
                 .Select(g => g.First())
                 .ToList();
             if (popular.Count > 0)
                 groups.Add(Truncatable(PopularId, localize("lblMostDownloaded"), popular.Count, popular, expanded));
             // The same once-per-app rule: the releases of a version history share one date.
             var recent = CatalogAdded.Newest(all.Where(r => r.Added is not null))
-                .GroupBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(AppKey, StringComparer.OrdinalIgnoreCase)
                 .Select(g => g.First())
                 .ToList();
             if (recent.Count > 0)
@@ -101,6 +102,10 @@ namespace Apps2Samsung.Catalog
             }
             return groups;
         }
+
+        // What makes two catalog entries releases of one app: the same name from the same repository
+        // (as InstalledAppUpdates tells them apart, #1252). The name alone folded two apps into one card.
+        private static string AppKey(GitHubRelease r) => (r.Name ?? string.Empty) + "\n" + (r.SourceUrl ?? string.Empty);
 
         /// <summary>A search hit: the app's name or who makes it, also where that maker's is one
         /// fork among the variants of a grouped app (#888).</summary>
