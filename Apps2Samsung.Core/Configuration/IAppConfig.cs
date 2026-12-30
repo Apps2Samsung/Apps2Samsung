@@ -115,7 +115,7 @@ namespace Apps2Samsung.Configuration
         string CustomCss { get; }
         /// <summary>Comma-separated plugin ids to skip when applying server-script plugin patches.</summary>
         string DisabledPluginIds { get; }
-        /// <summary>This machine's LAN IP, the dev-logs websocket endpoint host.</summary>
+        /// <summary>This machine's address as the selected TV reaches it, the dev-logs websocket endpoint host.</summary>
         string LocalIp { get; }
     }
 }

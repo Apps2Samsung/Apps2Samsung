@@ -1040,8 +1040,12 @@ namespace Apps2Samsung.ViewModels
 
         private string? _preferredLocalIp;
 
-        private void RefreshPreferredLocalIp() =>
+        private void RefreshPreferredLocalIp()
+        {
             _preferredLocalIp = _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
+            // What Core is given as this machine's address (the Jellyfin dev-logs shim): the same one.
+            AppSettings.Default.LocalIp = _preferredLocalIp ?? string.Empty;
+        }
 
         /// <summary>The route pill on the card: "via TV-Store relay" / "relay off"; empty for a direct TV.</summary>
         [ObservableProperty]

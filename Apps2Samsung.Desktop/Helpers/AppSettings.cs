@@ -56,29 +56,24 @@ namespace Apps2Samsung.Helpers
         // install to Partner signing even when the global PartnerSigning toggle is off. Runtime-only.
         [JsonIgnore]
         public bool RequiresPartnerSigning { get; set; }
+        /// <summary>
+        /// Runtime: this machine's address as the selected TV reaches it (the card picked in
+        /// Settings, else the network the TV is on). The main window keeps it up to date; the
+        /// Jellyfin dev-logs shim is built with it.
+        /// </summary>
         [JsonIgnore]
         public string LocalIp { get; set; } = "";
 
         /// <summary>
-        /// True once the user picked the network card in Settings; that card's name is
-        /// <see cref="SavedNetworkInterfaceName"/>. Settings always has a card selected and puts
-        /// its address in <see cref="LocalIp"/>: with nothing picked that is the first card of the
-        /// list, which can be a tunnel or VPN card. Only a picked card goes before the address
-        /// this machine reaches a TV from. False in a settings file from before this flag, where a
-        /// picked card cannot be told from the first one.
+        /// Settings, Advanced, the network card: true for one card (its name is
+        /// <see cref="SavedNetworkInterfaceName"/>), false for automatic. Null in a settings file
+        /// from before the choice existed, until <c>NetworkCardChoice.Resolve</c> can tell.
         /// </summary>
-        public bool LocalIpPicked { get; set; } = false;
+        public bool? LocalIpPicked { get; set; }
 
-        /// <summary>
-        /// Runtime: <see cref="LocalIp"/> is the address of the picked card itself. False while
-        /// that card is gone (unplugged, Wi-Fi off) and Settings shows the first card in its place.
-        /// </summary>
+        /// <summary>Runtime: the picked card's address now; empty when automatic or while that card is gone.</summary>
         [JsonIgnore]
-        public bool LocalIpIsOfPickedCard { get; set; }
-
-        /// <summary>The address of the card the user picked, empty when none was picked or it is gone.</summary>
-        [JsonIgnore]
-        public string PickedLocalIp => LocalIpPicked && LocalIpIsOfPickedCard ? LocalIp : "";
+        public string PickedLocalIp { get; set; } = "";
         [JsonIgnore]
         public string TvIp { get; set; } = "";
         /// <summary>The catalog apps the user starred, by name, ';'-separated (#755 favorites).</summary>

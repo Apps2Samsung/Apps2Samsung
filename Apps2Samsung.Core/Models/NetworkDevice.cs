@@ -58,7 +58,10 @@
         public string Name { get; set; } = string.Empty;
         public string IpAddress { get; set; } = string.Empty;
 
-        public string DisplayText => $"{Name} - {IpAddress}";
+        /// <summary>Text for an entry that is not a card with an address: "Automatic", or a picked card that is gone.</summary>
+        public string? Label { get; set; }
+
+        public string DisplayText => Label ?? $"{Name} - {IpAddress}";
     }
 
 }

@@ -126,6 +126,8 @@
   "alreadyInstalled": "{0} is already installed and your TV doesn't allow replacing or removing it remotely over the network connection. Please delete {0} on the TV (open the app list, press and hold the app, choose Remove) and try again.",
   "deleteExistingNotAllowed": "Deletion not allowed. Enable the setting to allow the tool to remove the existing app...",
   "lblLocalIP": "Local IP:",
+  "lblNetworkCardAutomatic": "Automatic (the network each TV is on)",
+  "lblNetworkCardGone": "{0} (not connected, automatic until it is back)",
   "lblTryOverwrite": "Install over installed version",
   "lblUseServerScripts": "Download Jellyfin plugins",
   "lblEnableDevLogs": "Enable TV Debug",

@@ -41,6 +41,24 @@ public sealed class DesktopSettingsTests : IDisposable
     }
 
     [Fact]
+    public void ReadsTheDesktopsNetworkCardChoice()
+    {
+        Assert.Null(new DesktopSettings(_dir).LocalIpPicked);
+        Assert.Equal(string.Empty, new DesktopSettings(_dir).SavedNetworkInterfaceName);
+
+        // A settings file from before the choice existed: a name, and no word on whether it was picked.
+        WriteSettings(new JsonObject { ["SavedNetworkInterfaceName"] = "wlan0" });
+        Assert.Null(new DesktopSettings(_dir).LocalIpPicked);
+        Assert.Equal("wlan0", new DesktopSettings(_dir).SavedNetworkInterfaceName);
+
+        WriteSettings(new JsonObject { ["SavedNetworkInterfaceName"] = "wlan0", ["LocalIpPicked"] = true });
+        Assert.True(new DesktopSettings(_dir).LocalIpPicked);
+
+        WriteSettings(new JsonObject { ["SavedNetworkInterfaceName"] = "", ["LocalIpPicked"] = false });
+        Assert.False(new DesktopSettings(_dir).LocalIpPicked);
+    }
+
+    [Fact]
     public void ReadsTheDesktopsChoices()
     {
         WriteSettings(new JsonObject

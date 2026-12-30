@@ -77,11 +77,11 @@ public sealed record TvState(
 internal static class LocalIp
 {
     /// <summary>
-    /// The explicit CLI address, otherwise a saved address if present, or the address toward the TV.
+    /// The explicit CLI address, otherwise the card picked in the desktop's Settings if present, or the address toward the TV.
     /// </summary>
     public static string? Of(CliServices s, string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
-        return Of(s.Network, s.Options.LocalIp, s.Desktop.LocalIp, s.Desktop.UserCustomIp, tvIp, localIps);
+        return Of(s.Network, s.Options.LocalIp, s.PickedCardIp, s.Desktop.UserCustomIp, tvIp, localIps);
     }
 
     internal static string? Of(INetworkService network, string? typed, string? saved, string? customTvIp,

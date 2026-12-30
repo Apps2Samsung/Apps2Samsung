@@ -407,8 +407,8 @@ namespace Apps2Samsung.Helpers.Core
 
         /// <summary>
         /// Use the address of the card picked in Settings if still present, then the TV's subnet
-        /// address, the OS route, or the first local candidate. A card that Settings selected by
-        /// itself (the first of the list) is not a pick and does not go first.
+        /// address, the OS route, or the first local candidate. With Settings on "Automatic", or
+        /// while the picked card is gone, there is no picked address.
         /// </summary>
         public string? PreferredLocalIp(string? tvIp)
         {

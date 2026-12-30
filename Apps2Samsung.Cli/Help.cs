@@ -55,7 +55,8 @@ public static class Help
                                        removing one of the TV's own apps
           --tv <ip>                    the TV's IP address (from `scan`)
           --local-ip <ip>              Host PC IP seen by the TV; use on a VPN or behind NAT (WSL, Docker,
-                                       a VM). Default: the address this machine reaches the TV from
+                                       a VM). Default: the network card picked in the desktop app, else the address this
+                                       machine reaches the TV from
           --data-dir <path>            where certificates and caches live (default: the desktop app's folder)
           --github-token <token>       GitHub token for the catalog's API calls (or GITHUB_TOKEN)
           --source <link>              a source for this run only (repeatable): a GitHub repository, a release,
