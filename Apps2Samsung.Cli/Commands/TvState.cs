@@ -5,7 +5,6 @@ using Apps2Samsung.Services;
 using Apps2Samsung.Interfaces;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using System.Text.Json.Serialization;
 
 namespace Apps2Samsung.Cli.Commands;
 
@@ -30,7 +29,7 @@ public sealed record TvState(
     bool RelayDown = false,
     string? Problem = null)
 {
-    [JsonIgnore]
+    /// <summary>This machine's address toward this TV: what to type as Host PC IP on it.</summary>
     public string? LocalIp { get; init; }
 
     public static TvState From(NetworkDevice d, string? localIp, IReadOnlyCollection<string>? localIps = null)
@@ -78,16 +77,17 @@ public sealed record TvState(
 internal static class LocalIp
 {
     /// <summary>
-    /// The explicit CLI address, otherwise the card picked in the desktop's Settings if present, or the address toward the TV.
+    /// The explicit CLI address, otherwise a saved address if present, or the address toward the TV.
     /// </summary>
     public static string? Of(CliServices s, string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
-        return Of(s.Network, s.Options.LocalIp, s.Desktop.PickedLocalIp, s.Desktop.UserCustomIp, tvIp, localIps);
+        return Of(s.Network, s.Options.LocalIp, s.Desktop.LocalIp, s.Desktop.UserCustomIp, tvIp, localIps);
     }
 
     internal static string? Of(INetworkService network, string? typed, string? saved, string? customTvIp,
         string? tvIp, IReadOnlyCollection<string>? localIps = null)
     {
+        typed = string.IsNullOrWhiteSpace(typed) ? null : typed.Trim();
         if (typed is not null)
             return typed;
         var candidates = (localIps ?? All(network, typed, customTvIp)).ToList();
@@ -113,6 +113,7 @@ internal static class LocalIp
                 .Where(ip => ip != customTvIp));
         }
         catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException) { }
+        typed = string.IsNullOrWhiteSpace(typed) ? null : typed.Trim();
         if (typed is not null && !addresses.Contains(typed))
             addresses.Add(typed);
         return addresses;

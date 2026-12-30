@@ -80,8 +80,22 @@ namespace Apps2Samsung.Models
         /// network to talk to that host on, and the local address the host sees us as. Null when
         /// none does (the host is behind a router, or the list is empty).
         /// </summary>
+        /// <remarks>
+        /// When several contain it, the narrowest one: a tunnel or VPN card with a wide mask
+        /// (10.0.0.0/8) also "contains" a TV on the home network (10.0.1.0/24), and the TV is
+        /// reached over the home network. The first one listed among equally narrow ones.
+        /// </remarks>
         public static LocalNetwork? Containing(IEnumerable<LocalNetwork> networks, IPAddress remote) =>
-            networks.FirstOrDefault(n => n.Contains(remote));
+            networks.Where(n => n.Contains(remote)).OrderByDescending(n => PrefixLength(n.Mask)).FirstOrDefault();
+
+        private static int PrefixLength(IPAddress mask)
+        {
+            var bits = 0;
+            foreach (var b in mask.GetAddressBytes())
+                for (var bit = 7; bit >= 0; bit--)
+                    bits += (b >> bit) & 1;
+            return bits;
+        }
 
         /// <summary>
         /// String form of <see cref="Containing"/> for the heads: the local IP to show next to a TV,

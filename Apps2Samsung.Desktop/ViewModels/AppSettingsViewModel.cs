@@ -453,6 +453,10 @@ namespace Apps2Samsung.ViewModels
                     _restoringNetworkInterfaces = true;
                     try
                     {
+                        // Before the selection below, which raises the change the TV card listens to.
+                        // The picked card is matched by name; the first card shown while it is gone is not it.
+                        AppSettings.Default.LocalIpIsOfPickedCard =
+                            restored is not null && !string.IsNullOrEmpty(savedName) && restored.Name == savedName;
                         SelectedNetworkInterface = restored;
                         // Same card, new address (DHCP, or the card came back after a wake): the
                         // setter above does not fire for an equal selection, so push the IP through.
@@ -827,7 +831,10 @@ namespace Apps2Samsung.ViewModels
             // A card set while the list is being restored is not a pick: with nothing saved that is
             // the first card, and it must not go before the address this machine reaches a TV from.
             if (!_restoringNetworkInterfaces)
+            {
                 AppSettings.Default.LocalIpPicked = true;
+                AppSettings.Default.LocalIpIsOfPickedCard = true;
+            }
             LocalIP = value.IpAddress;
             AppSettings.Default.LocalIp = value.IpAddress;
             // Remember the card only when the user picked it (or nothing was remembered yet). A

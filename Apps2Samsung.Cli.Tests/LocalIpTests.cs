@@ -43,6 +43,20 @@ public sealed class LocalIpTests
     }
 
     [Fact]
+    public void AnEmptyTypedAddressIsNotAnAddress()
+    {
+        Assert.Equal("192.168.1.20", LocalIp.Of(_network, " ", null, null, "192.168.1.50"));
+        Assert.DoesNotContain(" ", LocalIp.All(_network, " ", null));
+    }
+
+    [Fact]
+    public void EachTvCarriesItsOwnAddressInJson()
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(TvState.From(Tv("10.0.0.50", "10.0.0.20"), "10.0.0.20"));
+        Assert.Contains("\"LocalIp\":\"10.0.0.20\"", json);
+    }
+
+    [Fact]
     public void MissingSavedAddressDoesNotWin()
     {
         Assert.Equal("192.168.1.20", LocalIp.Of(_network, null, Typed, null, "192.168.1.50"));

@@ -41,25 +41,6 @@ public sealed class DesktopSettingsTests : IDisposable
     }
 
     [Fact]
-    public void AnAddressTheDesktopSavedByItselfIsNotAPick()
-    {
-        // The desktop saves the first card of its list when nothing was picked; so does a file from before the flag.
-        WriteSettings(new JsonObject { ["LocalIp"] = "10.8.0.2" });
-        Assert.Equal("10.8.0.2", new DesktopSettings(_dir).LocalIp);
-        Assert.Equal(string.Empty, new DesktopSettings(_dir).PickedLocalIp);
-
-        WriteSettings(new JsonObject { ["LocalIp"] = "10.8.0.2", ["LocalIpPicked"] = false });
-        Assert.Equal(string.Empty, new DesktopSettings(_dir).PickedLocalIp);
-    }
-
-    [Fact]
-    public void ACardPickedInTheDesktopIsRead()
-    {
-        WriteSettings(new JsonObject { ["LocalIp"] = "192.168.1.20", ["LocalIpPicked"] = true });
-        Assert.Equal("192.168.1.20", new DesktopSettings(_dir).PickedLocalIp);
-    }
-
-    [Fact]
     public void ReadsTheDesktopsChoices()
     {
         WriteSettings(new JsonObject
