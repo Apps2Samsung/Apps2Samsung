@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:26:34.5030984+00:00",
+  "generatedAt": "2026-12-30T07:58:42.5840569+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,27 +3257,75 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1402",
+      "latestTag": "community-1403",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503516647",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/503601888",
           "name": "Tizen Community",
-          "tag_name": "community-1402",
-          "published_at": "2026-12-30T06:25:31Z",
+          "tag_name": "community-1403",
+          "published_at": "2026-12-30T07:58:07Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "JellyLean.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1402/JellyLean.wgt",
-              "size": 621088,
-              "digest": "sha256:2f4bda1e424b416a5ea3aac47a2d9502f621c09523467d42b97e4c8356dc806e",
-              "package_version": "1.0.20",
-              "app_id": "jflean0001.JellyfinLean",
-              "package_id": "jflean0001",
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/Auger.wgt",
+              "size": 3686053,
+              "digest": "sha256:ac1ecaeaaf1aa03fa4f1858d7275ec69fee0f2d0b95e387ad0dac51297464958",
+              "package_version": "1.22.0",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
+            },
+            {
+              "name": "Douyin.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/Douyin.wgt",
+              "size": 323563,
+              "digest": "sha256:077e8920d837f40b22e3596e6368af55fc31071a3595daa0c82a311f19684071",
+              "package_version": "1.4.20",
+              "app_id": "DouYinTv00.DouyinTv",
+              "package_id": "DouYinTv00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa.png",
+              "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
+            },
+            {
+              "name": "tizen-youtube-andremaiqui-tizen-5.0.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/tizen-youtube-andremaiqui-tizen-5.0.wgt",
+              "size": 1921072,
+              "digest": "sha256:25031a3b6f835f87e863a0830569fc92dfaee4c283e434d40329773d0e6fd452",
+              "package_version": "1.6.5",
+              "app_id": "AMaiqYt500.AndreYT",
+              "package_id": "AMaiqYt500",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
+              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
+            },
+            {
+              "name": "tizen-youtube-andremaiqui-tizen-5.5.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/tizen-youtube-andremaiqui-tizen-5.5.wgt",
+              "size": 1842540,
+              "digest": "sha256:5326f7bcbf61c7a32dbafc71976e095e5c34f8b360693f1418331480df135e77",
+              "package_version": "1.6.5",
+              "app_id": "AMaiqYt550.AndreYT",
+              "package_id": "AMaiqYt550",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
+              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/TV-Store.wgt",
+              "size": 340540,
+              "digest": "sha256:adfd3dde081ee2bc657b5ebd87fdd2891dcb8181ec595a61f7c1ca8ee7671759",
+              "package_version": "0.3.67",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
-              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3578,18 +3626,6 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
-            },
-            {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1400/Auger.wgt",
-              "size": 3590561,
-              "digest": "sha256:dedca1d1badbae9dfec9ee43129b08ba702a673dcfe9f6add8fc449ece27d85b",
-              "package_version": "1.19.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -3924,18 +3960,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/1e781ba9ca11597718f8f87f4b6869e72810b24d2f09d80ab74e962cf4823cbf.png",
               "icon_digest": "sha256:1e781ba9ca11597718f8f87f4b6869e72810b24d2f09d80ab74e962cf4823cbf"
-            },
-            {
-              "name": "Douyin.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1383/Douyin.wgt",
-              "size": 320612,
-              "digest": "sha256:279045bad8d65b08e9f364146f74227297d641ad536c60b7c9495d6e19388440",
-              "package_version": "1.4.19",
-              "app_id": "DouYinTv00.DouyinTv",
-              "package_id": "DouYinTv00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa.png",
-              "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
             },
             {
               "name": "DRSAT-PRO.wgt",
@@ -4463,6 +4487,18 @@
               "icon": "https://apps2samsung.com/catalog/icons/fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b.png",
               "icon_digest": "sha256:fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b",
               "web_version": "12.2.0"
+            },
+            {
+              "name": "JellyLean.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1402/JellyLean.wgt",
+              "size": 621088,
+              "digest": "sha256:2f4bda1e424b416a5ea3aac47a2d9502f621c09523467d42b97e4c8356dc806e",
+              "package_version": "1.0.20",
+              "app_id": "jflean0001.JellyfinLean",
+              "package_id": "jflean0001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4.png",
+              "icon_digest": "sha256:8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4"
             },
             {
               "name": "Kick.wgt",
@@ -6137,30 +6173,6 @@
               "icon_digest": "sha256:d1d62edba707c32b10be474c74a01d1b2e9497cbf46262fd213ef20d55ce53d3"
             },
             {
-              "name": "tizen-youtube-andremaiqui-tizen-5.0.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.0.wgt",
-              "size": 1919820,
-              "digest": "sha256:a0e83deca74cb87c323eae1cbfc6b01c8c6d14be524224caeabb48e5ee071979",
-              "package_version": "1.6.4",
-              "app_id": "AMaiqYt500.AndreYT",
-              "package_id": "AMaiqYt500",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
-              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
-            },
-            {
-              "name": "tizen-youtube-andremaiqui-tizen-5.5.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.5.wgt",
-              "size": 1841544,
-              "digest": "sha256:a4bf9cc5f33b9a7c1c472611cd4b5708294fa7632353e7ccd5b1e9a5670e9718",
-              "package_version": "1.6.4",
-              "app_id": "AMaiqYt550.AndreYT",
-              "package_id": "AMaiqYt550",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4.png",
-              "icon_digest": "sha256:56a2cb3be2640701d1d69cb5075b81c982ce5ba66cb637e65187c7ad4db315c4"
-            },
-            {
               "name": "tizen-youtube-tizen-5.0.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1015/tizen-youtube-tizen-5.0.wgt",
               "size": 795032,
@@ -6597,18 +6609,6 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1395/TV-Store.wgt",
-              "size": 340475,
-              "digest": "sha256:2c3967b7cfdde62cffc98d390b8bb2a1b088d014c984508265c18cd0afe9745d",
-              "package_version": "0.3.66",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1091/TV_Hub.wgt",
               "size": 320859,
@@ -7037,7 +7037,7 @@
               "digest": "sha256:aa210a9ec4c9b7b779d68677ec63be4bcfbf2ff06548b757d6421725c9cae386"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1402/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/catalog.json"
         }
       ],
       "catalog": {
@@ -7642,14 +7642,14 @@
             "variant": "Auger",
             "repo": "Artic0din/Auger-Tizen",
             "host": "github",
-            "version": "1.19.0",
+            "version": "1.22.0",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1400/Auger.wgt",
-            "size": 3590561,
-            "sha256": "dedca1d1badbae9dfec9ee43129b08ba702a673dcfe9f6add8fc449ece27d85b"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/Auger.wgt",
+            "size": 3686053,
+            "sha256": "ac1ecaeaaf1aa03fa4f1858d7275ec69fee0f2d0b95e387ad0dac51297464958"
           },
           {
             "file": "Baloney.tpk",
@@ -8216,14 +8216,14 @@
             "variant": "Douyin",
             "repo": "titlog/douyin-tizen",
             "host": "github",
-            "version": "1.4.19",
+            "version": "1.4.20",
             "app_id": "DouYinTv00.DouyinTv",
             "package_id": "DouYinTv00",
             "required_version": "5.5",
             "added": "2026-10-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1383/Douyin.wgt",
-            "size": 320612,
-            "sha256": "279045bad8d65b08e9f364146f74227297d641ad536c60b7c9495d6e19388440",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/Douyin.wgt",
+            "size": 323563,
+            "sha256": "077e8920d837f40b22e3596e6368af55fc31071a3595daa0c82a311f19684071",
             "flags": [
               "self-updating"
             ]
@@ -11844,14 +11844,14 @@
             "variant": "Andre Maiqui \u00B7 Tizen 5.0",
             "repo": "andremaiqui/Tizen-YouTube-Andre-Maiqui",
             "host": "github",
-            "version": "1.6.4",
+            "version": "1.6.5",
             "app_id": "AMaiqYt500.AndreYT",
             "package_id": "AMaiqYt500",
             "required_version": "5.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.0.wgt",
-            "size": 1919820,
-            "sha256": "a0e83deca74cb87c323eae1cbfc6b01c8c6d14be524224caeabb48e5ee071979",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/tizen-youtube-andremaiqui-tizen-5.0.wgt",
+            "size": 1921072,
+            "sha256": "25031a3b6f835f87e863a0830569fc92dfaee4c283e434d40329773d0e6fd452",
             "cert_level": "partner"
           },
           {
@@ -11863,14 +11863,14 @@
             "variant": "Andre Maiqui \u00B7 Tizen 5.5 and up",
             "repo": "andremaiqui/Tizen-YouTube-Andre-Maiqui",
             "host": "github",
-            "version": "1.6.4",
+            "version": "1.6.5",
             "app_id": "AMaiqYt550.AndreYT",
             "package_id": "AMaiqYt550",
             "required_version": "5.5",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1144/tizen-youtube-andremaiqui-tizen-5.5.wgt",
-            "size": 1841544,
-            "sha256": "a4bf9cc5f33b9a7c1c472611cd4b5708294fa7632353e7ccd5b1e9a5670e9718",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/tizen-youtube-andremaiqui-tizen-5.5.wgt",
+            "size": 1842540,
+            "sha256": "5326f7bcbf61c7a32dbafc71976e095e5c34f8b360693f1418331480df135e77",
             "cert_level": "partner"
           },
           {
@@ -12644,14 +12644,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.66",
+            "version": "0.3.67",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1395/TV-Store.wgt",
-            "size": 340475,
-            "sha256": "2c3967b7cfdde62cffc98d390b8bb2a1b088d014c984508265c18cd0afe9745d"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1403/TV-Store.wgt",
+            "size": 340540,
+            "sha256": "adfd3dde081ee2bc657b5ebd87fdd2891dcb8181ec595a61f7c1ca8ee7671759"
           },
           {
             "file": "TV_Hub.wgt",
