@@ -1,7 +1,7 @@
-roaQrZIosU9X89tma3ErDnrdHUXyTmlYq32je7xg8dpSmUwFlEBPIg/DWIN9PM2oocvmC5zkryMU05X4WABzwQZxCNEsaQ/+nLPx7oxXAkGbax62mXm9o/XavkBXLFWBqufzPrQPDE2ByQBbpNHjIpkyYWV/o6HsOGiSFlt6i7ZxOw+whcGG2ysVS0lDwYHM9bamYqRedOjgzrvmYDd4/uQhmWGDmLsigrnIlrVrrE6i/gC9L3qpuy0eyq2Xxr3Z1EfU8mHIQ30jUuKKjuyiFe8tI3j8uvdAfF2cfE9n0rX9XrjgvaBCORuv7N7Oggrqr/3NREBZNdtak4Zv62FkezVNo/AgW8AWk/GuZsYgpMP6WSL9Lf4Tw0M1MtKgPb7XaK/pVfJeZVe9evveL2PhWffH/lHm3rcr8vkknqhlcJc52YIhdkyxA3pXpdEYPIDJRjK8yFcS6Z3lSG8YePNyibpnOMFMVJWoD22jj5Iri2/8mydDkWkFPfqCjSDn2kTG
+CMA33xB4EaJlXDDx3MLTrEs/C+4dh4ApUqntlFVOQTRzG7u8tsUAdl8Dkgq5jy/sLKNjRHaB01Uhg0amadT8r1t1t/+dRpz1ZP9witSkBgjZ/mHp5Kdfeo3mXf3lt63GcTM/wW92XHbfE92aD8hoGbGf4/4/CZJ7OC+HrpHPX4Ir3tkh5qo/WQMyME2mVhVBatFONwoPApXzdUbCWY6Kf2MuwGiu1sDVuaAo/LZNrN+eGKRcDdKo88AMFUePLPq8QGwPnbDmBhYzVS+dNic5E1dfgIJm5s0YP3ujdfzebBeLxtAmw5NSvE+cWPorKNpBsZHPJOFUNR+QX1sP8hfowoQRMW6nc5P0lQw9jYBQ55CfuyqViQc+sevbSuMVmoaQztNNVMij3S7ynQZWmVsKWYlgHqMifLMpJChvwavysvK2/N9w62NCujsnaB56fAnxP3P00+vbjO5JfaIvBtT4alL2HfY8kdhraSpWNOlsiNd3ob1/boqiVTDtDYFA+RuJ
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T21:58:31.6701666+00:00",
+  "generatedAt": "2026-12-30T22:04:29.7587994+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3272,19 +3272,37 @@ roaQrZIosU9X89tma3ErDnrdHUXyTmlYq32je7xg8dpSmUwFlEBPIg/DWIN9PM2oocvmC5zkryMU05X4
               "name": "Luciole.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/Luciole.wgt",
               "size": 236801,
-              "digest": "sha256:6072dc62d380e86bf0cd2ff5471b60dd42ba40f6f0d32f91548e5f6214b7ab7b"
+              "digest": "sha256:6072dc62d380e86bf0cd2ff5471b60dd42ba40f6f0d32f91548e5f6214b7ab7b",
+              "package_version": "1.2.0",
+              "app_id": "LucioleApp.Luciole",
+              "package_id": "LucioleApp",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1.png",
+              "icon_digest": "sha256:ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1"
             },
             {
               "name": "RevoPlayer.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/RevoPlayer.wgt",
               "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9"
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "TV-Store.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/TV-Store.wgt",
               "size": 360746,
-              "digest": "sha256:50239781444faf5b1e27d35dfdc2d119d8496f951a8031c6d65ef1b7473c09ec"
+              "digest": "sha256:50239781444faf5b1e27d35dfdc2d119d8496f951a8031c6d65ef1b7473c09ec",
+              "package_version": "0.3.74",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
