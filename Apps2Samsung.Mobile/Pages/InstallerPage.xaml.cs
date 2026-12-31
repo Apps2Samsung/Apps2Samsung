@@ -1178,7 +1178,8 @@ public partial class InstallerPage : ContentPage
 		// nothing of the developer connection, so this goes before those checks.
 		var usbFileName = custom ? customPath! : asset!.FileName;
 		var usbAppName = custom ? Path.GetFileNameWithoutExtension(customPath!) : release!.Name;
-		switch (Apps2Samsung.TvStore.UsbInstallQuestion.For(MobileSettings.InstallToUsb, usbFileName))
+		var usbTvTizen = await Apps2Samsung.TvStore.UsbInstallQuestion.TvTizenAsync(MobileSettings.InstallToUsb, usbFileName, _sdb, tvIp);
+		switch (Apps2Samsung.TvStore.UsbInstallQuestion.For(MobileSettings.InstallToUsb, usbFileName, usbTvTizen))
 		{
 			case Apps2Samsung.TvStore.UsbInstallQuestionKind.AskWhere:
 			{
@@ -1203,6 +1204,16 @@ public partial class InstallerPage : ContentPage
 				if (!await DisplayAlert(
 						string.Format(L10n.Get("usbTvOnlyTitle"), usbAppName),
 						string.Format(L10n.Get("usbTvOnlyBody"), usbAppName),
+						L10n.Get("keyContinue"), L10n.Get("lblCancel")))
+				{
+					SetStatus(L10n.Get("statusInstallCancelled"));
+					return;
+				}
+				break;
+			case Apps2Samsung.TvStore.UsbInstallQuestionKind.TpkNeedsNewerTv:
+				if (!await DisplayAlert(
+						string.Format(L10n.Get("usbTvOnlyTitle"), usbAppName),
+						string.Format(L10n.Get("usbTpkOldBody"), usbAppName, usbTvTizen),
 						L10n.Get("keyContinue"), L10n.Get("lblCancel")))
 				{
 					SetStatus(L10n.Get("statusInstallCancelled"));

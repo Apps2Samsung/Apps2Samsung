@@ -24,8 +24,10 @@ namespace Apps2Samsung.Helpers.Core
     public class PackageHelper(
         ITizenInstallerService tizenInstaller,
         IDialogService dialogService,
-        INetworkService networkService)
+        INetworkService networkService,
+        Apps2Samsung.Interfaces.ISdbEngine? sdbEngine = null)
     {
+        private readonly Apps2Samsung.Interfaces.ISdbEngine? _sdbEngine = sdbEngine;
         private readonly ITizenInstallerService _tizenInstaller = tizenInstaller;
         private readonly IDialogService _dialogService = dialogService;
         private readonly INetworkService _networkService = networkService;
@@ -110,7 +112,8 @@ namespace Apps2Samsung.Helpers.Core
             // drive says so before it installs. Only TV-Store on the TV can install on a drive, and
             // it needs nothing of the developer connection, so this goes before those checks.
             var usbAppName = Path.GetFileNameWithoutExtension(packagePath);
-            switch (UsbInstallQuestion.For(AppSettings.Default.InstallToUsb, packagePath))
+            var usbTvTizen = await UsbInstallQuestion.TvTizenAsync(AppSettings.Default.InstallToUsb, packagePath, _sdbEngine, selectedDevice!.IpAddress);
+            switch (UsbInstallQuestion.For(AppSettings.Default.InstallToUsb, packagePath, usbTvTizen))
             {
                 case UsbInstallQuestionKind.AskWhere:
                     var onUsb = await _dialogService.ShowChoiceAsync(
@@ -131,6 +134,17 @@ namespace Apps2Samsung.Helpers.Core
                     if (!await _dialogService.ShowConfirmationAsync(
                             string.Format("usbTvOnlyTitle".Localized(), usbAppName),
                             string.Format("usbTvOnlyBody".Localized(), usbAppName),
+                            "keyContinue".Localized(),
+                            "lblCancel".Localized()))
+                    {
+                        progress?.Invoke("statusInstallCancelled".Localized());
+                        return false;
+                    }
+                    break;
+                case UsbInstallQuestionKind.TpkNeedsNewerTv:
+                    if (!await _dialogService.ShowConfirmationAsync(
+                            string.Format("usbTvOnlyTitle".Localized(), usbAppName),
+                            string.Format("usbTpkOldBody".Localized(), usbAppName, usbTvTizen),
                             "keyContinue".Localized(),
                             "lblCancel".Localized()))
                     {

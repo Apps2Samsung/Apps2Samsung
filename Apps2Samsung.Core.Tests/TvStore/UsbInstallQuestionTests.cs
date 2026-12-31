@@ -46,4 +46,38 @@ public sealed class UsbInstallQuestionTests
     [InlineData(null, false)]
     public void A_wgt_or_a_tpk_can_go_on_a_drive(string? file, bool can) =>
         Assert.Equal(can, UsbInstallQuestion.CanGoOnUsb(file));
+
+    [Theory]
+    [InlineData("app.tpk", "4.0", UsbInstallQuestionKind.TpkNeedsNewerTv)]
+    [InlineData("App.TPK", "3.0", UsbInstallQuestionKind.TpkNeedsNewerTv)]
+    [InlineData("app.tpk", "5.0", UsbInstallQuestionKind.AskWhere)]
+    [InlineData("app.tpk", "5.5", UsbInstallQuestionKind.AskWhere)]
+    [InlineData("app.tpk", "9.0", UsbInstallQuestionKind.AskWhere)]
+    [InlineData("app.tpk", null, UsbInstallQuestionKind.AskWhere)]
+    [InlineData("app.wgt", "4.0", UsbInstallQuestionKind.AskWhere)]
+    [InlineData("app.zip", "4.0", UsbInstallQuestionKind.TvStorageOnly)]
+    public void A_tpk_goes_on_a_drive_from_Tizen_5_0(string file, string? tizen, UsbInstallQuestionKind kind) =>
+        Assert.Equal(kind, UsbInstallQuestion.For(true, file, tizen is null ? null : Version.Parse(tizen)));
+
+    [Fact]
+    public void The_switch_off_wins_over_the_tpk_rule() =>
+        Assert.Equal(UsbInstallQuestionKind.None, UsbInstallQuestion.For(false, "app.tpk", new Version(4, 0)));
+
+    [Theory]
+    [InlineData("app.tpk", "4.0", false)]
+    [InlineData("app.tpk", "5.0", true)]
+    [InlineData("app.tpk", null, true)]
+    [InlineData("app.wgt", "4.0", true)]
+    public void Can_go_on_a_drive_for_one_TV(string file, string? tizen, bool can) =>
+        Assert.Equal(can, UsbInstallQuestion.CanGoOnUsb(file, tizen is null ? null : Version.Parse(tizen)));
+
+    [Fact]
+    public async Task Only_a_tpk_with_the_switch_on_asks_for_the_version()
+    {
+        Assert.Null(await UsbInstallQuestion.TvTizenAsync(false, "app.tpk", null, "192.0.2.1"));
+        Assert.Null(await UsbInstallQuestion.TvTizenAsync(true, "app.wgt", null, "192.0.2.1"));
+        Assert.Null(await UsbInstallQuestion.TvTizenAsync(true, "app.tpk", null, "192.0.2.77"));
+        Apps2Samsung.Sdb.TizenVersionCache.Remember("192.0.2.78", "4.0");
+        Assert.Equal(new Version(4, 0), await UsbInstallQuestion.TvTizenAsync(true, "app.tpk", null, "192.0.2.78"));
+    }
 }
