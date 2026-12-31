@@ -62,6 +62,19 @@ namespace Apps2Samsung.Remote
         /// <summary>Raised when the TV grants or renews a token — persist the value.</summary>
         public event Action<string>? TokenIssued;
 
+        /// <summary>
+        /// Raised when the TV opens its own keyboard for a text field (<c>ms.remote.imeStart</c>). Comes
+        /// in on the receive loop, not on the UI thread. Apps that draw their own keyboard (YouTube,
+        /// Netflix) send no such event, so this is never the only way to know a field is open.
+        /// </summary>
+        public event Action? TextFieldOpened;
+
+        /// <summary>
+        /// Raised when the TV closes its own keyboard (<c>ms.remote.imeEnd</c>): the field that was being
+        /// typed into is gone. Comes in on the receive loop, not on the UI thread.
+        /// </summary>
+        public event Action? TextFieldClosed;
+
         /// <summary>True while a connection is open.</summary>
         public bool IsConnected => _socket?.State == WebSocketState.Open;
 
@@ -468,7 +481,7 @@ namespace Apps2Samsung.Remote
             }
         }
 
-        private void HandleMessage(string message)
+        internal void HandleMessage(string message)
         {
             try
             {
@@ -503,6 +516,19 @@ namespace Apps2Samsung.Remote
                         _handshake?.TrySetResult(false);
                         break;
 
+                    // The TV's own keyboard opening and closing. Only the event name is read: what else
+                    // these messages carry is not relied on, and it is not traced, since it may hold the
+                    // text of the field.
+                    case "ms.remote.imeStart":
+                        Trace.WriteLine($"[remote] {_ip} opened its keyboard.");
+                        Raise(TextFieldOpened);
+                        break;
+
+                    case "ms.remote.imeEnd":
+                        Trace.WriteLine($"[remote] {_ip} closed its keyboard.");
+                        Raise(TextFieldClosed);
+                        break;
+
                     default:
                         Trace.WriteLine($"[remote] {_ip} → {message}");
                         break;
@@ -511,6 +537,20 @@ namespace Apps2Samsung.Remote
             catch (JsonException)
             {
                 Trace.WriteLine($"[remote] {_ip} sent a non-JSON message: {message}");
+            }
+        }
+
+        // A listener that throws must not end the receive loop, which is what would happen if its
+        // exception left HandleMessage.
+        private void Raise(Action? handler)
+        {
+            try
+            {
+                handler?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[remote] {_ip} keyboard event listener failed: {ex.Message}");
             }
         }
 
