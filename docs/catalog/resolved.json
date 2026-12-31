@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:58:12.5785507+00:00",
+  "generatedAt": "2026-12-31T03:58:24.6838716+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,39 +3257,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1422",
+      "latestTag": "community-1423",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504785254",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504882315",
           "name": "Tizen Community",
-          "tag_name": "community-1422",
-          "published_at": "2026-12-31T01:57:35Z",
+          "tag_name": "community-1423",
+          "published_at": "2026-12-31T03:57:51Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "SaimoTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/SaimoTV.wgt",
-              "size": 2479184,
-              "digest": "sha256:cc549f7cc01e15da1d06b3d4a80c57a860b66462573d33b2e50e21cd7710346d",
-              "package_version": "3.18.1",
-              "app_id": "SaimoTV001.SaimoTV",
-              "package_id": "SaimoTV001",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
-              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald-tizen40.tpk",
+              "size": 1483369,
+              "digest": "sha256:c7e2dd9a555609e5209b23bb6067bb88fa07fc9a2a7948d82dccd34db0e29cca",
+              "package_version": "0.6.7",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/StremioK.wgt",
-              "size": 3843287,
-              "digest": "sha256:ae9af28b4f9fb46cbe49993a97571a94e890250b5fbdfbbcda3952f8fd75ddb1",
-              "package_version": "2.5.4",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald.tpk",
+              "size": 1465015,
+              "digest": "sha256:49d80be04f754ba6cf510f77e2e8aefd3350c9b3a8647bd839709dd734f4bf1b",
+              "package_version": "0.6.7",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Prairie.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Prairie.tpk",
+              "size": 10959554,
+              "digest": "sha256:7cb582dcd7a3225bacc4457016bee0353f8b638cdd8c73dbd30d46db8dec9d55",
+              "package_version": "0.7.0",
+              "app_id": "org.prairieserver.prairie_tizen",
+              "package_id": "org.prairieserver.prairie_tizen",
+              "required_version": "6.5",
+              "icon": "https://apps2samsung.com/catalog/icons/b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52.png",
+              "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
+            },
+            {
+              "name": "TV-IPTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/TV-IPTV.wgt",
+              "size": 134490,
+              "digest": "sha256:32dd5aaf3812e5be1f994ac159695b4ec50d6ee50fb8cccd2b6512209c6a9139",
+              "package_version": "2.3.5",
+              "app_id": "TvIptv2026.tvapp",
+              "package_id": "TvIptv2026",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2.png",
+              "icon_digest": "sha256:688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4344,30 +4368,6 @@
               "icon_digest": "sha256:b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655"
             },
             {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Herald-tizen40.tpk",
-              "size": 1478359,
-              "digest": "sha256:a4c879c6c32499356163e9b9d9412f3004aeca5861cf57d45bd7115740b7d4d2",
-              "package_version": "0.6.6",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Herald.tpk",
-              "size": 1461096,
-              "digest": "sha256:342e77fbcda29b3ae4ee731943654edb2a56b0111480d3340ec62b98ade042cc",
-              "package_version": "0.6.6",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
               "name": "highdrift.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/highdrift.wgt",
               "size": 406130,
@@ -5405,18 +5405,6 @@
               "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
-              "name": "Prairie.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1420/Prairie.tpk",
-              "size": 10803450,
-              "digest": "sha256:db755584493da45152507bc7589a6d1522f7c6ca5c3a77c9273aee15a4f52773",
-              "package_version": "0.6.0",
-              "app_id": "org.prairieserver.prairie_tizen",
-              "package_id": "org.prairieserver.prairie_tizen",
-              "required_version": "6.5",
-              "icon": "https://apps2samsung.com/catalog/icons/b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52.png",
-              "icon_digest": "sha256:b2b6b0986efa9eca492beba667eb32a2b46a8b223f00eb9f8d6e5e5e0ba0ed52"
-            },
-            {
               "name": "Quiz.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Quiz.tpk",
               "size": 889392,
@@ -5715,6 +5703,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b.png",
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
+            },
+            {
+              "name": "SaimoTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/SaimoTV.wgt",
+              "size": 2479184,
+              "digest": "sha256:cc549f7cc01e15da1d06b3d4a80c57a860b66462573d33b2e50e21cd7710346d",
+              "package_version": "3.18.1",
+              "app_id": "SaimoTV001.SaimoTV",
+              "package_id": "SaimoTV001",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
+              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
             },
             {
               "name": "SalahLauncher.wgt",
@@ -6087,6 +6087,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/StremioK.wgt",
+              "size": 3843287,
+              "digest": "sha256:ae9af28b4f9fb46cbe49993a97571a94e890250b5fbdfbbcda3952f8fd75ddb1",
+              "package_version": "2.5.4",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -6633,18 +6645,6 @@
               "icon_digest": "sha256:876c087ba79c1e8ef51a9d75bfb410fea69a1e86990eddd7037be84a1fd196c4"
             },
             {
-              "name": "TV-IPTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV-IPTV.wgt",
-              "size": 134522,
-              "digest": "sha256:39bf88997e852546b6ec02f214448e448597161caa395a42880f7fa38b1e6edf",
-              "package_version": "2.3.4",
-              "app_id": "TvIptv2026.tvapp",
-              "package_id": "TvIptv2026",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2.png",
-              "icon_digest": "sha256:688ff2c261e5a2a602eafe5d54007677e6a853a92165e64613514c375becabf2"
-            },
-            {
               "name": "TV-Lock.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV-Lock.wgt",
               "size": 46994,
@@ -7089,7 +7089,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/catalog.json"
         }
       ],
       "catalog": {
@@ -8924,14 +8924,14 @@
             "variant": "Tizen 4-8",
             "repo": "iwinties/herald",
             "host": "github",
-            "version": "0.6.6",
+            "version": "0.6.7",
             "app_id": "co.tbrkr.herald.tv",
             "package_id": "co.tbrkr.herald",
             "required_version": "4.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Herald-tizen40.tpk",
-            "size": 1478359,
-            "sha256": "a4c879c6c32499356163e9b9d9412f3004aeca5861cf57d45bd7115740b7d4d2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald-tizen40.tpk",
+            "size": 1483369,
+            "sha256": "c7e2dd9a555609e5209b23bb6067bb88fa07fc9a2a7948d82dccd34db0e29cca",
             "flags": [
               "closed-source",
               "freemium"
@@ -8946,14 +8946,14 @@
             "variant": "Tizen 9\u002B",
             "repo": "iwinties/herald",
             "host": "github",
-            "version": "0.6.6",
+            "version": "0.6.7",
             "app_id": "co.tbrkr.herald.tv",
             "package_id": "co.tbrkr.herald",
             "required_version": "9.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Herald.tpk",
-            "size": 1461096,
-            "sha256": "342e77fbcda29b3ae4ee731943654edb2a56b0111480d3340ec62b98ade042cc",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald.tpk",
+            "size": 1465015,
+            "sha256": "49d80be04f754ba6cf510f77e2e8aefd3350c9b3a8647bd839709dd734f4bf1b",
             "flags": [
               "closed-source",
               "freemium"
@@ -10642,14 +10642,14 @@
             "variant": "Prairie",
             "repo": "Prairie-Server/prairie-smarttv",
             "host": "github",
-            "version": "0.6.0",
+            "version": "0.7.0",
             "app_id": "org.prairieserver.prairie_tizen",
             "package_id": "org.prairieserver.prairie_tizen",
             "required_version": "6.5",
             "added": "2026-10-19",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1420/Prairie.tpk",
-            "size": 10803450,
-            "sha256": "db755584493da45152507bc7589a6d1522f7c6ca5c3a77c9273aee15a4f52773"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Prairie.tpk",
+            "size": 10959554,
+            "sha256": "7cb582dcd7a3225bacc4457016bee0353f8b638cdd8c73dbd30d46db8dec9d55"
           },
           {
             "file": "Quiz.tpk",
@@ -12751,14 +12751,14 @@
             "variant": "TV-IPTV",
             "repo": "arifstia/tv-iptv",
             "host": "github",
-            "version": "2.3.4",
+            "version": "2.3.5",
             "app_id": "TvIptv2026.tvapp",
             "package_id": "TvIptv2026",
             "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV-IPTV.wgt",
-            "size": 134522,
-            "sha256": "39bf88997e852546b6ec02f214448e448597161caa395a42880f7fa38b1e6edf",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/TV-IPTV.wgt",
+            "size": 134490,
+            "sha256": "32dd5aaf3812e5be1f994ac159695b4ec50d6ee50fb8cccd2b6512209c6a9139",
             "preview_image": "https://raw.githubusercontent.com/arifstia/tv-iptv/master/docs/screenshots/en/home.jpg"
           },
           {
