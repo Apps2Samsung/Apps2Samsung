@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T23:04:13.5650723+00:00",
+  "generatedAt": "2026-12-31T23:45:35.5123927+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,111 +3269,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1438",
+      "latestTag": "community-1439",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505874804",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505943593",
           "name": "Tizen Community",
-          "tag_name": "community-1438",
-          "published_at": "2026-12-31T21:59:14Z",
+          "tag_name": "community-1439",
+          "published_at": "2026-12-31T23:44:55Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AIOStreams-Native-Nightly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/AIOStreams-Native-Nightly.tpk",
-              "size": 25619214,
-              "digest": "sha256:e94b213f2ccf9612942d0dbbc9ae4c43c033b914d6167451ea8b76298d3e6ca8",
-              "package_version": "0.18.26300",
-              "app_id": "io.github.viren070.aiostreams",
-              "package_id": "io.github.viren070.aiostreams",
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald-tizen40.tpk",
+              "size": 1484517,
+              "digest": "sha256:8618d2c7b86d234cca4f3809367bde1b1b9dd7d6cffa3158be89979a4be87b6b",
+              "package_version": "0.6.7",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
-              "name": "AIOStreams-Native.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/AIOStreams-Native.tpk",
-              "size": 25619167,
-              "digest": "sha256:64190bc7a667591db2e212bf649c4f8a320ad17213694e33294fe03c2c25aded",
-              "package_version": "0.19.0",
-              "app_id": "io.github.viren070.aiostreams",
-              "package_id": "io.github.viren070.aiostreams",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald.tpk",
+              "size": 1466175,
+              "digest": "sha256:818218308a87ed9335b7c1338f9bb7630c5a8d29ae7e3e2870ba523326e84cdc",
+              "package_version": "0.6.7",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/EasyPlay-Tizen.wgt",
-              "size": 942979,
-              "digest": "sha256:6b06300ef9df59771b63fa66c6ad9f0031a78f17d5a5b65188aa7f1ff46d87ff",
-              "package_version": "3.11.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/Lumora-TV.wgt",
-              "size": 3052667,
-              "digest": "sha256:aabc7957737082bd46dad2dd0bcb5db874b43bae3aaf52a5e7b225baedd2c28e",
-              "package_version": "5.2.9",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
-            },
-            {
-              "name": "OsmTwich.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/OsmTwich.wgt",
-              "size": 390451,
-              "digest": "sha256:284cd9ca147d42355292eb93f02db579a98d44c478f08a6b12017a56f84d1be0",
-              "package_version": "4.6.0",
-              "app_id": "OsmTwichTV.OsmTwich",
-              "package_id": "OsmTwichTV",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
-              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/Pley.wgt",
-              "size": 540558,
-              "digest": "sha256:d9a91e5b21826c56d1a3d6f6b48ab2341cd6f7bab234cdb5ba0e63ef20efeea1",
-              "package_version": "0.1.29",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/StremioK.wgt",
-              "size": 3867787,
-              "digest": "sha256:fd2d196eaeff6c262236213e04dedb5789a20a5ad517eeb1cf333609b7f303ca",
-              "package_version": "2.5.5",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
-              "name": "VibeLight-Tizen-samirmartins.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/VibeLight-Tizen-samirmartins.wgt",
-              "size": 2632369,
-              "digest": "sha256:00c705cb0e627fe69796afb0ef8b2a9e210b50a18fc63bb3f88836cf295a601e",
-              "package_version": "5.0.3",
-              "app_id": "VibeLightT.VibeLight",
-              "package_id": "VibeLightT",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/d6d49ea7043b1cdf5d3b42f6797f84906e97cb67a23e0c588d0cf8eb0c2a2d2d.png",
-              "icon_digest": "sha256:d6d49ea7043b1cdf5d3b42f6797f84906e97cb67a23e0c588d0cf8eb0c2a2d2d"
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3458,6 +3398,30 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
               "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
+            },
+            {
+              "name": "AIOStreams-Native-Nightly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/AIOStreams-Native-Nightly.tpk",
+              "size": 25619214,
+              "digest": "sha256:e94b213f2ccf9612942d0dbbc9ae4c43c033b914d6167451ea8b76298d3e6ca8",
+              "package_version": "0.18.26300",
+              "app_id": "io.github.viren070.aiostreams",
+              "package_id": "io.github.viren070.aiostreams",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+            },
+            {
+              "name": "AIOStreams-Native.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/AIOStreams-Native.tpk",
+              "size": 25619167,
+              "digest": "sha256:64190bc7a667591db2e212bf649c4f8a320ad17213694e33294fe03c2c25aded",
+              "package_version": "0.19.0",
+              "app_id": "io.github.viren070.aiostreams",
+              "package_id": "io.github.viren070.aiostreams",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
             },
             {
               "name": "airplayer.wgt",
@@ -4068,6 +4032,18 @@
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
             },
             {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/EasyPlay-Tizen.wgt",
+              "size": 942979,
+              "digest": "sha256:6b06300ef9df59771b63fa66c6ad9f0031a78f17d5a5b65188aa7f1ff46d87ff",
+              "package_version": "3.11.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
               "name": "EDuke32.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/EDuke32.wgt",
               "size": 13640578,
@@ -4400,30 +4376,6 @@
               "required_version": "6.5",
               "icon": "https://apps2samsung.com/catalog/icons/b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655.png",
               "icon_digest": "sha256:b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655"
-            },
-            {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald-tizen40.tpk",
-              "size": 1483369,
-              "digest": "sha256:c7e2dd9a555609e5209b23bb6067bb88fa07fc9a2a7948d82dccd34db0e29cca",
-              "package_version": "0.6.7",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald.tpk",
-              "size": 1465015,
-              "digest": "sha256:49d80be04f754ba6cf510f77e2e8aefd3350c9b3a8647bd839709dd734f4bf1b",
-              "package_version": "0.6.7",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
             },
             {
               "name": "highdrift.wgt",
@@ -4821,6 +4773,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd.png",
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
+            },
+            {
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/Lumora-TV.wgt",
+              "size": 3052667,
+              "digest": "sha256:aabc7957737082bd46dad2dd0bcb5db874b43bae3aaf52a5e7b225baedd2c28e",
+              "package_version": "5.2.9",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
             },
             {
               "name": "MaccaTV-2.wgt",
@@ -5307,6 +5271,18 @@
               "icon_digest": "sha256:46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60"
             },
             {
+              "name": "OsmTwich.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/OsmTwich.wgt",
+              "size": 390451,
+              "digest": "sha256:284cd9ca147d42355292eb93f02db579a98d44c478f08a6b12017a56f84d1be0",
+              "package_version": "4.6.0",
+              "app_id": "OsmTwichTV.OsmTwich",
+              "package_id": "OsmTwichTV",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9.png",
+              "icon_digest": "sha256:71b4aa411d13fbf3b40e5c8093aa0684ee14086b927427c47f4d3f3ece1795f9"
+            },
+            {
               "name": "OTTplay-FOSS.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/OTTplay-FOSS.wgt",
               "size": 10090,
@@ -5437,6 +5413,18 @@
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/Pley.wgt",
+              "size": 540558,
+              "digest": "sha256:d9a91e5b21826c56d1a3d6f6b48ab2341cd6f7bab234cdb5ba0e63ef20efeea1",
+              "package_version": "0.1.29",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -5617,18 +5605,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
-            },
-            {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -6133,6 +6109,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/StremioK.wgt",
+              "size": 3867787,
+              "digest": "sha256:fd2d196eaeff6c262236213e04dedb5789a20a5ad517eeb1cf333609b7f303ca",
+              "package_version": "2.5.5",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -6919,6 +6907,18 @@
               "icon_digest": "sha256:6369c7a67ef706a3f0d3e3312a766c3a2e5106b3dc05aa77ee1ea8b62f98881a"
             },
             {
+              "name": "VibeLight-Tizen-samirmartins.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/VibeLight-Tizen-samirmartins.wgt",
+              "size": 2632369,
+              "digest": "sha256:00c705cb0e627fe69796afb0ef8b2a9e210b50a18fc63bb3f88836cf295a601e",
+              "package_version": "5.0.3",
+              "app_id": "VibeLightT.VibeLight",
+              "package_id": "VibeLightT",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/d6d49ea7043b1cdf5d3b42f6797f84906e97cb67a23e0c588d0cf8eb0c2a2d2d.png",
+              "icon_digest": "sha256:d6d49ea7043b1cdf5d3b42f6797f84906e97cb67a23e0c588d0cf8eb0c2a2d2d"
+            },
+            {
               "name": "Vibelight.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Vibelight.tpk",
               "size": 850793,
@@ -7135,7 +7135,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/catalog.json"
         }
       ],
       "catalog": {
@@ -8996,9 +8996,9 @@
             "package_id": "co.tbrkr.herald",
             "required_version": "4.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald-tizen40.tpk",
-            "size": 1483369,
-            "sha256": "c7e2dd9a555609e5209b23bb6067bb88fa07fc9a2a7948d82dccd34db0e29cca",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald-tizen40.tpk",
+            "size": 1484517,
+            "sha256": "8618d2c7b86d234cca4f3809367bde1b1b9dd7d6cffa3158be89979a4be87b6b",
             "flags": [
               "closed-source",
               "freemium"
@@ -9018,9 +9018,9 @@
             "package_id": "co.tbrkr.herald",
             "required_version": "9.0",
             "added": "2026-12-23",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Herald.tpk",
-            "size": 1465015,
-            "sha256": "49d80be04f754ba6cf510f77e2e8aefd3350c9b3a8647bd839709dd734f4bf1b",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald.tpk",
+            "size": 1466175,
+            "sha256": "818218308a87ed9335b7c1338f9bb7630c5a8d29ae7e3e2870ba523326e84cdc",
             "flags": [
               "closed-source",
               "freemium"
@@ -11009,7 +11009,7 @@
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
