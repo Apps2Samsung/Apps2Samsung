@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:49:15.3023746+00:00",
+  "generatedAt": "2026-12-31T07:58:33.4892916+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,19 +3257,31 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1427",
+      "latestTag": "community-1428",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505064209",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505071856",
           "name": "Tizen Community",
-          "tag_name": "community-1427",
-          "published_at": "2026-12-31T07:48:40Z",
+          "tag_name": "community-1428",
+          "published_at": "2026-12-31T07:57:58Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/CouchTV.wgt",
+              "size": 36406062,
+              "digest": "sha256:76d88f40a315ed0d3e6a21695cee543cf48a313b295b35ac47468ae8e79e3a1f",
+              "package_version": "0.13.48",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+            },
+            {
               "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/RevoPlayer.wgt",
               "size": 1056406,
               "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
               "package_version": "1.26.77",
@@ -3278,18 +3290,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
               "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
-            },
-            {
-              "name": "Vemm.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/Vemm.wgt",
-              "size": 310745,
-              "digest": "sha256:f3e6bb4e3659e8c5fa641f0f22c694b5ebf3aba5e35758ee96f54668f6c91323",
-              "package_version": "0.3.9",
-              "app_id": "VemmTvApp0.Vemm",
-              "package_id": "VemmTvApp0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8.png",
-              "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3850,18 +3850,6 @@
               "required_version": "10.0",
               "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
-            },
-            {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/CouchTV.wgt",
-              "size": 36402609,
-              "digest": "sha256:f17d32becc5bc84ee9f7027b125b65eaec6cb8ca83ab3921c72e65a1099046c6",
-              "package_version": "0.13.47",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -6847,6 +6835,18 @@
               "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
+              "name": "Vemm.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/Vemm.wgt",
+              "size": 310745,
+              "digest": "sha256:f3e6bb4e3659e8c5fa641f0f22c694b5ebf3aba5e35758ee96f54668f6c91323",
+              "package_version": "0.3.9",
+              "app_id": "VemmTvApp0.Vemm",
+              "package_id": "VemmTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8.png",
+              "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
+            },
+            {
               "name": "Vetro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Vetro.wgt",
               "size": 2228414,
@@ -7111,7 +7111,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/catalog.json"
         }
       ],
       "catalog": {
@@ -8161,14 +8161,14 @@
             "variant": "CouchTV",
             "repo": "Seagey/couch-tv",
             "host": "github",
-            "version": "0.13.47",
+            "version": "0.13.48",
             "app_id": "CouchTVApp.Home",
             "package_id": "CouchTVApp",
             "required_version": "2.3",
             "added": "2026-12-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/CouchTV.wgt",
-            "size": 36402609,
-            "sha256": "f17d32becc5bc84ee9f7027b125b65eaec6cb8ca83ab3921c72e65a1099046c6",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/CouchTV.wgt",
+            "size": 36406062,
+            "sha256": "76d88f40a315ed0d3e6a21695cee543cf48a313b295b35ac47468ae8e79e3a1f",
             "preview_image": "https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-night.jpg"
           },
           {
@@ -10985,7 +10985,7 @@
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
