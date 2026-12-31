@@ -1,7 +1,7 @@
-RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ugFDKrF/sR2dDtRhR6mIabAR6Mb6Uq78UX9wOnD2eBbHzEV1Z86UC2mkcHKf7nZGNWRJQDTMqIH3oy5zRvrGph/BWEaQ5yfHH9i3yxcRulO86FwMDKx3aGtlgiQ52cfhwLfeIkEXdoM8DO6JYFyzf7Y4z1EEhV2Oq89bbN7N/byXPUtUTXSdcRcFY2uRKKSO06pb6LBtKLE6s4x/mjYpEOur3Znkmrxv1wIuNGOrF3/zpC5ym/d1fPkzrptTvk+LV1JLBTFFyy2ksmT+Ef1gWPhNTWwddTiaTo5mvF5S0TbH8CU3oif9alQd+52iNJRLY465aF5wuDri4k1sKwETmebKp2WvXpdRxulVgQV3JKH+0W+fvPY5GwZh+HDQshSb43WfRbmJyLzBagrFVFn4pqhNg2k1Y1iUuL5PsebKFsvJtbMZJu
+HHgSStRC02+G0NbaCshbuXVXnp1NxwZlXhnjcsVRgUGH6edKZ12yOU+Vl2I1Uj2N1Ygms+1Owck6GUBwxHylnl0MkLXlp9MLZyuAR4/eOUMb0wFZaNZq3v15R6RHAMdsTpFXEs8XJ0DXNw6i/4vh8apmkMezIn8BK9ROz9+nEk8pC9FNK3PlRrmeehpVoD4sDnL92ULPp4M+7c42wIVite/fMUJWsiqDgFrLwC92Qv6fYSKqVcarTog8R87Sves56dG+e4H9kvLBW5fynrm1SNZc2LlKr+5T9AtqYt3xoeY3ARkjsnpLul8yJTJz1G2WGLACxtp8DiZgGYTXzJafk1b7Ndpz0fsgTlcHD6jPTHxpVbFup3EXDaYiwHfT321xTdzNOlDiID5pUOVaosFujmVBrxLIcFSERe3Vw7fb5P5DrjfeajhIQ/WUisyNhJ/jlE9KPXFZTJU+mlcOdgpHV6fTL3AKVJns2hNLl73hWEWye2PJeqKb483BOF923vqq
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T19:33:09.5055046+00:00",
+  "generatedAt": "2026-12-31T19:58:37.8947178+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -2888,21 +2888,21 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
       "id": "jellyfin-avplay-smarthub",
       "url": "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases",
       "ok": true,
-      "latestTag": "v0.1.0-2026-12-31-0508",
+      "latestTag": "v0.1.0-2026-12-31-1934",
       "releases": [
         {
-          "url": "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases/504936522",
+          "url": "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases/505762740",
           "name": "Jellyfin - AVPlay - 10.10z SmartHub",
-          "tag_name": "v0.1.0-2026-12-31-0508",
-          "published_at": "2026-12-31T05:09:12Z",
+          "tag_name": "v0.1.0-2026-12-31-1934",
+          "published_at": "2026-12-31T19:35:04Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-31-0508.wgt",
-              "browser_download_url": "https://github.com/asamahy/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-31-0508/Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-31-0508.wgt",
-              "size": 11143681,
-              "digest": "sha256:e79684f936784f264381ab47e6c5b1760078efd346d02694d8c4c24e352c0575",
+              "name": "Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-31-1934.wgt",
+              "browser_download_url": "https://github.com/asamahy/tizen-jellyfin-avplay/releases/download/v0.1.0-2026-12-31-1934/Jellyfin-AVPlay-SmartHub-Oblonged-2026-12-31-1934.wgt",
+              "size": 11143678,
+              "digest": "sha256:2654a1069960e8a27b8600c5c2705778cd24d076c40d6ecbbd93a09c3bc3c5bb",
               "package_version": "0.1.0",
               "app_id": "AprZAARz4r.Jellyfin",
               "package_id": "AprZAARz4r",
@@ -3258,51 +3258,63 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1435",
+      "latestTag": "community-1437",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505677431",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505781176",
           "name": "Tizen Community",
-          "tag_name": "community-1435",
-          "published_at": "2026-12-31T17:57:40Z",
+          "tag_name": "community-1437",
+          "published_at": "2026-12-31T19:57:59Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AeroTizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/AeroTizen.wgt",
-              "size": 3622299,
-              "digest": "sha256:634aeeb424f0c63bfa8e93b4626ab6a6f99a4d43052d37c0df36de348fd07e8f",
-              "package_version": "4.0.0",
-              "app_id": "DclHome001.Home",
-              "package_id": "DclHome001",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
-              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
+              "name": "AIOStreams-Native-Nightly.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/AIOStreams-Native-Nightly.tpk",
+              "size": 25610397,
+              "digest": "sha256:d742dec396e6c44dd9277c9a53c501fbe2d037944d642842e8016d993de76c84",
+              "package_version": "0.18.26299",
+              "app_id": "io.github.viren070.aiostreams",
+              "package_id": "io.github.viren070.aiostreams",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
+              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+            },
+            {
+              "name": "Bilibili.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/Bilibili.wgt",
+              "size": 702688,
+              "digest": "sha256:fe36618a25649b8d0fe72b2ff0a605df2388656ba31aac552426236e6dec4446",
+              "package_version": "1.6.12",
+              "app_id": "BiliTvApp0.Bilibili",
+              "package_id": "BiliTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
+              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
+            },
+            {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/EasyPlay-Tizen.wgt",
+              "size": 941945,
+              "digest": "sha256:ad118a42611efc2760a76ca4c147052f91f34789077191002882fa84a996b8e5",
+              "package_version": "3.10.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/TV-Store.wgt",
-              "size": 382876,
-              "digest": "sha256:6507d260de82a82949cae46df821854df64090f4c8de6be31a002c24f43a09ce",
-              "package_version": "0.3.80",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/TV-Store.wgt",
+              "size": 385200,
+              "digest": "sha256:a51ef8db8d855cdaeb749877067c09ca158f476b3c8a872b0fede2fada307336",
+              "package_version": "0.3.82",
               "app_id": "A2STVStore.Store",
               "package_id": "A2STVStore",
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
               "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
-              "name": "velox.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/velox.wgt",
-              "size": 3348362,
-              "digest": "sha256:909bf781b392eaf2cc4201bcb46d09af66c4b137eb59f97f6fe06e92989ba8bd",
-              "package_version": "1.9.0",
-              "app_id": "VeloxApp01.velox",
-              "package_id": "VeloxApp01",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
-              "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3377,16 +3389,16 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
               "icon_digest": "sha256:8c68f56d08978689e5d766bba48108ad672fe15d4bd1c8e72182cde35ae6db72"
             },
             {
-              "name": "AIOStreams-Native-Nightly.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1434/AIOStreams-Native-Nightly.tpk",
-              "size": 25591889,
-              "digest": "sha256:fc13b3ef08d260d13b488adc2fa0149a901fb62b56800c5680702bef12a77273",
-              "package_version": "0.18.26295",
-              "app_id": "io.github.viren070.aiostreams",
-              "package_id": "io.github.viren070.aiostreams",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a.png",
-              "icon_digest": "sha256:735c5ae8e9519dd3d803b20b83c56fd36678e77c600bc82a57f7d4d81c39921a"
+              "name": "AeroTizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/AeroTizen.wgt",
+              "size": 3622299,
+              "digest": "sha256:634aeeb424f0c63bfa8e93b4626ab6a6f99a4d43052d37c0df36de348fd07e8f",
+              "package_version": "4.0.0",
+              "app_id": "DclHome001.Home",
+              "package_id": "DclHome001",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c.png",
+              "icon_digest": "sha256:228e1c631af729a277ea0367a640f011bdcaddfe063c256ba50109296cf3ff6c"
             },
             {
               "name": "AIOStreams-Native.tpk",
@@ -3659,18 +3671,6 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e.png",
               "icon_digest": "sha256:f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e"
-            },
-            {
-              "name": "Bilibili.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1433/Bilibili.wgt",
-              "size": 698945,
-              "digest": "sha256:57f149f32753c7c09b20b453c9c0f269a8ed9923d97fa7abd476cadbf334bf82",
-              "package_version": "1.6.11",
-              "app_id": "BiliTvApp0.Bilibili",
-              "package_id": "BiliTvApp0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
-              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
             },
             {
               "name": "BiliTV.wgt",
@@ -4007,18 +4007,6 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d.png",
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
-            },
-            {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/EasyPlay-Tizen.wgt",
-              "size": 939284,
-              "digest": "sha256:13a36bc4abf414d7376f488ca56e92314f4c55b6617cbe5b09721788cf156caa",
-              "package_version": "3.9.10",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
             },
             {
               "name": "EDuke32.wgt",
@@ -6836,6 +6824,18 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
               "icon_digest": "sha256:7fa661dd17d101d059b2320390844407f8162f0ed8af1dc98c52a33990f6a29e"
             },
             {
+              "name": "velox.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/velox.wgt",
+              "size": 3348362,
+              "digest": "sha256:909bf781b392eaf2cc4201bcb46d09af66c4b137eb59f97f6fe06e92989ba8bd",
+              "package_version": "1.9.0",
+              "app_id": "VeloxApp01.velox",
+              "package_id": "VeloxApp01",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1.png",
+              "icon_digest": "sha256:5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1"
+            },
+            {
               "name": "Velvet-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Velvet-TV.wgt",
               "size": 94343,
@@ -7124,7 +7124,7 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/catalog.json"
         }
       ],
       "catalog": {
@@ -7311,14 +7311,14 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
             "variant": "Official Native \u00B7 Tizen 4\u002B (Nightly)",
             "repo": "Viren070/AIOStreams",
             "host": "github",
-            "version": "0.18.26295",
+            "version": "0.18.26299",
             "app_id": "io.github.viren070.aiostreams",
             "package_id": "io.github.viren070.aiostreams",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1434/AIOStreams-Native-Nightly.tpk",
-            "size": 25591889,
-            "sha256": "fc13b3ef08d260d13b488adc2fa0149a901fb62b56800c5680702bef12a77273"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/AIOStreams-Native-Nightly.tpk",
+            "size": 25610397,
+            "sha256": "d742dec396e6c44dd9277c9a53c501fbe2d037944d642842e8016d993de76c84"
           },
           {
             "file": "AIOStreams-Native.tpk",
@@ -7868,14 +7868,14 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
             "variant": "Bilibili",
             "repo": "titlog/bilibili-tizen",
             "host": "github",
-            "version": "1.6.11",
+            "version": "1.6.12",
             "app_id": "BiliTvApp0.Bilibili",
             "package_id": "BiliTvApp0",
             "required_version": "3.0",
             "added": "2026-10-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1433/Bilibili.wgt",
-            "size": 698945,
-            "sha256": "57f149f32753c7c09b20b453c9c0f269a8ed9923d97fa7abd476cadbf334bf82",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/Bilibili.wgt",
+            "size": 702688,
+            "sha256": "fe36618a25649b8d0fe72b2ff0a605df2388656ba31aac552426236e6dec4446",
             "flags": [
               "self-updating"
             ]
@@ -8414,14 +8414,14 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.9.10",
+            "version": "3.10.0",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/EasyPlay-Tizen.wgt",
-            "size": 939284,
-            "sha256": "13a36bc4abf414d7376f488ca56e92314f4c55b6617cbe5b09721788cf156caa",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/EasyPlay-Tizen.wgt",
+            "size": 941945,
+            "sha256": "ad118a42611efc2760a76ca4c147052f91f34789077191002882fa84a996b8e5",
             "flags": [
               "closed-source"
             ]
@@ -12881,14 +12881,14 @@ RfnExGOR7TwOybgsiRR6qvNPS7q8yFg8M0SmUVSZyhnZK9Zfs6/LWmZAJdMASjSGVCEYfDbsZybm94ug
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.80",
+            "version": "0.3.82",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1435/TV-Store.wgt",
-            "size": 382876,
-            "sha256": "6507d260de82a82949cae46df821854df64090f4c8de6be31a002c24f43a09ce"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/TV-Store.wgt",
+            "size": 385200,
+            "sha256": "a51ef8db8d855cdaeb749877067c09ca158f476b3c8a872b0fede2fada307336"
           },
           {
             "file": "TV_Hub.wgt",
