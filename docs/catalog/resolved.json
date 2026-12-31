@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T06:00:06.6613304+00:00",
+  "generatedAt": "2026-12-31T07:38:25.5718686+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,57 +3257,33 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1424",
+      "latestTag": "community-1425",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504975373",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505055049",
           "name": "Tizen Community",
-          "tag_name": "community-1424",
-          "published_at": "2026-12-31T05:59:25Z",
+          "tag_name": "community-1425",
+          "published_at": "2026-12-31T07:37:41Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Auger.wgt",
-              "size": 3699430,
-              "digest": "sha256:7493666bfb2fc5e876ac4a0f7667462c5c8320889b640cbb0351975d4aeba06d",
-              "package_version": "1.26.3",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
+              "name": "MarkdownViewer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/MarkdownViewer.wgt",
+              "size": 2076246,
+              "digest": "sha256:82766242a0dd8bfc09d221ef8792315cfc9ab54a9f8b093b7f56da41f82c56ac",
+              "package_version": "1.0.0",
+              "app_id": "MdViewer01.MarkdownViewer",
+              "package_id": "MdViewer01",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Moonlight-AC3-fidoboy-ForceGM.wgt",
-              "size": 7833595,
-              "digest": "sha256:e4bef462709e153762a1b3a042c1f1d01a186ca593c45c99c7759d4cff807f51",
-              "package_version": "2.1.3",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
-            },
-            {
-              "name": "Moonlight-AC3-fidoboy.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Moonlight-AC3-fidoboy.wgt",
-              "size": 7833578,
-              "digest": "sha256:84d30fb0e4f9fc3013f870bfb9b774aca3dd749f5dcadfebc9d342e7ef9d0125",
-              "package_version": "2.1.3",
-              "app_id": "MoonLightS.MoonlightWasm",
-              "package_id": "MoonLightS",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
-              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+              "icon": "https://apps2samsung.com/catalog/icons/eaf2b5232f28c503df21d4ea5dfe85aecd89f39387a8b236e77dab64f2ae44c6.png",
+              "icon_digest": "sha256:eaf2b5232f28c503df21d4ea5dfe85aecd89f39387a8b236e77dab64f2ae44c6"
             },
             {
               "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Pley.wgt",
-              "size": 540515,
-              "digest": "sha256:bbeb79d52bfc130aaba15fc0f2f6452723e02ae50675429ed01b7899d8d26f8a",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/Pley.wgt",
+              "size": 540559,
+              "digest": "sha256:4f02bd7a4be623dff711943cdd10ecded5164e2a492b555a0bbaac4a2bfd982c",
               "package_version": "0.1.29",
               "app_id": "PleyTizen1.pley",
               "package_id": "PleyTizen1",
@@ -3626,6 +3602,18 @@
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Auger.wgt",
+              "size": 3699430,
+              "digest": "sha256:7493666bfb2fc5e876ac4a0f7667462c5c8320889b640cbb0351975d4aeba06d",
+              "package_version": "1.26.3",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -4907,6 +4895,30 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257.png",
               "icon_digest": "sha256:ffe9b829dd897de5df6bf0dfbd928d9291f8d466c8c9e918407e36002b134257"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Moonlight-AC3-fidoboy-ForceGM.wgt",
+              "size": 7833595,
+              "digest": "sha256:e4bef462709e153762a1b3a042c1f1d01a186ca593c45c99c7759d4cff807f51",
+              "package_version": "2.1.3",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
+            },
+            {
+              "name": "Moonlight-AC3-fidoboy.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Moonlight-AC3-fidoboy.wgt",
+              "size": 7833578,
+              "digest": "sha256:84d30fb0e4f9fc3013f870bfb9b774aca3dd749f5dcadfebc9d342e7ef9d0125",
+              "package_version": "2.1.3",
+              "app_id": "MoonLightS.MoonlightWasm",
+              "package_id": "MoonLightS",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa.png",
+              "icon_digest": "sha256:66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa"
             },
             {
               "name": "Moonlight-Chrome-NoGame.wgt",
@@ -7089,7 +7101,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/catalog.json"
         }
       ],
       "catalog": {
@@ -9636,6 +9648,24 @@
             "preview_image": "https://raw.githubusercontent.com/duntik/tizen_game_mafia/main/mafia/docs/preview.png"
           },
           {
+            "file": "MarkdownViewer.wgt",
+            "name": "Markdown Viewer",
+            "description": "Shows recipes and other Markdown documents on the TV, up to four side by side. Send them from a phone or PC in the home network, from a USB drive or a web address. Mermaid diagrams supported. For TVs from 2018 on (Tizen 4.0 or newer).",
+            "category": "tools",
+            "variant": "MarkdownViewer",
+            "repo": "joergp/md-viewer-tizen",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "MdViewer01.MarkdownViewer",
+            "package_id": "MdViewer01",
+            "required_version": "4.0",
+            "added": "2026-12-31",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/MarkdownViewer.wgt",
+            "size": 2076246,
+            "sha256": "82766242a0dd8bfc09d221ef8792315cfc9ab54a9f8b093b7f56da41f82c56ac",
+            "preview_image": "https://raw.githubusercontent.com/joergp/md-viewer-tizen/main/docs/columns.png"
+          },
+          {
             "file": "Mdluex-IPTV.wgt",
             "name": "Mdluex IPTV",
             "description": "Netflix-style IPTV player for your own Xtream Codes account (live TV, movies, series, resume, favorites), plus the Mdluex Industries YouTube channel. No built-in channels.",
@@ -10630,9 +10660,9 @@
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1424/Pley.wgt",
-            "size": 540515,
-            "sha256": "bbeb79d52bfc130aaba15fc0f2f6452723e02ae50675429ed01b7899d8d26f8a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/Pley.wgt",
+            "size": 540559,
+            "sha256": "4f02bd7a4be623dff711943cdd10ecded5164e2a492b555a0bbaac4a2bfd982c"
           },
           {
             "file": "Prairie.tpk",
