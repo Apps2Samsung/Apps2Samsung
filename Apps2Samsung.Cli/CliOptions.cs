@@ -110,6 +110,8 @@ public sealed class CliOptions
     public bool Clear { get; set; }
     /// <summary>leftovers: delete this one file (by name) from the TV's staging folder.</summary>
     public string? DeleteFile { get; set; }
+    /// <summary>unlisted: ask the TV to remove this app (by app id) that its own app list leaves out.</summary>
+    public string? RemoveApp { get; set; }
 
     /// <summary><c>tv save --with-settings</c> (#1069): put the values typed for packages that ask for some (server addresses, API keys) in the profile too.</summary>
     public bool WithSettings { get; set; }
@@ -259,6 +261,7 @@ public sealed class CliOptions
                 }
                 case "--with-settings": o.WithSettings = true; break;
                 case "--no-tvstore": o.NoTvStore = true; break;
+                case "--remove": o.RemoveApp = Next(arg); if (o.RemoveApp is null) return (o, "--remove needs the app id as `unlisted` lists it"); break;
                 case "--delete": o.DeleteFile = Next(arg); if (o.DeleteFile is null) return (o, "--delete needs the file's name as `leftovers` lists it"); break;
                 case "--from": o.From = Next(arg); if (o.From is null) return (o, "--from needs a source: official, or a repository's name or id"); break;
                 case "--fingerprint": o.Fingerprint = Next(arg); if (o.Fingerprint is null) return (o, "--fingerprint needs the repository key's fingerprint"); break;

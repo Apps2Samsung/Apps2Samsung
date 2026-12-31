@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
-        id="https://github.com/Apps2Samsung/Apps2Samsung/debug-agent" version="0.6.0" viewmodes="maximized">
+        id="https://github.com/Apps2Samsung/Apps2Samsung/debug-agent" version="0.7.0" viewmodes="maximized">
     <name>Apps2Samsung Debug</name>
     <icon src="icon.png"/>
     <content src="index.html"/>
@@ -23,5 +23,7 @@
          service on 127.0.0.1:9013. Public-level too. -->
     <tizen:privilege name="http://tizen.org/privilege/internet"/>
     <access origin="*" subdomains="true"/>
+    <!-- package.info: A2S.appDetails() reads a package's size and author. Public-level too. -->
+    <tizen:privilege name="http://tizen.org/privilege/package.info"/>
     <tizen:profile name="tv-samsung"/>
 </widget>

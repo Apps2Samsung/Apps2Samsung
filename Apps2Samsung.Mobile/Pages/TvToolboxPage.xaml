@@ -184,6 +184,11 @@
                                        Text="{l:Localize lblToolboxAgentHiddenOnly}" />
                                 <Switch Grid.Column="1" x:Name="AgentHiddenOnly" Toggled="OnAgentFilterChanged" />
                             </Grid>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Grid.Column="0" Style="{StaticResource RowSub}" VerticalOptions="Center"
+                                       Text="{l:Localize lblToolboxAgentUnlistedOnly}" />
+                                <Switch Grid.Column="1" x:Name="AgentUnlistedOnly" Toggled="OnAgentFilterChanged" />
+                            </Grid>
 
                             <VerticalStackLayout x:Name="AgentAppList" Spacing="0">
                                 <BindableLayout.ItemTemplate>
@@ -201,6 +206,10 @@
                                                         Text="{l:Localize lblToolboxAgentAppControl}"
                                                         CommandParameter="{Binding}" Clicked="OnLaunchAgentAppControlClicked" />
                                             </Grid>
+                                            <Button Style="{StaticResource RowButton}" HorizontalOptions="End" Margin="0,0,0,8"
+                                                    BackgroundColor="{DynamicResource FillColor}" TextColor="{DynamicResource InkColor}"
+                                                    Text="{l:Localize lblUninstall}" IsVisible="{Binding IsUnlisted}"
+                                                    CommandParameter="{Binding}" Clicked="OnUninstallAgentAppClicked" />
                                         </VerticalStackLayout>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>

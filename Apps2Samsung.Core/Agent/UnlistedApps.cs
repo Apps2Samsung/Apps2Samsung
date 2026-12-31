@@ -1,0 +1,190 @@
+using Apps2Samsung.Interfaces;
+using Apps2Samsung.Models;
+using Apps2Samsung.Remote;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Apps2Samsung.Agent
+{
+    /// <summary>What became of an app the TV was asked to remove, going by the platform's own list.</summary>
+    public enum UnlistedRemovalOutcome
+    {
+        /// <summary>The platform no longer reports the app.</summary>
+        Removed,
+        /// <summary>The platform still reports it after every id was asked.</summary>
+        Kept,
+        /// <summary>The platform's list could not be read afterwards, so the TV's answer is all there is.</summary>
+        Unverified,
+    }
+
+    /// <param name="Reply">The TV's answer to the last request, null when it gave none.</param>
+    /// <param name="Asked">The ids the TV was asked to remove, in order.</param>
+    public sealed record UnlistedRemoval(UnlistedRemovalOutcome Outcome, string? Reply, IReadOnlyList<string> Asked);
+
+    /// <summary>
+    /// Apps the platform reports installed that the TV's own app list leaves out. The two lists come
+    /// from different places: the app list (<c>vd_applist</c>, what Smart Hub and the Installed page
+    /// show) is kept by the TV's app service, the platform's list (<c>getAppsInfo()</c>, read by the
+    /// debug agent) by the package manager. An app in the second and not in the first can be opened
+    /// by id and takes room, and no screen of the TV offers to remove it.
+    /// </summary>
+    /// <remarks>
+    /// Seen on a 2018 set (Tizen 4.0) after native packages were installed and removed: they stayed
+    /// launchable through the agent while the app list held four apps. How they got there is not
+    /// known. The removal asks the TV the way every uninstall here does (<c>0 vd_appuninstall</c>)
+    /// and then reads the platform's list again, since the app list cannot say anything about an app
+    /// it never had.
+    /// </remarks>
+    public static class UnlistedApps
+    {
+        // Ids the TV's own software ships under. An app with one of these is never offered for removal.
+        private static readonly string[] OwnPrefixes =
+        {
+            "org.tizen.", "com.samsung.", "com.sec.", "org.volt.", "com.samsungtv.", "samsung.",
+        };
+
+        /// <summary>
+        /// True for an app that belongs to the TV: an id in the platform's or Samsung's namespace, one
+        /// of the known built-in ids, or files on the read-only part of the set.
+        /// </summary>
+        public static bool IsTvOwn(DebugAgentApp app)
+        {
+            ArgumentNullException.ThrowIfNull(app);
+            if (HasOwnPrefix(app.Id) || HasOwnPrefix(app.PackageId))
+                return true;
+            if (SamsungSystemApps.All.Any(s => string.Equals(s.AppId, app.Id, StringComparison.OrdinalIgnoreCase)))
+                return true;
+            return app.IconPath is { } icon && icon.StartsWith("/usr/", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// The apps in <paramref name="platform"/> that <paramref name="listed"/> does not have and that
+        /// are not the TV's own, in the order given.
+        /// </summary>
+        public static IReadOnlyList<DebugAgentApp> Find(IEnumerable<DebugAgentApp> platform, IEnumerable<InstalledApp> listed)
+        {
+            ArgumentNullException.ThrowIfNull(platform);
+            ArgumentNullException.ThrowIfNull(listed);
+            var known = listed.ToList();
+            return platform.Where(app => !IsTvOwn(app) && !known.Any(l => Covers(l, app))).ToList();
+        }
+
+        /// <summary>
+        /// Asks the TV to remove <paramref name="app"/>, by its app id and then by its package id, and
+        /// reads the platform's list (<paramref name="platformApps"/>) after each for the outcome.
+        /// </summary>
+        /// <param name="settle">How long the package manager gets before each look; three looks per id.</param>
+        public static async Task<UnlistedRemoval> RemoveAsync(
+            ISdbEngine sdb,
+            string tvIpAddress,
+            DebugAgentApp app,
+            Func<CancellationToken, Task<IReadOnlyList<DebugAgentApp>>> platformApps,
+            CancellationToken ct = default,
+            TimeSpan? settle = null)
+        {
+            ArgumentNullException.ThrowIfNull(sdb);
+            ArgumentNullException.ThrowIfNull(app);
+            ArgumentNullException.ThrowIfNull(platformApps);
+            if (IsTvOwn(app))
+                throw new InvalidOperationException($"{app.Id} belongs to the TV and is not removed from here.");
+
+            var wait = settle ?? TimeSpan.FromSeconds(2);
+            var asked = new List<string>();
+            string? reply = null;
+
+            // The app id is what every uninstall here sends and what these TVs are known to take; the
+            // package id is what Samsung's own tools send, tried when the first left the app in place.
+            foreach (var id in new[] { app.Id, app.PackageId }.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct(StringComparer.Ordinal))
+            {
+                ct.ThrowIfCancellationRequested();
+                asked.Add(id);
+                var result = await sdb.UninstallAsync(tvIpAddress, id).ConfigureAwait(false);
+                reply = ReplyOf(result);
+                Trace.WriteLine($"[unlisted] {app.Id}: asked the TV to remove {id}; it answered: {reply ?? "(nothing)"}");
+
+                for (var look = 0; look < 3; look++)
+                {
+                    await Task.Delay(wait, ct).ConfigureAwait(false);
+                    IReadOnlyList<DebugAgentApp> now;
+                    try
+                    {
+                        now = await platformApps(ct).ConfigureAwait(false);
+                    }
+                    catch (Exception ex) when (ex is not OperationCanceledException)
+                    {
+                        Trace.WriteLine($"[unlisted] {app.Id}: the platform's list could not be read back: {ex.Message}");
+                        return new UnlistedRemoval(UnlistedRemovalOutcome.Unverified, reply, asked);
+                    }
+
+                    if (!now.Any(a => string.Equals(a.Id, app.Id, StringComparison.Ordinal)))
+                    {
+                        Trace.WriteLine($"[unlisted] {app.Id}: gone from the platform's list after asking for {id}");
+                        return new UnlistedRemoval(UnlistedRemovalOutcome.Removed, reply, asked);
+                    }
+                }
+            }
+
+            Trace.WriteLine($"[unlisted] {app.Id}: still in the platform's list after asking for {string.Join(", ", asked)}");
+            return new UnlistedRemoval(UnlistedRemovalOutcome.Kept, reply, asked);
+        }
+
+        /// <summary>One line per unlisted app for the log: id, package, version, where its icon sits.</summary>
+        public static void Log(string tvIpAddress, IReadOnlyList<DebugAgentApp> unlisted)
+        {
+            Trace.WriteLine($"[unlisted] {tvIpAddress}: {unlisted.Count} app(s) the platform reports that the TV's app list leaves out");
+            foreach (var app in unlisted)
+                Trace.WriteLine($"[unlisted]   {app.Id} (package {app.PackageId}, v{app.Version}, {(app.Show ? "shown" : "hidden")}) icon {app.IconPath ?? "(none)"}");
+        }
+
+        /// <summary>"14.2 MB, in /opt/usr/..." for a confirmation; empty when nothing is known.</summary>
+        public static string Describe(DebugAgentAppDetails? details)
+        {
+            if (details is null)
+                return string.Empty;
+            var parts = new List<string>();
+            if (details.TotalSize is > 0)
+                parts.Add(InstalledApp.FormatSize(details.TotalSize.Value));
+            if (!string.IsNullOrWhiteSpace(details.Place))
+                parts.Add(details.Place!);
+            return string.Join(", ", parts);
+        }
+
+        private static bool HasOwnPrefix(string id) =>
+            OwnPrefixes.Any(p => id.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+
+        // The app list knows an app by its app id; a second app of the same package (a service) is
+        // covered by the package being there.
+        private static bool Covers(InstalledApp listed, DebugAgentApp app)
+        {
+            foreach (var id in new[] { listed.TizenId, listed.AppId })
+            {
+                if (string.IsNullOrWhiteSpace(id))
+                    continue;
+                if (string.Equals(id, app.Id, StringComparison.OrdinalIgnoreCase))
+                    return true;
+                if (app.PackageId.Length == 0)
+                    continue;
+                if (string.Equals(id, app.PackageId, StringComparison.OrdinalIgnoreCase) ||
+                    id.StartsWith(app.PackageId + ".", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        // The TV's answer on one line, without the timing line every Samsung verb ends on.
+        private static string? ReplyOf(ProcessResult result)
+        {
+            var text = string.IsNullOrWhiteSpace(result.Error) ? result.Output : result.Error;
+            if (string.IsNullOrWhiteSpace(text))
+                return null;
+            var reply = string.Join(", ", text.Split('\n')
+                .Select(line => line.Trim())
+                .Where(line => line.Length > 0 && !line.StartsWith("spend time for wascmd", StringComparison.OrdinalIgnoreCase)));
+            return reply.Length == 0 ? null : reply;
+        }
+    }
+}
