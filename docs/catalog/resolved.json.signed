@@ -1,7 +1,7 @@
-ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/FybX2334YxZyBGKGxo6lF7lohZzXu6W3xlz0CM7e2s+Im05periyzpFhrvxQWfhIO+q/O1UN5/DNpgMtePUbTa5P4aLCOVZVBsM9wA6pau8QFHbN5c7N6P7q94VYbTjZ3OuIuYy8ABRXjm0t9kKdhkDzYGLnLAaqni0GnPYDTMQtoKN8hsQWszdnu7YUs33iQ/jNlLeljNcdmlMb+f7Ri1I+zp5jODE9GhP3+0To63f6gAN9XSuCeZlqsoVof8m2Akgq01M5vGXeFZh6sByg0rQGEEJTUy25Fdjg59c4gXH5PcHUFKAuxnaXyIemZBQQ68ocqJHyf5TC0Y0XB1R/Nf0ccK+bFj2brMf9Q3lwD2k2vrR8iOeSxXmYn/agvvk8vj131Q7FAY1+ILmB88KDbfm0DDHQHenWDwSE4ipV97JxxlvQc6I
+JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZyTMn6RXiG7t/NVjeyPjdv/AQetXcjKfFKKkqteujvrghfh7wzbb0WYfsKeYzHLoawIrqwfCz2i9v0QkdGdDnfAtQqiEAOi9tI6f3mF8t4WoOtdozLKzn7HuUWUKPWv+JnlTT1xdb4dqZPsxTnhmm2jfimKZS6MHafpWDJqaIhMpksLidYNIaeKbCKnmp3569T51fGvrKM2aVvCcvJPIBM7ezzJQhn3BknWjefCmSdXc6+IPZhk2uwheiR/rT/GOEAHLXhQB8oqnp6zVwVYIfoPQF/MTY6DfE35/YPXQMvzz/3+gfSxPJlOnRD7GnfuzEGF0kTUbo/BJMQLKmFzaCASMHvgSKEKxxwz6QAwj8MoPBcLq6ZE9ET33uYwE0hohBDnf2O7Ma9dQskRzhbo5yAs7P/U+Te/UmsktHTmNbfQIo2G6z
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:58:33.4892916+00:00",
+  "generatedAt": "2026-12-31T09:37:34.3221106+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,39 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1428",
+      "latestTag": "community-1429",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505071856",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505164603",
           "name": "Tizen Community",
-          "tag_name": "community-1428",
-          "published_at": "2026-12-31T07:57:58Z",
+          "tag_name": "community-1429",
+          "published_at": "2026-12-31T09:36:38Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "CouchTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/CouchTV.wgt",
-              "size": 36406062,
-              "digest": "sha256:76d88f40a315ed0d3e6a21695cee543cf48a313b295b35ac47468ae8e79e3a1f",
-              "package_version": "0.13.48",
-              "app_id": "CouchTVApp.Home",
-              "package_id": "CouchTVApp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
-              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/Pley.wgt",
+              "size": 540558,
+              "digest": "sha256:6904db4da78e15f37ec7d27f698f8f1fc4d99179ca2f9c42b7d23dcce03a5524",
+              "package_version": "0.1.29",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/youtube-mod-rust.wgt",
+              "size": 72909,
+              "digest": "sha256:14a57a26b70e578c593c703577e109345897c37f260b5a57733417df2303fdba",
+              "package_version": "2.5.7",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3851,6 +3851,18 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
               "required_version": "10.0",
               "icon": "https://apps2samsung.com/catalog/icons/8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810.png",
               "icon_digest": "sha256:8904d3e8727ae183b8339cf6f01bbdfdf90291fc84f34c32eacb6c29b59f0810"
+            },
+            {
+              "name": "CouchTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/CouchTV.wgt",
+              "size": 36406062,
+              "digest": "sha256:76d88f40a315ed0d3e6a21695cee543cf48a313b295b35ac47468ae8e79e3a1f",
+              "package_version": "0.13.48",
+              "app_id": "CouchTVApp.Home",
+              "package_id": "CouchTVApp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9.png",
+              "icon_digest": "sha256:81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9"
             },
             {
               "name": "Crunchyroll-Custom.wgt",
@@ -5404,18 +5416,6 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/Pley.wgt",
-              "size": 540559,
-              "digest": "sha256:4f02bd7a4be623dff711943cdd10ecded5164e2a492b555a0bbaac4a2bfd982c",
-              "package_version": "0.1.29",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1423/Prairie.tpk",
               "size": 10959554,
@@ -5594,6 +5594,18 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
+            },
+            {
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -7076,18 +7088,6 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/youtube-mod-rust.wgt",
-              "size": 71646,
-              "digest": "sha256:fb771c73e1eb10d188354e76b4235f9d5c7157b1bfefca0f19644c3bfa6ca8f7",
-              "package_version": "2.5.6",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
-            },
-            {
               "name": "Zencast.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Zencast.tpk",
               "size": 367958,
@@ -7112,7 +7112,7 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1428/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/catalog.json"
         }
       ],
       "catalog": {
@@ -10692,9 +10692,9 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
             "package_id": "PleyTizen1",
             "required_version": "4.0",
             "added": "2026-11-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/Pley.wgt",
-            "size": 540559,
-            "sha256": "4f02bd7a4be623dff711943cdd10ecded5164e2a492b555a0bbaac4a2bfd982c"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/Pley.wgt",
+            "size": 540558,
+            "sha256": "6904db4da78e15f37ec7d27f698f8f1fc4d99179ca2f9c42b7d23dcce03a5524"
           },
           {
             "file": "Prairie.tpk",
@@ -13528,14 +13528,14 @@ ozkHQRrDQG00nndt2dTYkjqlxrp/CC5ckb9sy+DPw8vMG/JKWH5uExwnYDwYPOvxArbmKpYxGOGG/Fyb
             "variant": "youtube-mod-rust",
             "repo": "arifstia/youtube-mod-rust",
             "host": "github",
-            "version": "2.5.6",
+            "version": "2.5.7",
             "app_id": "AyYTRust01.YouTubeModRust",
             "package_id": "AyYTRust01",
             "required_version": "5.0",
             "added": "2026-12-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/youtube-mod-rust.wgt",
-            "size": 71646,
-            "sha256": "fb771c73e1eb10d188354e76b4235f9d5c7157b1bfefca0f19644c3bfa6ca8f7",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/youtube-mod-rust.wgt",
+            "size": 72909,
+            "sha256": "14a57a26b70e578c593c703577e109345897c37f260b5a57733417df2303fdba",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
           },
           {
