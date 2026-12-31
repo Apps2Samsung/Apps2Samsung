@@ -1413,6 +1413,7 @@
   "usbAskWhereTv": "TV storage",
   "usbTvOnlyTitle": "{0} installs on the TV's own storage",
   "usbTvOnlyBody": "{0} is not a package that can go on a USB drive. It installs on the TV's own storage, so the TV itself needs enough free space for it.",
+  "usbTpkOldBody": "{0} is a .tpk, and this TV runs Tizen {1}. A TV can put a .tpk on a USB drive from Tizen 5.5 on (the 2020 sets). It installs on the TV's own storage, so the TV itself needs enough free space for it.",
   "usbInstallingStatus": "TV-Store is installing {0} on the USB drive...",
   "usbInstalledTitle": "Installed on the USB drive",
   "usbInstalledBody": "{0} is installed on the TV's USB drive.",

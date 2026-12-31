@@ -200,9 +200,10 @@ public static class InstallCommand
         // --usb with a package that cannot go on a drive (#1275): said before anything is sent, and
         // the package then installs the usual way instead of waiting on the TV as a hand-off nobody
         // asked for. `--via tvstore` given by name still goes the TV-Store way.
-        if (UsbStaysOnTv(s.Options.Usb, asset?.FileName ?? localFile))
+        var usbTvTizen = await UsbInstallQuestion.TvTizenAsync(s.Options.Usb, asset?.FileName ?? localFile, s.Sdb, ip);
+        if (UsbStaysOnTv(s.Options.Usb, asset?.FileName ?? localFile, usbTvTizen))
         {
-            s.Out.Warn(UsbNotAWgtWarning);
+            s.Out.Warn(usbTvTizen is null || UsbStaysOnTv(s.Options.Usb, asset?.FileName ?? localFile) ? UsbNotAWgtWarning : UsbTpkOldWarning(usbTvTizen));
             if (!s.Options.ViaTvStoreAsked)
                 viaTvStore = false;
         }
@@ -516,7 +517,7 @@ public static class InstallCommand
         await s.Installer.CustomizeAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)));
 
         // A .wgt or a .tpk is sent for the drive; the caller has already said so for anything else.
-        var usb = s.Options.Usb && UsbInstallQuestion.CanGoOnUsb(packagePath);
+        var usb = s.Options.Usb && UsbInstallQuestion.CanGoOnUsb(packagePath, Apps2Samsung.Sdb.TizenVersionCache.TryGet(tvIp));
         TvStoreHandoffResult sent;
         try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: usb, install: usb); }
         catch (TvStoreUploadException ex) { return s.Out.Fail(ex.Message); }
@@ -579,8 +580,12 @@ public static class InstallCommand
     internal const string UsbNotAWgtWarning = "--usb: this file is not a package that can go on a USB drive. It installs on the TV's own storage, so the TV itself needs enough free space for it.";
 
     /// <summary>True when <c>--usb</c> was given for a package that cannot go on a drive (Core <see cref="UsbInstallQuestion"/>).</summary>
-    internal static bool UsbStaysOnTv(bool usb, string? fileName) =>
-        UsbInstallQuestion.For(usb, fileName) == UsbInstallQuestionKind.TvStorageOnly;
+    internal static bool UsbStaysOnTv(bool usb, string? fileName, Version? tvTizen = null) =>
+        UsbInstallQuestion.For(usb, fileName, tvTizen) is UsbInstallQuestionKind.TvStorageOnly or UsbInstallQuestionKind.TpkNeedsNewerTv;
+
+    /// <summary>The warning for <c>--usb</c> with a .tpk on a TV older than Tizen 5.5.</summary>
+    internal static string UsbTpkOldWarning(Version tvTizen) =>
+        $"--usb: this is a .tpk, and this TV runs Tizen {tvTizen}. A TV can put a .tpk on a USB drive from Tizen {UsbInstallQuestion.TpkOnUsbFrom} on (the 2020 sets). It installs on the TV's own storage, so the TV itself needs enough free space for it.";
 
     internal static string? UsbWord(TvStoreUsbOffer offer) => offer switch
     {
