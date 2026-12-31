@@ -74,9 +74,10 @@ public static class UnlistedCommand
                 _ => string.Format(s.Strings.GetString("lblToolboxUnlistedUnverified"), app.DisplayName, answer),
             };
             var removed = result.Outcome == UnlistedRemovalOutcome.Removed;
-            // Removed and known to the catalog: the line that installs it again, which is what puts it
-            // back in the TV's own list. Nothing is installed from here.
-            var reinstall = removed ? await ReinstallLineAsync(s, ip, app, ct) : null;
+            // Removed, or the TV has no record of it (132), and known to the catalog: the line that
+            // installs it again, which is what puts it back in the TV's own list. Nothing is installed
+            // from here.
+            var reinstall = UnlistedApps.ReinstallHelps(result) ? await ReinstallLineAsync(s, ip, app, ct) : null;
             var lines = new List<string> { text };
             if (reinstall is not null)
                 lines.Add(string.Format(s.Strings.GetString("lblToolboxUnlistedReinstallCli"), reinstall.Value.Name, reinstall.Value.Line));

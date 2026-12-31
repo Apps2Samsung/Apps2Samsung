@@ -2113,16 +2113,17 @@ namespace Apps2Samsung.ViewModels
                 // An app the TV's list left out, removed in the toolbox: offered again from the catalog,
                 // because a fresh install is what puts it back in the TV's own list.
                 Apps2Samsung.Catalog.CatalogMatch? reinstall = null;
-                vm.OfferReinstall = async app =>
+                vm.OfferReinstall = async (app, removal) =>
                 {
                     var match = Apps2Samsung.Agent.UnlistedApps.CatalogEntry(app, VisibleReleases, _removedApps,
                         AppSettings.Default.PackageIdRenamesJson, AppSettings.Default.InstalledVariantsJson, tvIp,
                         AppSettings.Default.ShowBetaVersions);
                     if (match is null)
                         return false;
+                    var (title, body) = Apps2Samsung.Agent.UnlistedApps.ReinstallQuestionKeys(removal);
                     if (!await _dialogService.ShowConfirmationAsync(
-                            string.Format("lblToolboxUnlistedReinstallTitle".Localized(), app.DisplayName),
-                            string.Format("lblToolboxUnlistedReinstallBody".Localized(), match.Release.Name),
+                            string.Format(title.Localized(), app.DisplayName),
+                            string.Format(body.Localized(), match.Release.Name),
                             "lblInstall".Localized(), "lblLater".Localized(), owner: window))
                         return false;
                     reinstall = match;

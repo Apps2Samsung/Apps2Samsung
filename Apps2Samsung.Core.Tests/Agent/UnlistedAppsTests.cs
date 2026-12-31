@@ -172,4 +172,14 @@ public class UnlistedAppsTests
         Assert.Null(UnlistedApps.CatalogEntry(Stremio, new[] { InCatalog("Other", "OtherPkg01.Other") }));
         Assert.Null(UnlistedApps.CatalogEntry(Stremio, null));
     }
+
+    [Fact]
+    public void ReinstallHelps_AfterARemoval_AndWhenTheTvHasNoRecord()
+    {
+        Assert.True(UnlistedApps.ReinstallHelps(new UnlistedRemoval(UnlistedRemovalOutcome.Removed, "ok", Array.Empty<string>())));
+        Assert.True(UnlistedApps.ReinstallHelps(new UnlistedRemoval(UnlistedRemovalOutcome.Kept, "uninstall failed[132]", Array.Empty<string>())));
+        Assert.False(UnlistedApps.ReinstallHelps(new UnlistedRemoval(UnlistedRemovalOutcome.Kept, "uninstall failed[131]", Array.Empty<string>())));
+        Assert.Equal("lblToolboxUnlistedNoRecordReinstallTitle",
+            UnlistedApps.ReinstallQuestionKeys(new UnlistedRemoval(UnlistedRemovalOutcome.Kept, "uninstall failed[132]", Array.Empty<string>())).Title);
+    }
 }

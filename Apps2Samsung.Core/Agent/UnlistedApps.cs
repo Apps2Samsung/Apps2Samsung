@@ -181,6 +181,23 @@ namespace Apps2Samsung.Agent
             return Apps2Samsung.Catalog.InstalledAppUpdates.Find(installed, entries, packageIdRenamesJson, installedVariantsJson, tvIp, betaVersions: betaVersions);
         }
 
+        /// <summary>
+        /// True when installing the app again is the next step: it was removed, or the TV answered
+        /// that its app service has no record of it (132). In the second case nothing was removed and
+        /// an install is still the one thing that writes the record. Read in the 2018, 2019 and 2020
+        /// firmware: the uninstall looks the app up with hidden records included, so "not installed"
+        /// there means no record at all.
+        /// </summary>
+        public static bool ReinstallHelps(UnlistedRemoval result) =>
+            result is not null && (result.Outcome == UnlistedRemovalOutcome.Removed
+                || (result.Outcome == UnlistedRemovalOutcome.Kept && result.Why == UnlistedKeptReason.NoRecord));
+
+        /// <summary>The question that offers the install: its title and body keys, by what the removal did.</summary>
+        public static (string Title, string Body) ReinstallQuestionKeys(UnlistedRemoval result) =>
+            result?.Outcome == UnlistedRemovalOutcome.Removed
+                ? ("lblToolboxUnlistedReinstallTitle", "lblToolboxUnlistedReinstallBody")
+                : ("lblToolboxUnlistedNoRecordReinstallTitle", "lblToolboxUnlistedNoRecordReinstallBody");
+
         public static string KeptMessage(string appName, UnlistedRemoval result, Func<string, string> localize)
         {
             ArgumentNullException.ThrowIfNull(result);

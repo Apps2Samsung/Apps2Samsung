@@ -76,11 +76,12 @@ namespace Apps2Samsung.ViewModels
         public Func<string, string, Task<bool>>? Confirm { get; set; }
 
         /// <summary>
-        /// After an app the TV's list leaves out is removed: offers to install it again from the catalog.
-        /// True when the offer was taken; the window then closes and whoever opened it runs the install.
-        /// Set by whoever opens the window; without it nothing is offered.
+        /// After an app the TV's list leaves out is removed, or the TV says it has no record of it:
+        /// offers to install it again from the catalog. True when the offer was taken; the window then
+        /// closes and whoever opened it runs the install. Set by whoever opens the window; without it
+        /// nothing is offered.
         /// </summary>
-        public Func<DebugAgentApp, Task<bool>>? OfferReinstall { get; set; }
+        public Func<DebugAgentApp, UnlistedRemoval, Task<bool>>? OfferReinstall { get; set; }
 
         public string TvLabel { get; }
 
@@ -826,9 +827,9 @@ namespace Apps2Samsung.ViewModels
                     _agentApps = _agentApps.Where(a => !string.Equals(a.Id, row.AppId, StringComparison.Ordinal)).ToList();
                     _unlisted.Remove(row.AppId);
                     ApplyAgentFilter();
-                    if (OfferReinstall is { } offer)
-                        reinstall = await offer(row.App);
                 }
+                if (UnlistedApps.ReinstallHelps(result) && OfferReinstall is { } offer)
+                    reinstall = await offer(row.App, result);
             }
             catch (Exception ex)
             {
