@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:43:06.3664765+00:00",
+  "generatedAt": "2026-12-31T07:49:15.3023746+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3257,25 +3257,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1426",
+      "latestTag": "community-1427",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505058896",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505064209",
           "name": "Tizen Community",
-          "tag_name": "community-1426",
-          "published_at": "2026-12-31T07:42:08Z",
+          "tag_name": "community-1427",
+          "published_at": "2026-12-31T07:48:40Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "ARVIO.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1426/ARVIO.wgt",
-              "size": 15969232,
-              "digest": "sha256:7af3f85724249fb5e14b70f84d82b0a198cbc67a8d63e4d3e92b1619577bdb0b",
-              "package_version": "1.0.0",
-              "app_id": "arvioTVapp.ARVIO",
-              "package_id": "arvioTVapp",
-              "required_version": "6.0"
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+            },
+            {
+              "name": "Vemm.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/Vemm.wgt",
+              "size": 310745,
+              "digest": "sha256:f3e6bb4e3659e8c5fa641f0f22c694b5ebf3aba5e35758ee96f54668f6c91323",
+              "package_version": "0.3.9",
+              "app_id": "VemmTvApp0.Vemm",
+              "package_id": "VemmTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8.png",
+              "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3564,6 +3578,16 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/19c26117169b664e8f4e12e3b18a15ad1a5bd00525dcf89f44c03963e08786a2.png",
               "icon_digest": "sha256:19c26117169b664e8f4e12e3b18a15ad1a5bd00525dcf89f44c03963e08786a2"
+            },
+            {
+              "name": "ARVIO.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1426/ARVIO.wgt",
+              "size": 15969232,
+              "digest": "sha256:7af3f85724249fb5e14b70f84d82b0a198cbc67a8d63e4d3e92b1619577bdb0b",
+              "package_version": "1.0.0",
+              "app_id": "arvioTVapp.ARVIO",
+              "package_id": "arvioTVapp",
+              "required_version": "6.0"
             },
             {
               "name": "AthanTV.wgt",
@@ -5583,18 +5607,6 @@
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
             },
             {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
-            },
-            {
               "name": "Route.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Route.wgt",
               "size": 10274978,
@@ -6835,18 +6847,6 @@
               "icon_digest": "sha256:03fe874e444860c713502e5c83e5a8402a85cccd299a9baa90eb87d2421241f7"
             },
             {
-              "name": "Vemm.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Vemm.wgt",
-              "size": 291215,
-              "digest": "sha256:5bd0e7dda46567a36f287a796e734ad57d6776e6859869465489af14307ff761",
-              "package_version": "0.10.0",
-              "app_id": "VemmPrevw0.VemmPreview",
-              "package_id": "VemmPrevw0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8.png",
-              "icon_digest": "sha256:fd41a0ff0af1281786c946ab1c101a6d3fa33a0f136314c9298d3f7a65abd3f8"
-            },
-            {
               "name": "Vetro.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Vetro.wgt",
               "size": 2228414,
@@ -7111,7 +7111,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1426/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/catalog.json"
         }
       ],
       "catalog": {
@@ -10985,7 +10985,7 @@
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1419/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
@@ -13102,16 +13102,16 @@
             "description": "Unofficial Plex-compatible media player for Samsung Tizen TVs with AVPlay playback, Direct Play and server transcoding.",
             "category": "media",
             "variant": "Vemm",
-            "repo": "somefosterkid/vemm",
+            "repo": "dragoshont/vemm",
             "host": "github",
-            "version": "0.10.0",
-            "app_id": "VemmPrevw0.VemmPreview",
-            "package_id": "VemmPrevw0",
+            "version": "0.3.9",
+            "app_id": "VemmTvApp0.Vemm",
+            "package_id": "VemmTvApp0",
             "required_version": "3.0",
-            "added": "2026-10-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Vemm.wgt",
-            "size": 291215,
-            "sha256": "5bd0e7dda46567a36f287a796e734ad57d6776e6859869465489af14307ff761"
+            "added": "2026-12-31",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1427/Vemm.wgt",
+            "size": 310745,
+            "sha256": "f3e6bb4e3659e8c5fa641f0f22c694b5ebf3aba5e35758ee96f54668f6c91323"
           },
           {
             "file": "Vetro.wgt",
@@ -13752,6 +13752,18 @@
             "app_ids": [
               "XuperTVapp.XuperTV"
             ]
+          },
+          {
+            "name": "Vemm (preview fork)",
+            "repo": "somefosterkid/vemm",
+            "host": "github",
+            "category": "media",
+            "reason": "superseded",
+            "note": "Replaced by the official Vemm build. Install Vemm again from the catalogue; you may need to link Plex once more.",
+            "files": [
+              "Vemm-superseded.wgt"
+            ],
+            "since": "2026-12-31"
           },
           {
             "name": "Vetro Home",
