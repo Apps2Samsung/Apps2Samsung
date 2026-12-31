@@ -675,12 +675,17 @@ namespace Apps2Samsung.ViewModels
 
             remote.TextFieldOpened += _liveText.Reset;
             remote.TextFieldClosed += _liveText.Reset;
+            remote.TextFieldChanged += AdoptTvText;
         }
 
         private void Unlisten(SamsungRemoteClient remote)
         {
             remote.TextFieldOpened -= _liveText.Reset;
             remote.TextFieldClosed -= _liveText.Reset;
+            remote.TextFieldChanged -= AdoptTvText;
         }
+
+        // A field that opens with text in it: the next keystroke is added to that text.
+        private void AdoptTvText(string text) => _liveText.Adopt(text);
     }
 }
