@@ -75,6 +75,15 @@ namespace Apps2Samsung.Remote
         /// </summary>
         public event Action? TextFieldClosed;
 
+        /// <summary>
+        /// Raised with the text the TV says its field holds (<c>ms.remote.imeUpdate</c>). The TV's remote
+        /// server has this event next to imeStart and imeEnd (read in the 2020 firmware); that its data
+        /// is the text in base64 is how other clients of this channel read it, not something the
+        /// firmware strings show, so a message that does not decode is ignored. Also comes back as the
+        /// echo of text this client sent. Comes in on the receive loop, not on the UI thread.
+        /// </summary>
+        public event Action<string>? TextFieldChanged;
+
         /// <summary>True while a connection is open.</summary>
         public bool IsConnected => _socket?.State == WebSocketState.Open;
 
@@ -529,6 +538,20 @@ namespace Apps2Samsung.Remote
                         Raise(TextFieldClosed);
                         break;
 
+                    // The text of the TV's field. Its length is traced, never the text.
+                    case "ms.remote.imeUpdate":
+                        if (TryReadFieldText(node?["data"], out var fieldText))
+                        {
+                            Trace.WriteLine($"[remote] {_ip} says its field holds {fieldText.Length} characters.");
+                            var changed = TextFieldChanged;
+                            Raise(changed is null ? null : () => changed(fieldText));
+                        }
+                        else
+                        {
+                            Trace.WriteLine($"[remote] {_ip} sent a field update that is not base64 text.");
+                        }
+                        break;
+
                     default:
                         Trace.WriteLine($"[remote] {_ip} → {message}");
                         break;
@@ -537,6 +560,29 @@ namespace Apps2Samsung.Remote
             catch (JsonException)
             {
                 Trace.WriteLine($"[remote] {_ip} sent a non-JSON message: {message}");
+            }
+        }
+
+        // The data of ms.remote.imeUpdate: the field's text as base64 of UTF-8. Anything else (no string,
+        // not base64, bytes that are not UTF-8) is no text.
+        internal static bool TryReadFieldText(JsonNode? data, out string text)
+        {
+            text = string.Empty;
+            if (data is not JsonValue value || !value.TryGetValue<string>(out var encoded))
+                return false;
+
+            try
+            {
+                text = new UTF8Encoding(false, throwOnInvalidBytes: true).GetString(Convert.FromBase64String(encoded));
+                return true;
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
+            catch (ArgumentException)
+            {
+                return false;
             }
         }
 

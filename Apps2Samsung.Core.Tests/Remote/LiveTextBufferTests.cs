@@ -123,4 +123,41 @@ public class LiveTextBufferTests
 
         Assert.Null(thrown);
     }
+
+    [Fact]
+    public void AFieldThatOpensWithTextKeepsItWhenTypingGoesOn()
+    {
+        var buffer = new LiveTextBuffer();
+        Type(buffer, "old");
+        buffer.Reset();
+
+        Assert.True(buffer.Adopt("jelly"));
+        Assert.Equal("jellyf", buffer.Apply("f"));
+    }
+
+    [Fact]
+    public void TheTvsWordIsIgnoredOnceAKeystrokeWentOut()
+    {
+        var buffer = new LiveTextBuffer();
+        Type(buffer, "ab");
+
+        // The echo of "a" arriving after "ab" was sent must not put the older text back.
+        Assert.False(buffer.Adopt("a"));
+        Assert.Equal("abc", buffer.Apply("c"));
+    }
+
+    [Fact]
+    public void TheClientReadsTheFieldTextFromAnUpdateAndIgnoresWhatIsNotText()
+    {
+        var client = new SamsungRemoteClient("198.51.100.210");
+        var seen = new System.Collections.Generic.List<string>();
+        client.TextFieldChanged += seen.Add;
+
+        client.HandleMessage("""{"event":"ms.remote.imeUpdate","data":"amVsbHk="}""");
+        client.HandleMessage("""{"event":"ms.remote.imeUpdate","data":"not base64!"}""");
+        client.HandleMessage("""{"event":"ms.remote.imeUpdate","data":{"text":"x"}}""");
+        client.HandleMessage("""{"event":"ms.remote.imeUpdate"}""");
+
+        Assert.Equal(new[] { "jelly" }, seen);
+    }
 }

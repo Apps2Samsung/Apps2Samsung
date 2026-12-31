@@ -96,6 +96,7 @@ public partial class RemotePage : ContentPage
 	{
 		remote.TextFieldOpened -= OnTvTextFieldOpened;
 		remote.TextFieldClosed -= OnTvTextFieldClosed;
+		remote.TextFieldChanged -= OnTvTextFieldChanged;
 	}
 
 	// The TV opened its keyboard for a field. Whatever was mirrored before went into another field (or
@@ -103,6 +104,20 @@ public partial class RemotePage : ContentPage
 	// is sent in full. The box itself is left alone, it may hold text typed ahead of the field opening.
 	// Raised on the channel's receive loop, hence the hop to the UI thread.
 	private void OnTvTextFieldOpened() => MainThread.BeginInvokeOnMainThread(() => _mirroredText = string.Empty);
+
+	// The TV says what its field holds. Taken only while the box is empty and nothing is mirrored yet,
+	// which is a field that opened with text in it (a search opened again): the box then starts with
+	// that text, so typing adds to it and does not replace it. Any other time this is the echo of what
+	// the box sent, or the box holds text typed ahead, and the box wins.
+	private void OnTvTextFieldChanged(string text) => MainThread.BeginInvokeOnMainThread(() =>
+	{
+		if (text.Length == 0 || _mirroredText.Length != 0 || !string.IsNullOrEmpty(TextEntry.Text))
+			return;
+
+		_mirroredText = text;
+		// Raises TextChanged, which finds the box equal to the mirror and sends nothing.
+		TextEntry.Text = text;
+	});
 
 	// The TV closed its keyboard: the field the box was mirrored into is gone. Left in the box, that
 	// text would be sent again in front of whatever is typed for the next field (#1313), and typing the
@@ -192,6 +207,7 @@ public partial class RemotePage : ContentPage
 			{
 				_remote.TextFieldOpened += OnTvTextFieldOpened;
 				_remote.TextFieldClosed += OnTvTextFieldClosed;
+				_remote.TextFieldChanged += OnTvTextFieldChanged;
 			}
 			// Nothing is known about what sits in the TV's text field on a new connection, so start from
 			// "unmirrored" and let the first keystroke transmit in full.

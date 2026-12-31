@@ -25,6 +25,7 @@ namespace Apps2Samsung.Remote
 
         private readonly object _gate = new();
         private string _text = string.Empty;
+        private bool _untouched = true;
 
         /// <summary>The text the field is believed to hold.</summary>
         public string Text
@@ -45,6 +46,7 @@ namespace Apps2Samsung.Remote
         {
             lock (_gate)
             {
+                _untouched = false;
                 if (keystroke == Backspace)
                     _text = _text.Length > 0 ? _text[..^1] : string.Empty;
                 else if (keystroke != Enter)
@@ -58,7 +60,29 @@ namespace Apps2Samsung.Remote
         public void Reset()
         {
             lock (_gate)
+            {
                 _text = string.Empty;
+                _untouched = true;
+            }
+        }
+
+        /// <summary>
+        /// Takes the text the TV says its field holds, but only while nothing was typed since the last
+        /// <see cref="Reset"/>: a field that opens with text in it (a search opened again) then gets
+        /// the next keystroke added to that text and not in its place. Once a keystroke went out the
+        /// TV's word is ignored: it also echoes what was sent, and an echo that arrives late would put
+        /// an older text back over a newer one. Returns whether the text was taken.
+        /// </summary>
+        public bool Adopt(string text)
+        {
+            lock (_gate)
+            {
+                if (!_untouched)
+                    return false;
+
+                _text = text ?? string.Empty;
+                return true;
+            }
         }
     }
 }
