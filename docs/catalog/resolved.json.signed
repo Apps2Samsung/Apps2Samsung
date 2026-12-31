@@ -1,7 +1,7 @@
-Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7SNVjtTQO4wsypK6RRIonAi0V0v/DtJm78mlLBnZKS7cqmlFnwIIzbQTbkQPHB5EwtDRdb9bW59ORzSOpCvF4jOxj4p2HuUrOPl8xftp13nsPFz4FA5L8ncgDWqcVu9nVevNobgoGncvLwlcnCB6zSMWdg7Pv/Fi4lja51GrJmJ3Wh3rSTIkEP0Zzav2rs4fRzggQQv5FEMDUPJmAhfHQfCkLm1MiKUyPSDCVB8G8QavGthm/AD7iNPfTMOiOS4q94FbqPmX9vxVz70zv+T23OgQCMgx12dm+H+tTm+WnHuGhvXXeIcPzGvebDIPxdgKEnIznNueSVSAjGjZG4miTNUC1Bu6kl4MVOfm+yh1QW5eLYmhZ5ekWI3ft1+GhYtmTrxH3m7ur0FZiIeF/UqrO/4eViuACoEJA1ztbygmkinLUqYGyu
+NmH7PZ8l/TBlyT0mpCv9O1SzH2sPp24d4Aw049/G7dzZmpzXyGzOuStnSza/ox/PRQTgZMzHe0HfOrMrsC7SqURVzZnzUpdjNI5BGoiHr9xa+Dj2ubwEbFcWZubIj5H1EGhY8wDDG1GclYwAiMO1knEeU61aoMDoeftCg0W+ZZLZBG22EYBhdWbocHvPH7EjPd5wZn4SZgQqIU6L/BlpnXYZDCMyg2D3n5MNxslkv4NtRXv2yFoGN7nx5TZTpynZ31Vw+dSuE3fQCA/Ub4ANCOG+jRVnxZKPKjpSw0Oc4zk00BkN7nzXudAcibapU8m3Bv+lhSv/eErDMmxw+3ycsu+kD3/bw5nNSEmYXTIc/1SQMa74G6NwDYjjRSnb/d3oN53EAd+eulae2AnWet8RMGBR8HDciMbhbjWgfJ3fNKtI3qlCmfPGs0jUN210QffHE+Vf12EVO8z8TIK3PylT0Y/k6l9aG4iG/OTrPjXYZ3XTaYFL1MPVG4tbUSSVwO/u
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:11:47.8566392+00:00",
+  "generatedAt": "2026-12-31T01:58:12.5785507+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,51 +3258,39 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1421",
+      "latestTag": "community-1422",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504747324",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/504785254",
           "name": "Tizen Community",
-          "tag_name": "community-1421",
-          "published_at": "2026-12-31T01:10:44Z",
+          "tag_name": "community-1422",
+          "published_at": "2026-12-31T01:57:35Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "ApocalypseSurvival.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/ApocalypseSurvival.wgt",
-              "size": 654756,
-              "digest": "sha256:13f9a01598ba7029b7bbe324b7c3760f716605573b43af6d273b556542af9419",
-              "package_version": "1.18.0",
-              "app_id": "ApSurv0001.Apocalypse",
-              "package_id": "ApSurv0001",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/17fe337a34852991c56bf9051c0d99a9185e42404a8692a53832b31c7c2272f9.png",
-              "icon_digest": "sha256:17fe337a34852991c56bf9051c0d99a9185e42404a8692a53832b31c7c2272f9"
+              "name": "SaimoTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/SaimoTV.wgt",
+              "size": 2479184,
+              "digest": "sha256:cc549f7cc01e15da1d06b3d4a80c57a860b66462573d33b2e50e21cd7710346d",
+              "package_version": "3.18.1",
+              "app_id": "SaimoTV001.SaimoTV",
+              "package_id": "SaimoTV001",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
+              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
             },
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/Auger.wgt",
-              "size": 3698167,
-              "digest": "sha256:eb98c999b0ad6f4f6192f884eccb9e1587c4c4fb309d76cdc6d00d3f5e45d61a",
-              "package_version": "1.25.0",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
-              "name": "VortixTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/VortixTV.wgt",
-              "size": 2244009,
-              "digest": "sha256:22d75bd50fe5009399015168316e713585658b6739974147d5a036bf1d1967bd",
-              "package_version": "2.3.4",
-              "app_id": "vortixtvv2.VortixTV",
-              "package_id": "vortixtvv2",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
-              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/StremioK.wgt",
+              "size": 3843287,
+              "digest": "sha256:ae9af28b4f9fb46cbe49993a97571a94e890250b5fbdfbbcda3952f8fd75ddb1",
+              "package_version": "2.5.4",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3521,6 +3509,18 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
               "icon_digest": "sha256:95784eda2ba0c7de315c1823c4a2df6d5aca053137a2cd763acef712e8bd31a1"
             },
             {
+              "name": "ApocalypseSurvival.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/ApocalypseSurvival.wgt",
+              "size": 654756,
+              "digest": "sha256:13f9a01598ba7029b7bbe324b7c3760f716605573b43af6d273b556542af9419",
+              "package_version": "1.18.0",
+              "app_id": "ApSurv0001.Apocalypse",
+              "package_id": "ApSurv0001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/17fe337a34852991c56bf9051c0d99a9185e42404a8692a53832b31c7c2272f9.png",
+              "icon_digest": "sha256:17fe337a34852991c56bf9051c0d99a9185e42404a8692a53832b31c7c2272f9"
+            },
+            {
               "name": "AppManager.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/AppManager.wgt",
               "size": 12004,
@@ -3603,6 +3603,18 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/Auger.wgt",
+              "size": 3698167,
+              "digest": "sha256:eb98c999b0ad6f4f6192f884eccb9e1587c4c4fb309d76cdc6d00d3f5e45d61a",
+              "package_version": "1.25.0",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -5706,18 +5718,6 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
-              "name": "SaimoTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1420/SaimoTV.wgt",
-              "size": 2479181,
-              "digest": "sha256:c1364a470f9885961f2dc544d93eedf837f78edbfeb5629f6c69731287ef20d2",
-              "package_version": "3.18.0",
-              "app_id": "SaimoTV001.SaimoTV",
-              "package_id": "SaimoTV001",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
-              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
-            },
-            {
               "name": "SalahLauncher.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/SalahLauncher.wgt",
               "size": 28701810,
@@ -6088,18 +6088,6 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/StremioK.wgt",
-              "size": 3826613,
-              "digest": "sha256:65f3349778322b931f03685492348d9f42c044267b0163db5645ff71b1f9c20a",
-              "package_version": "2.5.3",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -6934,6 +6922,18 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
               "icon_digest": "sha256:ff31ab3c84e6760282bb57a5fc048e53eaca2f60278774f2fa506add90255a93"
             },
             {
+              "name": "VortixTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/VortixTV.wgt",
+              "size": 2244009,
+              "digest": "sha256:22d75bd50fe5009399015168316e713585658b6739974147d5a036bf1d1967bd",
+              "package_version": "2.3.4",
+              "app_id": "vortixtvv2.VortixTV",
+              "package_id": "vortixtvv2",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06.png",
+              "icon_digest": "sha256:50be7960e32c88783e75026402c689ca118f8050261136eaf6f8f1d1ed0acf06"
+            },
+            {
               "name": "Wall.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Wall.wgt",
               "size": 9543,
@@ -7090,7 +7090,7 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1421/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/catalog.json"
         }
       ],
       "catalog": {
@@ -11142,14 +11142,14 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
             "variant": "SaimoTV",
             "repo": "SaimoTV/saimo-downloads",
             "host": "github",
-            "version": "3.18.0",
+            "version": "3.18.1",
             "app_id": "SaimoTV001.SaimoTV",
             "package_id": "SaimoTV001",
             "required_version": "5.5",
             "added": "2026-12-29",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1420/SaimoTV.wgt",
-            "size": 2479181,
-            "sha256": "c1364a470f9885961f2dc544d93eedf837f78edbfeb5629f6c69731287ef20d2",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/SaimoTV.wgt",
+            "size": 2479184,
+            "sha256": "cc549f7cc01e15da1d06b3d4a80c57a860b66462573d33b2e50e21cd7710346d",
             "flags": [
               "closed-source"
             ],
@@ -11801,14 +11801,14 @@ Qnq4LwHYc+RzbaWEKKsm9SEwWeFhkKKQmZxSCNGgcol68weqeQD/mtImO95kA4FNMgZB7NikjRb4pv7S
             "variant": "StremioK",
             "repo": "Kepler75/StremioK",
             "host": "github",
-            "version": "2.5.3",
+            "version": "2.5.4",
             "app_id": "StremioK01.StremioK",
             "package_id": "StremioK01",
             "required_version": "2.4",
             "added": "2026-10-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/StremioK.wgt",
-            "size": 3826613,
-            "sha256": "65f3349778322b931f03685492348d9f42c044267b0163db5645ff71b1f9c20a"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1422/StremioK.wgt",
+            "size": 3843287,
+            "sha256": "ae9af28b4f9fb46cbe49993a97571a94e890250b5fbdfbbcda3952f8fd75ddb1"
           },
           {
             "file": "SubTizen.wgt",
