@@ -833,7 +833,7 @@ namespace Apps2Samsung.ViewModels
         private static string UnlistedRemovalText(UnlistedRemoval result, string name) => result.Outcome switch
         {
             UnlistedRemovalOutcome.Removed => string.Format("lblToolboxUnlistedRemoved".Localized(), name),
-            UnlistedRemovalOutcome.Kept => string.Format("lblToolboxUnlistedKept".Localized(), name, result.Reply ?? "lblToolboxUnlistedNoAnswer".Localized()),
+            UnlistedRemovalOutcome.Kept => UnlistedApps.KeptMessage(name, result, key => key.Localized()),
             _ => string.Format("lblToolboxUnlistedUnverified".Localized(), name, result.Reply ?? "lblToolboxUnlistedNoAnswer".Localized()),
         };
 

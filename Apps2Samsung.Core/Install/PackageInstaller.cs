@@ -462,11 +462,11 @@ namespace Apps2Samsung.Install
                     {
                         if (Succeeded(renamedPush))
                             return renamedPush;
-                        throw new InstallFailedException(InstallFailure.Generic, $"Install failed: {Detail(renamedPush.Error, renamedPush.Output)}") { Output = renamedPush.Output };
+                        throw new InstallFailedException(InstallFailure.Generic, FailedText(renamedPush.Error, renamedPush.Output)) { Output = renamedPush.Output };
                     }
 
                     await ClearPartialIfFresh();
-                    throw new InstallFailedException(InstallFailure.Generic, $"Install failed: {Detail(failed.Error, output)}") { Output = output };
+                    throw new InstallFailedException(InstallFailure.Generic, FailedText(failed.Error, output)) { Output = output };
                 }
 
                 // Removing the old copy erases its settings, sign-in and local data, so the user decides
@@ -501,7 +501,7 @@ namespace Apps2Samsung.Install
                     await ClearPartialIfFresh();
                 }
 
-                throw new InstallFailedException(InstallFailure.Generic, $"Install failed: {Detail(retry.Error, retry.Output)}") { Output = retry.Output };
+                throw new InstallFailedException(InstallFailure.Generic, FailedText(retry.Error, retry.Output)) { Output = retry.Output };
             }
 
             // Not retried (recovery off or no package id): the clearest message we can give.
@@ -513,7 +513,7 @@ namespace Apps2Samsung.Install
                     "The TV already has this app signed with a different certificate. Remove it on the TV (Apps → delete) and install again, or enable \"Override existing app\".");
 
             await ClearPartialIfFresh();
-            throw new InstallFailedException(InstallFailure.Generic, $"Install failed: {Detail(failed.Error, output)}") { Output = output };
+            throw new InstallFailedException(InstallFailure.Generic, FailedText(failed.Error, output)) { Output = output };
         }
 
         // Whether the TV removes apps over the network at all: its own diagnose answer, the check the
@@ -533,6 +533,14 @@ namespace Apps2Samsung.Install
 
         private static string Detail(string error, string output) =>
             !string.IsNullOrWhiteSpace(error) ? error : output.Trim();
+
+        // A failure nothing above has a reading for: the TV's words, and what its code means when the
+        // TV did not say so itself (TizenInstallCodes, the tables from a TV's firmware).
+        private static string FailedText(string error, string output)
+        {
+            var text = $"Install failed: {Detail(error, output)}";
+            return TizenInstallCodes.Explain(output) is { } meaning ? $"{text}\n\nWhat that means: {meaning}" : text;
+        }
 
         // English, like the other Core messages: the mobile head has no string catalog. The desktop
         // head has the same four texts as localized keys (certificateRejected*).

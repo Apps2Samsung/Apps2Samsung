@@ -23,7 +23,33 @@ namespace Apps2Samsung.Agent
 
     /// <param name="Reply">The TV's answer to the last request, null when it gave none.</param>
     /// <param name="Asked">The ids the TV was asked to remove, in order.</param>
-    public sealed record UnlistedRemoval(UnlistedRemovalOutcome Outcome, string? Reply, IReadOnlyList<string> Asked);
+    public sealed record UnlistedRemoval(UnlistedRemovalOutcome Outcome, string? Reply, IReadOnlyList<string> Asked)
+    {
+        /// <summary>Why the TV kept the app, read off the code in its answer.</summary>
+        public UnlistedKeptReason Why => Outcome != UnlistedRemovalOutcome.Kept ? UnlistedKeptReason.Unknown
+            : Sdb.TizenInstallCodes.Parse(Reply) switch
+            {
+                { Verb: "uninstall", Service: Sdb.TizenInstallCodes.NotInstalled } => UnlistedKeptReason.NoRecord,
+                { Verb: "uninstall", Service: Sdb.TizenInstallCodes.NotRemovable } => UnlistedKeptReason.NotRemovable,
+                _ => UnlistedKeptReason.Unknown,
+            };
+    }
+
+    /// <summary>Why an unlisted app is still there after the TV was asked to remove it.</summary>
+    public enum UnlistedKeptReason
+    {
+        /// <summary>The answer names no code that is known.</summary>
+        Unknown,
+        /// <summary>
+        /// <c>uninstall failed[132]</c>: the TV's app service has no record of the app at all, so its
+        /// uninstall has nothing to act on; only the package manager has the app. A TV's firmware
+        /// shows no call that hands such an app to the app service: the one way in is an install
+        /// through it, which writes the record.
+        /// </summary>
+        NoRecord,
+        /// <summary><c>uninstall failed[131]</c>: the TV does not allow the app to be removed.</summary>
+        NotRemovable,
+    }
 
     /// <summary>
     /// Apps the platform reports installed that the TV's own app list leaves out. The two lists come
@@ -128,8 +154,26 @@ namespace Apps2Samsung.Agent
                 }
             }
 
-            Trace.WriteLine($"[unlisted] {app.Id}: still in the platform's list after asking for {string.Join(", ", asked)}");
-            return new UnlistedRemoval(UnlistedRemovalOutcome.Kept, reply, asked);
+            var kept = new UnlistedRemoval(UnlistedRemovalOutcome.Kept, reply, asked);
+            Trace.WriteLine($"[unlisted] {app.Id}: still in the platform's list after asking for {string.Join(", ", asked)} (reading of the answer: {kept.Why})");
+            return kept;
+        }
+
+        /// <summary>
+        /// What to tell the user when the TV kept the app ({0} = its name, {1} = the TV's answer).
+        /// <paramref name="localize"/> is the head's string lookup.
+        /// </summary>
+        public static string KeptMessage(string appName, UnlistedRemoval result, Func<string, string> localize)
+        {
+            ArgumentNullException.ThrowIfNull(result);
+            ArgumentNullException.ThrowIfNull(localize);
+            var key = result.Why switch
+            {
+                UnlistedKeptReason.NoRecord => "lblToolboxUnlistedNoRecord",
+                UnlistedKeptReason.NotRemovable => "lblToolboxUnlistedNotRemovable",
+                _ => "lblToolboxUnlistedKept",
+            };
+            return string.Format(localize(key), appName, result.Reply ?? localize("lblToolboxUnlistedNoAnswer"));
         }
 
         /// <summary>One line per unlisted app for the log: id, package, version, where its icon sits.</summary>

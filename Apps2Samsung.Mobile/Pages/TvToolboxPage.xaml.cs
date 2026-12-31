@@ -783,7 +783,7 @@ public partial class TvToolboxPage : ContentPage
 			SetStatus(result.Outcome switch
 			{
 				UnlistedRemovalOutcome.Removed => string.Format(L10n.Get("lblToolboxUnlistedRemoved"), row.Name),
-				UnlistedRemovalOutcome.Kept => string.Format(L10n.Get("lblToolboxUnlistedKept"), row.Name, answer),
+				UnlistedRemovalOutcome.Kept => UnlistedApps.KeptMessage(row.Name, result, L10n.Get),
 				_ => string.Format(L10n.Get("lblToolboxUnlistedUnverified"), row.Name, answer),
 			});
 

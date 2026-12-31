@@ -63,6 +63,29 @@ public class UnlistedAppsTests
         Assert.Equal(new[] { "StremioOrg.Origin", "StremioOrg" }, tv.Asked);
         Assert.Equal(new[] { "StremioOrg.Origin", "StremioOrg" }, result.Asked);
         Assert.Equal("uninstall failed[132]", result.Reply);
+        Assert.Equal(UnlistedKeptReason.NoRecord, result.Why);
+    }
+
+    [Theory]
+    [InlineData("app_id[StremioOrg.Origin] uninstall start, app_id[StremioOrg.Origin] uninstall failed[132]", UnlistedKeptReason.NoRecord, "lblToolboxUnlistedNoRecord")]
+    [InlineData("app_id[StremioOrg.Origin] uninstall failed[131]", UnlistedKeptReason.NotRemovable, "lblToolboxUnlistedNotRemovable")]
+    [InlineData("can not uninstall app", UnlistedKeptReason.Unknown, "lblToolboxUnlistedKept")]
+    [InlineData(null, UnlistedKeptReason.Unknown, "lblToolboxUnlistedKept")]
+    public void Kept_ReadsTheTvsCode_AndPicksTheTextForIt(string? reply, UnlistedKeptReason why, string key)
+    {
+        var result = new UnlistedRemoval(UnlistedRemovalOutcome.Kept, reply, new[] { "StremioOrg.Origin" });
+
+        Assert.Equal(why, result.Why);
+        Assert.Equal($"{key}|Stremio|{reply ?? "lblToolboxUnlistedNoAnswer"}",
+            UnlistedApps.KeptMessage("Stremio", result, k => k.StartsWith("lblToolboxUnlistedNoAnswer") ? k : k + "|{0}|{1}"));
+    }
+
+    [Fact]
+    public void Why_IsOnlyReadForAnAppThatStayed()
+    {
+        var removed = new UnlistedRemoval(UnlistedRemovalOutcome.Removed, "uninstall failed[132]", new[] { "StremioOrg.Origin" });
+
+        Assert.Equal(UnlistedKeptReason.Unknown, removed.Why);
     }
 
     [Fact]
