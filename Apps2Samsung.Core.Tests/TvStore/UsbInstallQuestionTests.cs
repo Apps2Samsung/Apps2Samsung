@@ -49,13 +49,14 @@ public sealed class UsbInstallQuestionTests
 
     [Theory]
     [InlineData("app.tpk", "4.0", UsbInstallQuestionKind.TpkNeedsNewerTv)]
-    [InlineData("App.TPK", "5.0", UsbInstallQuestionKind.TpkNeedsNewerTv)]
+    [InlineData("App.TPK", "3.0", UsbInstallQuestionKind.TpkNeedsNewerTv)]
+    [InlineData("app.tpk", "5.0", UsbInstallQuestionKind.AskWhere)]
     [InlineData("app.tpk", "5.5", UsbInstallQuestionKind.AskWhere)]
     [InlineData("app.tpk", "9.0", UsbInstallQuestionKind.AskWhere)]
     [InlineData("app.tpk", null, UsbInstallQuestionKind.AskWhere)]
     [InlineData("app.wgt", "4.0", UsbInstallQuestionKind.AskWhere)]
     [InlineData("app.zip", "4.0", UsbInstallQuestionKind.TvStorageOnly)]
-    public void A_tpk_goes_on_a_drive_from_Tizen_5_5(string file, string? tizen, UsbInstallQuestionKind kind) =>
+    public void A_tpk_goes_on_a_drive_from_Tizen_5_0(string file, string? tizen, UsbInstallQuestionKind kind) =>
         Assert.Equal(kind, UsbInstallQuestion.For(true, file, tizen is null ? null : Version.Parse(tizen)));
 
     [Fact]
@@ -64,7 +65,7 @@ public sealed class UsbInstallQuestionTests
 
     [Theory]
     [InlineData("app.tpk", "4.0", false)]
-    [InlineData("app.tpk", "5.5", true)]
+    [InlineData("app.tpk", "5.0", true)]
     [InlineData("app.tpk", null, true)]
     [InlineData("app.wgt", "4.0", true)]
     public void Can_go_on_a_drive_for_one_TV(string file, string? tizen, bool can) =>

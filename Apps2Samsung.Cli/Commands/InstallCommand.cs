@@ -583,9 +583,9 @@ public static class InstallCommand
     internal static bool UsbStaysOnTv(bool usb, string? fileName, Version? tvTizen = null) =>
         UsbInstallQuestion.For(usb, fileName, tvTizen) is UsbInstallQuestionKind.TvStorageOnly or UsbInstallQuestionKind.TpkNeedsNewerTv;
 
-    /// <summary>The warning for <c>--usb</c> with a .tpk on a TV older than Tizen 5.5.</summary>
+    /// <summary>The warning for <c>--usb</c> with a .tpk on a TV older than Tizen 5.0.</summary>
     internal static string UsbTpkOldWarning(Version tvTizen) =>
-        $"--usb: this is a .tpk, and this TV runs Tizen {tvTizen}. A TV can put a .tpk on a USB drive from Tizen {UsbInstallQuestion.TpkOnUsbFrom} on (the 2020 sets). It installs on the TV's own storage, so the TV itself needs enough free space for it.";
+        $"--usb: this is a .tpk, and this TV runs Tizen {tvTizen}. A TV can put a .tpk on a USB drive from Tizen {UsbInstallQuestion.TpkOnUsbFrom} on (the 2019 sets). It installs on the TV's own storage, so the TV itself needs enough free space for it.";
 
     internal static string? UsbWord(TvStoreUsbOffer offer) => offer switch
     {

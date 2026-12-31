@@ -14,7 +14,7 @@ namespace Apps2Samsung.TvStore
         AskWhere,
         /// <summary>A file that is no package TV-Store takes: it cannot go on a drive, so say it installs on the TV's own storage.</summary>
         TvStorageOnly,
-        /// <summary>A .tpk for a TV older than Tizen 5.5: that TV cannot put a .tpk on a drive, so say it installs on the TV's own storage.</summary>
+        /// <summary>A .tpk for a TV older than Tizen 5.0: that TV cannot put a .tpk on a drive, so say it installs on the TV's own storage.</summary>
         TpkNeedsNewerTv,
     }
 
@@ -37,15 +37,15 @@ namespace Apps2Samsung.TvStore
         }
 
         /// <summary>
-        /// The first Tizen whose installer puts a .tpk on a drive. Read in two firmware images: the
-        /// 2020 one (Tizen 5.5) has the pieces for it, the 2018 one (Tizen 4.0) has none, yet still
-        /// accepts the request and leaves an app the TV's own list does not show. Tizen 5.0 (2019)
-        /// was not read and is held to the older rule.
+        /// The first Tizen whose installer puts a .tpk on a drive. Read in three firmware images:
+        /// the 2019 one (Tizen 5.0) and the 2020 one (Tizen 5.5) make room on the drive for a .tpk,
+        /// the 2018 one (Tizen 4.0) has no code for it, yet still accepts the request and leaves an
+        /// app the TV's own list does not show.
         /// </summary>
-        public static readonly Version TpkOnUsbFrom = new(5, 5);
+        public static readonly Version TpkOnUsbFrom = new(5, 0);
 
         /// <summary>
-        /// <see cref="CanGoOnUsb(string?)"/> for one TV: a .tpk goes on a drive from Tizen 5.5 on.
+        /// <see cref="CanGoOnUsb(string?)"/> for one TV: a .tpk goes on a drive from Tizen 5.0 on.
         /// A TV whose version is not known is not held back here; TV-Store on the TV knows its own
         /// version and keeps the same rule.
         /// </summary>
