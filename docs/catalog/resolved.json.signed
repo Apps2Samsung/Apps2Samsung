@@ -1,7 +1,7 @@
-W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksAapscDQwgUGoJV4Ikk7s2a5m9Q0rnjxDbwgetydqrcvjvWUAbsIoDOXnUFRX47WZm/ERQdZaSx9aPzn8LR+rvCmFj3UkB4DWDWZZjs156x8lHniStFLU/OAjiaOgXUjsMH9FymdyTOf3BOXZZY67waKniM+nm2rIzdoTR6tdzTOhITtofYGpRHz5YtE0VTKZbuQUYSWs4pnqF1RepHkmlAn2cNwAVBhLMRgYS6oFKCS+DVWT/IG1VuWC1p+Ne+YkEq+NMv1yhAzj91ncImplA2aPUi68fdkx5Zi005NGW6k9qb5Kerw/8l8MaWLbza/wgFtuWaAFo4VvXZiN4kNQyZtWgz2JcnAIDpws4By5d5QN/Q5nDwbC70/vYi50WlScrEklI0sm2ywoyWm2BX7ChikfRjs1wFotdMLPEm9PryEZvL/T/
+TpPh1GOsKjGXitIZ3HP/kKFA9s/iC4m9uGvxptoeU1tCqz+2zGlsPX2E5XN0AI3lsEwVb+ocEi0CMstRIXhGon6FBxpaxdk6OUfShas9bcZ1hCKYQhz9k+a6FnyAz2BpQRmjuGVPlfvzcyXv7IpIOrGlGlmeNdw3Ank2yDDZ6fYBAcfi3olB1bDeya03TQ1Vc1EHJ4FdmR2FlbCNMCwp71vCaYLh8X9n00RfSzeC/749kIs8cljV8SMAEqTSqbLd+IFevTnRpMDPpe1Cx/jm2e0ujAtu63nso36I5nxx08jOgozIMQWji7FGhfPlM0QlCruuVsAOWD8r4oon8kDjuV+mvmiHJaC1TqscxN0dP7PXUEcNUPwwvAsolePdj0f0VQk6JGD8YXFnMV0NE2Me8oXe9OdIJn3orbqTFklNLnuWaExHnWWXLL1l9HphSMxGrEY4yB/QEbnqrbT0iPx4ouiZnOJj8zKbmj2TM3c4U+lWcSJesDOHOXzF/Hhah/D6
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T23:45:35.5123927+00:00",
+  "generatedAt": "2026-12-31T23:58:10.2318421+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,43 +3270,31 @@ W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksA
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1439",
+      "latestTag": "community-1440",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505943593",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505951518",
           "name": "Tizen Community",
-          "tag_name": "community-1439",
-          "published_at": "2026-12-31T23:44:55Z",
+          "tag_name": "community-1440",
+          "published_at": "2026-12-31T23:57:28Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Herald-tizen40.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald-tizen40.tpk",
-              "size": 1484517,
-              "digest": "sha256:8618d2c7b86d234cca4f3809367bde1b1b9dd7d6cffa3158be89979a4be87b6b",
-              "package_version": "0.6.7",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
-            },
-            {
-              "name": "Herald.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald.tpk",
-              "size": 1466175,
-              "digest": "sha256:818218308a87ed9335b7c1338f9bb7630c5a8d29ae7e3e2870ba523326e84cdc",
-              "package_version": "0.6.7",
-              "app_id": "co.tbrkr.herald.tv",
-              "package_id": "co.tbrkr.herald",
-              "required_version": "9.0",
-              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
-              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/Lumora-TV.wgt",
+              "size": 3053990,
+              "digest": "sha256:a3216e1b3c1be79b8bf90d92d334f8cfae443e367c1d7f322353ea2c72b71738",
+              "package_version": "5.2.10",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
             },
             {
               "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/RevoPlayer.wgt",
               "size": 1056406,
               "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
               "package_version": "1.26.77",
@@ -4379,6 +4367,30 @@ W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksA
               "icon_digest": "sha256:b023f964d0a401ccb579c7374a0868cbbf65f5b89581edb7ebb27e2bf8394655"
             },
             {
+              "name": "Herald-tizen40.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald-tizen40.tpk",
+              "size": 1484517,
+              "digest": "sha256:8618d2c7b86d234cca4f3809367bde1b1b9dd7d6cffa3158be89979a4be87b6b",
+              "package_version": "0.6.7",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
+              "name": "Herald.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/Herald.tpk",
+              "size": 1466175,
+              "digest": "sha256:818218308a87ed9335b7c1338f9bb7630c5a8d29ae7e3e2870ba523326e84cdc",
+              "package_version": "0.6.7",
+              "app_id": "co.tbrkr.herald.tv",
+              "package_id": "co.tbrkr.herald",
+              "required_version": "9.0",
+              "icon": "https://apps2samsung.com/catalog/icons/a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b.png",
+              "icon_digest": "sha256:a15a75e24293652b11fe8be78d53a4cc318c353ef37b94f9c5f7d0083fcf615b"
+            },
+            {
               "name": "highdrift.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/highdrift.wgt",
               "size": 406130,
@@ -4774,18 +4786,6 @@ W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksA
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd.png",
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
-            },
-            {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/Lumora-TV.wgt",
-              "size": 3052667,
-              "digest": "sha256:aabc7957737082bd46dad2dd0bcb5db874b43bae3aaf52a5e7b225baedd2c28e",
-              "package_version": "5.2.9",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
             },
             {
               "name": "MaccaTV-2.wgt",
@@ -7136,7 +7136,7 @@ W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksA
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/catalog.json"
         }
       ],
       "catalog": {
@@ -9656,14 +9656,14 @@ W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksA
             "variant": "Lumora-TV",
             "repo": "mejri02/Lumora-TV_iptv_tizen",
             "host": "github",
-            "version": "5.2.9",
+            "version": "5.2.10",
             "app_id": "LumoraTV12.Lumora",
             "package_id": "LumoraTV12",
             "required_version": "5.0",
             "added": "2026-11-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/Lumora-TV.wgt",
-            "size": 3052667,
-            "sha256": "aabc7957737082bd46dad2dd0bcb5db874b43bae3aaf52a5e7b225baedd2c28e"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/Lumora-TV.wgt",
+            "size": 3053990,
+            "sha256": "a3216e1b3c1be79b8bf90d92d334f8cfae443e367c1d7f322353ea2c72b71738"
           },
           {
             "file": "MaccaTV-2.wgt",
@@ -11010,7 +11010,7 @@ W4TxsCTKJm6NwkFE5SLJAXG77xkD9SdCn6iS0lLS38BnIM0kXAjY1KEsA62nXDj8hzr9qLMkvZs2nksA
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1439/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
