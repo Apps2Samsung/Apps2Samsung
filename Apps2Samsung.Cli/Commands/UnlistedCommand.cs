@@ -70,7 +70,7 @@ public static class UnlistedCommand
             var text = result.Outcome switch
             {
                 UnlistedRemovalOutcome.Removed => string.Format(s.Strings.GetString("lblToolboxUnlistedRemoved"), app.DisplayName),
-                UnlistedRemovalOutcome.Kept => string.Format(s.Strings.GetString("lblToolboxUnlistedKept"), app.DisplayName, answer),
+                UnlistedRemovalOutcome.Kept => UnlistedApps.KeptMessage(app.DisplayName, result, s.Strings.GetString),
                 _ => string.Format(s.Strings.GetString("lblToolboxUnlistedUnverified"), app.DisplayName, answer),
             };
             var removed = result.Outcome == UnlistedRemovalOutcome.Removed;

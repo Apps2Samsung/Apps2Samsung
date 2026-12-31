@@ -633,6 +633,8 @@
   "statusConfirmUninstallUnlisted": "Remove \"{0}\" from {2}?\n\n({1})\n\nThe TV's own app list does not have this app, so the Installed page cannot remove it. The TV may refuse. An app that is removed is gone with its data.",
   "lblToolboxUnlistedRemoved": "{0} is removed: the TV no longer reports it.",
   "lblToolboxUnlistedKept": "The TV still reports {0}, it was not removed. The TV answered: {1}",
+  "lblToolboxUnlistedNoRecord": "The TV still reports {0}, it was not removed. The TV answered: {1}\n\nCode 132 means the TV's app service has no record of this app, so its uninstall has nothing to remove: only the package manager knows the app. Install the same app again from Apps2Samsung, signed with the same certificate. An install goes through the app service, which writes the record, so the app shows up in the TV's list again and can be removed like any other.",
+  "lblToolboxUnlistedNotRemovable": "The TV still reports {0}, it was not removed. The TV answered: {1}\n\nCode 131 means the TV does not allow this app to be removed.",
   "lblToolboxUnlistedUnverified": "The TV was asked to remove {0} and answered: {1}. Whether it is gone could not be read back. Attach the agent again to see.",
   "lblToolboxUnlistedNoAnswer": "nothing",
   "lblToolboxAgentLaunching": "{0}: asking the platform to launch it...",
