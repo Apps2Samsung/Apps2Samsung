@@ -2110,7 +2110,28 @@ namespace Apps2Samsung.ViewModels
                 var window = new Views.TvToolboxWindow(vm);
                 vm.Confirm = (title, question) => _dialogService.ShowConfirmationAsync(
                     title, question, "lblUninstall".Localized(), "lblCancel".Localized(), destructive: true, owner: window);
+                // An app the TV's list left out, removed in the toolbox: offered again from the catalog,
+                // because a fresh install is what puts it back in the TV's own list.
+                Apps2Samsung.Catalog.CatalogMatch? reinstall = null;
+                vm.OfferReinstall = async (app, removal) =>
+                {
+                    var match = Apps2Samsung.Agent.UnlistedApps.CatalogEntry(app, VisibleReleases, _removedApps,
+                        AppSettings.Default.PackageIdRenamesJson, AppSettings.Default.InstalledVariantsJson, tvIp,
+                        AppSettings.Default.ShowBetaVersions);
+                    if (match is null)
+                        return false;
+                    var (title, body) = Apps2Samsung.Agent.UnlistedApps.ReinstallQuestionKeys(removal);
+                    if (!await _dialogService.ShowConfirmationAsync(
+                            string.Format(title.Localized(), app.DisplayName),
+                            string.Format(body.Localized(), match.Release.Name),
+                            "lblInstall".Localized(), "lblLater".Localized(), owner: window))
+                        return false;
+                    reinstall = match;
+                    return true;
+                };
                 await window.ShowDialog(desktop.MainWindow);
+                if (reinstall is { } again)
+                    await UpdateFromCatalogAsync(again.Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(again));
             }
             catch (Exception ex)
             {
