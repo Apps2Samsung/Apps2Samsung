@@ -1,7 +1,7 @@
-JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZyTMn6RXiG7t/NVjeyPjdv/AQetXcjKfFKKkqteujvrghfh7wzbb0WYfsKeYzHLoawIrqwfCz2i9v0QkdGdDnfAtQqiEAOi9tI6f3mF8t4WoOtdozLKzn7HuUWUKPWv+JnlTT1xdb4dqZPsxTnhmm2jfimKZS6MHafpWDJqaIhMpksLidYNIaeKbCKnmp3569T51fGvrKM2aVvCcvJPIBM7ezzJQhn3BknWjefCmSdXc6+IPZhk2uwheiR/rT/GOEAHLXhQB8oqnp6zVwVYIfoPQF/MTY6DfE35/YPXQMvzz/3+gfSxPJlOnRD7GnfuzEGF0kTUbo/BJMQLKmFzaCASMHvgSKEKxxwz6QAwj8MoPBcLq6ZE9ET33uYwE0hohBDnf2O7Ma9dQskRzhbo5yAs7P/U+Te/UmsktHTmNbfQIo2G6z
+iQHn+SpADTt9SdArhqPLXxrm1WtL++I7qzRoAV8NYJgX3T0NLV08P/mblPbXplEg1dSH0IYxmaGV2sKqF7ukdYEM3HCWy9tRmxp/VZoLTlwj14C3Y0IkLDo7bSAnidKMdR46rQHy2Jv28EvonhvbKA4sO6TiZ6BWrBGW5zpXn8I5xSmQKaIVRA61kp5fqQd4TtmpNeIzJLX8+7tlmkr8UtignoH/Jt2GRMO6zRejNmxZJeiM1T6wqDyXKN3Y8kAA8PcbxJSWHmV7+ddpfPtcMD0iIB10W0qU2+oj8OA2hSTwNG26wwf81005b8e5esSxegWPrx9fnD3KffcaGwivCK2bFd3Z3OgQEUkyWRsC1fgwDaIK0RVSryHKQZV+QQTtQwgfNNM+pEeTu03VpqdMwZl29WDEhPsyBoKuI9FnujFe8+9hRdht0HN1WQLjYhp3ue6h1KKmFFoOmFInd/4Ib+Me1VppKlDTRX0YAzkvXYNyR4MhZso0Wzp0HaI3j/uD
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T09:37:34.3221106+00:00",
+  "generatedAt": "2026-12-31T10:58:40.8221481+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,51 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1429",
+      "latestTag": "community-1431",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505164603",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505246300",
           "name": "Tizen Community",
-          "tag_name": "community-1429",
-          "published_at": "2026-12-31T09:36:38Z",
+          "tag_name": "community-1431",
+          "published_at": "2026-12-31T10:57:44Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/Pley.wgt",
-              "size": 540558,
-              "digest": "sha256:6904db4da78e15f37ec7d27f698f8f1fc4d99179ca2f9c42b7d23dcce03a5524",
-              "package_version": "0.1.29",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/NuvioTV-Official.wgt",
+              "size": 21088292,
+              "digest": "sha256:bfbe3fb28216a6db776b75911549f7c048931a5acac854710b73a9c7312acbfd",
+              "package_version": "1.10.1",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
             },
             {
-              "name": "youtube-mod-rust.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/youtube-mod-rust.wgt",
-              "size": 72909,
-              "digest": "sha256:14a57a26b70e578c593c703577e109345897c37f260b5a57733417df2303fdba",
-              "package_version": "2.5.7",
-              "app_id": "AyYTRust01.YouTubeModRust",
-              "package_id": "AyYTRust01",
+              "name": "Tmsa7-Player-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/Tmsa7-Player-samsung.wgt",
+              "size": 241496,
+              "digest": "sha256:dc7e2f6feb33c5a3ee0cd8e49c2570796ad3effdbc573b060ac4000b506ebd80",
+              "package_version": "1.7.32",
+              "app_id": "T7Player01.Player",
+              "package_id": "T7Player01",
               "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
-              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
+              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
+              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
+            },
+            {
+              "name": "YesMusic.tpk",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/YesMusic.tpk",
+              "size": 2886921,
+              "digest": "sha256:a4ec6cdf825c9f25523a224c60ef054131776dd2f84151eaa816e83dc2bcf113",
+              "package_version": "1.0.7",
+              "app_id": "org.yesmusic.app",
+              "package_id": "org.yesmusic.app",
+              "required_version": "6",
+              "icon": "https://apps2samsung.com/catalog/icons/62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04.png",
+              "icon_digest": "sha256:62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -5176,18 +5188,6 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1420/NuvioTV-Official.wgt",
-              "size": 21084998,
-              "digest": "sha256:13dcaa984df74307bd85e03fa351ad0089e138c1bd402a6a0e8b3d0feea5d456",
-              "package_version": "1.10.0",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Nyx.wgt",
               "size": 133899,
@@ -5414,6 +5414,18 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/Pley.wgt",
+              "size": 540558,
+              "digest": "sha256:6904db4da78e15f37ec7d27f698f8f1fc4d99179ca2f9c42b7d23dcce03a5524",
+              "package_version": "0.1.29",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -7064,18 +7076,6 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
               "icon_digest": "sha256:fe467d61e34d6f7da09d29aff4cbce6a0811d66a3d1585dcd256ece06ddb113b"
             },
             {
-              "name": "YesMusic.tpk",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/YesMusic.tpk",
-              "size": 2875925,
-              "digest": "sha256:0dadd03329b70e76751f2aab2b7ababe8457ccdc58d98f1148c996800c03533b",
-              "package_version": "1.0.6",
-              "app_id": "org.yesmusic.app",
-              "package_id": "org.yesmusic.app",
-              "required_version": "6",
-              "icon": "https://apps2samsung.com/catalog/icons/62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04.png",
-              "icon_digest": "sha256:62b611bdb0fda3ceea9f971993df5300bd2eb0427b9d99ad1c037e4bc5f69c04"
-            },
-            {
               "name": "youtube-dummy.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/youtube-dummy.wgt",
               "size": 20385,
@@ -7086,6 +7086,18 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "youtube-mod-rust.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/youtube-mod-rust.wgt",
+              "size": 72909,
+              "digest": "sha256:14a57a26b70e578c593c703577e109345897c37f260b5a57733417df2303fdba",
+              "package_version": "2.5.7",
+              "app_id": "AyYTRust01.YouTubeModRust",
+              "package_id": "AyYTRust01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813.png",
+              "icon_digest": "sha256:57ad450e977b1a69f292c501b603e6a19e197fa697330d3daaece2c67fff9813"
             },
             {
               "name": "Zencast.tpk",
@@ -7112,7 +7124,7 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1429/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/catalog.json"
         }
       ],
       "catalog": {
@@ -10280,14 +10292,14 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.10.0",
+            "version": "1.10.1",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1420/NuvioTV-Official.wgt",
-            "size": 21084998,
-            "sha256": "13dcaa984df74307bd85e03fa351ad0089e138c1bd402a6a0e8b3d0feea5d456"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/NuvioTV-Official.wgt",
+            "size": 21088292,
+            "sha256": "bfbe3fb28216a6db776b75911549f7c048931a5acac854710b73a9c7312acbfd"
           },
           {
             "file": "Nyx.wgt",
@@ -12684,6 +12696,26 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
             "sha256": "2f5a0d9eca16d285bd154637267ac5be7c6fc9a8400e57677ac14bcf094b9ad1"
           },
           {
+            "file": "Tmsa7-Player-samsung.wgt",
+            "name": "Tmsa7 Player",
+            "description": "Free media player for user-provided M3U playlists, Xtream accounts and Stalker portals. No channels, subscriptions or media included.",
+            "category": "iptv",
+            "variant": "Tmsa7-Player-samsung",
+            "repo": "Khaldoun96/Tmsa7-Player-Releases",
+            "host": "github",
+            "version": "1.7.32",
+            "app_id": "T7Player01.Player",
+            "package_id": "T7Player01",
+            "required_version": "5.0",
+            "added": "2026-12-31",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/Tmsa7-Player-samsung.wgt",
+            "size": 241496,
+            "sha256": "dc7e2f6feb33c5a3ee0cd8e49c2570796ad3effdbc573b060ac4000b506ebd80",
+            "flags": [
+              "closed-source"
+            ]
+          },
+          {
             "file": "TorrStream.wgt",
             "name": "TorrStream",
             "description": "Movies and TV shows through TorrServer, with TMDB catalogs and audio and subtitle track names read on the TV. Works with a TorrServer on your network or MonoServer on the TV itself.",
@@ -13491,14 +13523,14 @@ JkPDAZ7tJ4xgCH1bigV4KqWtl3Aj7crXUmshTnMXR6XoJrzdmfDGLa5ft++ym9XrqfqcMg5ooit/8/qZ
             "variant": "YesMusic",
             "repo": "sarthakpan/YesMusic",
             "host": "github",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "app_id": "org.yesmusic.app",
             "package_id": "org.yesmusic.app",
             "required_version": "6",
             "added": "2026-12-29",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/YesMusic.tpk",
-            "size": 2875925,
-            "sha256": "0dadd03329b70e76751f2aab2b7ababe8457ccdc58d98f1148c996800c03533b"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/YesMusic.tpk",
+            "size": 2886921,
+            "sha256": "a4ec6cdf825c9f25523a224c60ef054131776dd2f84151eaa816e83dc2bcf113"
           },
           {
             "file": "youtube-dummy.wgt",
