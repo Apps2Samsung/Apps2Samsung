@@ -1,7 +1,7 @@
-M16bggSrTMjkjwlUaUHHbZ8HpNrYpAQghTBjDDsRZeV559syvKsSphgG4j5w1huG18WoJGuBvDHDhYmOCzCfZuOWE9gCbw2gREIlLC8Q6Wa52O+6nhyxuiCFXrsA9bCN9Eet6BTMOYO5uqN/L/0VU63w0N3h86M5CHj0y+NmN6guSTAkI0GUlNiT6f2Y/ZpG8Z9gt+V6w/hihUZzI7uILZl5gy01uyzflFSAQpbR8OIjbHIu7yWsl5nJbnUurBfHc527Wz5vRJXQ1E3PCs8wkTXUebM/dSelfLeWF7thfIyf0NUdxfjXdazoK1hOmhUfddr+Qd78hL2cKjVAaHoDdYXvB47LpdnQVNkjuaNodJMY8tCjRgs8G6agENjA/W/qhpdLnoDYRGYJLnkxHXoSk0dAuDEHTvKvfHrKRRSCmnBFmthz2dySSu6AzxNbMCX0olW+UuKpa3MULjtCYprsQIGux3ANCxvWO21boHpXa3jSCddK1sDyNzUubAaBUlSL
+WRl+AR+djB2vLzvCwZ6zFlQTpuEnG3wX7bojJiVUb9/POyeBeSP6XFbcjYPZBh9R5raJUzoUKRwc7OGj6GxrXEukQGA9CaaQ8V0gnhdGYUckSFjZe9uwU9A7uCy3iGZSrBB6VmUm6pYEqyPEVnygubkHken32fcpOcBuou69Jj+FO0xvGJT/OAH9taOA3O48QejTXN7pUQx1A1EgT3tIT/J1WOF4/Ov3JWHevUPl1ogNA+qr4ibKPd5/yn4SC5SbdZInlyC1wbu7JitUE+1jxYuzDbp4wD//iV+gY1kwziISL64buzTf7oMAtqCQ3Z0Mpjg69fIrvKkGwePeTtxE011EGLN7f1WWOVsWn/G5L+lmATDRjyL2JV747UOHnWuTE8ifyAbV1mQ0kb6C/4uD3AZGcj2DF6S9+2n6PFfSaIRNxUHGZiPMoUdYQE8rj5zwUagkPYxVC2ywqLn7019l2La8IFEkLWYO7GCVv6Ro93Zz6RM3yTvABharJ+FbMJ9P
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T07:38:25.5718686+00:00",
+  "generatedAt": "2026-12-31T07:43:06.3664765+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3258,39 +3258,25 @@ M16bggSrTMjkjwlUaUHHbZ8HpNrYpAQghTBjDDsRZeV559syvKsSphgG4j5w1huG18WoJGuBvDHDhYmO
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1425",
+      "latestTag": "community-1426",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505055049",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505058896",
           "name": "Tizen Community",
-          "tag_name": "community-1425",
-          "published_at": "2026-12-31T07:37:41Z",
+          "tag_name": "community-1426",
+          "published_at": "2026-12-31T07:42:08Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "MarkdownViewer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/MarkdownViewer.wgt",
-              "size": 2076246,
-              "digest": "sha256:82766242a0dd8bfc09d221ef8792315cfc9ab54a9f8b093b7f56da41f82c56ac",
+              "name": "ARVIO.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1426/ARVIO.wgt",
+              "size": 15969232,
+              "digest": "sha256:7af3f85724249fb5e14b70f84d82b0a198cbc67a8d63e4d3e92b1619577bdb0b",
               "package_version": "1.0.0",
-              "app_id": "MdViewer01.MarkdownViewer",
-              "package_id": "MdViewer01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/eaf2b5232f28c503df21d4ea5dfe85aecd89f39387a8b236e77dab64f2ae44c6.png",
-              "icon_digest": "sha256:eaf2b5232f28c503df21d4ea5dfe85aecd89f39387a8b236e77dab64f2ae44c6"
-            },
-            {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/Pley.wgt",
-              "size": 540559,
-              "digest": "sha256:4f02bd7a4be623dff711943cdd10ecded5164e2a492b555a0bbaac4a2bfd982c",
-              "package_version": "0.1.29",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+              "app_id": "arvioTVapp.ARVIO",
+              "package_id": "arvioTVapp",
+              "required_version": "6.0"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4802,6 +4788,18 @@ M16bggSrTMjkjwlUaUHHbZ8HpNrYpAQghTBjDDsRZeV559syvKsSphgG4j5w1huG18WoJGuBvDHDhYmO
               "icon_digest": "sha256:d879b2a35e43ffa186d99771c229b5503648f3f4fb289499ead86e28da341fff"
             },
             {
+              "name": "MarkdownViewer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/MarkdownViewer.wgt",
+              "size": 2076246,
+              "digest": "sha256:82766242a0dd8bfc09d221ef8792315cfc9ab54a9f8b093b7f56da41f82c56ac",
+              "package_version": "1.0.0",
+              "app_id": "MdViewer01.MarkdownViewer",
+              "package_id": "MdViewer01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/eaf2b5232f28c503df21d4ea5dfe85aecd89f39387a8b236e77dab64f2ae44c6.png",
+              "icon_digest": "sha256:eaf2b5232f28c503df21d4ea5dfe85aecd89f39387a8b236e77dab64f2ae44c6"
+            },
+            {
               "name": "Mdluex-IPTV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Mdluex-IPTV.wgt",
               "size": 909142,
@@ -5392,6 +5390,18 @@ M16bggSrTMjkjwlUaUHHbZ8HpNrYpAQghTBjDDsRZeV559syvKsSphgG4j5w1huG18WoJGuBvDHDhYmO
               "required_version": "9.0",
               "icon": "https://apps2samsung.com/catalog/icons/053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75.png",
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
+            },
+            {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/Pley.wgt",
+              "size": 540559,
+              "digest": "sha256:4f02bd7a4be623dff711943cdd10ecded5164e2a492b555a0bbaac4a2bfd982c",
+              "package_version": "0.1.29",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
             },
             {
               "name": "Prairie.tpk",
@@ -7102,7 +7112,7 @@ M16bggSrTMjkjwlUaUHHbZ8HpNrYpAQghTBjDDsRZeV559syvKsSphgG4j5w1huG18WoJGuBvDHDhYmO
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1425/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1426/catalog.json"
         }
       ],
       "catalog": {
@@ -7686,6 +7696,27 @@ M16bggSrTMjkjwlUaUHHbZ8HpNrYpAQghTBjDDsRZeV559syvKsSphgG4j5w1huG18WoJGuBvDHDhYmO
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/ArtMode.wgt",
             "size": 14261,
             "sha256": "9a4fb0b768e7ea65448da43579e9d9b40353e1cbacc3f5f167f9ce4557d60de7"
+          },
+          {
+            "file": "ARVIO.wgt",
+            "name": "ARVIO",
+            "description": "Media hub for your own add-ons, home servers (Plex, Jellyfin, Emby) and TV lists, with the same look as ARVIO on Android TV. Films, series, live TV with a guide, music, profiles and sync between your devices. No films, series or TV channels included. For Samsung TVs from 2021 (Tizen 6.0 or newer). Free; an optional ARVIO Premium account adds AI subtitles and the assistant without your own AI key.",
+            "category": "media",
+            "variant": "ARVIO",
+            "repo": "ProdigyV21/ARVIO",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "arvioTVapp.ARVIO",
+            "package_id": "arvioTVapp",
+            "required_version": "6.0",
+            "added": "2026-12-31",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1426/ARVIO.wgt",
+            "size": 15969232,
+            "sha256": "7af3f85724249fb5e14b70f84d82b0a198cbc67a8d63e4d3e92b1619577bdb0b",
+            "flags": [
+              "freemium"
+            ],
+            "preview_image": "https://arvio.tv/assets/home/img/tv-home.webp"
           },
           {
             "file": "AthanTV.wgt",
