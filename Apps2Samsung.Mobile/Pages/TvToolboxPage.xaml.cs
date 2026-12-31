@@ -792,6 +792,18 @@ public partial class TvToolboxPage : ContentPage
 				_agentApps = _agentApps.Where(a => !string.Equals(a.Id, row.AppId, StringComparison.Ordinal)).ToList();
 				_unlisted.Remove(row.AppId);
 				ApplyAgentFilter();
+
+				// Offered again from the catalog: a fresh install is what puts the app back in the
+				// TV's own list. The app's sheet opens on the Install tab, where Install is pressed.
+				var match = UnlistedApps.CatalogEntry(row.App, CatalogStore.Releases, CatalogStore.Removed,
+					MobileSettings.PackageIdRenamesJson, MobileSettings.InstalledVariantsJson, _tvIp, MobileSettings.ShowBetaVersions);
+				if (match is not null && await DisplayAlert(
+						string.Format(L10n.Get("lblToolboxUnlistedReinstallTitle"), row.Name),
+						string.Format(L10n.Get("lblToolboxUnlistedReinstallBody"), match.Release.Name),
+						L10n.Get("lblInstall"), L10n.Get("lblLater")))
+				{
+					await CatalogStore.OpenOnInstallTabAsync(new CatalogOpenRequest(match.Release, Asset: BetaVersions.UpdateAsset(match)));
+				}
 			}
 		}
 		catch (Exception ex)

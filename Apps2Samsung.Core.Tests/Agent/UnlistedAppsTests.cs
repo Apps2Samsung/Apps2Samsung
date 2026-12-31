@@ -146,4 +146,30 @@ public class UnlistedAppsTests
         public Task<ProcessResult> ShellAsync(string tvIpAddress, string command) => throw new NotSupportedException();
         public Task<IAsyncDisposable> ForwardAsync(string tvIpAddress, int localPort, int remotePort) => throw new NotSupportedException();
     }
+
+    private static GitHubRelease InCatalog(string name, string appId) => new()
+    {
+        Name = name,
+        TagName = "v1.0.0",
+        PublishedAt = "2026-11-01T00:00:00Z",
+        Assets = new List<Asset> { new() { FileName = name + ".tpk", DownloadUrl = "https://example.test/" + name + ".tpk", PackageVersion = "1.0.0", AppId = appId } },
+    };
+
+    [Fact]
+    public void CatalogEntry_FindsTheEntryByTheAppsId()
+    {
+        var catalog = new[] { InCatalog("Other", "OtherPkg01.Other"), InCatalog("Stremio Origin", "StremioOrg.Origin") };
+
+        var match = UnlistedApps.CatalogEntry(Stremio, catalog);
+
+        Assert.NotNull(match);
+        Assert.Equal("Stremio Origin", match!.Release.Name);
+    }
+
+    [Fact]
+    public void CatalogEntry_IsNullForAnAppTheCatalogDoesNotKnow_AndWithoutACatalog()
+    {
+        Assert.Null(UnlistedApps.CatalogEntry(Stremio, new[] { InCatalog("Other", "OtherPkg01.Other") }));
+        Assert.Null(UnlistedApps.CatalogEntry(Stremio, null));
+    }
 }

@@ -163,6 +163,24 @@ namespace Apps2Samsung.Agent
         /// What to tell the user when the TV kept the app ({0} = its name, {1} = the TV's answer).
         /// <paramref name="localize"/> is the head's string lookup.
         /// </summary>
+        /// <summary>
+        /// The catalog entry an app the TV's list leaves out came from, so a head can offer to install
+        /// it again once it is removed: a fresh install is what puts an app back in the TV's own list.
+        /// Null for an app the catalog does not know, and for one the catalog has taken out.
+        /// </summary>
+        public static Apps2Samsung.Catalog.CatalogMatch? CatalogEntry(
+            DebugAgentApp app, IEnumerable<GitHubRelease>? catalog, IReadOnlyList<CommunityCatalogRemoved>? removed = null,
+            string? packageIdRenamesJson = null, string? installedVariantsJson = null, string? tvIp = null, bool betaVersions = false)
+        {
+            if (app is null || string.IsNullOrWhiteSpace(app.Id) || catalog is null)
+                return null;
+            var entries = catalog as IReadOnlyCollection<GitHubRelease> ?? catalog.ToList();
+            var installed = new InstalledApp(app.DisplayName, null, app.Id, app.Version ?? "", "", true);
+            if (removed is { Count: > 0 } && Apps2Samsung.Catalog.RemovedApps.Find(installed, removed, entries, packageIdRenamesJson) is not null)
+                return null;
+            return Apps2Samsung.Catalog.InstalledAppUpdates.Find(installed, entries, packageIdRenamesJson, installedVariantsJson, tvIp, betaVersions: betaVersions);
+        }
+
         public static string KeptMessage(string appName, UnlistedRemoval result, Func<string, string> localize)
         {
             ArgumentNullException.ThrowIfNull(result);

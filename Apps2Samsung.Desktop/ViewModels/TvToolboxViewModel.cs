@@ -75,6 +75,13 @@ namespace Apps2Samsung.ViewModels
         /// <summary>Asks before something that cannot be undone (title, question). Set by whoever opens the window.</summary>
         public Func<string, string, Task<bool>>? Confirm { get; set; }
 
+        /// <summary>
+        /// After an app the TV's list leaves out is removed: offers to install it again from the catalog.
+        /// True when the offer was taken; the window then closes and whoever opened it runs the install.
+        /// Set by whoever opens the window; without it nothing is offered.
+        /// </summary>
+        public Func<DebugAgentApp, Task<bool>>? OfferReinstall { get; set; }
+
         public string TvLabel { get; }
 
         /// <summary>The combinations this channel can deliver, as buttons.</summary>
@@ -791,6 +798,7 @@ namespace Apps2Samsung.ViewModels
             if (IsBusy)
                 return;
 
+            var reinstall = false;
             IsBusy = true;
             try
             {
@@ -818,6 +826,8 @@ namespace Apps2Samsung.ViewModels
                     _agentApps = _agentApps.Where(a => !string.Equals(a.Id, row.AppId, StringComparison.Ordinal)).ToList();
                     _unlisted.Remove(row.AppId);
                     ApplyAgentFilter();
+                    if (OfferReinstall is { } offer)
+                        reinstall = await offer(row.App);
                 }
             }
             catch (Exception ex)
@@ -828,6 +838,9 @@ namespace Apps2Samsung.ViewModels
             {
                 IsBusy = false;
             }
+            // The install runs in the main window, on the same TV, so this window makes way for it.
+            if (reinstall)
+                OnRequestClose?.Invoke();
         }
 
         private static string UnlistedRemovalText(UnlistedRemoval result, string name) => result.Outcome switch
