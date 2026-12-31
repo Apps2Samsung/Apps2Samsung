@@ -71,13 +71,14 @@ public sealed class UsbInstallQuestionTests
     public void Can_go_on_a_drive_for_one_TV(string file, string? tizen, bool can) =>
         Assert.Equal(can, UsbInstallQuestion.CanGoOnUsb(file, tizen is null ? null : Version.Parse(tizen)));
 
+    // The version cache is one per process, so these addresses are used by no other test.
     [Fact]
     public async Task Only_a_tpk_with_the_switch_on_asks_for_the_version()
     {
         Assert.Null(await UsbInstallQuestion.TvTizenAsync(false, "app.tpk", null, "192.0.2.1"));
         Assert.Null(await UsbInstallQuestion.TvTizenAsync(true, "app.wgt", null, "192.0.2.1"));
-        Assert.Null(await UsbInstallQuestion.TvTizenAsync(true, "app.tpk", null, "192.0.2.77"));
-        Apps2Samsung.Sdb.TizenVersionCache.Remember("192.0.2.78", "4.0");
-        Assert.Equal(new Version(4, 0), await UsbInstallQuestion.TvTizenAsync(true, "app.tpk", null, "192.0.2.78"));
+        Assert.Null(await UsbInstallQuestion.TvTizenAsync(true, "app.tpk", null, "198.51.100.201"));
+        Apps2Samsung.Sdb.TizenVersionCache.Remember("198.51.100.202", "4.0");
+        Assert.Equal(new Version(4, 0), await UsbInstallQuestion.TvTizenAsync(true, "app.tpk", null, "198.51.100.202"));
     }
 }

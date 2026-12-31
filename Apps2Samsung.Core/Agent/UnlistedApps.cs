@@ -163,6 +163,41 @@ namespace Apps2Samsung.Agent
         /// What to tell the user when the TV kept the app ({0} = its name, {1} = the TV's answer).
         /// <paramref name="localize"/> is the head's string lookup.
         /// </summary>
+        /// <summary>
+        /// The catalog entry an app the TV's list leaves out came from, so a head can offer to install
+        /// it again once it is removed: a fresh install is what puts an app back in the TV's own list.
+        /// Null for an app the catalog does not know, and for one the catalog has taken out.
+        /// </summary>
+        public static Apps2Samsung.Catalog.CatalogMatch? CatalogEntry(
+            DebugAgentApp app, IEnumerable<GitHubRelease>? catalog, IReadOnlyList<CommunityCatalogRemoved>? removed = null,
+            string? packageIdRenamesJson = null, string? installedVariantsJson = null, string? tvIp = null, bool betaVersions = false)
+        {
+            if (app is null || string.IsNullOrWhiteSpace(app.Id) || catalog is null)
+                return null;
+            var entries = catalog as IReadOnlyCollection<GitHubRelease> ?? catalog.ToList();
+            var installed = new InstalledApp(app.DisplayName, null, app.Id, app.Version ?? "", "", true);
+            if (removed is { Count: > 0 } && Apps2Samsung.Catalog.RemovedApps.Find(installed, removed, entries, packageIdRenamesJson) is not null)
+                return null;
+            return Apps2Samsung.Catalog.InstalledAppUpdates.Find(installed, entries, packageIdRenamesJson, installedVariantsJson, tvIp, betaVersions: betaVersions);
+        }
+
+        /// <summary>
+        /// True when installing the app again is the next step: it was removed, or the TV answered
+        /// that its app service has no record of it (132). In the second case nothing was removed and
+        /// an install is still the one thing that writes the record. Read in the 2018, 2019 and 2020
+        /// firmware: the uninstall looks the app up with hidden records included, so "not installed"
+        /// there means no record at all.
+        /// </summary>
+        public static bool ReinstallHelps(UnlistedRemoval result) =>
+            result is not null && (result.Outcome == UnlistedRemovalOutcome.Removed
+                || (result.Outcome == UnlistedRemovalOutcome.Kept && result.Why == UnlistedKeptReason.NoRecord));
+
+        /// <summary>The question that offers the install: its title and body keys, by what the removal did.</summary>
+        public static (string Title, string Body) ReinstallQuestionKeys(UnlistedRemoval result) =>
+            result?.Outcome == UnlistedRemovalOutcome.Removed
+                ? ("lblToolboxUnlistedReinstallTitle", "lblToolboxUnlistedReinstallBody")
+                : ("lblToolboxUnlistedNoRecordReinstallTitle", "lblToolboxUnlistedNoRecordReinstallBody");
+
         public static string KeptMessage(string appName, UnlistedRemoval result, Func<string, string> localize)
         {
             ArgumentNullException.ThrowIfNull(result);

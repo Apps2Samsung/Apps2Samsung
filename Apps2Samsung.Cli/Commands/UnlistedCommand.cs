@@ -74,12 +74,43 @@ public static class UnlistedCommand
                 _ => string.Format(s.Strings.GetString("lblToolboxUnlistedUnverified"), app.DisplayName, answer),
             };
             var removed = result.Outcome == UnlistedRemovalOutcome.Removed;
+            // Removed, or the TV has no record of it (132), and known to the catalog: the line that
+            // installs it again, which is what puts it back in the TV's own list. Nothing is installed
+            // from here.
+            var reinstall = UnlistedApps.ReinstallHelps(result) ? await ReinstallLineAsync(s, ip, app, ct) : null;
+            var lines = new List<string> { text };
+            if (reinstall is not null)
+                lines.Add(string.Format(s.Strings.GetString("lblToolboxUnlistedReinstallCli"), reinstall.Value.Name, reinstall.Value.Line));
             return s.Out.Result(
-                new { ok = removed, tv = ip, appId = app.Id, removed, outcome = result.Outcome.ToString(), asked = result.Asked, answer = result.Reply },
-                new[] { text },
+                new { ok = removed, tv = ip, appId = app.Id, removed, outcome = result.Outcome.ToString(), asked = result.Asked, answer = result.Reply, reinstall = reinstall?.Line },
+                lines,
                 removed ? Output.Ok : Output.Failed);
         }
     }
+
+    /// <summary>
+    /// The install line for a removed app the catalog knows; null when it does not, or when the
+    /// catalog cannot be read now (the removal already worked, so that is no failure).
+    /// </summary>
+    private static async Task<(string Name, string Line)?> ReinstallLineAsync(CliServices s, string ip, DebugAgentApp app, CancellationToken ct)
+    {
+        try
+        {
+            var catalog = await s.Catalog.LoadAsync(false, ct);
+            string? variants = null;
+            try { variants = s.Desktop.InstalledVariantsJson; } catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException) { }
+            var match = UnlistedApps.CatalogEntry(app, catalog.Entries, catalog.RemovedApps, s.Config.PackageIdRenamesJson, variants, ip, s.Options.Beta);
+            return match is null ? null : (match.Release.Name, ReinstallLine(match.Release.Name, ip));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            System.Diagnostics.Trace.WriteLine($"[unlisted] catalog not read for the reinstall line: {ex.Message}");
+            return null;
+        }
+    }
+
+    internal static string ReinstallLine(string name, string ip) =>
+        $"apps2samsung-cli install \"{name}\" --tv {ip}";
 
     private static async Task<int> ListAsync(
         CliServices s, DebugAgentClient agent, string ip, int platformCount, IReadOnlyList<DebugAgentApp> unlisted, CancellationToken ct)
