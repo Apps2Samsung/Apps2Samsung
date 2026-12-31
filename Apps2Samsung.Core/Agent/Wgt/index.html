@@ -48,7 +48,7 @@ h1 { margin: 0 0 4px 0; font-size: 30px; color: #ecf0f1; }
    then read as "0 apps installed".
    ------------------------------------------------------------------------------------------ */
 
-var VERSION = "0.6.0";
+var VERSION = "0.7.0";
 
 /* Operations an app may register an app control for. A bare launch() that the platform refuses can
    still go through as an app control aimed at an operation the target actually handles, so these are
@@ -231,6 +231,28 @@ window.A2S = {
     app: function (id) {
         try { var a = appInfo(tizen.application.getAppInfo(id)); log("app " + id, a, "dim"); return a; }
         catch (e) { var r = err(e); log("app " + id, r, "warn"); return r; }
+    },
+
+    /* Where one app lives and what it takes: {id, packageId, iconPath, sharedUri, installDate, size,
+       package: {totalSize, dataSize, lastModified, author} or {error}}. Read-only. Each part is asked
+       on its own, so one the platform refuses (the package part needs package.info) leaves the rest. */
+    appDetails: function (id) {
+        var out = { id: id, packageId: null, iconPath: null, sharedUri: null, installDate: null, size: null, package: null };
+        try {
+            var a = tizen.application.getAppInfo(id);
+            out.packageId = a.packageId || null;
+            out.iconPath = a.iconPath || null;
+            try { out.installDate = a.installDate ? a.installDate.toISOString() : null; } catch (x) {}
+            try { out.size = typeof a.size === "number" ? a.size : null; } catch (x) {}
+        } catch (e) { var r = err(e); log("appDetails " + id, r, "warn"); return r; }
+        try { out.sharedUri = tizen.application.getAppSharedURI(id) || null; } catch (e) {}
+        try {
+            var p = tizen.package.getPackageInfo(out.packageId);
+            out.package = { totalSize: p.totalSize, dataSize: p.dataSize, author: p.author || null,
+                            lastModified: p.lastModified ? p.lastModified.toISOString() : null };
+        } catch (e) { out.package = err(e); }
+        log("appDetails " + id, out, "dim");
+        return out;
     },
 
     launch: function (id) {

@@ -2108,6 +2108,8 @@ namespace Apps2Samsung.ViewModels
 
                 var vm = new TvToolboxViewModel(tvIp, label, _sdbEngine, installWgt, signingProfile, packageHooks);
                 var window = new Views.TvToolboxWindow(vm);
+                vm.Confirm = (title, question) => _dialogService.ShowConfirmationAsync(
+                    title, question, "lblUninstall".Localized(), "lblCancel".Localized(), destructive: true, owner: window);
                 await window.ShowDialog(desktop.MainWindow);
             }
             catch (Exception ex)

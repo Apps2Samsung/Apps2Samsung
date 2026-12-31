@@ -34,6 +34,8 @@ public static class Help
                                        them, --delete <file> one file (the toolbox's Install leftovers)
           installer-probe --tv <ip>    which app type the TV's own installer gives each kind of app (reads
                                        only; the toolbox's Probe the TV's installer)
+          unlisted --tv <ip>           the apps the TV still has that its own app list leaves out;
+                                       --remove <appId> --yes asks the TV to remove one
           login | logout               sign in to GitHub, for installing the build of a pull request; logout
                                        forgets the sign-in
           logs [show]                  where the session logs are; `logs show` prints the newest, for a bug report
@@ -328,6 +330,25 @@ public static class Help
         <file>. TV-Store has to be open on the TV; Developer Mode is not needed.
         """;
 
+    private const string Unlisted = """
+        usage: apps2samsung-cli unlisted --tv <ip> [--remove <appId> --yes] [--json]
+
+        A TV keeps two lists of apps. Its own app list is what Smart Hub, `installed` and the
+        Installed page show. The platform underneath keeps another, and an app can be in that one
+        alone: it opens by id and takes room, and no screen of the TV offers to remove it. This
+        prints those apps, with their size and place where the TV tells. The TV's own software
+        (org.tizen, com.samsung and the like) is left out and is never removed from here.
+
+        --remove <appId> asks the TV to remove one of them, by its app id and then by its package
+        id, and reads the platform's list again: the app counts as removed when that list no
+        longer has it. Without --yes the command says what it would remove and stops. The TV may
+        refuse; the answer it gave is printed.
+
+        Both go through the Apps2Samsung Debug agent, a small app on the TV, installed or replaced
+        as `leftovers` does (Developer Mode and a developer connection from this machine). The same
+        as the desktop and phone apps' TV toolbox, "Not in the TV's list" and Uninstall.
+        """;
+
     private const string InstallerProbe = """
         usage: apps2samsung-cli installer-probe --tv <ip> [--json]
 
@@ -609,6 +630,7 @@ public static class Help
         "tvstore" or "tv-store" => TvStore,
         "leftovers" or "staging" => Leftovers,
         "installer-probe" or "probe-installer" => InstallerProbe,
+        "unlisted" => Unlisted,
         "logs" or "log" => Logs,
         "connection" => Connection,
         "self-update" or "selfupdate" => SelfUpdate,
