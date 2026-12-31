@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T19:58:37.8947178+00:00",
+  "generatedAt": "2026-12-31T21:04:07.8837691+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -2802,51 +2802,63 @@
       "id": "tizentube",
       "url": "https://api.github.com/repos/reisxd/TizenTube/releases",
       "ok": true,
-      "latestTag": "v2.1.1",
+      "latestTag": "v2.1.2",
       "releases": [
         {
-          "url": "https://api.github.com/repos/reisxd/TizenTube/releases/387998219",
+          "url": "https://api.github.com/repos/reisxd/TizenTube/releases/505824084",
           "name": "TizenTube",
-          "tag_name": "v2.1.1",
-          "published_at": "2026-09-13T18:48:04Z",
+          "tag_name": "v2.1.2",
+          "published_at": "2026-12-31T20:51:56Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "TizenTubeCobalt.wgt",
-              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.1/TizenTubeCobalt.wgt",
-              "size": 1481054,
-              "digest": "sha256:d5ebcf5b61e907912d5200b033f0d366717cb952c9f543a6332d36bef771b3b5",
-              "package_version": "2.1.1",
+              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.2/TizenTubeCobalt.wgt",
+              "size": 1511851,
+              "digest": "sha256:1a838341c97f1bb9b33527a3d6f5460d2896a20c5444925a7c508190a81f153d",
+              "package_version": "2.1.2",
               "app_id": "xvvl3S1TT1.TizenTubeStandalone",
               "package_id": "xvvl3S1TT1",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/082796fd8732bb13f6e6cdf0c0a9cdbb7147ae650711ef372f8f4aa6cc5d8467.png",
-              "icon_digest": "sha256:082796fd8732bb13f6e6cdf0c0a9cdbb7147ae650711ef372f8f4aa6cc5d8467"
+              "icon": "https://apps2samsung.com/catalog/icons/12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c.png",
+              "icon_digest": "sha256:12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c"
+            },
+            {
+              "name": "TizenTubeCobaltLoopback.wgt",
+              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.2/TizenTubeCobaltLoopback.wgt",
+              "size": 1512502,
+              "digest": "sha256:d7dec0d249e16a185362199bdd1ad2924acfbbc58b90d0e3c34be1ed3f9366e2",
+              "package_version": "2.1.2",
+              "app_id": "xvvl3S1TT1.TizenTubeStandalone",
+              "package_id": "xvvl3S1TT1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c.png",
+              "icon_digest": "sha256:12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c"
             },
             {
               "name": "TizenTubeCobaltTizenTubeProxyAddress.wgt",
-              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.1/TizenTubeCobaltTizenTubeProxyAddress.wgt",
-              "size": 1482231,
-              "digest": "sha256:481ebec9b0ad6fc15a83f3f269caba257f2516c84392696b661d29e0f05f204b",
-              "package_version": "2.1.1",
+              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.2/TizenTubeCobaltTizenTubeProxyAddress.wgt",
+              "size": 1513693,
+              "digest": "sha256:c533d2f6d3784b7488372a4ecc470b7f24a688105a0042781c08debf55b778dc",
+              "package_version": "2.1.2",
               "app_id": "xvvl3S1TT1.TizenTubeStandalone",
               "package_id": "xvvl3S1TT1",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/082796fd8732bb13f6e6cdf0c0a9cdbb7147ae650711ef372f8f4aa6cc5d8467.png",
-              "icon_digest": "sha256:082796fd8732bb13f6e6cdf0c0a9cdbb7147ae650711ef372f8f4aa6cc5d8467"
+              "icon": "https://apps2samsung.com/catalog/icons/12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c.png",
+              "icon_digest": "sha256:12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c"
             },
             {
               "name": "TizenTubeOld.wgt",
-              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.1/TizenTubeOld.wgt",
-              "size": 1482127,
-              "digest": "sha256:97dd00e3229b47f9892586fcd35ae7f7c8812b18f4be749b19c57a75b9ed6344",
-              "package_version": "2.1.1",
+              "browser_download_url": "https://github.com/reisxd/TizenTube/releases/download/v2.1.2/TizenTubeOld.wgt",
+              "size": 1513589,
+              "digest": "sha256:c1730648d5334877d6feaaec1d9e2dc82a42501a31080323d4d0983550718908",
+              "package_version": "2.1.2",
               "app_id": "xvvl3S1TT1.TizenTubeStandalone",
               "package_id": "xvvl3S1TT1",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/082796fd8732bb13f6e6cdf0c0a9cdbb7147ae650711ef372f8f4aa6cc5d8467.png",
-              "icon_digest": "sha256:082796fd8732bb13f6e6cdf0c0a9cdbb7147ae650711ef372f8f4aa6cc5d8467"
+              "icon": "https://apps2samsung.com/catalog/icons/12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c.png",
+              "icon_digest": "sha256:12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c"
             }
           ]
         }
