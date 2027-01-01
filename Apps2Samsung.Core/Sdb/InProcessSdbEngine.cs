@@ -139,7 +139,8 @@ namespace Apps2Samsung.Sdb
 
         public async Task<ProcessResult> AppsAsync(string tvIpAddress) => await RunWithRetry(tvIpAddress, $"apps {tvIpAddress}", async device =>
         {
-            foreach (var cmd in AppListCommands)
+            // On an open tunnel's connection only the TV's own verb is sent (see OnTunnel).
+            foreach (var cmd in OnTunnel.Value ? AppListCommands.Take(1) : AppListCommands)
             {
                 try
                 {
@@ -156,7 +157,10 @@ namespace Apps2Samsung.Sdb
                         return sb.ToString();
                     }
                 }
-                catch { /* try next command */ }
+                // A tunnel's connection that is gone answers nothing: say so, which sends the list to
+                // a connection of its own (see RunOnSlot). The library ends a command on a dead
+                // connection as cancelled. Off the tunnel nothing changes: the next command is tried.
+                catch (Exception ex) when (!(OnTunnel.Value && (ConnectionIsGone(ex.Message) || ex is OperationCanceledException))) { /* try next command */ }
             }
             return "Could not retrieve app list";
         }, shareTunnel: true);
@@ -259,6 +263,15 @@ namespace Apps2Samsung.Sdb
             }
             catch
             {
+                // On an open tunnel's connection the TV's answer stands, and so does a failure
+                // (see OnTunnel): nothing else is sent there.
+                if (OnTunnel.Value)
+                {
+                    if (!string.IsNullOrEmpty(refusal))
+                        throw new InvalidOperationException(refusal);
+                    throw;
+                }
+
                 // A real refusal (not a dropped link): fall back to pkgcmd, matching the CLI.
                 var pkgName = PkgcmdName(packageId);
                 string fallback;
@@ -487,19 +500,31 @@ namespace Apps2Samsung.Sdb
             try { await tunnel.Device.DisposeAsync(); } catch { /* already torn down */ }
         }
 
-        // A failure that says the tunnels' connection itself is gone: the link failures every command
-        // knows, and the two a connection that was already dead gives on the first write to it.
-        private static bool TunnelLinkIsDown(ProcessResult result)
+        // Wordings that say the connection itself is gone, whichever stream was using it. A channel
+        // the TV refused ("Remote closed channel before sending OKAY") is not one of them: that is
+        // an answer on a connection that lives.
+        private static readonly string[] ConnectionGoneMarkers =
         {
-            if (result.ExitCode == 0)
-                return false;
-            if (SdbTransportErrors.IsTransient(result))
-                return true;
-            var text = $"{result.Error} {result.Output}";
-            return text.Contains("Unable to write data to the transport connection", StringComparison.OrdinalIgnoreCase)
-                || text.Contains("Broken pipe", StringComparison.OrdinalIgnoreCase)
-                || text.Contains("Cannot access a disposed object", StringComparison.OrdinalIgnoreCase);
-        }
+            "Unable to write data to the transport connection",
+            "Unable to read data from the transport connection",
+            "Remote closed stream while reading",
+            "Connection reset by peer",
+            "forcibly closed by the remote host",
+            "Broken pipe",
+            "Cannot access a disposed object",
+        };
+
+        internal static bool ConnectionIsGone(string? text) =>
+            !string.IsNullOrEmpty(text) &&
+            ConnectionGoneMarkers.Any(marker => text.Contains(marker, StringComparison.OrdinalIgnoreCase));
+
+        private static bool TunnelLinkIsDown(ProcessResult result) =>
+            result.ExitCode != 0 && ConnectionIsGone($"{result.Error} {result.Output}");
+
+        // True while a command's body runs on an open tunnel's connection (see RunOnSlot). There the
+        // body sends only the verbs sdbd is known to answer: a plain shell command is what a retail
+        // TV drops, and a TV that drops the whole connection would end the attached agent.
+        private static readonly AsyncLocal<bool> OnTunnel = new();
 
         // The tunnels' connection to this TV when one is open, marked as in use by one more command.
         private async Task<TunnelConnection?> BorrowTunnelAsync(string ip)
@@ -570,17 +595,30 @@ namespace Apps2Samsung.Sdb
                 if (tunnel is not null)
                 {
                     ProcessResult shared;
+                    var ended = false;
                     try
                     {
                         // No pooled connection may stay open beside it.
                         await slot.DropAsync().ConfigureAwait(false);
+                        OnTunnel.Value = true;
                         try
                         {
                             shared = await body(tunnel.Device).ConfigureAwait(false);
                         }
+                        catch (OperationCanceledException ex)
+                        {
+                            // No command that runs here can be cancelled by its caller: this is the
+                            // library ending it because the connection's reader stopped.
+                            shared = Fail(ex);
+                            ended = true;
+                        }
                         catch (Exception ex)
                         {
                             shared = Fail(ex);
+                        }
+                        finally
+                        {
+                            OnTunnel.Value = false;
                         }
                     }
                     finally
@@ -593,7 +631,7 @@ namespace Apps2Samsung.Sdb
                     // (a TV that dropped it), so the command goes on to a connection of its own below,
                     // as it did before tunnels were shared. A command that died with the link never
                     // ran (see RunWithRetry), so nothing runs twice.
-                    if (!TunnelLinkIsDown(shared))
+                    if (!ended && !TunnelLinkIsDown(shared))
                         return shared;
                     Trace.WriteLine($"[sdb] {ip}: the command did not get through on the open tunnel's connection, trying a connection of its own");
                 }

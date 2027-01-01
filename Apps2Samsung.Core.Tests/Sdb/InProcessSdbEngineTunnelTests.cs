@@ -171,6 +171,65 @@ public sealed class InProcessSdbEngineTunnelTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ADeadTunnelConnection_DoesNotKeepTheAppListFromAConnectionOfItsOwn()
+    {
+        _tv.Replies["0 vd_applist"] = EmptyList;
+        var (forward, client) = await OpenTunnelAsync();
+        await using var _ = forward;
+        using var __ = client;
+        var tunnelConnection = ConnectionOf("tcp:9999");
+        _tv.DropConnection();
+        await WaitUntilAsync(() => !_tv.Busy);
+
+        var result = await _engine.AppsAsync(Tv);
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.Contains("apps count: 0", result.Output);
+        Assert.NotEqual(tunnelConnection, ConnectionOf("shell:0 vd_applist"));
+    }
+
+    // A refusal on the tunnel's connection is the answer: no plain shell command follows it there
+    // (a retail TV drops those, and one that drops the whole connection would end the agent).
+    [Fact]
+    public async Task ARefusedUninstall_OnTheTunnel_SendsNoPlainShellCommand()
+    {
+        _tv.Replies["0 vd_appuninstall Pkg0000001.App"] = "app_id[Pkg0000001.App] uninstall failed[132]\n";
+        var (forward, client) = await OpenTunnelAsync();
+        await using var _ = forward;
+        using var __ = client;
+
+        var result = await _engine.UninstallAsync(Tv, "Pkg0000001.App");
+
+        Assert.Contains("uninstall failed[132]", $"{result.Output} {result.Error}");
+        Assert.DoesNotContain(_tv.Opened, o => o.Service.Contains("pkgcmd", StringComparison.Ordinal));
+        Assert.Single(_tv.Opened, o => o.Service == "shell:0 vd_appuninstall Pkg0000001.App");
+        Assert.Equal("echo:alive", await EchoAsync(client.GetStream(), "alive"));
+    }
+
+    [Fact]
+    public async Task AnAppListTheTvDoesNotGive_OnTheTunnel_SendsNoPlainShellCommand()
+    {
+        var (forward, client) = await OpenTunnelAsync();
+        await using var _ = forward;
+        using var __ = client;
+
+        await _engine.AppsAsync(Tv);
+
+        Assert.All(_tv.Opened.Where(o => o.Service.StartsWith("shell:", StringComparison.Ordinal)),
+            o => Assert.Equal("shell:0 vd_applist", o.Service));
+    }
+
+    [Theory]
+    [InlineData("Remote closed channel before sending OKAY", false)]
+    [InlineData("Remote opened channel but did not supply remote id", false)]
+    [InlineData("uninstall failed[132]", false)]
+    [InlineData("Remote closed stream while reading", true)]
+    [InlineData("Unable to write data to the transport connection: Broken pipe.", true)]
+    [InlineData("Unable to read data from the transport connection: Connection reset by peer.", true)]
+    public void ARefusedChannel_IsNotAConnectionThatIsGone(string text, bool gone) =>
+        Assert.Equal(gone, InProcessSdbEngine.ConnectionIsGone(text));
+
+    [Fact]
     public async Task ACommandStillRunning_WhenTheLastTunnelCloses_KeepsItsConnection()
     {
         const string command = "0 appuninstall Slow000001";
