@@ -173,30 +173,41 @@ namespace Apps2Samsung.Agent
             if (kept.Why != UnlistedKeptReason.NoRecord || !IsPlainId(app.PackageId))
                 return kept;
 
-            ct.ThrowIfCancellationRequested();
-            var command = $"{PackageManagerUninstall} {app.PackageId}";
-            var direct = ReplyOf(await sdb.ShellAsync(tvIpAddress, command).ConfigureAwait(false));
-            Trace.WriteLine($"[unlisted] {app.Id}: asked the package manager itself ({command}); it answered: {direct ?? "(nothing)"}");
-            kept = kept with { PackageManagerReply = direct, AskedPackageManager = true };
-
-            for (var look = 0; look < 3; look++)
+            // Two ways to it, the second only when the first left the app there: sdbd's verb
+            // (`0 appuninstall`, in the plugin of a 2018 and a 2020 image, not in a 2019 one) and
+            // sdbd's own app command service (`appcmd:uninstall:`, in the sdbd of all three).
+            var ways = new (string Name, Func<Task<ProcessResult>> Ask)[]
             {
-                await Task.Delay(wait, ct).ConfigureAwait(false);
-                IReadOnlyList<DebugAgentApp> now;
-                try
-                {
-                    now = await platformApps(ct).ConfigureAwait(false);
-                }
-                catch (Exception ex) when (ex is not OperationCanceledException)
-                {
-                    Trace.WriteLine($"[unlisted] {app.Id}: the platform's list could not be read back: {ex.Message}");
-                    return kept with { Outcome = UnlistedRemovalOutcome.Unverified };
-                }
+                ($"{PackageManagerUninstall} {app.PackageId}", () => sdb.ShellAsync(tvIpAddress, $"{PackageManagerUninstall} {app.PackageId}")),
+                ($"{AppCommandUninstall}{app.PackageId}", () => sdb.ServiceAsync(tvIpAddress, $"{AppCommandUninstall}{app.PackageId}")),
+            };
 
-                if (!now.Any(a => string.Equals(a.Id, app.Id, StringComparison.Ordinal)))
+            foreach (var way in ways)
+            {
+                ct.ThrowIfCancellationRequested();
+                var direct = ReplyOf(await way.Ask().ConfigureAwait(false));
+                Trace.WriteLine($"[unlisted] {app.Id}: asked the package manager itself ({way.Name}); it answered: {direct ?? "(nothing)"}");
+                kept = kept with { PackageManagerReply = direct, AskedPackageManager = true };
+
+                for (var look = 0; look < 3; look++)
                 {
-                    Trace.WriteLine($"[unlisted] {app.Id}: gone from the platform's list after the package manager was asked");
-                    return kept with { Outcome = UnlistedRemovalOutcome.Removed };
+                    await Task.Delay(wait, ct).ConfigureAwait(false);
+                    IReadOnlyList<DebugAgentApp> now;
+                    try
+                    {
+                        now = await platformApps(ct).ConfigureAwait(false);
+                    }
+                    catch (Exception ex) when (ex is not OperationCanceledException)
+                    {
+                        Trace.WriteLine($"[unlisted] {app.Id}: the platform's list could not be read back: {ex.Message}");
+                        return kept with { Outcome = UnlistedRemovalOutcome.Unverified };
+                    }
+
+                    if (!now.Any(a => string.Equals(a.Id, app.Id, StringComparison.Ordinal)))
+                    {
+                        Trace.WriteLine($"[unlisted] {app.Id}: gone from the platform's list after the package manager was asked ({way.Name})");
+                        return kept with { Outcome = UnlistedRemovalOutcome.Removed };
+                    }
                 }
             }
 
@@ -212,6 +223,12 @@ namespace Apps2Samsung.Agent
         /// the platform's list decides, never the words of the answer.
         /// </summary>
         internal const string PackageManagerUninstall = "0 appuninstall";
+
+        /// <summary>
+        /// sdbd's own app command service for an uninstall, followed by the package id: it runs
+        /// <c>pkgcmd -u -q -n</c>. Read in the sdbd (3.0.48) of a 2018, a 2019 and a 2020 image.
+        /// </summary>
+        public const string AppCommandUninstall = "appcmd:uninstall:";
 
         // The id ends up in a command line on the TV: letters, digits, dot, dash and underscore only,
         // and no dash in front, which the TV's tool would read as an option.

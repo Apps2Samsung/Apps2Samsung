@@ -230,6 +230,30 @@ public sealed class InProcessSdbEngineTunnelTests : IAsyncLifetime
         Assert.Equal(gone, InProcessSdbEngine.ConnectionIsGone(text));
 
     [Fact]
+    public async Task TheAppCommandService_GivesItsAnswer_WithAndWithoutATunnel()
+    {
+        const string service = "appcmd:uninstall:Pkg0000001";
+        _tv.Replies[service] = "\nappcmd_exitcode:0\n";
+
+        var alone = await _engine.ServiceAsync(Tv, service);
+        Assert.True(alone.ExitCode == 0, alone.Output);
+        Assert.Contains("appcmd_exitcode:0", alone.Output);
+
+        // As every caller does before it opens a tunnel: the pooled connection is let go first.
+        await _engine.DisconnectAsync(Tv);
+        await WaitUntilAsync(() => !_tv.Busy);
+        var (forward, client) = await OpenTunnelAsync();
+        await using var _ = forward;
+        using var __ = client;
+        var shared = await _engine.ServiceAsync(Tv, service);
+
+        Assert.True(shared.ExitCode == 0, shared.Output);
+        Assert.Contains("appcmd_exitcode:0", shared.Output);
+        Assert.Equal(ConnectionOf("tcp:9999"), _tv.Opened.Last(o => o.Service == service).Connection);
+        Assert.Equal("echo:alive", await EchoAsync(client.GetStream(), "alive"));
+    }
+
+    [Fact]
     public async Task ACommandStillRunning_WhenTheLastTunnelCloses_KeepsItsConnection()
     {
         const string command = "0 appuninstall Slow000001";

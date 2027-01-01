@@ -119,6 +119,9 @@ internal sealed class FakeSdbd : IAsyncDisposable
                             await SendAsync(stream, writing, Okay, remote, arg0, []);
                             if (service.StartsWith("shell:", StringComparison.Ordinal))
                                 _ = Task.Run(() => AnswerShellAsync(stream, writing, services, remote, arg0, service["shell:".Length..]));
+                            // Any other service with a reply set for its whole name (appcmd:...).
+                            else if (Replies.ContainsKey(service))
+                                _ = Task.Run(() => AnswerShellAsync(stream, writing, services, remote, arg0, service));
                             break;
                         }
 

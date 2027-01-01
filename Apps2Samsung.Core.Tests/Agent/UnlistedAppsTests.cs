@@ -83,12 +83,32 @@ public class UnlistedAppsTests
         Assert.Equal("__return_cb req_id[1] pkg_type[tpk] pkgid[StremioOrg] key[end] val[ok]", result.PackageManagerReply);
         Assert.Equal("uninstall failed[132]", result.Reply);
         Assert.True(UnlistedApps.ReinstallHelps(result));
+        // The first way removed it: the second is not tried.
+        Assert.Empty(tv.Services);
+    }
+
+    // A set whose sdbd plugin has no appuninstall verb (a 2019 image): sdbd's own app command
+    // service is the second way to the package manager.
+    [Fact]
+    public async Task Remove_NoRecord_WhenTheVerbLeavesTheApp_AsksTheAppCommandService()
+    {
+        var tv = new FakeTv { Answer = "uninstall failed[132]", ShellAnswer = "closed", ServiceAnswer = "appcmd_exitcode:0" };
+
+        var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", Stremio,
+            _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(tv.Services.Count == 0 ? new[] { Stremio } : Array.Empty<DebugAgentApp>()),
+            settle: TimeSpan.Zero);
+
+        Assert.Equal(UnlistedRemovalOutcome.Removed, result.Outcome);
+        Assert.Equal(new[] { "0 appuninstall StremioOrg" }, tv.Shell);
+        Assert.Equal(new[] { "appcmd:uninstall:StremioOrg" }, tv.Services);
+        Assert.Equal("appcmd_exitcode:0", result.PackageManagerReply);
+        Assert.Equal("uninstall failed[132]", result.Reply);
     }
 
     [Fact]
     public async Task Remove_NoRecord_StillThereAfterThePackageManager_IsKept_WithTheReasonIntact()
     {
-        var tv = new FakeTv { Answer = "uninstall failed[132]", ShellAnswer = "unknown command appuninstall" };
+        var tv = new FakeTv { Answer = "uninstall failed[132]", ShellAnswer = "closed", ServiceAnswer = "unknown command appuninstall" };
 
         var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", Stremio,
             _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(new[] { Stremio }), settle: TimeSpan.Zero);
@@ -97,6 +117,7 @@ public class UnlistedAppsTests
         Assert.Equal(UnlistedKeptReason.NoRecord, result.Why);
         Assert.Equal("unknown command appuninstall", result.PackageManagerReply);
         Assert.Single(tv.Shell);
+        Assert.Single(tv.Services);
         Assert.True(UnlistedApps.ReinstallHelps(result));
         // The message names the second route and what it answered.
         Assert.Equal("lblToolboxUnlistedNoRecord|Stremio|uninstall failed[132] lblToolboxUnlistedPackageManagerAsked|unknown command appuninstall",
@@ -134,6 +155,7 @@ public class UnlistedAppsTests
 
         Assert.Equal(UnlistedRemovalOutcome.Kept, result.Outcome);
         Assert.Empty(tv.Shell);
+        Assert.Empty(tv.Services);
         Assert.Null(result.PackageManagerReply);
     }
 
@@ -153,6 +175,7 @@ public class UnlistedAppsTests
 
         Assert.Equal(UnlistedRemovalOutcome.Kept, result.Outcome);
         Assert.Empty(tv.Shell);
+        Assert.Empty(tv.Services);
     }
 
     [Theory]
@@ -239,6 +262,15 @@ public class UnlistedAppsTests
         {
             Shell.Add(command);
             return Task.FromResult(new ProcessResult { Output = ShellAnswer + "\nspend time for pkgcmd is [812]ms" });
+        }
+
+        public string ServiceAnswer { get; init; } = "appcmd_exitcode:1";
+        public List<string> Services { get; } = new();
+
+        public Task<ProcessResult> ServiceAsync(string tvIpAddress, string service)
+        {
+            Services.Add(service);
+            return Task.FromResult(new ProcessResult { Output = ServiceAnswer });
         }
 
         public Task<IAsyncDisposable> ForwardAsync(string tvIpAddress, int localPort, int remotePort) => throw new NotSupportedException();

@@ -80,6 +80,13 @@ namespace Apps2Samsung.Interfaces
         Task<ProcessResult> ShellUntilAsync(string tvIpAddress, string command, Func<string, bool> answered, TimeSpan timeout) =>
             ShellAsync(tvIpAddress, command);
 
+        /// <summary>
+        /// Opens one of sdbd's services that is not a shell (<c>appcmd:uninstall:&lt;package id&gt;</c>)
+        /// and gives what it wrote until it closed. An engine without it answers with a failure.
+        /// </summary>
+        Task<ProcessResult> ServiceAsync(string tvIpAddress, string service) =>
+            Task.FromResult(new ProcessResult { ExitCode = 1, Output = "This connection cannot open that service.", Error = "This connection cannot open that service." });
+
         /// <summary>Forwards a local TCP port to a remote TCP port on the TV.</summary>
         Task<IAsyncDisposable> ForwardAsync(string tvIpAddress, int localPort, int remotePort);
     }

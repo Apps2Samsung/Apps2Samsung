@@ -308,6 +308,34 @@ namespace Apps2Samsung.Sdb
             return await device.ShellCommandAsync(command);
         }, shareTunnel: SharesTunnel(command));
 
+        // How long a service may take to write its answer and close.
+        private static readonly TimeSpan ServiceTimeout = TimeSpan.FromSeconds(60);
+
+        public async Task<ProcessResult> ServiceAsync(string tvIpAddress, string service) => await RunConnected(tvIpAddress, $"service {tvIpAddress} {service}", async device =>
+        {
+            using var stop = new CancellationTokenSource(ServiceTimeout);
+            var text = new StringBuilder();
+            var buffer = new byte[4096];
+            var decoder = Encoding.UTF8.GetDecoder();
+            var chars = new char[Encoding.UTF8.GetMaxCharCount(buffer.Length)];
+            await using var channel = await device.OpenAsync(service, stop.Token);
+            try
+            {
+                while (true)
+                {
+                    var read = await channel.ReadAsync(buffer, stop.Token);
+                    if (read <= 0)
+                        break;
+                    text.Append(chars, 0, decoder.GetChars(buffer, 0, read, chars, 0));
+                }
+            }
+            catch (Exception ex) when (text.Length > 0 && !stop.IsCancellationRequested && !ConnectionIsGone(ex.Message))
+            {
+                // The TV closed the service after its answer: the answer is what counts.
+            }
+            return text.ToString();
+        }, shareTunnel: service.StartsWith(Agent.UnlistedApps.AppCommandUninstall, StringComparison.Ordinal));
+
         // The shell commands that may run on an open tunnel's connection: the package manager's own
         // uninstall, which the toolbox sends with the debug agent attached. Everything else keeps to
         // a connection of its own (see RunOnSlot).
