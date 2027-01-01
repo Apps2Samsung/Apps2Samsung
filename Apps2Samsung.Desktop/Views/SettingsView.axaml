@@ -22,7 +22,8 @@
 	</UserControl.Styles>
 
 	<Panel>
-		<Grid ColumnDefinitions="264,*" IsVisible="{Binding !HasPushedPage}">
+		<!-- The list is 264 px until its divider is dragged (#1334); PaneDivider sets the limits. -->
+		<Grid x:Name="PaneGrid" ColumnDefinitions="264,Auto,*" IsVisible="{Binding !HasPushedPage}">
 
 			<!-- the list -->
 			<Border Grid.Column="0" BorderBrush="{DynamicResource HairBrush}" BorderThickness="0,0,1,0">
@@ -41,8 +42,9 @@
 								</StackPanel>
 								<!-- The switch has a row of its own (#1125): beside the button its label got no
 								     width at all, so the switch looked unlabelled. -->
-								<Button Classes="pill" Content="{Binding LblCheckForUpdates}" HorizontalAlignment="Left"
-								        Command="{Binding CheckForUpdatesCommand}"/>
+								<Button Classes="pill" HorizontalAlignment="Left" Height="NaN" MinHeight="30" Padding="12,5" Command="{Binding CheckForUpdatesCommand}">
+									<TextBlock Text="{Binding LblCheckForUpdates}" TextWrapping="Wrap" TextAlignment="Center"/>
+								</Button>
 								<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
 									<TextBlock Text="{Binding LblBetaUpdates}" FontSize="12" TextWrapping="Wrap"
 									           VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}"
@@ -82,7 +84,14 @@
 								<DataTemplate x:DataType="viewModels:SettingsLinkRow">
 									<Button Classes="settingsrow"
 									        Command="{Binding $parent[UserControl].((viewModels:SettingsViewModel)DataContext).OpenLinkCommand}"
-									        CommandParameter="{Binding Url}" ToolTip.Tip="{Binding Url}">
+									        CommandParameter="{Binding Url}">
+										<ToolTip.Tip>
+											<StackPanel MaxWidth="340" Spacing="2">
+												<TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+												<TextBlock Text="{Binding Summary}" TextWrapping="Wrap"/>
+												<TextBlock Text="{Binding Url}" TextWrapping="Wrap" Opacity="0.7"/>
+											</StackPanel>
+										</ToolTip.Tip>
 										<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
 											<Border Classes="icontile" Background="{Binding TileBrush}" VerticalAlignment="Center">
 												<Viewbox Width="15" Height="15">
@@ -92,7 +101,7 @@
 												</Viewbox>
 											</Border>
 											<StackPanel Grid.Column="1" VerticalAlignment="Center">
-												<TextBlock Classes="settingsrowlabel" Text="{Binding Label}" FontSize="14" Foreground="{DynamicResource InkBrush}"/>
+												<TextBlock Classes="settingsrowlabel" Text="{Binding Label}" FontSize="14" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource InkBrush}"/>
 												<TextBlock Text="{Binding Summary}" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}"/>
 											</StackPanel>
 										</Grid>
@@ -104,9 +113,11 @@
 				</ScrollViewer>
 			</Border>
 
+			<GridSplitter x:Name="ListDivider" Grid.Column="1" Classes="panedivider"/>
+
 			<!-- the page -->
-			<DockPanel Grid.Column="1">
-				<TextBlock DockPanel.Dock="Top" Text="{Binding PageTitle}" FontSize="17" FontWeight="Bold"
+			<DockPanel Grid.Column="2">
+				<TextBlock DockPanel.Dock="Top" Text="{Binding PageTitle}" FontSize="17" FontWeight="Bold" TextWrapping="Wrap"
 				           Foreground="{DynamicResource InkBrush}" Margin="20,18,20,10"/>
 				<ScrollViewer>
 					<Panel Margin="20,0,20,20">
@@ -132,7 +143,7 @@
 																<TextBlock Text="{Binding Letter}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource GlassInkBrush}"
 																           HorizontalAlignment="Center" VerticalAlignment="Center"/>
 															</Border>
-															<TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14"
+															<TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap"
 															           VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}"/>
 															<PathIcon Grid.Column="2" Width="8" Height="13" Opacity="0.35" VerticalAlignment="Center"
 															          Foreground="{DynamicResource InkBrush}" Data="M1,1 L7,6.5 L1,12"/>
@@ -151,7 +162,7 @@
 								<Border Classes="group">
 									<Button Classes="row" Command="{Binding OpenAppCommand}" CommandParameter="{Binding AppIconsRow}">
 										<Grid ColumnDefinitions="*,Auto">
-											<TextBlock Text="{Binding AppIconsRow.DisplayName}" FontSize="14" VerticalAlignment="Center"
+											<TextBlock Text="{Binding AppIconsRow.DisplayName}" FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap"
 											           Foreground="{DynamicResource InkBrush}"/>
 											<PathIcon Grid.Column="1" Width="8" Height="13" Opacity="0.35" VerticalAlignment="Center"
 											          Foreground="{DynamicResource InkBrush}" Data="M1,1 L7,6.5 L1,12"/>

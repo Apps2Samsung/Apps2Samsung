@@ -1,3 +1,4 @@
+using Apps2Samsung.Design;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -46,12 +47,19 @@ namespace Apps2Samsung.Views
             catalogTimer.Start();
             Closed += (_, _) => catalogTimer.Stop();
 
-            // The catalog picks its column count from the window's width (#1125).
+            // The divider between the sidebar and the content can be dragged (#1334).
+            var sidebar = Helpers.PaneDivider.Attach(PaneGrid, SidebarDivider,
+                PaneWidths.SidebarDefault, PaneWidths.SidebarMin, PaneWidths.SidebarMax, PaneWidths.ContentMin,
+                () => Helpers.AppSettings.Default.SidebarWidth, width => Helpers.AppSettings.Default.SidebarWidth = width);
+
+            // The catalog picks its column count from the window's width (#1125). Its limits assume
+            // the sidebar at its default, so a wider or narrower one counts against the window (#1334).
             void TellWidth()
             {
                 if (DataContext is MainWindowViewModel vm)
-                    vm.WindowWidth = ClientSize.Width;
+                    vm.WindowWidth = ClientSize.Width - (sidebar.Width - PaneWidths.SidebarDefault);
             }
+            sidebar.WidthChanged += TellWidth;
             PropertyChanged += (_, e) =>
             {
                 if (e.Property == ClientSizeProperty)

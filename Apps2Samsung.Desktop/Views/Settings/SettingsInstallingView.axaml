@@ -69,13 +69,17 @@
 					     for a Tizen certificate the same words pick the SDK's Public or Partner signer. -->
 					<StackPanel Margin="14,12" Spacing="10">
 						<TextBlock Classes="settinglabel" Text="{Binding LblCertificateLevel}"/>
-						<Border Padding="2" CornerRadius="8" Background="{DynamicResource FillBrush}" HorizontalAlignment="Left">
-							<UniformGrid Rows="1">
-								<RadioButton Classes="segment" GroupName="certificate" Content="{l:Localize lblCertificateAutomatic}" IsChecked="{Binding CertificateAutomatic}"/>
-								<RadioButton Classes="segment" GroupName="certificate" Content="{Binding LblCertificatePublic}" IsChecked="{Binding CertificatePublic}"/>
-								<RadioButton Classes="segment" GroupName="certificate" Content="{Binding LblCertificatePartner}" IsChecked="{Binding CertificatePartner}"/>
-							</UniformGrid>
-						</Border>
+						<!-- On a page too narrow for the three words the switch shrinks as a whole (#1334);
+						     before, the outer two were cut off. -->
+						<Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+							<Border Padding="2" CornerRadius="8" Background="{DynamicResource FillBrush}">
+								<UniformGrid Rows="1">
+									<RadioButton Classes="segment" GroupName="certificate" Content="{l:Localize lblCertificateAutomatic}" IsChecked="{Binding CertificateAutomatic}"/>
+									<RadioButton Classes="segment" GroupName="certificate" Content="{Binding LblCertificatePublic}" IsChecked="{Binding CertificatePublic}"/>
+									<RadioButton Classes="segment" GroupName="certificate" Content="{Binding LblCertificatePartner}" IsChecked="{Binding CertificatePartner}"/>
+								</UniformGrid>
+							</Border>
+						</Viewbox>
 						<!-- The level hint for the chosen certificate kind: Samsung's mentions the account, Tizen's does not. -->
 						<TextBlock Classes="hint" Text="{l:Localize hintCertificateType}" IsVisible="{Binding CertificateSamsung}"/>
 						<TextBlock Classes="hint" Text="{l:Localize hintCertificateTypeTizen}" IsVisible="{Binding CertificateTizen}"/>
@@ -191,7 +195,7 @@
 									<Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="12">
 										<StackPanel Spacing="2" VerticalAlignment="Center">
 											<TextBlock Classes="settinglabel" Text="{Binding Name}"/>
-											<TextBlock Classes="hint" Text="{Binding Detail}" TextTrimming="CharacterEllipsis"/>
+											<TextBlock Classes="hint" Text="{Binding Detail}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Detail}"/>
 											<!-- how the source is doing (#1018): a dot for a signed repository's last check -->
 											<StackPanel Orientation="Horizontal" Spacing="6">
 												<Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{DynamicResource OkBrush}" IsVisible="{Binding IsOk}"/>

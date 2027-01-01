@@ -200,6 +200,10 @@ namespace Apps2Samsung.Helpers
         public int? WindowX { get; set; }
         public int? WindowY { get; set; }
         public bool WindowMaximized { get; set; }
+        // Where the user dragged the two pane dividers (#1334): the sidebar's width and the
+        // Settings list's. Null until a divider has been dragged, and again after a double click on it.
+        public double? SidebarWidth { get; set; }
+        public double? SettingsListWidth { get; set; }
         public string GitHubToken { get; set; } = "";
         public string LocalYoutubeServer { get; set; } = string.Empty;
         public string TvAppChannelsJson { get; set; } = "";  // JSON array of {name,url} for TVApp

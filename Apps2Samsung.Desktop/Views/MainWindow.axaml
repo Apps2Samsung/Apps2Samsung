@@ -32,8 +32,10 @@
 	</Window.Styles>
 
 	<!-- The sidebar is 232 px (#1123): at 188 the TV name got 104 px and labels such as
-	     "На этом телевизоре" were cut. What still does not fit is trimmed and has its full text as a tooltip. -->
-	<Grid ColumnDefinitions="232,*">
+	     "На этом телевизоре" were cut. Its divider can be dragged (#1334; PaneDivider sets the limits),
+	     a section's name wraps to a second line, and what still does not fit is trimmed and has its
+	     full text as a tooltip. -->
+	<Grid x:Name="PaneGrid" ColumnDefinitions="232,Auto,*">
 		<!-- Sidebar (#755, option C): the TV in use on top (its name and status; with more than one
 		     TV found it gets a ▾ and opens the TV picker), the four sections, and the version, licence and theme switch at the foot. -->
 		<Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
@@ -69,19 +71,19 @@
 					<ToggleButton Classes="nav" IsChecked="{Binding IsInstallSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="Install">
 						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-							<fa:SymbolIcon Symbol="Download"/><TextBlock Grid.Column="1" Text="{Binding LblInstall}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LblInstall}"/>
+							<fa:SymbolIcon Symbol="Download"/><TextBlock Grid.Column="1" Text="{Binding LblInstall}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblInstall}"/>
 						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsOnTheTvSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="OnTheTv">
 						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-							<fa:SymbolIcon Symbol="ViewAll"/><TextBlock Grid.Column="1" Text="{Binding LblOnTheTv}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LblOnTheTv}"/>
+							<fa:SymbolIcon Symbol="ViewAll"/><TextBlock Grid.Column="1" Text="{Binding LblOnTheTv}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblOnTheTv}"/>
 						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsTvStoreSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="TvStore">
 						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-							<fa:SymbolIcon Symbol="Shop"/><TextBlock Grid.Column="1" Text="{Binding LblTvStoreTab}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LblTvStoreTab}"/>
+							<fa:SymbolIcon Symbol="Shop"/><TextBlock Grid.Column="1" Text="{Binding LblTvStoreTab}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblTvStoreTab}"/>
 						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsRemoteSection, Mode=OneWay}"
@@ -94,13 +96,13 @@
 									      Data="M12,2 A5,5 0 0 1 17,7 V17 A5,5 0 0 1 7,17 V7 A5,5 0 0 1 12,2 Z M10,8 A2,2 0 1 0 14,8 A2,2 0 1 0 10,8 M10,14 H14 M10,17 H14"/>
 								</Canvas>
 							</Viewbox>
-							<TextBlock Grid.Column="1" Text="{Binding LblRemoteTab}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LblRemoteTab}"/>
+							<TextBlock Grid.Column="1" Text="{Binding LblRemoteTab}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblRemoteTab}"/>
 						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsSettingsSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="Settings">
 						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-							<fa:SymbolIcon Symbol="Settings"/><TextBlock Grid.Column="1" Text="{Binding LblSettingsTab}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LblSettingsTab}"/>
+							<fa:SymbolIcon Symbol="Settings"/><TextBlock Grid.Column="1" Text="{Binding LblSettingsTab}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblSettingsTab}"/>
 						</Grid>
 					</ToggleButton>
 				</StackPanel>
@@ -122,8 +124,10 @@
 			</DockPanel>
 		</Border>
 
+		<GridSplitter x:Name="SidebarDivider" Grid.Column="1" Classes="panedivider"/>
+
 		<!-- Content: one section at a time, each with its toolbar on top -->
-		<Panel Grid.Column="1">
+		<Panel Grid.Column="2">
 
 			<!-- Install -->
 			<DockPanel IsVisible="{Binding IsInstallSection}">
