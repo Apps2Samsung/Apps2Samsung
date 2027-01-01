@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T03:58:44.6950369+00:00",
+  "generatedAt": "2027-01-01T05:58:39.2127338+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,22 +3269,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1442",
+      "latestTag": "community-1443",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506105362",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506177681",
           "name": "Tizen Community",
-          "tag_name": "community-1442",
-          "published_at": "2027-01-01T03:58:06Z",
+          "tag_name": "community-1443",
+          "published_at": "2027-01-01T05:57:53Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1442/Auger.wgt",
-              "size": 3729350,
-              "digest": "sha256:3032c6b2a7f865ce4adc148513df0ae9801cbbb1e8d48bbd29336be3be1dd158",
-              "package_version": "1.28.0",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Auger.wgt",
+              "size": 3731474,
+              "digest": "sha256:a88aa915bd901cb70540b3dfa11d0124f8dccd61e3eee68dca26f82cf7681638",
+              "package_version": "1.28.1",
               "app_id": "AugerTv001.Auger",
               "package_id": "AugerTv001",
               "required_version": "4.0",
@@ -3292,16 +3292,16 @@
               "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
-              "name": "SaimoTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1442/SaimoTV.wgt",
-              "size": 2479183,
-              "digest": "sha256:b8e5a425d185bf23d71154f057d94060f7d294b112729a9dc9761dec385e18b1",
-              "package_version": "3.18.3",
-              "app_id": "SaimoTV001.SaimoTV",
-              "package_id": "SaimoTV001",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
-              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
+              "name": "Tmsa7-Player-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Tmsa7-Player-samsung.wgt",
+              "size": 278445,
+              "digest": "sha256:b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
+              "package_version": "1.7.35",
+              "app_id": "T7Player01.Player",
+              "package_id": "T7Player01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
+              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -5739,6 +5739,18 @@
               "icon_digest": "sha256:14adc0f3b0fc539b418f6d0ebdba59af056ddaef6694011a75aedd959fe4ce7b"
             },
             {
+              "name": "SaimoTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1442/SaimoTV.wgt",
+              "size": 2479183,
+              "digest": "sha256:b8e5a425d185bf23d71154f057d94060f7d294b112729a9dc9761dec385e18b1",
+              "package_version": "3.18.3",
+              "app_id": "SaimoTV001.SaimoTV",
+              "package_id": "SaimoTV001",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc.png",
+              "icon_digest": "sha256:4de122d81f3d2217f17a86611c034fb3d5bf131b47dedceaee4928c8a40a15fc"
+            },
+            {
               "name": "SalahLauncher.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/SalahLauncher.wgt",
               "size": 28701810,
@@ -6595,18 +6607,6 @@
               "icon_digest": "sha256:67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94"
             },
             {
-              "name": "Tmsa7-Player-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1441/Tmsa7-Player-samsung.wgt",
-              "size": 278445,
-              "digest": "sha256:b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
-              "package_version": "1.7.35",
-              "app_id": "T7Player01.Player",
-              "package_id": "T7Player01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
-              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
-            },
-            {
               "name": "TorrStream.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TorrStream.wgt",
               "size": 297391,
@@ -7135,7 +7135,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1442/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/catalog.json"
         }
       ],
       "catalog": {
@@ -7784,14 +7784,14 @@
             "variant": "Auger",
             "repo": "threadalus/Auger-Tizen",
             "host": "github",
-            "version": "1.28.0",
+            "version": "1.28.1",
             "app_id": "AugerTv001.Auger",
             "package_id": "AugerTv001",
             "required_version": "4.0",
             "added": "2026-11-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1442/Auger.wgt",
-            "size": 3729350,
-            "sha256": "3032c6b2a7f865ce4adc148513df0ae9801cbbb1e8d48bbd29336be3be1dd158"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Auger.wgt",
+            "size": 3731474,
+            "sha256": "a88aa915bd901cb70540b3dfa11d0124f8dccd61e3eee68dca26f82cf7681638"
           },
           {
             "file": "Baloney.tpk",
@@ -12719,7 +12719,7 @@
             "package_id": "T7Player01",
             "required_version": "5.0",
             "added": "2026-12-31",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1441/Tmsa7-Player-samsung.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Tmsa7-Player-samsung.wgt",
             "size": 278445,
             "sha256": "b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
             "flags": [
