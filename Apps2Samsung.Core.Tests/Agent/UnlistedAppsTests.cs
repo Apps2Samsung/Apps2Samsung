@@ -66,6 +66,95 @@ public class UnlistedAppsTests
         Assert.Equal(UnlistedKeptReason.NoRecord, result.Why);
     }
 
+    // 132 = the app service has no record, so its uninstall cannot remove the app (three apps on a
+    // tester's 2018 set, 2027-01-01). sdbd has a verb for the package manager's own uninstall.
+    [Fact]
+    public async Task Remove_NoRecord_AsksThePackageManagerItself_ByPackageId_AndIsRemovedWhenThePlatformDropsIt()
+    {
+        var tv = new FakeTv { Answer = "uninstall failed[132]" };
+
+        var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", Stremio,
+            _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(tv.Shell.Count == 0 ? new[] { Stremio } : Array.Empty<DebugAgentApp>()),
+            settle: TimeSpan.Zero);
+
+        Assert.Equal(UnlistedRemovalOutcome.Removed, result.Outcome);
+        Assert.Equal(new[] { "StremioOrg.Origin", "StremioOrg" }, tv.Asked);
+        Assert.Equal(new[] { "0 appuninstall StremioOrg" }, tv.Shell);
+        Assert.Equal("__return_cb req_id[1] pkg_type[tpk] pkgid[StremioOrg] key[end] val[ok]", result.PackageManagerReply);
+        Assert.Equal("uninstall failed[132]", result.Reply);
+        Assert.True(UnlistedApps.ReinstallHelps(result));
+    }
+
+    [Fact]
+    public async Task Remove_NoRecord_StillThereAfterThePackageManager_IsKept_WithTheReasonIntact()
+    {
+        var tv = new FakeTv { Answer = "uninstall failed[132]", ShellAnswer = "unknown command appuninstall" };
+
+        var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", Stremio,
+            _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(new[] { Stremio }), settle: TimeSpan.Zero);
+
+        Assert.Equal(UnlistedRemovalOutcome.Kept, result.Outcome);
+        Assert.Equal(UnlistedKeptReason.NoRecord, result.Why);
+        Assert.Equal("unknown command appuninstall", result.PackageManagerReply);
+        Assert.Single(tv.Shell);
+        Assert.True(UnlistedApps.ReinstallHelps(result));
+        // The message names the second route and what it answered.
+        Assert.Equal("lblToolboxUnlistedNoRecord|Stremio|uninstall failed[132] lblToolboxUnlistedPackageManagerAsked|unknown command appuninstall",
+            UnlistedApps.KeptMessage("Stremio", result, k => k == "lblToolboxUnlistedPackageManagerAsked" ? k + "|{0}" : k + "|{0}|{1}"));
+    }
+
+    [Fact]
+    public async Task Remove_NoRecord_WithAListThatCannotBeReadAfterThePackageManager_IsUnverified()
+    {
+        var tv = new FakeTv { Answer = "uninstall failed[132]" };
+
+        var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", Stremio,
+            _ => tv.Shell.Count == 0
+                ? Task.FromResult<IReadOnlyList<DebugAgentApp>>(new[] { Stremio })
+                : throw new InvalidOperationException("the agent went quiet"),
+            settle: TimeSpan.Zero);
+
+        Assert.Equal(UnlistedRemovalOutcome.Unverified, result.Outcome);
+        Assert.NotNull(result.PackageManagerReply);
+        // What a head shows for "could not be read back" is the answer to the request sent last.
+        Assert.Equal(result.PackageManagerReply, result.LastReply);
+    }
+
+    // The TV refusing (131) or answering something unknown is not "no record": the package
+    // manager is not asked behind the app service's back.
+    [Theory]
+    [InlineData("uninstall failed[131]")]
+    [InlineData("can not uninstall app")]
+    public async Task Remove_KeptForAnotherReason_DoesNotAskThePackageManager(string answer)
+    {
+        var tv = new FakeTv { Answer = answer };
+
+        var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", Stremio,
+            _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(new[] { Stremio }), settle: TimeSpan.Zero);
+
+        Assert.Equal(UnlistedRemovalOutcome.Kept, result.Outcome);
+        Assert.Empty(tv.Shell);
+        Assert.Null(result.PackageManagerReply);
+    }
+
+    // The package id ends up in a command line on the TV.
+    [Theory]
+    [InlineData("Stremio Org")]
+    [InlineData("StremioOrg;reboot")]
+    [InlineData("-StremioOrg")]
+    [InlineData("")]
+    public async Task Remove_NoRecord_WithAPackageIdThatIsNotPlain_DoesNotAskThePackageManager(string package)
+    {
+        var tv = new FakeTv { Answer = "uninstall failed[132]" };
+        var app = Platform("StremioOrg.Origin", package);
+
+        var result = await UnlistedApps.RemoveAsync(tv, "192.168.1.8", app,
+            _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(new[] { app }), settle: TimeSpan.Zero);
+
+        Assert.Equal(UnlistedRemovalOutcome.Kept, result.Outcome);
+        Assert.Empty(tv.Shell);
+    }
+
     [Theory]
     [InlineData("app_id[StremioOrg.Origin] uninstall start, app_id[StremioOrg.Origin] uninstall failed[132]", UnlistedKeptReason.NoRecord, "lblToolboxUnlistedNoRecord")]
     [InlineData("app_id[StremioOrg.Origin] uninstall failed[131]", UnlistedKeptReason.NotRemovable, "lblToolboxUnlistedNotRemovable")]
@@ -143,7 +232,15 @@ public class UnlistedAppsTests
         public Task<ProcessResult> LaunchAsync(string tvIpAddress, string appId) => throw new NotSupportedException();
         public Task<ProcessResult> ExecuteAsync(string tvIpAddress, string appId) => throw new NotSupportedException();
         public Task<ProcessResult> PermitInstallAsync(string tvIpAddress, string deviceXml, string sdkToolPath) => throw new NotSupportedException();
-        public Task<ProcessResult> ShellAsync(string tvIpAddress, string command) => throw new NotSupportedException();
+        public string ShellAnswer { get; init; } = "__return_cb req_id[1] pkg_type[tpk] pkgid[StremioOrg] key[end] val[ok]";
+        public List<string> Shell { get; } = new();
+
+        public Task<ProcessResult> ShellAsync(string tvIpAddress, string command)
+        {
+            Shell.Add(command);
+            return Task.FromResult(new ProcessResult { Output = ShellAnswer + "\nspend time for pkgcmd is [812]ms" });
+        }
+
         public Task<IAsyncDisposable> ForwardAsync(string tvIpAddress, int localPort, int remotePort) => throw new NotSupportedException();
     }
 

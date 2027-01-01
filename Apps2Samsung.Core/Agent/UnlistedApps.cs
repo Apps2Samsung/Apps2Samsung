@@ -23,8 +23,19 @@ namespace Apps2Samsung.Agent
 
     /// <param name="Reply">The TV's answer to the last request, null when it gave none.</param>
     /// <param name="Asked">The ids the TV was asked to remove, in order.</param>
-    public sealed record UnlistedRemoval(UnlistedRemovalOutcome Outcome, string? Reply, IReadOnlyList<string> Asked)
+    /// <param name="PackageManagerReply">
+    /// The answer to the package manager's own uninstall (<c>0 appuninstall</c>), null when that was
+    /// not asked. <see cref="Reply"/> stays the app service's answer, which is what the reason is read from.
+    /// </param>
+    public sealed record UnlistedRemoval(
+        UnlistedRemovalOutcome Outcome, string? Reply, IReadOnlyList<string> Asked, string? PackageManagerReply = null)
     {
+        /// <summary>True when the package manager itself was asked after the app service had no record.</summary>
+        public bool AskedPackageManager { get; init; }
+
+        /// <summary>The answer to the request sent last: the package manager's when it was asked.</summary>
+        public string? LastReply => AskedPackageManager ? PackageManagerReply : Reply;
+
         /// <summary>Why the TV kept the app, read off the code in its answer.</summary>
         public UnlistedKeptReason Why => Outcome != UnlistedRemovalOutcome.Kept ? UnlistedKeptReason.Unknown
             : Sdb.TizenInstallCodes.Parse(Reply) switch
@@ -156,8 +167,57 @@ namespace Apps2Samsung.Agent
 
             var kept = new UnlistedRemoval(UnlistedRemovalOutcome.Kept, reply, asked);
             Trace.WriteLine($"[unlisted] {app.Id}: still in the platform's list after asking for {string.Join(", ", asked)} (reading of the answer: {kept.Why})");
+
+            // 132: the app service has no record, so its uninstall can never remove the app. The
+            // package manager has it, and sdbd has a verb that asks the package manager directly.
+            if (kept.Why != UnlistedKeptReason.NoRecord || !IsPlainId(app.PackageId))
+                return kept;
+
+            ct.ThrowIfCancellationRequested();
+            var command = $"{PackageManagerUninstall} {app.PackageId}";
+            var direct = ReplyOf(await sdb.ShellAsync(tvIpAddress, command).ConfigureAwait(false));
+            Trace.WriteLine($"[unlisted] {app.Id}: asked the package manager itself ({command}); it answered: {direct ?? "(nothing)"}");
+            kept = kept with { PackageManagerReply = direct, AskedPackageManager = true };
+
+            for (var look = 0; look < 3; look++)
+            {
+                await Task.Delay(wait, ct).ConfigureAwait(false);
+                IReadOnlyList<DebugAgentApp> now;
+                try
+                {
+                    now = await platformApps(ct).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    Trace.WriteLine($"[unlisted] {app.Id}: the platform's list could not be read back: {ex.Message}");
+                    return kept with { Outcome = UnlistedRemovalOutcome.Unverified };
+                }
+
+                if (!now.Any(a => string.Equals(a.Id, app.Id, StringComparison.Ordinal)))
+                {
+                    Trace.WriteLine($"[unlisted] {app.Id}: gone from the platform's list after the package manager was asked");
+                    return kept with { Outcome = UnlistedRemovalOutcome.Removed };
+                }
+            }
+
+            Trace.WriteLine($"[unlisted] {app.Id}: still in the platform's list after the package manager was asked too");
             return kept;
         }
+
+        /// <summary>
+        /// sdbd's verb for the package manager's own uninstall, by package id. Read in the sdbd plugin
+        /// of a 2018 set (3.4.1, <c>appuninstall</c> → <c>/usr/bin/pkgcmd -u -n %s</c>) and a 2020 one
+        /// (3.8.0); the 2019 plugin read (3.7.1) does not have it. The TV's own policy gives the sdb
+        /// shell the package manager's admin privilege (2018 image). Not seen working on a TV yet, so
+        /// the platform's list decides, never the words of the answer.
+        /// </summary>
+        internal const string PackageManagerUninstall = "0 appuninstall";
+
+        // The id ends up in a command line on the TV: letters, digits, dot, dash and underscore only,
+        // and no dash in front, which the TV's tool would read as an option.
+        private static bool IsPlainId(string? id) =>
+            !string.IsNullOrEmpty(id) && char.IsAsciiLetterOrDigit(id[0]) &&
+            id.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_');
 
         /// <summary>
         /// What to tell the user when the TV kept the app ({0} = its name, {1} = the TV's answer).
@@ -208,7 +268,11 @@ namespace Apps2Samsung.Agent
                 UnlistedKeptReason.NotRemovable => "lblToolboxUnlistedNotRemovable",
                 _ => "lblToolboxUnlistedKept",
             };
-            return string.Format(localize(key), appName, result.Reply ?? localize("lblToolboxUnlistedNoAnswer"));
+            var text = string.Format(localize(key), appName, result.Reply ?? localize("lblToolboxUnlistedNoAnswer"));
+            // The package manager was asked as well and the app is still there: say so, with its answer.
+            return result.AskedPackageManager
+                ? text + " " + string.Format(localize("lblToolboxUnlistedPackageManagerAsked"), result.PackageManagerReply ?? localize("lblToolboxUnlistedNoAnswer"))
+                : text;
         }
 
         /// <summary>One line per unlisted app for the log: id, package, version, where its icon sits.</summary>
@@ -262,7 +326,7 @@ namespace Apps2Samsung.Agent
                 return null;
             var reply = string.Join(", ", text.Split('\n')
                 .Select(line => line.Trim())
-                .Where(line => line.Length > 0 && !line.StartsWith("spend time for wascmd", StringComparison.OrdinalIgnoreCase)));
+                .Where(line => line.Length > 0 && !line.StartsWith("spend time for ", StringComparison.OrdinalIgnoreCase)));
             return reply.Length == 0 ? null : reply;
         }
     }

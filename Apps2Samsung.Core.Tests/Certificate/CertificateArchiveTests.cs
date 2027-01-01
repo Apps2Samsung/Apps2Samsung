@@ -208,7 +208,9 @@ public sealed class CertificateArchiveTests : IDisposable
     [Fact]
     public void SummaryNamesLevelAccountValidityCoverageAndReplacement()
     {
-        using var author = Author(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero));
+        // Fixed dates, since the text is compared; far enough out that the certificate does not expire
+        // under the test (it did, on 2027-01-01).
+        using var author = Author(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2099, 1, 1, 0, 0, 0, TimeSpan.Zero));
         using var distributor = Distributor("user@example.com", Duid);
         Profile(SourceStore, CertificatePrivilegeLevel.Public, author, distributor);
         Profile(TargetStore, CertificatePrivilegeLevel.Public, author, distributor);
@@ -226,7 +228,7 @@ public sealed class CertificateArchiveTests : IDisposable
         });
 
         Assert.Equal(
-            "Public: user@example.com, valid 2026-01-01 to 2027-01-01, covers 1 TV(s)\nnot covered\nreplaces Public (user@example.com, valid to 2027-01-01)",
+            "Public: user@example.com, valid 2026-01-01 to 2099-01-01, covers 1 TV(s)\nnot covered\nreplaces Public (user@example.com, valid to 2099-01-01)",
             text);
     }
 }
