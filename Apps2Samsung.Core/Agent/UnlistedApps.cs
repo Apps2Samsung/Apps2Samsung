@@ -102,8 +102,8 @@ namespace Apps2Samsung.Agent
         /// read-only part of the set, an app the platform marks as not shown, or one without an icon.
         /// </summary>
         /// <remarks>
-        /// The last two are the shape of the TV's own services (on the 2018 set above: 13 of its 19
-        /// own apps were hidden, 8 had no icon). A sideloaded app that a person would want gone has a
+        /// The last two are the shape of the TV's own services (on the 2018 set above: 17 of its 19
+        /// own apps were hidden or had no icon; 15 hidden, 10 without an icon). A sideloaded app that a person would want gone has a
         /// screen and an icon; its hidden service goes with its package.
         /// </remarks>
         public static bool IsTvOwn(DebugAgentApp app)
