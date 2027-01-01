@@ -333,28 +333,7 @@ public partial class SettingsBackupPage : ContentPage
 	// Hands the current session's debug log to the OS share sheet. The file lives in private app
 	// storage (FileSystem.AppDataDirectory/Logs) with no way to reach it otherwise, so this is how a
 	// user gets logs off the phone when reporting an issue. Saving is set up in MauiProgram via FileLog.
-	private async void OnShareLogClicked(object? sender, EventArgs e)
-	{
-		var logPath = Apps2Samsung.Diagnostics.FileLog.CurrentLogFile;
-		if (string.IsNullOrEmpty(logPath) || !File.Exists(logPath))
-		{
-			await DisplayAlert(L10n.Get("lblDebugLog"), L10n.Get("statusNoLogFile"), L10n.Get("btn_Close"));
-			return;
-		}
-
-		try
-		{
-			await Share.Default.RequestAsync(new ShareFileRequest
-			{
-				Title = L10n.Get("lblDebugLog"),
-				File = new ShareFile(logPath),
-			});
-		}
-		catch (Exception ex)
-		{
-			await DisplayAlert(L10n.Get("lblDebugLog"), string.Format(L10n.Get("statusLogShareFailed"), ex.Message), L10n.Get("btn_Close"));
-		}
-	}
+	private async void OnShareLogClicked(object? sender, EventArgs e) => await DebugLogShare.ShareAsync(this);
 
 	// TV-Store's own log from the TV the app is working with, saved next to the debug logs and handed
 	// to the share sheet. TV-Store serves it to the LAN while it is open on the TV; no Developer Mode needed.

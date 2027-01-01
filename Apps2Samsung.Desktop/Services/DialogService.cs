@@ -334,7 +334,28 @@ namespace Apps2Samsung.Services
                 };
             }
 
-            var dialog = CreateStyledDialog("lblErrorTitle".Localized(), contentControl, closeText: "btn_Close".Localized());
+            // Every error offers the debug log right here: a report needs it, and it was only to be
+            // found under Settings. The button closes this dialog and opens the log viewer, which
+            // reads, filters, copies and opens the folder.
+            var viewLogButton = new Button
+            {
+                Content = "lblViewDebugLog".Localized(),
+                Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+                CornerRadius = new CornerRadius(6),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(0, 14, 0, 0),
+                Padding = new Thickness(10, 6)
+            };
+            var withLog = new StackPanel { Orientation = Orientation.Vertical };
+            withLog.Children.Add(contentControl);
+            withLog.Children.Add(viewLogButton);
+
+            var dialog = CreateStyledDialog("lblErrorTitle".Localized(), withLog, closeText: "btn_Close".Localized());
+            viewLogButton.Click += (_, _) =>
+            {
+                dialog.Close();
+                _ = ShowLogViewerAsync();
+            };
 
             if (window != null)
                 await dialog.ShowDialog(window);
