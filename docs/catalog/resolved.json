@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T08:05:35.0982798+00:00",
+  "generatedAt": "2027-01-01T09:31:12.3896625+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,39 +3269,75 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1445",
+      "latestTag": "community-1447",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506252625",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506315747",
           "name": "Tizen Community",
-          "tag_name": "community-1445",
-          "published_at": "2027-01-01T07:57:13Z",
+          "tag_name": "community-1447",
+          "published_at": "2027-01-01T09:30:16Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AniUltimatiumLite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/AniUltimatiumLite.wgt",
-              "size": 431406,
-              "digest": "sha256:6f6a024c32bccdb0028494e7f8729c81c8a0e1190c4aaa86fc4b8a6bd45ff1b6",
-              "package_version": "2.19.0",
-              "app_id": "AnUltLite1.AniUltimatiumLite",
-              "package_id": "AnUltLite1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
-              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
+              "name": "Bilibili.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/Bilibili.wgt",
+              "size": 704122,
+              "digest": "sha256:1671d0608f4312a8c91805dc1c6d741d6eedc7fca5f981a7d8863ff52aaedbd1",
+              "package_version": "1.6.13",
+              "app_id": "BiliTvApp0.Bilibili",
+              "package_id": "BiliTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
+              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
             },
             {
-              "name": "PcModeButton.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/PcModeButton.wgt",
-              "size": 13515,
-              "digest": "sha256:9fac55912f67c46eb7a8b3b815f33d6d6e0302347396d2ea4c6cdaaf27fb45d3",
-              "package_version": "1.0.0",
-              "app_id": "PcModeBtn1.PcModeButton",
-              "package_id": "PcModeBtn1",
+              "name": "Douyin.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/Douyin.wgt",
+              "size": 331911,
+              "digest": "sha256:caa8173754742988eca0dd933f4d27f3e8adc4ac3a42a0179f795aca777882bc",
+              "package_version": "1.4.23",
+              "app_id": "DouYinTv00.DouyinTv",
+              "package_id": "DouYinTv00",
+              "required_version": "5.5",
+              "icon": "https://apps2samsung.com/catalog/icons/8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa.png",
+              "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
+            },
+            {
+              "name": "NuvioTV-Official.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/NuvioTV-Official.wgt",
+              "size": 21017681,
+              "digest": "sha256:a6443db22ae750ee94fe25f686b60ae0b351996409a3246e3a90c97bbf32e7b0",
+              "package_version": "2.0.0",
+              "app_id": "NuvioTV001.NuvioTV",
+              "package_id": "NuvioTV001",
               "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4e38851304c89dec73e898d0ba85613e0e7b8cb569f1360cbf732a335e035771.png",
-              "icon_digest": "sha256:4e38851304c89dec73e898d0ba85613e0e7b8cb569f1360cbf732a335e035771"
+              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
+              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
+            },
+            {
+              "name": "TV-Store.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/TV-Store.wgt",
+              "size": 388195,
+              "digest": "sha256:7153bdc20b7c62326b0ccabd2e728c7a8ece0105441111905d6589b84c6d0263",
+              "package_version": "0.3.83",
+              "app_id": "A2STVStore.Store",
+              "package_id": "A2STVStore",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
+              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
+            },
+            {
+              "name": "YTMod.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/YTMod.wgt",
+              "size": 300907,
+              "digest": "sha256:ebbc3446b9e4de8dcfb5513aee983e3e68fb43c2290ce41347a8c9e2725e6a1a",
+              "package_version": "0.4.0",
+              "app_id": "TboxYtMod1.YouTube",
+              "package_id": "TboxYtMod1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/1b6a2f695eda8a6029607bbf1d1bf4acd87e6a6936e3407f53fbd6ad5fd6142f.png",
+              "icon_digest": "sha256:1b6a2f695eda8a6029607bbf1d1bf4acd87e6a6936e3407f53fbd6ad5fd6142f"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3458,6 +3494,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987.png",
               "icon_digest": "sha256:fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987"
+            },
+            {
+              "name": "AniUltimatiumLite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/AniUltimatiumLite.wgt",
+              "size": 431406,
+              "digest": "sha256:6f6a024c32bccdb0028494e7f8729c81c8a0e1190c4aaa86fc4b8a6bd45ff1b6",
+              "package_version": "2.19.0",
+              "app_id": "AnUltLite1.AniUltimatiumLite",
+              "package_id": "AnUltLite1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
+              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
             },
             {
               "name": "Apex-TV.wgt",
@@ -3658,18 +3706,6 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e.png",
               "icon_digest": "sha256:f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e"
-            },
-            {
-              "name": "Bilibili.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/Bilibili.wgt",
-              "size": 702688,
-              "digest": "sha256:fe36618a25649b8d0fe72b2ff0a605df2388656ba31aac552426236e6dec4446",
-              "package_version": "1.6.12",
-              "app_id": "BiliTvApp0.Bilibili",
-              "package_id": "BiliTvApp0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
-              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
             },
             {
               "name": "BiliTV.wgt",
@@ -3970,18 +4006,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/1e781ba9ca11597718f8f87f4b6869e72810b24d2f09d80ab74e962cf4823cbf.png",
               "icon_digest": "sha256:1e781ba9ca11597718f8f87f4b6869e72810b24d2f09d80ab74e962cf4823cbf"
-            },
-            {
-              "name": "Douyin.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1434/Douyin.wgt",
-              "size": 329471,
-              "digest": "sha256:fb63973e6ccd7460e7cec56da80d818be3068ec0c8c62aea22e913c0572438f9",
-              "package_version": "1.4.22",
-              "app_id": "DouYinTv00.DouyinTv",
-              "package_id": "DouYinTv00",
-              "required_version": "5.5",
-              "icon": "https://apps2samsung.com/catalog/icons/8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa.png",
-              "icon_digest": "sha256:8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa"
             },
             {
               "name": "DRSAT-PRO.wgt",
@@ -5175,18 +5199,6 @@
               "icon_digest": "sha256:ddcc156141b4b005e545186f653a6811b8841ff02c643e703e9295d879b31385"
             },
             {
-              "name": "NuvioTV-Official.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/NuvioTV-Official.wgt",
-              "size": 21088292,
-              "digest": "sha256:bfbe3fb28216a6db776b75911549f7c048931a5acac854710b73a9c7312acbfd",
-              "package_version": "1.10.1",
-              "app_id": "NuvioTV001.NuvioTV",
-              "package_id": "NuvioTV001",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe.png",
-              "icon_digest": "sha256:b8f4e9ea846f8628d7ed4138f0f374556b1fcf441f042ed9625b1c98bc72d1fe"
-            },
-            {
               "name": "Nyx.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Nyx.wgt",
               "size": 133899,
@@ -5341,6 +5353,18 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/782e92712fa0f5f07b4c8cce58a69e796ff53a5ba5980f5543548fe4f9f4588a.png",
               "icon_digest": "sha256:782e92712fa0f5f07b4c8cce58a69e796ff53a5ba5980f5543548fe4f9f4588a"
+            },
+            {
+              "name": "PcModeButton.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/PcModeButton.wgt",
+              "size": 13515,
+              "digest": "sha256:9fac55912f67c46eb7a8b3b815f33d6d6e0302347396d2ea4c6cdaaf27fb45d3",
+              "package_version": "1.0.0",
+              "app_id": "PcModeBtn1.PcModeButton",
+              "package_id": "PcModeBtn1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4e38851304c89dec73e898d0ba85613e0e7b8cb569f1360cbf732a335e035771.png",
+              "icon_digest": "sha256:4e38851304c89dec73e898d0ba85613e0e7b8cb569f1360cbf732a335e035771"
             },
             {
               "name": "pelagica-tizen.wgt",
@@ -6715,18 +6739,6 @@
               "icon_digest": "sha256:c74fa8d503871b642bff88ecf1b76e324d3064822c376144a415f6a2476ad4be"
             },
             {
-              "name": "TV-Store.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/TV-Store.wgt",
-              "size": 385200,
-              "digest": "sha256:a51ef8db8d855cdaeb749877067c09ca158f476b3c8a872b0fede2fada307336",
-              "package_version": "0.3.82",
-              "app_id": "A2STVStore.Store",
-              "package_id": "A2STVStore",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1.png",
-              "icon_digest": "sha256:1510b6f332517f4a459f6e3b3a697e7e307ae294a0a0647b1a418d40193b12c1"
-            },
-            {
               "name": "TV_Hub.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TV_Hub.wgt",
               "size": 320859,
@@ -7147,7 +7159,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/catalog.json"
         }
       ],
       "catalog": {
@@ -7891,14 +7903,14 @@
             "variant": "Bilibili",
             "repo": "titlog/bilibili-tizen",
             "host": "github",
-            "version": "1.6.12",
+            "version": "1.6.13",
             "app_id": "BiliTvApp0.Bilibili",
             "package_id": "BiliTvApp0",
             "required_version": "3.0",
             "added": "2026-10-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/Bilibili.wgt",
-            "size": 702688,
-            "sha256": "fe36618a25649b8d0fe72b2ff0a605df2388656ba31aac552426236e6dec4446",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/Bilibili.wgt",
+            "size": 704122,
+            "sha256": "1671d0608f4312a8c91805dc1c6d741d6eedc7fca5f981a7d8863ff52aaedbd1",
             "flags": [
               "self-updating"
             ]
@@ -8378,14 +8390,14 @@
             "variant": "Douyin",
             "repo": "titlog/douyin-tizen",
             "host": "github",
-            "version": "1.4.22",
+            "version": "1.4.23",
             "app_id": "DouYinTv00.DouyinTv",
             "package_id": "DouYinTv00",
             "required_version": "5.5",
             "added": "2026-10-22",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1434/Douyin.wgt",
-            "size": 329471,
-            "sha256": "fb63973e6ccd7460e7cec56da80d818be3068ec0c8c62aea22e913c0572438f9",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/Douyin.wgt",
+            "size": 331911,
+            "sha256": "caa8173754742988eca0dd933f4d27f3e8adc4ac3a42a0179f795aca777882bc",
             "flags": [
               "self-updating"
             ]
@@ -10315,14 +10327,14 @@
             "variant": "Official web app",
             "repo": "NuvioMedia/NuvioTVSmart",
             "host": "github",
-            "version": "1.10.1",
+            "version": "2.0.0",
             "app_id": "NuvioTV001.NuvioTV",
             "package_id": "NuvioTV001",
             "required_version": "3.0",
             "added": "2026-07-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1431/NuvioTV-Official.wgt",
-            "size": 21088292,
-            "sha256": "bfbe3fb28216a6db776b75911549f7c048931a5acac854710b73a9c7312acbfd"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/NuvioTV-Official.wgt",
+            "size": 21017681,
+            "sha256": "a6443db22ae750ee94fe25f686b60ae0b351996409a3246e3a90c97bbf32e7b0"
           },
           {
             "file": "Nyx.wgt",
@@ -12922,14 +12934,14 @@
             "variant": "TV-Store",
             "repo": "Apps2Samsung/TV-Store",
             "host": "github",
-            "version": "0.3.82",
+            "version": "0.3.83",
             "app_id": "A2STVStore.Store",
             "package_id": "A2STVStore",
             "required_version": "3.0",
             "added": "2026-10-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1437/TV-Store.wgt",
-            "size": 385200,
-            "sha256": "a51ef8db8d855cdaeb749877067c09ca158f476b3c8a872b0fede2fada307336"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/TV-Store.wgt",
+            "size": 388195,
+            "sha256": "7153bdc20b7c62326b0ccabd2e728c7a8ece0105441111905d6589b84c6d0263"
           },
           {
             "file": "TV_Hub.wgt",
@@ -13610,6 +13622,27 @@
             "size": 72909,
             "sha256": "14a57a26b70e578c593c703577e109345897c37f260b5a57733417df2303fdba",
             "preview_image": "https://github.com/arifstia/youtube-mod-rust/releases/latest/download/settings-menu.png"
+          },
+          {
+            "file": "YTMod.wgt",
+            "name": "YT Mod",
+            "description": "Customizable ad-free YouTube TV: add up to 10 scripts of your own by URL, next to the bundled TizenTube userscript by Reis Can (ad blocking, SponsorBlock, DeArrow, speed control). Built in for parents, behind a PIN: Screen Time (daily limit, viewing sessions, eye breaks) and Math Tube (a sum to solve every few minutes). Can fetch newer TizenTube versions from npm if you choose to. After install, set Developer Mode Host PC IP to 127.0.0.1 and restart the TV. Not for Tizen 3; tested on The Frame 2022.",
+            "category": "streaming",
+            "variant": "YTMod",
+            "repo": "alfrededison/tizen-ytmod",
+            "host": "github",
+            "version": "0.4.0",
+            "app_id": "TboxYtMod1.YouTube",
+            "package_id": "TboxYtMod1",
+            "required_version": "3.0",
+            "added": "2027-01-01",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1447/YTMod.wgt",
+            "size": 300907,
+            "sha256": "ebbc3446b9e4de8dcfb5513aee983e3e68fb43c2290ce41347a8c9e2725e6a1a",
+            "flags": [
+              "self-updating"
+            ],
+            "preview_image": "https://raw.githubusercontent.com/alfrededison/tizen-ytmod/main/docs/screenshots/cover.png"
           },
           {
             "file": "Zencast.tpk",
