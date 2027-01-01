@@ -84,14 +84,36 @@ namespace Apps2Samsung.Agent
             "org.tizen.", "com.samsung.", "com.sec.", "org.volt.", "com.samsungtv.", "samsung.",
         };
 
+        // Packages of the TV's own software that carry no such prefix and live in the writable part
+        // of the set, so nothing else here tells them from a sideloaded app. Read from the platform's
+        // list of a 2018 set (UA43NU7100, Tizen 4.0, 2027-01-01), where all of them came up as
+        // "not in the TV's list". Since the removal goes on to the package manager when the app
+        // service has no record, offering one of these could take a part of the TV away.
+        private static readonly HashSet<string> OwnPackages = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "adplatform", "aQjWjLsPaO", "NRi6kdBYJ0", "30IKH0OX8U", "WykOS4t4F0", "content-grab-service",
+            "ContentServiceManager", "ise-engine-default-tv", "JGHCDI7ctc", "ewbs-daemon", "hdmicec-service",
+            "lib-ariafw-tv", "rcr-device", "comss", "ise-default-tv", "ug-ttxUG-efl", "ZODRT12q2l",
+        };
+
         /// <summary>
-        /// True for an app that belongs to the TV: an id in the platform's or Samsung's namespace, one
-        /// of the known built-in ids, or files on the read-only part of the set.
+        /// True for an app that belongs to the TV, or that cannot be told from one: an id in the
+        /// platform's or Samsung's namespace, one of the known built-in ids or packages, files on the
+        /// read-only part of the set, an app the platform marks as not shown, or one without an icon.
         /// </summary>
+        /// <remarks>
+        /// The last two are the shape of the TV's own services (on the 2018 set above: 17 of its 19
+        /// own apps were hidden or had no icon; 15 hidden, 10 without an icon). A sideloaded app that a person would want gone has a
+        /// screen and an icon; its hidden service goes with its package.
+        /// </remarks>
         public static bool IsTvOwn(DebugAgentApp app)
         {
             ArgumentNullException.ThrowIfNull(app);
             if (HasOwnPrefix(app.Id) || HasOwnPrefix(app.PackageId))
+                return true;
+            if (OwnPackages.Contains(app.PackageId))
+                return true;
+            if (!app.Show || string.IsNullOrWhiteSpace(app.IconPath))
                 return true;
             if (SamsungSystemApps.All.Any(s => string.Equals(s.AppId, app.Id, StringComparison.OrdinalIgnoreCase)))
                 return true;
