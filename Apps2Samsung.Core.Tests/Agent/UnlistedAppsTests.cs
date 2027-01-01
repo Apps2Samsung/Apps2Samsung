@@ -9,7 +9,7 @@ namespace Apps2Samsung.Tests.Agent;
 public class UnlistedAppsTests
 {
     private static DebugAgentApp Platform(string id, string package, string? icon = null) =>
-        new(id, id, package, "1.0.0", true, icon);
+        new(id, id, package, "1.0.0", true, icon ?? $"/opt/usr/apps/{package}/shared/res/icon.png");
 
     private static InstalledApp Listed(string tizenId, string? appId = null) =>
         new("App", appId, tizenId, "1.0.0", "", true);
@@ -34,6 +34,63 @@ public class UnlistedAppsTests
         var unlisted = UnlistedApps.Find(platform, listed);
 
         Assert.Equal(new[] { "StremioOrg.Origin" }, unlisted.Select(a => a.Id));
+    }
+
+    // The platform's list of a 2018 set (UA43NU7100, Tizen 4.0) on 2027-01-01, as the toolbox logged
+    // it: 23 apps the TV's own list leaves out, four of them sideloaded. The other 19 are parts of
+    // the TV in the writable area, and the removal would go on to the package manager for them.
+    [Fact]
+    public void Find_OnARealSetsList_OffersTheSideloadedAppsOnly()
+    {
+        static DebugAgentApp Row(string id, string package, bool show, string? icon) => new(id, id, package, "1.0.0", show, icon);
+        static string Res(string package, string file) => $"/opt/usr/apps/{package}/shared/res/{file}";
+        var platform = new[]
+        {
+            Row("adplatform.ADPlayer", "adplatform", false, Res("adplatform", "adplatform.ADPlayer.png")),
+            Row("io.github.viren070.aiostreams", "io.github.viren070.aiostreams", true, Res("io.github.viren070.aiostreams", "icon.png")),
+            Row("aQjWjLsPaO.MultiScreenWebLauncher", "aQjWjLsPaO", false, Res("aQjWjLsPaO", "aQjWjLsPaO.MultiScreenWebLauncher.png")),
+            Row("NRi6kdBYJ0.AirPlayWebApp", "NRi6kdBYJ0", false, Res("NRi6kdBYJ0", "NRi6kdBYJ0.AirPlayWebApp.png")),
+            Row("30IKH0OX8U.tilesservice", "30IKH0OX8U", true, Res("30IKH0OX8U", "30IKH0OX8U.tilesservice.png")),
+            Row("30IKH0OX8U.cwservice", "30IKH0OX8U", true, Res("30IKH0OX8U", "30IKH0OX8U.cwservice.png")),
+            Row("30IKH0OX8U.TestBGService", "30IKH0OX8U", false, Res("30IKH0OX8U", "30IKH0OX8U.TestBGService.png")),
+            Row("WykOS4t4F0.cmsWebApp", "WykOS4t4F0", false, Res("WykOS4t4F0", "WykOS4t4F0.cmsWebApp.png")),
+            Row("content-grab-service", "content-grab-service", false, null),
+            Row("ContentServiceManager", "ContentServiceManager", false, null),
+            Row("d75857a5-4148-4745-89e2-1da7ddaf7999", "ise-engine-default-tv", false, null),
+            Row("JGHCDI7ctc.SmartTV", "JGHCDI7ctc", false, Res("JGHCDI7ctc", "JGHCDI7ctc.SmartTV.png")),
+            Row("ewbs-daemon", "ewbs-daemon", true, null),
+            Row("hdmicec-service", "hdmicec-service", false, null),
+            Row("lib-ariafw-tv", "lib-ariafw-tv", false, null),
+            Row("NuvioTV002.Nuvio", "NuvioTV002.Nuvio", true, Res("NuvioTV002.Nuvio", "NuvioTpk40.png")),
+            Row("BtrOrigin1.StremioOrigin", "BtrOrigin1", true, Res("BtrOrigin1", "Origin.png")),
+            Row("rcr-device", "rcr-device", false, null),
+            Row("comss", "comss", false, null),
+            Row("StrOrigTV1.StremioOrigin", "StrOrigTV1", true, Res("StrOrigTV1", "StremioOriginTile.png")),
+            Row("ise-default-tv", "ise-default-tv", false, null),
+            Row("ug-ttxUG-efl", "ug-ttxUG-efl", true, null),
+            Row("ZODRT12q2l.WebAccountExtension", "ZODRT12q2l", false, Res("ZODRT12q2l", "ZODRT12q2l.WebAccountExtension.png")),
+        };
+
+        var unlisted = UnlistedApps.Find(platform, Array.Empty<InstalledApp>());
+
+        Assert.Equal(
+            new[] { "io.github.viren070.aiostreams", "NuvioTV002.Nuvio", "BtrOrigin1.StremioOrigin", "StrOrigTV1.StremioOrigin" },
+            unlisted.Select(a => a.Id));
+    }
+
+    [Theory]
+    [InlineData("30IKH0OX8U.tilesservice", "30IKH0OX8U", true, "/opt/usr/apps/30IKH0OX8U/shared/res/30IKH0OX8U.tilesservice.png")] // a known package of the TV
+    [InlineData("Some.Service", "SomePkg001", false, "/opt/usr/apps/SomePkg001/shared/res/icon.png")] // hidden
+    [InlineData("some-daemon", "some-daemon", true, null)] // no icon
+    public async Task Remove_RefusesWhatCannotBeToldFromTheTvsOwn(string id, string package, bool show, string? icon)
+    {
+        var tv = new FakeTv();
+        var app = new DebugAgentApp(id, id, package, "1.0.0", show, icon);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => UnlistedApps.RemoveAsync(tv, "192.168.1.8", app,
+            _ => Task.FromResult<IReadOnlyList<DebugAgentApp>>(new[] { app }), settle: TimeSpan.Zero));
+
+        Assert.Empty(tv.Asked);
     }
 
     [Fact]
