@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:11:42.7074556+00:00",
+  "generatedAt": "2027-01-01T08:05:35.0982798+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,27 +3269,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1444",
+      "latestTag": "community-1445",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506223505",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506252625",
           "name": "Tizen Community",
-          "tag_name": "community-1444",
-          "published_at": "2027-01-01T07:11:09Z",
+          "tag_name": "community-1445",
+          "published_at": "2027-01-01T07:57:13Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "AniUltimatiumLite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1444/AniUltimatiumLite.wgt",
-              "size": 428208,
-              "digest": "sha256:aafae478e77ab4e0dbffd9d71c0712271e3f56cfc0e900d2f500d1ed48dccc21",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/AniUltimatiumLite.wgt",
+              "size": 431406,
+              "digest": "sha256:6f6a024c32bccdb0028494e7f8729c81c8a0e1190c4aaa86fc4b8a6bd45ff1b6",
               "package_version": "2.19.0",
               "app_id": "AnUltLite1.AniUltimatiumLite",
               "package_id": "AnUltLite1",
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
               "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
+            },
+            {
+              "name": "PcModeButton.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/PcModeButton.wgt",
+              "size": 13515,
+              "digest": "sha256:9fac55912f67c46eb7a8b3b815f33d6d6e0302347396d2ea4c6cdaaf27fb45d3",
+              "package_version": "1.0.0",
+              "app_id": "PcModeBtn1.PcModeButton",
+              "package_id": "PcModeBtn1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4e38851304c89dec73e898d0ba85613e0e7b8cb569f1360cbf732a335e035771.png",
+              "icon_digest": "sha256:4e38851304c89dec73e898d0ba85613e0e7b8cb569f1360cbf732a335e035771"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -7135,7 +7147,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1444/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/catalog.json"
         }
       ],
       "catalog": {
@@ -7434,9 +7446,9 @@
             "package_id": "AnUltLite1",
             "required_version": "2.3",
             "added": "2026-10-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1444/AniUltimatiumLite.wgt",
-            "size": 428208,
-            "sha256": "aafae478e77ab4e0dbffd9d71c0712271e3f56cfc0e900d2f500d1ed48dccc21"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/AniUltimatiumLite.wgt",
+            "size": 431406,
+            "sha256": "6f6a024c32bccdb0028494e7f8729c81c8a0e1190c4aaa86fc4b8a6bd45ff1b6"
           },
           {
             "file": "Apex-TV.wgt",
@@ -10592,6 +10604,24 @@
             "size": 75677,
             "sha256": "0dffca5620214e504caea688ce67af6769102b9d434603303f1c3e56e1021ff5",
             "preview_image": "https://raw.githubusercontent.com/Romman-Apps/panorama-tv-samsung/main/docs/screenshot.png"
+          },
+          {
+            "file": "PcModeButton.wgt",
+            "name": "PC Mode Button",
+            "description": "Makes the remote\u0027s Samsung TV Plus button switch to the computer on your HDMI input instead. TV Plus can\u0027t be watched while installed. Made for a 2025 Smart Monitor M7. No root.",
+            "category": "tools",
+            "variant": "PcModeButton",
+            "repo": "Pranay-a-1/tizen-pc-mode-button",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "PcModeBtn1.PcModeButton",
+            "package_id": "PcModeBtn1",
+            "required_version": "3.0",
+            "added": "2027-01-01",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1445/PcModeButton.wgt",
+            "size": 13515,
+            "sha256": "9fac55912f67c46eb7a8b3b815f33d6d6e0302347396d2ea4c6cdaaf27fb45d3",
+            "cert_level": "partner"
           },
           {
             "file": "pelagica-tizen.wgt",
