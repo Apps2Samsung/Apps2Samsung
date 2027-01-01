@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T23:58:10.2318421+00:00",
+  "generatedAt": "2027-01-01T01:58:34.4547961+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,39 +3269,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1440",
+      "latestTag": "community-1441",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/505951518",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506031164",
           "name": "Tizen Community",
-          "tag_name": "community-1440",
-          "published_at": "2026-12-31T23:57:28Z",
+          "tag_name": "community-1441",
+          "published_at": "2027-01-01T01:57:48Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Lumora-TV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/Lumora-TV.wgt",
-              "size": 3053990,
-              "digest": "sha256:a3216e1b3c1be79b8bf90d92d334f8cfae443e367c1d7f322353ea2c72b71738",
-              "package_version": "5.2.10",
-              "app_id": "LumoraTV12.Lumora",
-              "package_id": "LumoraTV12",
+              "name": "Tmsa7-Player-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1441/Tmsa7-Player-samsung.wgt",
+              "size": 278445,
+              "digest": "sha256:b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
+              "package_version": "1.7.35",
+              "app_id": "T7Player01.Player",
+              "package_id": "T7Player01",
               "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
-              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
-            },
-            {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
+              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4787,6 +4775,18 @@
               "icon_digest": "sha256:4d450ff564d2b85fdac1f2a4a3dba4d0fefe38c2e6ca99e77750474910dc95bd"
             },
             {
+              "name": "Lumora-TV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/Lumora-TV.wgt",
+              "size": 3053990,
+              "digest": "sha256:a3216e1b3c1be79b8bf90d92d334f8cfae443e367c1d7f322353ea2c72b71738",
+              "package_version": "5.2.10",
+              "app_id": "LumoraTV12.Lumora",
+              "package_id": "LumoraTV12",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633.png",
+              "icon_digest": "sha256:89509653dc5366d426a1ca1d87e6248d10ea975fb6a66834bce9ba07d3fd0633"
+            },
+            {
               "name": "MaccaTV-2.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/MaccaTV-2.wgt",
               "size": 441106,
@@ -5605,6 +5605,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
+            },
+            {
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -6595,18 +6607,6 @@
               "icon_digest": "sha256:67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94"
             },
             {
-              "name": "Tmsa7-Player-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1433/Tmsa7-Player-samsung.wgt",
-              "size": 275192,
-              "digest": "sha256:93ed2492ced126209d3fc035d9c1af4b40155c874385431d8b70503a7630349c",
-              "package_version": "1.7.34",
-              "app_id": "T7Player01.Player",
-              "package_id": "T7Player01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
-              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
-            },
-            {
               "name": "TorrStream.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TorrStream.wgt",
               "size": 297391,
@@ -7135,7 +7135,7 @@
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1440/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1441/catalog.json"
         }
       ],
       "catalog": {
@@ -12714,14 +12714,14 @@
             "variant": "Tmsa7-Player-samsung",
             "repo": "Khaldoun96/Tmsa7-Player-Releases",
             "host": "github",
-            "version": "1.7.34",
+            "version": "1.7.35",
             "app_id": "T7Player01.Player",
             "package_id": "T7Player01",
             "required_version": "5.0",
             "added": "2026-12-31",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1433/Tmsa7-Player-samsung.wgt",
-            "size": 275192,
-            "sha256": "93ed2492ced126209d3fc035d9c1af4b40155c874385431d8b70503a7630349c",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1441/Tmsa7-Player-samsung.wgt",
+            "size": 278445,
+            "sha256": "b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
             "flags": [
               "closed-source"
             ]
