@@ -83,6 +83,10 @@ public partial class InstallProgressPage : ContentPage
 		Bar.ProgressColor = DesignTheme.ColorOf("Bad");
 		CancelBtn.IsVisible = false;
 		CloseBtn.IsVisible = true;
+		// What went wrong is in the log: show it without a tap, and offer the debug log for a report.
+		LogCard.IsVisible = true;
+		LogBtn.Text = L10n.Get("lblHideLog");
+		ShareLogBtn.IsVisible = true;
 	}
 
 	/// <summary>Closes the sheet if it is still the page on top (the user may have swiped it away).</summary>
@@ -110,6 +114,8 @@ public partial class InstallProgressPage : ContentPage
 		LogCard.IsVisible = !LogCard.IsVisible;
 		LogBtn.Text = L10n.Get(LogCard.IsVisible ? "lblHideLog" : "lblShowLog");
 	}
+
+	private async void OnShareLogClicked(object? sender, EventArgs e) => await DebugLogShare.ShareAsync(this);
 
 	private void OnCancelClicked(object? sender, EventArgs e)
 	{

@@ -64,7 +64,7 @@ Console.CancelKeyPress += (_, e) =>
 await using var services = new CliServices(options);
 try
 {
-    return await Dispatch.RunAsync(services, cancel.Token);
+    return LogAfterFailure(await Dispatch.RunAsync(services, cancel.Token));
 }
 catch (OperationCanceledException) when (cancel.IsCancellationRequested)
 {
@@ -75,5 +75,16 @@ catch (OperationCanceledException) when (cancel.IsCancellationRequested)
 }
 catch (Exception ex)
 {
+    // Its text already points at the session log.
     return services.Out.Fail(Dispatch.Unexpected(ex, options));
+}
+
+// A command that failed says where this run's log is (stderr), so a report can carry it without a
+// look for the folder. Not after a usage error or a stop, and not in the menu, which has its own
+// log screen.
+int LogAfterFailure(int exitCode)
+{
+    if (exitCode == Output.Failed && options.Command != "menu" && Apps2Samsung.Cli.CliLog.Current is { } log)
+        services.Out.Notice($"The log of this run: {log}");
+    return exitCode;
 }

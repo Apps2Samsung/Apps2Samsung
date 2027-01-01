@@ -9,7 +9,7 @@
     <!-- The install progress sheet (#755): the app and the TV, a bar with "Step n of 5", the numbered
          steps (done ticked, the current one in accent with what it is doing right now), and Show log
          for the full transcript. Cancel is there until the TV starts installing; on a failure the
-         current step turns red and Close appears. -->
+         current step turns red, the log opens by itself, and Close and Share debug log appear. -->
     <ScrollView>
         <VerticalStackLayout Padding="16,8,16,24" Spacing="14">
             <BoxView WidthRequest="36" HeightRequest="5" CornerRadius="3" HorizontalOptions="Center"
@@ -53,6 +53,10 @@
                 <Button x:Name="CloseBtn" Grid.Column="1" Text="{l:Localize btn_Close}" Style="{StaticResource PlainButton}"
                         CornerRadius="12" HeightRequest="48" IsVisible="False" Clicked="OnCloseClicked" />
             </Grid>
+
+            <!-- Only after a failure: the whole session's debug log to the share sheet, for a report. -->
+            <Button x:Name="ShareLogBtn" IsVisible="False" Text="{l:Localize lblShareDebugLog}" Style="{StaticResource SoftButton}"
+                    CornerRadius="12" HeightRequest="48" Clicked="OnShareLogClicked" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
