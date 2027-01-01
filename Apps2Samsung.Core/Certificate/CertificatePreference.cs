@@ -34,6 +34,21 @@ namespace Apps2Samsung.Certificate
                 : CertificatePrivilegeLevel.Public;
 
         /// <summary>
+        /// True when an install is the stock Jellyfin build going to a TV newer than the push
+        /// installs and older than the Tizen that insists on a Samsung certificate, with no server
+        /// address patched in and no fresh certificate asked for. That build is made with the
+        /// shipped certificate and is signed with it again, whatever the certificate settings say
+        /// and whatever else the install changes in it (a new package id, an icon), so a TV that
+        /// already has it keeps seeing the same author (#1148, #1149).
+        /// </summary>
+        public static bool StockBuildKeepsShippedCertificate(Version tizenVersion, string packageFileName, bool serverConfigured, bool forceLogin) =>
+            tizenVersion > new Version(Apps2Samsung.Helpers.Core.Constants.TizenVersions.PushInstallMax) &&
+            tizenVersion < new Version(Apps2Samsung.Helpers.Core.Constants.TizenVersions.CertificateRequired) &&
+            !serverConfigured &&
+            !forceLogin &&
+            packageFileName.Contains(Apps2Samsung.Helpers.Core.Constants.AppIdentifiers.JellyfinAppName, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
         /// True when an install may sign with the shipped certificate instead of a Samsung one: the TV
         /// is newer than the push installs and older than the Tizen that insists on a Samsung
         /// certificate, and the install signs as Public. The shipped certificate is Public only, so

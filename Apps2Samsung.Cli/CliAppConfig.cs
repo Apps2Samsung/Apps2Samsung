@@ -6,9 +6,10 @@ namespace Apps2Samsung.Cli;
 /// <summary>
 /// The shared settings contract, filled from command-line flags for one run. The CLI persists
 /// nothing of its own: the package patchers that need a configured server or account (Jellyfin,
-/// ImmiTV, Camera PiP, TVApp channels, custom icons) stay off here, and a community package's
-/// <c>user_settings</c> come in through <c>--set key=value</c>. The package-id renames live in the
-/// desktop's settings.json (<see cref="DesktopSettings"/>), shared with the desktop app.
+/// ImmiTV, Camera PiP, TVApp channels) stay off here, and a community package's
+/// <c>user_settings</c> come in through <c>--set key=value</c>. The package-id renames and the
+/// custom app icons (`icons`) live in the desktop's settings.json (<see cref="DesktopSettings"/>),
+/// shared with the desktop app.
 /// </summary>
 public sealed class CliAppConfig : IAppConfig
 {
@@ -34,8 +35,17 @@ public sealed class CliAppConfig : IAppConfig
     public string ManualDuids { get; set; } = string.Empty;
     public string CertificateStorePath => CliPaths.CertificateStore;
 
-    public string CustomAppIconsJson { get; set; } = string.Empty;
-    public string CustomAppTitlesJson { get; set; } = string.Empty;
+    // The desktop's own maps (Settings > App icons): `icons set` writes the first, the second is read only.
+    public string CustomAppIconsJson
+    {
+        get => _desktop.CustomAppIconsJson;
+        set => _desktop.CustomAppIconsJson = value ?? string.Empty;
+    }
+    public string CustomAppTitlesJson
+    {
+        get => _desktop.CustomAppTitlesJson;
+        set { }
+    }
     public string TvAppChannelsJson { get; set; } = string.Empty;
     public string AppUserSettingsJson { get; set; } = string.Empty;
 

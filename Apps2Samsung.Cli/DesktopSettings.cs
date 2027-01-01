@@ -14,6 +14,7 @@ public sealed class DesktopSettings
 {
     private const string RenamesKey = "PackageIdRenamesJson";
     private const string UserSourcesKey = "UserSourcesJson";
+    private const string PluginsKey = "PluginsJson";
     private const string InstalledVariantsKey = "InstalledVariantsJson";
 
     private readonly string _path;
@@ -27,6 +28,13 @@ public sealed class DesktopSettings
 
     /// <summary>The adapter IP picked in Settings, empty for "automatic".</summary>
     public string LocalIp => Get("LocalIp");
+
+    /// <summary>The name of the network card picked in the desktop's Settings (Advanced); see <see cref="LocalIpPicked"/>.</summary>
+    public string SavedNetworkInterfaceName => Get("SavedNetworkInterfaceName");
+
+    /// <summary>True: that card was picked. False: automatic. Null: a settings file from before the
+    /// choice existed (Core <c>NetworkCardChoice</c> then tells from the card's place in the list).</summary>
+    public bool? LocalIpPicked => Root["LocalIpPicked"] is JsonValue v && v.TryGetValue<bool>(out var picked) ? picked : null;
 
     /// <summary>The extra IP the desktop folds into its scan.</summary>
     public string UserCustomIp => Get("UserCustomIP");
@@ -57,6 +65,13 @@ public sealed class DesktopSettings
     /// --tizen-cert or --samsung-cert.</summary>
     public string CertificateKind => Apps2Samsung.Certificate.CertificateKind.Normalize(Get("CertificateKind"));
 
+    /// <summary>The GitHub token of Settings > Advanced, also where `login` keeps its sign-in (#1192).</summary>
+    public string GitHubToken
+    {
+        get => Get("GitHubToken");
+        set => Set("GitHubToken", value ?? string.Empty, "the GitHub sign-in");
+    }
+
     public string PackageIdRenamesJson
     {
         get => Get(RenamesKey);
@@ -79,12 +94,39 @@ public sealed class DesktopSettings
         set => Set(UserSourcesKey, value ?? string.Empty, "the source");
     }
 
+    /// <summary>The plugins added by address and the switches (Core <c>StorePluginSettings</c>), the
+    /// desktop's list: a plugin turned off here is off there and the other way round.</summary>
+    public string PluginsJson
+    {
+        get => Get(PluginsKey);
+        set => Set(PluginsKey, value ?? string.Empty, "the plugin");
+    }
+
+    /// <summary>The launcher icon chosen per app (Core <c>CustomIconPackagePatcher</c>): the desktop's
+    /// map of Settings > App icons, so an icon set by `icons set` shows there and the other way round.</summary>
+    public string CustomAppIconsJson
+    {
+        get => Get("CustomAppIconsJson");
+        set => Set("CustomAppIconsJson", value ?? string.Empty, "the app icon");
+    }
+
+    /// <summary>The launcher title chosen per app in the desktop's Settings > App icons; an install from here applies it too.</summary>
+    public string CustomAppTitlesJson => Get("CustomAppTitlesJson");
+
     /// <summary>The desktop's "Include beta updates" (Settings): the CLI's `self-update` follows the
     /// same releases and `--channel` sets it. Null when nothing chose yet (no desktop on this device).</summary>
     public bool? IncludeBetaUpdates
     {
         get => Root["IncludeBetaUpdates"] is JsonValue v && v.TryGetValue<bool>(out var beta) ? beta : null;
         set => Set("IncludeBetaUpdates", JsonValue.Create(value ?? false), "the update channel");
+    }
+
+    /// <summary>The desktop's Settings > Backup switch (#1280): false stops the certificate backups
+    /// that are otherwise written by themselves. On when nothing chose yet.</summary>
+    public bool AutomaticCertificateBackups
+    {
+        get => Root["AutomaticCertificateBackups"] is not JsonValue v || !v.TryGetValue<bool>(out var on) || on;
+        set => Set("AutomaticCertificateBackups", JsonValue.Create(value), "the automatic backup setting");
     }
 
     private void Set(string key, string value, string what) => Set(key, JsonValue.Create(value), what);

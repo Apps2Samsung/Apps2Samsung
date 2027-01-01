@@ -18,11 +18,15 @@ public static class MobileSettings
 	private const string KeyShowAllJf = "show_all_jellyfin_versions";
 	private const string KeyShowAdult = "show_adult_apps";
 	private const string KeyShowRoot = "show_root_apps";
+	private const string KeyShowBeta = "show_beta_versions";
 	private const string KeyShowClosedSource = "show_closed_source_apps";
 	private const string KeyUserSources = "user_sources_json";
+	private const string KeyPlugins = "plugins_json";
 	private const string KeyInstalledOrder = "installed_apps_order";
 	private const string KeyManualDuids = "manual_duids";
 	private const string KeySkipDevModeChecks = "skip_devmode_checks";
+	private const string KeyInstallToUsb = "install_to_usb";
+	private const string KeyAutomaticCertificateBackups = "automatic_certificate_backups";
 	private const string KeyTvAppChannels = "tvapp_channels_json";
 	private const string KeyImmiTvServerUrl = "immitv_server_url";
 	private const string KeyImmiTvEmail = "immitv_email";
@@ -84,6 +88,13 @@ public static class MobileSettings
 		set => Preferences.Set(KeyShowRoot, value);
 	}
 
+	/// <summary>Offer the beta version of the apps that have one (#1191); off by default. Stable stays the preselected choice.</summary>
+	public static bool ShowBetaVersions
+	{
+		get => Preferences.Get(KeyShowBeta, false);
+		set => Preferences.Set(KeyShowBeta, value);
+	}
+
 	/// <summary>List the catalog files flagged closed-source (#1016); on by default. Off, a grouped app keeps its open-source variants.</summary>
 	public static bool ShowClosedSourceApps
 	{
@@ -97,6 +108,14 @@ public static class MobileSettings
 	{
 		get => Preferences.Get(KeyUserSources, string.Empty);
 		set => Preferences.Set(KeyUserSources, value ?? string.Empty);
+	}
+
+	/// <summary>Plugins (TV-Store#206): the ones added by address and the switches, Core
+	/// <c>StorePluginSettings</c> as JSON.</summary>
+	public static string PluginsJson
+	{
+		get => Preferences.Get(KeyPlugins, string.Empty);
+		set => Preferences.Set(KeyPlugins, value ?? string.Empty);
 	}
 
 	/// <summary>How On the TV orders the apps (#888); largest first until the user picks another.</summary>
@@ -122,6 +141,14 @@ public static class MobileSettings
 	{
 		get => Preferences.Get("include_beta_updates", true);
 		set => Preferences.Set("include_beta_updates", value);
+	}
+
+	/// <summary>Android: draw the app in the phone's own look (Material You colours, system font,
+	/// Material 3 lists and top bars) instead of the app's design (#1210); off by default.</summary>
+	public static bool UseSystemTheme
+	{
+		get => Preferences.Get("use_system_theme", false);
+		set => Preferences.Set("use_system_theme", value);
 	}
 
 	/// <summary>Force a fresh Samsung login + certificate even when a reusable one exists (desktop:
@@ -222,6 +249,22 @@ public static class MobileSettings
 	{
 		get => Preferences.Get(KeySkipDevModeChecks, false);
 		set => Preferences.Set(KeySkipDevModeChecks, value);
+	}
+
+	/// <summary>Settings > Backup > Back up certificates automatically (#1280). On by default; off
+	/// stops the copies Core otherwise writes by itself for every new, renewed or imported certificate.</summary>
+	public static bool AutomaticCertificateBackups
+	{
+		get => Preferences.Get(KeyAutomaticCertificateBackups, true);
+		set => Preferences.Set(KeyAutomaticCertificateBackups, value);
+	}
+
+	/// <summary>An experiment (#1275): Install puts a .wgt on a USB drive plugged into the TV, through
+	/// TV-Store on the TV, instead of on the TV's own storage. Off by default.</summary>
+	public static bool InstallToUsb
+	{
+		get => Preferences.Get(KeyInstallToUsb, false);
+		set => Preferences.Set(KeyInstallToUsb, value);
 	}
 
 	// SecureStorage is async; cache secrets so callers on the request path can read them synchronously.

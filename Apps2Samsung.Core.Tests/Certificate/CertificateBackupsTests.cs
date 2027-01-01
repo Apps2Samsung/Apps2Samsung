@@ -171,4 +171,35 @@ public sealed class CertificateBackupsTests : IDisposable
             CertificateBackups.Reset();
         }
     }
+
+    // The switch (#1280): off writes nothing by itself, the status still says what is in no backup,
+    // and Back up now still works.
+    [Fact]
+    public void Changed_WritesNothing_WhenAutomaticIsOff()
+    {
+        var dir = Path.Combine(Store, "Jelly2Sams - Public");
+        Directory.CreateDirectory(dir);
+        File.WriteAllBytes(Path.Combine(dir, "author.p12"), Pkcs12("CN=Jelly2Sams", "pw"));
+        File.WriteAllBytes(Path.Combine(dir, "distributor.p12"), Pkcs12("CN=TizenSDK", "pw"));
+        File.WriteAllText(Path.Combine(dir, "password.txt"), "pw");
+
+        CertificateBackups.Configure(Store, Index, Target);
+        try
+        {
+            CertificateBackups.Automatic = false;
+            CertificateBackups.Changed();
+            Assert.False(Directory.Exists(Folder) && Directory.GetFiles(Folder).Length > 0);
+            Assert.False(CertificateBackups.Status()!.AllBackedUp);
+
+            Assert.NotNull(CertificateBackups.BackUpNow());
+            Assert.True(CertificateBackups.Status()!.AllBackedUp);
+
+            CertificateBackups.Reset();
+            Assert.True(CertificateBackups.Automatic);
+        }
+        finally
+        {
+            CertificateBackups.Reset();
+        }
+    }
 }

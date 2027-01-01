@@ -1,13 +1,32 @@
+/* Colours follow Apps2Samsung.Core/Design/DesignTokens.cs, like the home page. */
 :root {
-  color-scheme: dark;
-  --bg: #101212;
-  --surface: #1b1e1d;
-  --surface2: #252a28;
-  --field: #143b34;
-  --text: #f0f3ef;
-  --muted: #a9b3ae;
-  --accent: #37ddbd;
-  --warn: #ffc56b;
+  color-scheme: light dark;
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface2: #f7f7fa;
+  --text: #1c1c1e;
+  --muted: #6c6c70;
+  --hair: rgba(60, 60, 67, 0.18);
+  --fill: rgba(118, 118, 128, 0.12);
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --on-accent: #ffffff;
+  --warn: #c77700;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface2: #2c2c2e;
+    --text: #f2f2f7;
+    --muted: #98989f;
+    --hair: rgba(84, 84, 88, 0.55);
+    --fill: rgba(118, 118, 128, 0.24);
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.18);
+    --on-accent: #042f2e;
+    --warn: #f0a020;
+  }
 }
 * {
   box-sizing: border-box;
@@ -78,7 +97,7 @@ p {
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: var(--field);
+  background: var(--accent-soft);
   color: var(--accent);
   display: flex;
   align-items: center;
@@ -88,7 +107,7 @@ p {
 }
 code {
   font: 14px/1.5 Consolas, ui-monospace, monospace;
-  background: var(--field);
+  background: var(--fill);
   border-radius: 8px;
   padding: 8px 12px;
   overflow-wrap: anywhere;
@@ -112,7 +131,7 @@ code {
   height: 22px;
   border-radius: 50%;
   background: var(--warn);
-  color: var(--bg);
+  color: var(--surface);
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -122,7 +141,7 @@ hr {
   width: 100%;
   border: 0;
   height: 1px;
-  background: var(--surface2);
+  background: var(--hair);
   margin: 8px 0;
 }
 .fallback {
@@ -150,7 +169,7 @@ hr {
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--surface);
-  border: 1px solid var(--surface2);
+  border: 1px solid var(--hair);
   color: var(--text);
   text-decoration: none;
   font: inherit;
@@ -160,6 +179,6 @@ hr {
 .button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-weight: 700;
 }

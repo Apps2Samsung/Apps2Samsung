@@ -90,7 +90,7 @@
                                 </HorizontalStackLayout>
                             </VerticalStackLayout>
                             <Button Grid.Column="2" x:Name="CheckUpdatesBtn" Text="{l:Localize lblCheck}" Style="{StaticResource SoftButton}"
-                                    CornerRadius="16" HeightRequest="32" MinimumHeightRequest="32" Padding="14,0" FontSize="14"
+                                    CornerRadius="20" HeightRequest="40" MinimumHeightRequest="40" Padding="14,0" FontSize="14"
                                     VerticalOptions="Center" Clicked="OnCheckUpdatesClicked" />
                         </Grid>
                         <BoxView Style="{StaticResource RowDivider}" />
@@ -103,6 +103,18 @@
                                     VerticalOptions="Center" Toggled="OnBetaToggled" />
                         </Grid>
                     </VerticalStackLayout>
+                </Border>
+
+                <!-- Android: the app in the phone's own look (#1210); iOS has nothing to choose -->
+                <Border Style="{StaticResource Card}" IsVisible="{OnPlatform Default=False, Android=True}">
+                    <Grid Style="{StaticResource SettingRow}">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{l:Localize lblUseSystemTheme}" FontSize="16" />
+                            <Label Style="{StaticResource RowHint}" Text="{l:Localize hintUseSystemTheme}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" x:Name="SystemThemeSwitch" OnColor="{DynamicResource AccentColor}"
+                                VerticalOptions="Center" Toggled="OnSystemThemeToggled" />
+                    </Grid>
                 </Border>
 
                 <!-- what the app does -->
@@ -132,6 +144,21 @@
                             <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
                                 <Label Text="{l:Localize lblAppCustomization}" FontSize="16" />
                                 <Label Text="{l:Localize hintSettingsApps}" Style="{StaticResource HubSummary}" />
+                            </VerticalStackLayout>
+                            <shapes:Path Grid.Column="2" Style="{StaticResource Chevron}" Data="M1,1 L7,6.5 L1,12" />
+                        </Grid>
+                        <BoxView Style="{StaticResource HubDivider}" />
+                        <!-- Plugins (TV-Store#206): the spaces made by their makers, each with its switch -->
+                        <Grid Style="{StaticResource HubRow}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPluginsTapped" />
+                            </Grid.GestureRecognizers>
+                            <Border Style="{StaticResource HubTile}" BackgroundColor="{DynamicResource TileIptvColor}">
+                                <shapes:Path Style="{StaticResource HubIcon}" Data="M9,3 L9,7 M15,3 L15,7 M6,7 L18,7 L18,12 A6,6 0 0 1 6,12 Z M12,18 L12,21" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                <Label Text="{l:Localize lblPlugins}" FontSize="16" />
+                                <Label Text="{l:Localize summaryPlugins}" Style="{StaticResource HubSummary}" />
                             </VerticalStackLayout>
                             <shapes:Path Grid.Column="2" Style="{StaticResource Chevron}" Data="M1,1 L7,6.5 L1,12" />
                         </Grid>

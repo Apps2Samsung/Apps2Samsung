@@ -14,6 +14,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -22,8 +24,10 @@ namespace Apps2Samsung.Helpers.Core
     public class PackageHelper(
         ITizenInstallerService tizenInstaller,
         IDialogService dialogService,
-        INetworkService networkService)
+        INetworkService networkService,
+        Apps2Samsung.Interfaces.ISdbEngine? sdbEngine = null)
     {
+        private readonly Apps2Samsung.Interfaces.ISdbEngine? _sdbEngine = sdbEngine;
         private readonly ITizenInstallerService _tizenInstaller = tizenInstaller;
         private readonly IDialogService _dialogService = dialogService;
         private readonly INetworkService _networkService = networkService;
@@ -78,11 +82,14 @@ namespace Apps2Samsung.Helpers.Core
                 return null;
             }
         }
+        /// <param name="recordedInstallUtc">When this app last installed this catalog file on this TV
+        /// (InstalledAppUpdates.RecordedInstallOf): an update then lands on the copy the TV has, also
+        /// when that copy sits under another file's package id.</param>
         /// <param name="catalogKey">The catalog entry the package is from (PackageIdCollisions.CatalogKey), which a
         /// colliding package's new id is derived from (#1028); null for a picked file.</param>
         /// <param name="reportFailure">Update all (#1067): no Installation complete window, and a failure goes here
         /// instead of an error dialog, so the run goes on to the next app. Questions (Developer Mode, removing a copy) still ask.</param>
-        public async Task<bool> InstallPackageAsync(string? packagePath, NetworkDevice selectedDevice, CancellationToken cancellationToken, ProgressCallback? progress = null, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null, string? catalogKey = null, Action<string>? reportFailure = null)
+        public async Task<bool> InstallPackageAsync(string? packagePath, NetworkDevice selectedDevice, CancellationToken cancellationToken, ProgressCallback? progress = null, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null, string? catalogKey = null, Action<string>? reportFailure = null, DateTimeOffset? recordedInstallUtc = null)
         {
             if (string.IsNullOrEmpty(packagePath) || !File.Exists(packagePath))
             {
@@ -100,6 +107,53 @@ namespace Apps2Samsung.Helpers.Core
 
             ClearInstallFailure();
 
+            // The USB drive (#1275): with the switch on, no install picks a place by itself (Core
+            // UsbInstallQuestion). A .wgt is asked about every time; a package that cannot go on a
+            // drive says so before it installs. Only TV-Store on the TV can install on a drive, and
+            // it needs nothing of the developer connection, so this goes before those checks.
+            var usbAppName = Path.GetFileNameWithoutExtension(packagePath);
+            var usbTvTizen = await UsbInstallQuestion.TvTizenAsync(AppSettings.Default.InstallToUsb, packagePath, _sdbEngine, selectedDevice!.IpAddress);
+            switch (UsbInstallQuestion.For(AppSettings.Default.InstallToUsb, packagePath, usbTvTizen))
+            {
+                case UsbInstallQuestionKind.AskWhere:
+                    var onUsb = await _dialogService.ShowChoiceAsync(
+                        string.Format("usbAskWhereTitle".Localized(), usbAppName),
+                        "usbAskWhereBody".Localized(),
+                        "usbAskWhereUsb".Localized(),
+                        "usbAskWhereTv".Localized(),
+                        "lblCancel".Localized());
+                    if (onUsb is null)
+                    {
+                        progress?.Invoke("statusInstallCancelled".Localized());
+                        return false;
+                    }
+                    if (onUsb == true)
+                        return await InstallToUsbAsync(packagePath, selectedDevice!.IpAddress!, progress, cancellationToken);
+                    break;
+                case UsbInstallQuestionKind.TvStorageOnly:
+                    if (!await _dialogService.ShowConfirmationAsync(
+                            string.Format("usbTvOnlyTitle".Localized(), usbAppName),
+                            string.Format("usbTvOnlyBody".Localized(), usbAppName),
+                            "keyContinue".Localized(),
+                            "lblCancel".Localized()))
+                    {
+                        progress?.Invoke("statusInstallCancelled".Localized());
+                        return false;
+                    }
+                    break;
+                case UsbInstallQuestionKind.TpkNeedsNewerTv:
+                    if (!await _dialogService.ShowConfirmationAsync(
+                            string.Format("usbTvOnlyTitle".Localized(), usbAppName),
+                            string.Format("usbTpkOldBody".Localized(), usbAppName, usbTvTizen),
+                            "keyContinue".Localized(),
+                            "lblCancel".Localized()))
+                    {
+                        progress?.Invoke("statusInstallCancelled".Localized());
+                        return false;
+                    }
+                    break;
+            }
+
             // The device list is a scan snapshot; re-read the TV's Developer-Mode fields now so a
             // Developer-Mode IP corrected on the TV since the scan isn't still flagged as a mismatch.
             await TizenDeveloperInfo.RefreshAsync(_networkService, selectedDevice, cancellationToken);
@@ -113,7 +167,7 @@ namespace Apps2Samsung.Helpers.Core
                 new InstallGuardOptions
                 {
                     LocalIps = localIps,
-                    ConfiguredLocalIp = AppSettings.Default.LocalIp,
+                    ConfiguredLocalIp = PreferredLocalIp(selectedDevice.IpAddress),
                     ReversedIpReading = AppSettings.Default.RTLReading,
                     SkipDevModeChecks = AppSettings.Default.SkipDevModeChecks,
                 },
@@ -187,7 +241,8 @@ namespace Apps2Samsung.Helpers.Core
                     progress,
                     onSamsungLoginStarted,
                     installProgress: installProgress,
-                    catalogKey: catalogKey);
+                    catalogKey: catalogKey,
+                    recordedInstallUtc: recordedInstallUtc);
 
                 if (result.Success && reportFailure is not null)
                     return true;
@@ -247,6 +302,39 @@ namespace Apps2Samsung.Helpers.Core
         /// page on the TV. TV-Store comes to the front and asks there; the install happens when
         /// Install is pressed on the TV, so true here means the file waits on the TV.
         /// </summary>
+        /// <summary>
+        /// Install on a USB drive plugged into the TV (#1275): the package, customized as an install
+        /// would, goes to TV-Store marked for the drive, and TV-Store installs it by itself. True
+        /// when the app is on the TV; a file that waits on the TV for OK is not an install yet.
+        /// </summary>
+        private async Task<bool> InstallToUsbAsync(string packagePath, string tvIp, ProgressCallback? progress, CancellationToken cancellationToken)
+        {
+            Action<string> report = line => progress?.Invoke(ProgressText.Localize(line, k => k.Localized()));
+            try
+            {
+                using var staged = StagedPackage.Create(packagePath);
+                await _tizenInstaller.CustomizeAsync(tvIp, staged.FilePath);
+                var result = await TvStoreUsbInstall.RunAsync(tvIp, staged.FilePath, Path.GetFileNameWithoutExtension(packagePath), k => k.Localized(), report, cancellationToken);
+                progress?.Invoke(result.Title);
+                if (result.Failed)
+                    await _dialogService.ShowErrorAsync(result.Body);
+                else
+                    await _dialogService.ShowMessageAsync(result.Title, result.Body);
+                return result.Installed;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[TvStore] USB install failed: {ex}");
+                progress?.Invoke("InstallationFailed".Localized());
+                await _dialogService.ShowErrorAsync(string.Format("lblToolboxTvStoreFailed".Localized(), ex.Message));
+                return false;
+            }
+        }
+
         private async Task<bool> SendToTvStoreAsync(string packagePath, string tvIp, ProgressCallback? progress, CancellationToken cancellationToken)
         {
             Action<string> report = line =>
@@ -317,8 +405,7 @@ namespace Apps2Samsung.Helpers.Core
         {
             var name = string.IsNullOrWhiteSpace(device.DeviceName) ? device.IpAddress : device.DeviceName!;
             localIps ??= LocalIps();
-            // The address to type on the TV: the network card picked in Settings, else the first one.
-            var localIp = string.IsNullOrEmpty(AppSettings.Default.LocalIp) ? localIps.FirstOrDefault() : AppSettings.Default.LocalIp;
+            var localIp = PreferredLocalIp(device.IpAddress);
             return _dialogService.ShowDevModeGuideAsync(
                 device,
                 name,
@@ -335,6 +422,29 @@ namespace Apps2Samsung.Helpers.Core
             .Select(ip => ip.ToString())
             .Where(ip => ip != AppSettings.Default.UserCustomIP)
             .ToList();
+
+        /// <summary>
+        /// Use the address of the card picked in Settings if still present, then the TV's subnet
+        /// address, the OS route, or the first local candidate. With Settings on "Automatic", or
+        /// while the picked card is gone, there is no picked address.
+        /// </summary>
+        public string? PreferredLocalIp(string? tvIp)
+        {
+            List<string> candidates;
+            try
+            {
+                candidates = LocalIps().Concat(_networkService.GetRelevantLocalIPs(virtualScan: true)
+                    .Select(ip => ip.ToString())
+                    .Where(ip => ip != AppSettings.Default.UserCustomIP))
+                    .Distinct()
+                    .ToList();
+            }
+            catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException or InvalidOperationException or SocketException)
+            {
+                candidates = new List<string>();
+            }
+            return LocalAddress.ForTv(tvIp, AppSettings.Default.PickedLocalIp, candidates, _networkService.GetLocalIpOnSubnetOf);
+        }
 
         public async Task<bool> InstallCustomPackagesAsync(string[] packagePaths, NetworkDevice? device, CancellationToken cancellationToken, Action<string> onProgress, Action? onSamsungLoginStarted = null, IProgress<int>? installProgress = null)
         {

@@ -85,10 +85,10 @@ namespace Apps2Samsung.ViewModels
         }
 
         /// <summary>
-        /// What the TV's field is believed to hold. Direct mode has no way to read the field back, so the
-        /// string we sent is the state — `SendInputString` replaces the whole field each time.
+        /// What the TV's field is believed to hold in direct mode. Emptied when the mode changes and when
+        /// the TV closes its keyboard or opens it for a field (#1313).
         /// </summary>
-        private string _liveBuffer = string.Empty;
+        private readonly LiveTextBuffer _liveText = new();
 
         /// <summary>Serialises live keystrokes so a fast typist cannot interleave two key runs.</summary>
         private LiveTypingQueue? _liveQueue;
@@ -100,16 +100,9 @@ namespace Apps2Samsung.ViewModels
         /// </summary>
         private volatile SamsungRemoteKeyboardProfile? _liveProfile;
 
-        /// <summary>
-        /// The direct-mode buffer, touched by the UI thread when the mode changes and by the pump thread
-        /// while sending.
-        /// </summary>
-        private readonly object _liveBufferGate = new();
-
         partial void OnLiveModeChanged(LiveKeyboardMode value)
         {
-            lock (_liveBufferGate)
-                _liveBuffer = string.Empty;
+            _liveText.Reset();
 
             _liveProfile = value == LiveKeyboardMode.Off
                 ? null
@@ -185,16 +178,7 @@ namespace Apps2Samsung.ViewModels
 
             if (LiveMode == LiveKeyboardMode.Direct)
             {
-                string buffer;
-                lock (_liveBufferGate)
-                {
-                    if (character == "\b")
-                        _liveBuffer = _liveBuffer.Length > 0 ? _liveBuffer[..^1] : string.Empty;
-                    else if (character != "\r")
-                        _liveBuffer += character;
-
-                    buffer = _liveBuffer;
-                }
+                var buffer = _liveText.Apply(character);
 
                 if (character == "\r")
                 {
@@ -408,6 +392,7 @@ namespace Apps2Samsung.ViewModels
                 }
 
                 _remote = session.Client;
+                Listen(_remote);
                 IsConnected = true;
                 Tone = StatusTone.Ok;
                 StatusText = "lblRemoteConnected".Localized();
@@ -441,7 +426,10 @@ namespace Apps2Samsung.ViewModels
             _remote = null;
             IsConnected = false;
             if (stale is not null)
+            {
+                Unlisten(stale);
                 await stale.DisposeAsync();
+            }
             await Connect();
         }
 
@@ -667,7 +655,37 @@ namespace Apps2Samsung.ViewModels
             _remote = null;
             IsConnected = false;
             if (remote is not null)
+            {
+                Unlisten(remote);
                 await remote.DisposeAsync();
+            }
         }
+
+        /// <summary>
+        /// The TV's keyboard opening or closing ends what direct mode believes the field holds: the text
+        /// typed so far went into a field that is gone, or a new field has come up (#1313). Enter alone
+        /// is not that signal, it can also press a key on the TV's keyboard while the field stays open.
+        /// Whether a TV ever repeats the open event while one field stays open is not known; if one
+        /// does, the next keystroke would replace that field's text instead of adding to it.
+        /// </summary>
+        private void Listen(SamsungRemoteClient? remote)
+        {
+            if (remote is null)
+                return;
+
+            remote.TextFieldOpened += _liveText.Reset;
+            remote.TextFieldClosed += _liveText.Reset;
+            remote.TextFieldChanged += AdoptTvText;
+        }
+
+        private void Unlisten(SamsungRemoteClient remote)
+        {
+            remote.TextFieldOpened -= _liveText.Reset;
+            remote.TextFieldClosed -= _liveText.Reset;
+            remote.TextFieldChanged -= AdoptTvText;
+        }
+
+        // A field that opens with text in it: the next keystroke is added to that text.
+        private void AdoptTvText(string text) => _liveText.Adopt(text);
     }
 }

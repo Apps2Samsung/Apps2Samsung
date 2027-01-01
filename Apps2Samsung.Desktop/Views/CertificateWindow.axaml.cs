@@ -11,6 +11,7 @@ using Apps2Samsung.Certificate;
 using Apps2Samsung.Helpers;
 using Apps2Samsung.Interfaces;
 using Apps2Samsung.Samsung;
+using Apps2Samsung.Services;
 using Apps2Samsung.Views.Controls;
 
 namespace Apps2Samsung.Views
@@ -65,6 +66,7 @@ namespace Apps2Samsung.Views
         public CertificateWindow()
         {
             InitializeComponent();
+            Apps2Samsung.Helpers.DialogKeys.CloseOnEscape(this);
         }
 
         public CertificateWindow(string tvName, CertificatePrivilegeLevel level, Func<string, string> localize,
@@ -156,13 +158,19 @@ namespace Apps2Samsung.Views
 
         public void SetStage(CertificateStage stage)
         {
-            var index = stage == CertificateStage.Done ? Steps.Count : _index[stage];
-            if (index > _index[CertificateStage.SignIn])
+            // The Tizen sheet has no device or sign-in step (#1143): a stage it does not show
+            // changes nothing, and there is no sign-in to wrap up.
+            int index;
+            if (stage == CertificateStage.Done)
+                index = Steps.Count;
+            else if (!_index.TryGetValue(stage, out index))
+                return;
+            if (_index.TryGetValue(CertificateStage.SignIn, out var signIn) && index > signIn)
             {
                 // Signed in: from here Samsung is making the certificate and there is nothing to stop.
                 _signingIn = false;
                 WaitPanel.IsVisible = false;
-                Steps[_index[CertificateStage.SignIn]].Detail = null;
+                Steps[signIn].Detail = null;
             }
             // The Save step names the automatic backup it went into (#1068).
             if (stage == CertificateStage.Done && Apps2Samsung.Certificate.CertificateBackups.LatestBackupDisplayPath() is { } backup)
@@ -219,15 +227,16 @@ namespace Apps2Samsung.Views
             Close();
         }
 
-        // The same URL the browser was sent to (fixed state, loopback callback), so pasting it into
-        // another browser completes the sign-in on the listener that is already waiting. Firefox
-        // with strict tracking protection is refused by Samsung's page ("Access Denied"); Safari,
-        // Chrome and Edge pass.
+        // The same URL the browser was sent to (this attempt's state, loopback callback), so pasting
+        // it into another browser completes the sign-in on the listener that is already waiting.
+        // Firefox with strict tracking protection is refused by Samsung's page ("Access Denied");
+        // Safari, Chrome and Edge pass.
         private async void OnCopyLinkClick(object? sender, RoutedEventArgs e)
         {
-            if (Clipboard is null)
+            // Null for the moment between the click on Sign in and the listener coming up.
+            if (Clipboard is null || SamsungLoginService.ActiveSignInUrl is not { } signInUrl)
                 return;
-            await Clipboard.SetTextAsync(SamsungOAuth.BuildAuthorizeUrl(SamsungOAuth.LoopbackRedirectUri));
+            await Clipboard.SetTextAsync(signInUrl);
             CopyLinkButton.Content = _localize("lblCopied");
             await Task.Delay(1500);
             CopyLinkButton.Content = CopyLinkText;

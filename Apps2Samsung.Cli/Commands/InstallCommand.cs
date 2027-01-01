@@ -33,11 +33,33 @@ public static class InstallCommand
                 return s.Out.Fail($"that link adds a source, it does not install an app: `apps2samsung-cli sources add {link.SourceUrl}` adds it", Output.Usage);
         }
 
+        // The build of a pull request (#1192): a link that names one, the pull request's page on
+        // GitHub, or owner/name#12. It ends in a local package, so the rest is the normal install.
+        string? pullRequestFile = null;
+        var pullRequest = link?.PullRequest;
+        if (pullRequest is null && link is null && !File.Exists(target))
+            PullRequestRef.TryParse(target, out pullRequest);
+        if (pullRequest is not null)
+        {
+            var (exit, file) = await PullRequestPackageAsync(s, pullRequest, ct);
+            if (file is null)
+                return exit;
+            pullRequestFile = file;
+            target = file;
+            link = null;
+        }
+
         // ---- What to install: a local file, or a catalog app and one of its files ----
         GitHubRelease? release = null;
         Asset? asset = null;
         string? localFile = null;
-        if (link is null && File.Exists(target) && (target.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase) || target.EndsWith(".tpk", StringComparison.OrdinalIgnoreCase)))
+        var namesPackage = target.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase) || target.EndsWith(".tpk", StringComparison.OrdinalIgnoreCase);
+        // A path to a package that is not there (#1128): said at once, not after a catalog load
+        // that ends in "No catalog app matches". A bare name still goes to the catalog.
+        var isPath = target.Contains('/') || target.Contains('\\') || Path.IsPathRooted(target);
+        if (link is null && namesPackage && isPath && !File.Exists(target))
+            return s.Out.Fail($"No such file: {Path.GetFullPath(target)}");
+        if (link is null && namesPackage && File.Exists(target))
         {
             localFile = Path.GetFullPath(target);
         }
@@ -78,7 +100,9 @@ public static class InstallCommand
                         Output.Failed, new { removed = why });
                 }
                 return candidates.Count == 0
-                    ? s.Out.Fail($"No catalog app matches '{target}'. `apps2samsung-cli catalog {target}` searches descriptions too.")
+                    ? s.Out.Fail(namesPackage
+                        ? $"No file {Path.GetFullPath(target)}, and no catalog app is called '{target}'."
+                        : $"No catalog app matches '{target}'. `apps2samsung-cli catalog {target}` searches descriptions too.")
                     : s.Out.Fail($"'{target}' matches several apps; use the exact name: {string.Join(" | ", candidates.Select(c => c.Name))}",
                         details: new { candidates = candidates.Select(c => c.Name) });
             }
@@ -111,6 +135,15 @@ public static class InstallCommand
                     return s.Out.Fail($"{release.Name} has no installable file in its release.");
                 if (release.HasVariants && release.Assets.Count > 1)
                     s.Out.Warn($"{release.Name} has {release.Assets.Count} variants; installing '{asset.VariantLabel}'. --file picks another: {string.Join(", ", release.Assets.Select(a => a.VariantLabel))}");
+            }
+
+            // The app's beta instead of its stable version (#1191): only when asked for, and it installs over it.
+            if (s.Options.Beta)
+            {
+                if (asset.Beta is null)
+                    return s.Out.Fail($"{release.Name} has no beta version{(release.Assets.Count > 1 ? $" for '{asset.VariantLabel}'" : "")}. Leave --beta out to install {(asset.PackageVersion is { } stable ? $"v{stable}" : "its stable version")}.");
+                s.Out.Warn($"Installing the beta {BetaVersions.Label(asset)} of {release.Name}: newer and less tested than {(asset.PackageVersion is { } current ? $"v{current}" : "the stable version")}. It replaces the copy on the TV; install without --beta to go back.");
+                asset = BetaVersions.Pick(asset, beta: true);
             }
 
             // A repository that failed its last check is listed from its last verified copy, never installed from (#1018).
@@ -150,10 +183,10 @@ public static class InstallCommand
             return s.Out.Fail($"No Samsung TV answers at {ip}. `apps2samsung-cli scan` lists the TVs on this network.");
         device = await TizenDeveloperInfo.ReadAsync(device, ct);
         s.Out.Heading($"[bold]{Views.Esc(appName)}[/]{(asset?.PackageVersion is { } ver ? $" v{Views.Esc(ver)}" : "")} [{Views.MutedHex}]{(s.Out.Unicode ? "→" : "->")}[/] [bold]{Views.Esc(ip)}[/] {Views.Esc(device.DeviceName)}");
-        var localIp = LocalIp.Of(s);
+        var localIp = LocalIp.Of(s, device.IpAddress);
         var guards = InstallGuards.Evaluate(device, new InstallGuardOptions
         {
-            LocalIps = SafeLocalIps(s),
+            LocalIps = LocalIp.All(s),
             ConfiguredLocalIp = localIp,
             SkipDevModeChecks = s.Options.SkipDevModeCheck,
         }, s.Network);
@@ -164,6 +197,16 @@ public static class InstallCommand
             s.Out.Warn("Developer Mode checks are off (--skip-devmode-check): the install goes straight to the SDB connect.");
         }
         var viaTvStore = s.Options.ViaTvStore;
+        // --usb with a package that cannot go on a drive (#1275): said before anything is sent, and
+        // the package then installs the usual way instead of waiting on the TV as a hand-off nobody
+        // asked for. `--via tvstore` given by name still goes the TV-Store way.
+        var usbTvTizen = await UsbInstallQuestion.TvTizenAsync(s.Options.Usb, asset?.FileName ?? localFile, s.Sdb, ip);
+        if (UsbStaysOnTv(s.Options.Usb, asset?.FileName ?? localFile, usbTvTizen))
+        {
+            s.Out.Warn(usbTvTizen is null || UsbStaysOnTv(s.Options.Usb, asset?.FileName ?? localFile) ? UsbNotAWgtWarning : UsbTpkOldWarning(usbTvTizen));
+            if (!s.Options.ViaTvStoreAsked)
+                viaTvStore = false;
+        }
         if (!viaTvStore)
         {
             foreach (var g in guards.Guards)
@@ -216,12 +259,20 @@ public static class InstallCommand
             Directory.CreateDirectory(staging);
             packagePath = Path.Combine(staging, Path.GetFileName(localFile));
             File.Copy(localFile, packagePath, overwrite: true);
+            // The fetched build of a pull request has served: the working copy is what installs.
+            if (pullRequestFile is not null)
+            {
+                try { Directory.Delete(Path.GetDirectoryName(pullRequestFile)!, recursive: true); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
         }
         else
         {
             packagePath = Path.Combine(CliPaths.Downloads, asset!.FileName);
-            s.Out.Progress($"Downloading {asset.FileName} ({asset.DisplayText})…");
-            await DownloadAsync(s, asset.DownloadUrl, packagePath, ct);
+            var downloading = $"Downloading {asset.FileName} ({asset.DisplayText})…";
+            s.Out.Progress(downloading);
+            await DownloadAsync(s, asset.DownloadUrl, packagePath, ct, downloading);
             // A signed repository's file installs only when its bytes are the ones it signed for (#1018).
             if (release!.Source.Kind == CatalogSourceKind.Repository)
             {
@@ -233,6 +284,10 @@ public static class InstallCommand
                 }
             }
         }
+
+        // The user's own launcher icon (`icons`), said so the swap is no surprise on the TV.
+        if (IconsCommand.IconFor(s.Config.CustomAppIconsJson, Path.GetFileName(packagePath)) is { } ownIcon)
+            s.Out.Progress($"Using your icon {Path.GetFileName(ownIcon)} for {appName}…");
 
         try
         {
@@ -265,7 +320,7 @@ public static class InstallCommand
             }
 
             // ---- Install ----
-            var (appId, packageId) = await WgtManifest.ReadIdsAsync(packagePath);
+            var (appId, packageId) = await WgtManifest.ReadInstallIdsAsync(packagePath);
             // Updating TV-Store through TV-Store's own relay (#1005): the TV drops this connection
             // while it restarts TV-Store; say so once up front, the install reads its end another way.
             if (await TvStoreSelfUpdate.AppliesAsync(tvIp, packagePath, s.Config.PackageIdRenamesJson, ct))
@@ -290,12 +345,13 @@ public static class InstallCommand
                 stage: null,
                 ct: ct,
                 confirmRemove: () => Task.FromResult(s.Options.AllowRemove),
-                packageId: new PackageIdPolicy(duid, s.Options.NewId, s.Options.OwnId, PackageIdCollisions.CatalogKey(release, asset)),
+                packageId: new PackageIdPolicy(duid, s.Options.NewId, s.Options.OwnId, PackageIdCollisions.CatalogKey(release, asset),
+                    Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(release, asset, s.Desktop.InstalledVariantsJson, tvIp, duid)),
                 confirmReplace: _ => Task.FromResult(s.Options.Replace),
                 renamed: r => rename = r);
 
             // The ids as installed: a rename (#839) changed them after the read above.
-            var (installedAppId, installedPackageId) = await WgtManifest.ReadIdsAsync(packagePath);
+            var (installedAppId, installedPackageId) = await WgtManifest.ReadInstallIdsAsync(packagePath);
             var renamed = !string.Equals(installedPackageId, packageId, StringComparison.Ordinal);
             // Renamed because another app has this id (#1028): say why, the first thing after the result.
             var separate = rename?.CollidedWith is { } other
@@ -460,11 +516,37 @@ public static class InstallCommand
 
         await s.Installer.CustomizeAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)));
 
+        // A .wgt or a .tpk is sent for the drive; the caller has already said so for anything else.
+        var usb = s.Options.Usb && UsbInstallQuestion.CanGoOnUsb(packagePath, Apps2Samsung.Sdb.TizenVersionCache.TryGet(tvIp));
         TvStoreHandoffResult sent;
-        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct); }
+        try { sent = await TvStoreHandoff.SendAsync(tvIp, packagePath, line => s.Out.Progress(ProgressText.Localize(line, s.Strings.GetString)), ct, usb: usb, install: usb); }
         catch (TvStoreUploadException ex) { return s.Out.Fail(ex.Message); }
         var upload = sent.Upload;
         var opened = sent.TvStoreOpened;
+        // --usb (#1275): what the TV will offer. The file waits there either way; without a drive on
+        // offer it installs on the TV's own storage, which the person at the TV sees before pressing OK.
+        var offer = TvStoreUpload.UsbOffer(upload, usb);
+        var usbLine = UsbLine(offer);
+
+        // TV-Store took it to install on the drive by itself: wait for how that went.
+        if (upload.InstallStarts == true)
+        {
+            s.Out.Progress($"TV-Store is installing {appName} on the USB drive...");
+            var end = await TvStoreUpload.WaitForInstallAsync(tvIp, upload.Id, TimeSpan.FromMinutes(8), ct);
+            if (end?.State == "failed") return s.Out.Fail($"TV-Store could not install {appName}: {end.Error ?? "no reason given"}");
+            if (end?.State == "done")
+                return s.Out.Result(
+                    new { ok = true, tv = tvIp, app = appName, via = "tvstore", state = "installed", target = end.Target, confirmed = end.Confirmed, file = upload.Name, version, appId = upload.AppId, packageId = upload.PackageId },
+                    new[]
+                    {
+                        end.OnUsb
+                            ? (end.Confirmed == true ? $"{appName} is installed on the USB drive of {tvIp}." : $"The TV took {appName} for the USB drive. Look for it on the TV's home screen: TV-Store could not check that it arrived.")
+                            : upload.TpkOnOlderTvStore
+                                ? $"{appName} is installed on {tvIp}, but on the TV's own storage. TV-Store on this TV is older than 0.3.67, the first version that puts a .tpk on a USB drive. Update TV-Store on the TV, then install it again."
+                                : $"{appName} is installed on {tvIp}, but on the TV's own storage: the USB drive did not take it. TV-Store's log on the TV says why.",
+                    });
+            return s.Out.Fail($"TV-Store did not finish installing {appName} in time. Look at the TV: TV-Store has to stay open there while it installs.");
+        }
 
         return s.Out.Result(
             new
@@ -480,23 +562,152 @@ public static class InstallCommand
                 packageId = upload.PackageId,
                 sha256 = upload.Sha256,
                 tvStoreOpened = opened,
+                usb = UsbWord(offer),
             },
             new[]
             {
                 $"Sent {appName} to TV-Store on {tvIp}: it waits there for OK.",
-                opened
-                    ? "On the TV, TV-Store shows the file: press Install on this TV (TV-Store signs it with its certificate)."
-                    : "Open TV-Store on the TV: it shows the file, press Install on this TV (TV-Store signs it with its certificate).",
-            });
+                offer == TvStoreUsbOffer.Offered
+                    ? (opened ? "On the TV, TV-Store shows the file with the USB drive picked: press Install on the USB drive (TV-Store signs it with its certificate)."
+                              : "Open TV-Store on the TV: it shows the file with the USB drive picked, press Install on the USB drive (TV-Store signs it with its certificate).")
+                    : opened
+                        ? "On the TV, TV-Store shows the file: press Install on this TV (TV-Store signs it with its certificate)."
+                        : "Open TV-Store on the TV: it shows the file, press Install on this TV (TV-Store signs it with its certificate).",
+            }.Concat(usbLine is null ? Array.Empty<string>() : new[] { usbLine }).ToArray());
     }
 
-    private static IReadOnlyCollection<string> SafeLocalIps(CliServices s)
+    /// <summary>The offer as one word for the JSON result; null when no drive was asked for.</summary>
+    internal const string UsbNotAWgtWarning = "--usb: this file is not a package that can go on a USB drive. It installs on the TV's own storage, so the TV itself needs enough free space for it.";
+
+    /// <summary>True when <c>--usb</c> was given for a package that cannot go on a drive (Core <see cref="UsbInstallQuestion"/>).</summary>
+    internal static bool UsbStaysOnTv(bool usb, string? fileName, Version? tvTizen = null) =>
+        UsbInstallQuestion.For(usb, fileName, tvTizen) is UsbInstallQuestionKind.TvStorageOnly or UsbInstallQuestionKind.TpkNeedsNewerTv;
+
+    /// <summary>The warning for <c>--usb</c> with a .tpk on a TV older than Tizen 5.0.</summary>
+    internal static string UsbTpkOldWarning(Version tvTizen) =>
+        $"--usb: this is a .tpk, and this TV runs Tizen {tvTizen}. A TV can put a .tpk on a USB drive from Tizen {UsbInstallQuestion.TpkOnUsbFrom} on (the 2019 sets). It installs on the TV's own storage, so the TV itself needs enough free space for it.";
+
+    internal static string? UsbWord(TvStoreUsbOffer offer) => offer switch
     {
-        try { return s.Network.GetRelevantLocalIPs().Select(a => a.ToString()).ToList(); }
-        catch { return Array.Empty<string>(); }
+        TvStoreUsbOffer.Offered => "offered",
+        TvStoreUsbOffer.TvStoreTooOld => "tvstore-too-old",
+        TvStoreUsbOffer.SwitchedOff => "switched-off",
+        TvStoreUsbOffer.NoDrive => "no-drive",
+        TvStoreUsbOffer.NotAWgt => "not-a-wgt",
+        _ => null,
+    };
+
+    /// <summary>Why the TV will not offer a drive, and what to do about it; null when it will, or none was asked for.</summary>
+    internal static string? UsbLine(TvStoreUsbOffer offer) => offer switch
+    {
+        TvStoreUsbOffer.TvStoreTooOld => "--usb: TV-Store on this TV is too old to install to a USB drive (it needs 0.3.59 or newer), so the file installs on the TV's own storage. Update TV-Store and send it again.",
+        TvStoreUsbOffer.SwitchedOff => "--usb: installing to a USB drive is off on this TV, so the file installs on the TV's own storage. In TV-Store on the TV, open Settings and turn on \"Install apps to a USB drive (experiment)\", then send it again.",
+        TvStoreUsbOffer.NoDrive => "--usb: TV-Store sees no USB drive on this TV. Plug one in; TV-Store then offers it for the file that is waiting.",
+        TvStoreUsbOffer.NotAWgt => "--usb: TV-Store on this TV cannot put this package on a USB drive (a .tpk needs TV-Store 0.3.67 or newer), so it installs on the TV's own storage. Update TV-Store and send it again.",
+        _ => null,
+    };
+
+    /// <summary>
+    /// Finds the build of a pull request, says what it is, and fetches its package (#1192).
+    /// The file is null when there is nothing to install; the exit code then says why.
+    /// </summary>
+    private static async Task<(int Exit, string? File)> PullRequestPackageAsync(CliServices s, PullRequestRef pr, CancellationToken ct)
+    {
+        s.Out.Progress($"Looking up pull request {pr.Display} on GitHub…");
+        // --github-token / GITHUB_TOKEN, else the sign-in `login` kept (the desktop app's token field).
+        var gitHubToken = s.Options.GitHubToken;
+        if (string.IsNullOrWhiteSpace(gitHubToken))
+        {
+            try { gitHubToken = s.Desktop.GitHubToken; }
+            catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException) { }
+        }
+        var builds = new PullRequestBuilds(s.Http, () => gitHubToken);
+        var build = await builds.FindAsync(pr, ct);
+        var details = new { pullRequest = pr.Display, url = pr.WebUrl, status = build.Status.ToString() };
+        switch (build.Status)
+        {
+            case PullRequestBuildStatus.Found:
+                break;
+            case PullRequestBuildStatus.NotFound:
+                return (s.Out.Fail($"GitHub has no pull request {pr.Display} (or it is in a private repository this sign-in cannot see).", details: details), null);
+            case PullRequestBuildStatus.Building:
+                return (s.Out.Fail($"The newest commit of {pr.Display} ({build.ShortSha}) is still being built. Try again when its checks are done: {pr.WebUrl}/checks", Output.Stopped, details), null);
+            case PullRequestBuildStatus.NoBuild:
+                return (s.Out.Fail($"The newest commit of {pr.Display} ({build.ShortSha}) has no finished build with files to download: {pr.WebUrl}/checks", details: details), null);
+            case PullRequestBuildStatus.Expired:
+                return (s.Out.Fail($"GitHub no longer keeps the build files of {pr.Display} (they are removed after a while). Ask its author to run the build again.", details: details), null);
+            case PullRequestBuildStatus.RateLimited:
+                return (s.Out.Fail("GitHub's hourly limit for requests without a sign-in is used up. Pass --github-token <token> (or set GITHUB_TOKEN), or try again in an hour.", details: details), null);
+            case PullRequestBuildStatus.SignInRefused:
+                return (s.Out.Fail("GitHub refused the token (--github-token, GITHUB_TOKEN, or the sign-in `login` kept). Check that it has not expired, or run `login` again.", details: details), null);
+            default:
+                return (s.Out.Fail($"GitHub could not be asked about {pr.Display}. Check the connection and try again.", details: details), null);
+        }
+
+        // Which of the build's files: --file names one, else the one whose name says it is a TV package.
+        var artifact = build.Artifacts[0];
+        if (!string.IsNullOrWhiteSpace(s.Options.File)
+            && build.Artifacts.FirstOrDefault(a => string.Equals(a.Name, s.Options.File, StringComparison.OrdinalIgnoreCase)) is { } named)
+            artifact = named;
+        else if (build.Artifacts.Count > 1 && build.Artifacts.Count(a => a.LikelyPackage) != 1)
+            s.Out.Warn($"The build has {build.Artifacts.Count} files; taking '{artifact.Name}'. --file picks another: {string.Join(", ", build.Artifacts.Select(a => a.Name))}");
+
+        var state = build.State is "open" or null ? "" : $" ({build.State})";
+        s.Out.Notice($"Pull request {pr.Display}{state}: {build.Title}");
+        s.Out.Notice($"By {build.Author ?? "an unknown author"}, commit {build.ShortSha}{(build.BuiltAt is { } at ? $", built {Ago(at)}" : "")}, file '{artifact.Name}'.");
+        s.Out.Warn(build.State == "merged"
+            ? "This is the build of a pull request, not a release. It replaces the copy of the app that is on the TV."
+            : "This build comes from a pull request that has not been reviewed. It replaces the copy of the app that is on the TV.");
+
+        if (string.IsNullOrWhiteSpace(gitHubToken))
+            return (s.Out.Fail($"GitHub only hands build files to a signed-in user. {(new GitHubDeviceFlow(s.Http).IsConfigured ? "Run `apps2samsung-cli login`, or pass" : "Pass")} --github-token <token> or set GITHUB_TOKEN; a classic token needs the public_repo scope.",
+                Output.Usage, details), null);
+
+        var folder = Path.Combine(CliPaths.Downloads, "pull-request");
+        try { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        s.Out.Progress($"Downloading '{artifact.Name}' from the build…");
+        var download = await builds.DownloadAsync(pr, artifact, folder, null, ct);
+        switch (download.Status)
+        {
+            case PullRequestDownloadStatus.Ok:
+                break;
+            case PullRequestDownloadStatus.SignInNeeded:
+                return (s.Out.Fail("GitHub did not accept the token for this download. A classic token needs the public_repo scope (repo for a private repository); check also that it has not expired.", details: details), null);
+            case PullRequestDownloadStatus.Expired:
+                return (s.Out.Fail($"GitHub no longer keeps '{artifact.Name}'. Ask the author of {pr.Display} to run the build again.", details: details), null);
+            case PullRequestDownloadStatus.NoPackage:
+                return (s.Out.Fail($"'{artifact.Name}' holds no .wgt or .tpk.{(build.Artifacts.Count > 1 ? $" --file picks another of the build's files: {string.Join(", ", build.Artifacts.Select(a => a.Name))}" : "")}", details: details), null);
+            default:
+                return (s.Out.Fail($"Downloading '{artifact.Name}' failed{(download.Error is null ? "" : $": {download.Error}")}.", details: details), null);
+        }
+
+        var package = download.Packages[0];
+        if (download.Packages.Count > 1)
+        {
+            // --file may name the package inside the download too.
+            var wanted = download.Packages.FirstOrDefault(p =>
+                string.Equals(Path.GetFileName(p), s.Options.File, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(Path.GetFileNameWithoutExtension(p), s.Options.File, StringComparison.OrdinalIgnoreCase));
+            if (wanted is null)
+                return (s.Out.Fail($"'{artifact.Name}' holds {download.Packages.Count} packages; pick one with --file: {string.Join(", ", download.Packages.Select(Path.GetFileName))}",
+                    Output.Usage, details), null);
+            package = wanted;
+        }
+        // --file chose among the build's files; it says nothing about the package from here on.
+        s.Options.File = null;
+        return (Output.Ok, package);
     }
 
-    private static async Task DownloadAsync(CliServices s, string url, string dest, CancellationToken ct)
+    private static string Ago(DateTimeOffset at)
+    {
+        var age = DateTimeOffset.UtcNow - at;
+        if (age < TimeSpan.FromMinutes(2)) return "just now";
+        if (age < TimeSpan.FromHours(2)) return $"{(int)age.TotalMinutes} minutes ago";
+        if (age < TimeSpan.FromDays(2)) return $"{(int)age.TotalHours} hours ago";
+        return $"{(int)age.TotalDays} days ago";
+    }
+
+    private static async Task DownloadAsync(CliServices s, string url, string dest, CancellationToken ct, string? step = null)
     {
         using var req = new HttpRequestMessage(HttpMethod.Get, url);
         if (!string.IsNullOrWhiteSpace(s.Options.GitHubToken) && new Uri(url).Host.Contains("github", StringComparison.OrdinalIgnoreCase))
@@ -510,9 +721,32 @@ public static class InstallCommand
         var part = dest + ".part";
         try
         {
+            var total = resp.Content.Headers.ContentLength;
+            // The same words as the step that is already on screen, so the percentage lands on that line.
+            var label = step ?? $"Downloading {Path.GetFileName(dest)}";
             await using (var src = await resp.Content.ReadAsStreamAsync(ct))
             await using (var dst = File.Create(part))
-                await src.CopyToAsync(dst, ct);
+            {
+                // On a terminal the step line shows how far it is (#1128); piped, the one line the
+                // caller already printed is all, a line per percent would flood a log.
+                if (s.Out.Rich && total is > 0)
+                {
+                    var buffer = new byte[81920];
+                    long done = 0;
+                    var shown = -1;
+                    int read;
+                    while ((read = await src.ReadAsync(buffer, ct)) > 0)
+                    {
+                        await dst.WriteAsync(buffer.AsMemory(0, read), ct);
+                        done += read;
+                        var percent = (int)(done * 100 / total.Value);
+                        if (percent != shown)
+                            s.Out.Progress($"{label} {shown = percent}%");
+                    }
+                }
+                else
+                    await src.CopyToAsync(dst, ct);
+            }
 
             var expected = resp.Content.Headers.ContentLength;
             var actual = new FileInfo(part).Length;

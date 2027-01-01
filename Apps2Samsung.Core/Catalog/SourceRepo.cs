@@ -13,14 +13,30 @@ namespace Apps2Samsung.Catalog
         /// <summary>A catalog entry's <c>owner/repo</c> on <paramref name="host"/> (github, the default, or gitlab).</summary>
         public static void Stamp(GitHubRelease release, string? repo, string? host)
         {
+            if (Resolve(repo, host) is not { } source)
+                return;
+            release.SourceUrl = source.Url;
+            release.Author = source.Author;
+        }
+
+        /// <summary>The same for one file of a grouped app, whose files can come from different repositories.</summary>
+        public static void Stamp(Asset asset, string? repo, string? host)
+        {
+            if (Resolve(repo, host) is not { } source)
+                return;
+            asset.SourceUrl = source.Url;
+            asset.Author = source.Author;
+        }
+
+        private static (string Url, string Author)? Resolve(string? repo, string? host)
+        {
             var slug = repo?.Trim().Trim('/');
             var slash = slug?.IndexOf('/') ?? -1;
             if (slug is null || slash <= 0 || slash == slug.Length - 1)
-                return;
+                return null;
 
             var site = string.Equals(host, "gitlab", StringComparison.OrdinalIgnoreCase) ? "https://gitlab.com" : "https://github.com";
-            release.SourceUrl = $"{site}/{slug}";
-            release.Author = slug.Substring(0, slash);
+            return ($"{site}/{slug}", slug.Substring(0, slash));
         }
 
         /// <summary>

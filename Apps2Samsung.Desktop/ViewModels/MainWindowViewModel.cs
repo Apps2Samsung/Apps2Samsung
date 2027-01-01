@@ -210,8 +210,124 @@ namespace Apps2Samsung.ViewModels
         [ObservableProperty]
         private string searchText = string.Empty;
         public ObservableCollection<CatalogGroupView> CatalogGroupsView { get; } = new();
-        // Categories the user expanded with "Show all".
-        private readonly HashSet<string> _expandedCategories = new();
+        // The category "Show all" opened as a page of its own; null on the grouped catalog.
+        private string? _openCategoryId;
+        private CatalogSort _categorySort;
+        private static readonly HashSet<string> NoExpandedCategories = new();
+
+        /// <summary>True while one category fills the Install screen: its header shows, the TV card
+        /// and the other groups do not.</summary>
+        public bool IsCategoryOpen => _openCategoryId is not null;
+
+        // Plugins (TV-Store#206): a plugin that is on stands in the Hubs row as a card, and its
+        // category opens as a space of its own, in its maker's words and colours. Its apps are
+        // behind the card, not among the groups. The list and the switches are Settings > Plugins.
+        private PluginsViewModel Plugins => _settingsViewModel.Plugins;
+        public ObservableCollection<PluginCard> PluginCards { get; } = new();
+        public bool HasPluginCards => PluginCards.Count > 0;
+
+        /// <summary>The plugin whose space is open; null on the groups and on an ordinary category.</summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsSpaceOpen), nameof(LblCloseCategory))]
+        private PluginCard? openSpace;
+        public bool IsSpaceOpen => OpenSpace is not null;
+        /// <summary>The way back from a category's page: "Show less", or out of a plugin's space.</summary>
+        public string LblCloseCategory => L(IsSpaceOpen ? "lblPluginBack" : "lblShowLess");
+
+        /// <summary>A plugin as the catalog draws it: the card in the Hubs row and the head of its space.</summary>
+        public sealed record PluginCard(Apps2Samsung.Plugins.StorePlugin Plugin, int Apps, string CountText, string RuntimeText)
+        {
+            public string Name => Plugin.Name;
+            public string Mark => Plugin.Mark.Length > 0 ? Plugin.Mark : Plugin.Name[..1].ToUpperInvariant();
+            public string Line => Plugin.Tagline.Length > 0 ? Plugin.Tagline + " · " + CountText : CountText;
+            public string Badge => Plugin.Badge;
+            public bool HasBadge => Plugin.Badge.Length > 0;
+            public string Description => Plugin.Description;
+            public bool HasDescription => Plugin.Description.Length > 0;
+            public bool HasRuntime => RuntimeText.Length > 0;
+            public bool HasCode => Plugin.HasScript;
+            public IBrush Ground => PluginsViewModel.Brush(Plugin, "ground");
+            public IBrush Panel => PluginsViewModel.Brush(Plugin, "panel");
+            public IBrush PanelFocus => PluginsViewModel.Brush(Plugin, "panelFocus");
+            public IBrush Accent => PluginsViewModel.Brush(Plugin, "accent");
+            public IBrush Ink => PluginsViewModel.Brush(Plugin, "text");
+            public IBrush Body => PluginsViewModel.Brush(Plugin, "body");
+            public IBrush Muted => PluginsViewModel.Brush(Plugin, "muted");
+            public IBrush MarkGround => PluginsViewModel.Brush(Plugin, "markGround");
+        }
+
+        private PluginCard CardFor(Apps2Samsung.Plugins.StorePlugin plugin, int apps) => new(plugin, apps,
+            string.Format(L("lblPluginApps"), apps),
+            plugin.Runtime is { } runtime ? string.Format(L("lblPluginNeedsRuntime"), runtime.Name) : string.Empty);
+
+        /// <summary>A card in the Hubs row: opens the plugin's space.</summary>
+        [RelayCommand]
+        private void EnterSpace(PluginCard? card)
+        {
+            if (card is not null)
+                ShowCategory(card.Plugin.Category);
+        }
+        [ObservableProperty]
+        private string openCategoryTitle = string.Empty;
+        [ObservableProperty]
+        private string openCategoryCount = string.Empty;
+        public string CategorySortHeader => string.Format(L("lblSortBy"), L(_categorySort switch
+        {
+            CatalogSort.Downloads => "lblMostDownloaded",
+            CatalogSort.Newest => "lblRecentlyAdded",
+            _ => "lblSortName",
+        }));
+        public bool IsCategorySortName => _categorySort == CatalogSort.Name;
+        public bool IsCategorySortDownloads => _categorySort == CatalogSort.Downloads;
+        public bool IsCategorySortNewest => _categorySort == CatalogSort.Newest;
+
+        private void OnCategoryChanged()
+        {
+            OnPropertyChanged(nameof(IsCategoryOpen));
+            OnPropertyChanged(nameof(LblSearchApps));
+            OnPropertyChanged(nameof(CatalogColumns));
+            OnPropertyChanged(nameof(CatalogRowColumns));
+            OnCategorySortChanged();
+        }
+
+        private void OnCategorySortChanged()
+        {
+            OnPropertyChanged(nameof(CategorySortHeader));
+            OnPropertyChanged(nameof(IsCategorySortName));
+            OnPropertyChanged(nameof(IsCategorySortDownloads));
+            OnPropertyChanged(nameof(IsCategorySortNewest));
+        }
+
+        // Opening and closing a category empties the search field without a second rebuild.
+        private bool _skipSearchRebuild;
+
+        private void ShowCategory(string? id)
+        {
+            _openCategoryId = id;
+            if (id is not null)
+                _categorySort = CatalogGroups.DefaultSort(id);
+            _searchPause?.Cancel();
+            _skipSearchRebuild = true;
+            SearchText = string.Empty;
+            _skipSearchRebuild = false;
+            OnCategoryChanged();
+            RebuildCatalogRows(fromSearch: true);
+        }
+
+        /// <summary>The category page's "Show less" button: back to the groups.</summary>
+        [RelayCommand]
+        private void CloseCategory() => ShowCategory(null);
+
+        /// <summary>The category page's Sort entries; the order lasts until the page closes.</summary>
+        [RelayCommand]
+        private void SortCategory(string order)
+        {
+            if (!Enum.TryParse<CatalogSort>(order, out var picked) || picked == _categorySort)
+                return;
+            _categorySort = picked;
+            OnCategorySortChanged();
+            RebuildCatalogRows(fromSearch: true);
+        }
         // The apps the user starred (#755 favorites): a group of their own at the top of the list.
         private readonly HashSet<string> _favorites = new(
             (AppSettings.Default.FavoriteApps ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
@@ -228,6 +344,22 @@ namespace Apps2Samsung.ViewModels
         [ObservableProperty]
         private string catalogFoot = string.Empty;
 
+        // The notice above the app list when the catalog could not be reached (#1267): what is on
+        // screen instead (the saved copy, or nothing), with "Try again" next to it.
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasCatalogNotice))]
+        private string catalogNotice = string.Empty;
+        public bool HasCatalogNotice => !string.IsNullOrEmpty(CatalogNotice);
+
+        private void ShowCatalogNotice(bool nothingLoaded)
+        {
+            if (_catalogSavedAt is { } at)
+                CatalogNotice = string.Format(L("lblCatalogNotReachedSaved"),
+                    at.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentCulture));
+            else
+                CatalogNotice = nothingLoaded ? L("lblCatalogNotReachedNone") : string.Empty;
+        }
+
         // Apps the official catalog stopped distributing (#1033): never listed, only named under a
         // search for them (S2) and flagged on the TV's installed apps.
         private List<CommunityCatalogRemoved> _removedApps = new();
@@ -243,7 +375,9 @@ namespace Apps2Samsung.ViewModels
             ? L("lblInstallOwnFile")
             : string.Join(", ", CustomWgtPath.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(Path.GetFileName));
         public string LblYourOwnPackage => L("lblYourOwnPackage");
-        public string LblSearchApps => L("lblSearchApps");
+        public string LblSearchApps => IsCategoryOpen
+            ? string.Format(L("lblSearchInCategory"), OpenCategoryTitle)
+            : L("lblSearchApps");
         public string LblNoAppMatches => L("lblNoAppMatches");
 
         // The catalog is rebuilt once typing pauses: a rebuild lays out every matching row, and one
@@ -251,7 +385,11 @@ namespace Apps2Samsung.ViewModels
         private CancellationTokenSource? _searchPause;
         private static readonly TimeSpan SearchPause = TimeSpan.FromMilliseconds(250);
 
-        partial void OnSearchTextChanged(string value) => _ = SearchAfterPauseAsync(value);
+        partial void OnSearchTextChanged(string value)
+        {
+            if (!_skipSearchRebuild)
+                _ = SearchAfterPauseAsync(value);
+        }
 
         private async Task SearchAfterPauseAsync(string value)
         {
@@ -266,15 +404,48 @@ namespace Apps2Samsung.ViewModels
             if (pause.IsCancellationRequested)
                 return;
             OnPropertyChanged(nameof(CatalogColumns));
+            OnPropertyChanged(nameof(CatalogRowColumns));
             RebuildCatalogRows(fromSearch: true);
         }
 
-        /// <summary>The groups sit two across; a search is one flat list, so it gets the full width.</summary>
-        public int CatalogColumns => string.IsNullOrWhiteSpace(SearchText) ? 2 : 1;
+        /// <summary>The groups sit two across, one on a narrow window and three on a wide one (#1125);
+        /// a search is one flat list, so it gets the full width, and so does an open category.</summary>
+        public int CatalogColumns => IsCategoryOpen || !string.IsNullOrWhiteSpace(SearchText) ? 1 : ColumnsForWidth;
+
+        /// <summary>The apps inside a group: one under the other, except on a category's page, where
+        /// they fill the width the groups would have taken.</summary>
+        public int CatalogRowColumns => IsCategoryOpen ? ColumnsForWidth : 1;
+
+        private int ColumnsForWidth => WindowWidth < CatalogOneColumnBelow ? 1
+            : WindowWidth >= CatalogThreeColumnsFrom ? 3 : 2;
+
+        /// <summary>Below this window width two groups side by side cut most app names.</summary>
+        private const double CatalogOneColumnBelow = 860;
+        /// <summary>From this window width a third group fits beside the other two.</summary>
+        private const double CatalogThreeColumnsFrom = 1500;
+
+        private double _windowWidth = CatalogOneColumnBelow;
+        /// <summary>The main window's width, kept up to date by the window itself.</summary>
+        public double WindowWidth
+        {
+            get => _windowWidth;
+            set
+            {
+                if (Math.Abs(_windowWidth - value) < 0.5)
+                    return;
+                var before = ColumnsForWidth;
+                _windowWidth = value;
+                if (ColumnsForWidth != before)
+                {
+                    OnPropertyChanged(nameof(CatalogColumns));
+                    OnPropertyChanged(nameof(CatalogRowColumns));
+                }
+            }
+        }
 
         /// <summary>A catalog group as the list shows it: title, count, its rows and the
-        /// "Show all" / "Show less" action.</summary>
-        public sealed record CatalogGroupView(CatalogGroup Group, IReadOnlyList<CatalogRow> Rows, string ToggleText)
+        /// "Show all" action. On a category's page the page header says the title instead.</summary>
+        public sealed record CatalogGroupView(CatalogGroup Group, IReadOnlyList<CatalogRow> Rows, string ToggleText, bool HasHeader = true)
         {
             public string Title => Group.Title;
             public string Count => Group.Count.ToString();
@@ -291,6 +462,8 @@ namespace Apps2Samsung.ViewModels
         {
             /// <summary>The tags at the start of the grey line (#1041 follow-up, Core <c>CatalogTags</c>).</summary>
             public IReadOnlyList<Apps2Samsung.Design.CatalogTag> Tags { get; init; } = Array.Empty<Apps2Samsung.Design.CatalogTag>();
+            /// <summary>Added by a catalog that arrived while the app was open (#1157).</summary>
+            public bool IsNew { get; init; }
             public bool HasSourceLine => Source?.IsVisible == true;
             public bool IsRepositoryLine => Source?.Kind == Apps2Samsung.Catalog.SourceLineKind.Repository;
             public bool IsUnverifiedLine => Source?.Kind == Apps2Samsung.Catalog.SourceLineKind.Unverified;
@@ -328,15 +501,12 @@ namespace Apps2Samsung.ViewModels
             public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
         }
 
-        /// <summary>"Show all" / "Show less" on a group.</summary>
+        /// <summary>"Show all" on a group: the category opens as a page of its own.</summary>
         [RelayCommand]
         private void ToggleGroup(CatalogGroupView? group)
         {
-            if (group is null)
-                return;
-            if (!_expandedCategories.Remove(group.Group.CategoryId))
-                _expandedCategories.Add(group.Group.CategoryId);
-            RebuildCatalogRows();
+            if (group is not null)
+                ShowCategory(group.Group.CategoryId);
         }
 
         private CatalogRow RowFor(GitHubRelease release)
@@ -355,7 +525,9 @@ namespace Apps2Samsung.ViewModels
                 DesignTheme.TileBrush(release.Category, release.Name), subline, needsTizen,
                 Apps2Samsung.Catalog.CatalogSourceLabels.Line(release.Source, L))
             {
-                Tags = Apps2Samsung.Design.CatalogTags.For(release, SelectedTvVersion, L),
+                Tags = Apps2Samsung.Design.CatalogTags.For(release, SelectedTvVersion, L, AppSettings.Default.ShowBetaVersions),
+                // New: brought by a catalog while the app was open (#1157), or added in the last 14 days (#1226).
+                IsNew = _catalogNews.IsNew(release) || CatalogAdded.IsRecent(release, CatalogAdded.Today),
             };
             // The icon arrives when it is on disk (a cached one at once); the letter tile holds the place.
             _ = LoadRowIconAsync(row);
@@ -393,13 +565,50 @@ namespace Apps2Samsung.ViewModels
                 _rowCache.Clear();
             CatalogGroupsView.Clear();
             var all = VisibleReleases.Where(r => r != CustomEntry).ToList();
-            var groups = CatalogGroups.Build(all, SearchText, _expandedCategories, L, _favorites);
-            var any = false;
+            var category = _openCategoryId is { } openId
+                ? CatalogGroups.Category(all, openId, SearchText, _categorySort, L)
+                : null;
+            // The open category left the catalog (a refresh, a setting): back to the groups.
+            if (category is null && _openCategoryId is not null)
+            {
+                _openCategoryId = null;
+                OnCategoryChanged();
+            }
+            // A plugin's apps stand behind its card, not among the groups; a search finds them all.
+            var spaces = Apps2Samsung.Plugins.StorePlugins.Spaces(Plugins.Entries);
+            var behind = spaces.Select(s => s.Plugin!.Category).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var searching = !string.IsNullOrWhiteSpace(SearchText);
+            var grouped = searching || behind.Count == 0 ? all : all.Where(r => !behind.Contains(AppCategories.Clean(r.Category))).ToList();
+            var groups = category is not null
+                ? new[] { category }
+                : CatalogGroups.Build(grouped, SearchText, NoExpandedCategories, L, _favorites);
+            PluginCards.Clear();
+            PluginCard? space = null;
+            foreach (var entry in spaces)
+            {
+                var apps = all.Count(r => string.Equals(AppCategories.Clean(r.Category), entry.Plugin!.Category, StringComparison.OrdinalIgnoreCase));
+                if (apps == 0)
+                    continue;
+                var card = CardFor(entry.Plugin!, apps);
+                if (category is null && !searching)
+                    PluginCards.Add(card);
+                else if (category is not null && string.Equals(_openCategoryId, entry.Plugin!.Category, StringComparison.OrdinalIgnoreCase))
+                    space = card;
+            }
+            OnPropertyChanged(nameof(HasPluginCards));
+            OpenSpace = space;
+            var any = PluginCards.Count > 0;
             foreach (var group in groups)
             {
                 var rows = group.Rows.Select(CachedRowFor).ToList();
                 any |= rows.Count > 0;
-                CatalogGroupsView.Add(new CatalogGroupView(group, rows, L(group.IsExpanded ? "lblShowLess" : "lblShowAll")));
+                CatalogGroupsView.Add(new CatalogGroupView(group, rows, L("lblShowAll"), HasHeader: category is null));
+            }
+            if (category is not null)
+            {
+                OpenCategoryTitle = space is null ? category.Title : space.Plugin.Heading.Length > 0 ? space.Plugin.Heading : space.Name;
+                OpenCategoryCount = category.Count.ToString();
+                OnPropertyChanged(nameof(LblSearchApps));
             }
             IsCatalogEmpty = !any && !IsLoading;
             CatalogFoot = string.Format(L("lblCatalogFoot"), all.Count);
@@ -424,7 +633,7 @@ namespace Apps2Samsung.ViewModels
             if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
                 return;
             var found = AvailableDevices.Where(d => !string.IsNullOrWhiteSpace(d.IpAddress) && d.IpAddress != L("lblOther")).ToList();
-            var result = await new Views.TvPickerWindow(found, SelectedDevice, L, _localIps, PreferredLocalIp).ShowDialog<Views.TvPickerResult?>(desktop.MainWindow);
+            var result = await new Views.TvPickerWindow(found, SelectedDevice, L, _localIps, d => _packageHelper.PreferredLocalIp(d.IpAddress)).ShowDialog<Views.TvPickerResult?>(desktop.MainWindow);
             if (result is null)
                 return;
             if (result.Rescan)
@@ -450,7 +659,7 @@ namespace Apps2Samsung.ViewModels
             var tvName = !hasTv ? null : string.IsNullOrWhiteSpace(device!.DeviceName) ? device.IpAddress : device.DeviceName;
             var sheet = new AppDetailViewModel(
                 row.Release,
-                CatalogPreviews.For(_manifest, row.Release),
+                asset => CatalogPreviews.For(_manifest, row.Release, asset),
                 row.Subline,
                 tvName,
                 IsSelectedDeviceReady,
@@ -491,8 +700,8 @@ namespace Apps2Samsung.ViewModels
             if (AppSettings.Default.ShowAllJellyfinVersions != showAllBefore)
                 await LoadReleasesAsync();
             // The developer's name clicked: the search box takes it, the list shows their apps (#888).
-            if (sheet.SearchAuthorRequested && !string.IsNullOrEmpty(row.Release.Author))
-                SearchText = row.Release.Author;
+            if (sheet.SearchAuthorRequested && !string.IsNullOrEmpty(sheet.Author))
+                SearchText = sheet.Author;
             // Another source of the same app picked in the sheet (#1018): its own sheet.
             if (sheet.SwitchTo is { } other)
                 await OpenAppAsync(RowFor(other));
@@ -547,6 +756,17 @@ namespace Apps2Samsung.ViewModels
 
         private string _currentStatusKey = string.Empty;
 
+        // A newer catalog while the app is open (#1157): the watcher says when the server has one,
+        // the news is what it brought (the "New" labels stay for the session), and pending means
+        // one arrived while the user was in the middle of something.
+        private readonly CatalogWatcher _catalogWatcher;
+        private CatalogChanges _catalogNews = CatalogChanges.None;
+        private CatalogChanges _lastCatalogChanges = CatalogChanges.None;
+        private bool _catalogRefreshPending;
+        // Set while the list on screen is the copy saved on disk (SavedCatalogCopy): when it was saved.
+        private DateTimeOffset? _catalogSavedAt;
+        private bool _quietLoading;
+
         /// <summary>
         /// Install percentage sink for a run: shows the bar and puts the number in the status line.
         /// Synchronous on purpose (see <see cref="SyncProgress{T}"/>) so values arrive in the TV's order;
@@ -578,10 +798,13 @@ namespace Apps2Samsung.ViewModels
         public string lblCustomWgt => _localizationService.GetString("lblCustomWgt");
         public string SelectWGT => _localizationService.GetString("SelectWGT");
         public static string FooterText =>
-            $"{AppSettings.Default.AppVersion} " +
+            $"{Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppSettings.Default.AppVersion)} " +
             $"- Copyright (c) {DateTime.Now.Year} - GPL-3.0 License - Patrick Stel";
         // The sidebar footer: the version, and the licence line (LicenseFooter) under it.
         public static string VersionText => $"Apps2Samsung {AppSettings.Default.AppVersion}";
+        // A beta's commit and date (#1295) on a line of its own: the sidebar is too narrow for both.
+        public static string BuildText => Apps2Samsung.Diagnostics.BuildInfo.Marker;
+        public static bool HasBuildText => BuildText.Length > 0;
 
         private readonly Apps2Samsung.Catalog.Repositories.SignedRepositories _repositories;
 
@@ -618,11 +841,19 @@ namespace Apps2Samsung.ViewModels
             _updateDialogService = updateDialogService;
             _fileHelper = fileHelper;
             _settingsViewModel = settingsViewModel;
+            // A plugin switched, added or removed in Settings: the catalog draws itself again.
+            _settingsViewModel.Plugins.Changed += () => Dispatcher.UIThread.Post(ApplyCategoryFilter);
+            _settingsViewModel.Application.NetworkCardChoiceChanged += () =>
+            {
+                RefreshPreferredLocalIp();
+                UpdateTvCard();
+            };
             SubscribeToNetworkChanges();
             // Settings > Check: the same check as at startup, but it always speaks.
             _settingsViewModel.CheckForUpdatesHandler = () => CheckForUpdatesAsync(manual: true);
             // Settings > Installing > Prepare the certificate now: for the selected TV.
             _settingsViewModel.PrepareCertificateHandler = PrepareCertificateAsync;
+            _settingsViewModel.Application.InstallFromPullRequestHandler = InstallFromPullRequestAsync;
             // Settings > Backup > Saved TVs > Restore (#1069): the sheet opens in On the TV, against the selected TV.
             _settingsViewModel.Application.RestoreProfile = async profile =>
             {
@@ -643,6 +874,12 @@ namespace Apps2Samsung.ViewModels
             };
             // The catalog ⋯ > Show root apps: the same.
             _settingsViewModel.Application.ShowRootAppsChanged += () =>
+            {
+                RebuildCategories();
+                ApplyCategoryFilter();
+            };
+            // The catalog ⋯ > Show beta versions (#1191): the rows gain or lose their Beta tag.
+            _settingsViewModel.Application.ShowBetaVersionsChanged += () =>
             {
                 RebuildCategories();
                 ApplyCategoryFilter();
@@ -676,6 +913,7 @@ namespace Apps2Samsung.ViewModels
             // Snapshot-first: the pre-resolved catalog serves the manifest's providers; the GitHub
             // API is only asked for what it lacks.
             _addLatestRelease = new AddLatestRelease(httpClient, snapshot: resolvedCatalog);
+            _catalogWatcher = new CatalogWatcher(resolvedCatalog);
             _downloadStats = downloadStats;
             _providerManifestService = new ProviderManifestService(httpClient);
 
@@ -801,6 +1039,10 @@ namespace Apps2Samsung.ViewModels
         partial void OnSelectedDeviceChanged(NetworkDevice? value)
         {
             _packageHelper.ClearInstallFailure();
+            // Read once per TV, not on every status line: the guide's Diagnose compares against them.
+            // Before the status line below, which names this machine's address toward this TV.
+            _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
             if (value?.IpAddress == L("lblOther"))
                 _ = PromptForManualIpAsync();
             else if (value != null && !value.DebugPortOpen && !string.IsNullOrWhiteSpace(value.IpAddress))
@@ -809,8 +1051,6 @@ namespace Apps2Samsung.ViewModels
                 _ = ProbeTizenVersionAsync(value.IpAddress);
             RebuildCatalogRows();
 
-            // Read once per TV, not on every status line: the guide's Diagnose compares against them.
-            _localIps = _packageHelper.LocalIps();
             RefreshCanExecuteChanged();
             AppSettings.Default.TvIp = value?.IpAddress ?? string.Empty;
             AppSettings.Default.Save();
@@ -832,7 +1072,7 @@ namespace Apps2Samsung.ViewModels
         /// </summary>
         private void UpdateTvCard()
         {
-            var localIp = PreferredLocalIp;
+            var localIp = _preferredLocalIp;
             var device = SelectedDevice;
             TvCardState state;
             if (IsLoadingDevices)
@@ -866,11 +1106,34 @@ namespace Apps2Samsung.ViewModels
             OpenTvGuideCommand.NotifyCanExecuteChanged();
         }
 
-        // The address to name in a message: the card the user picked in Settings, else the first
-        // interface we have. Empty only means "say nothing about the IP", never 127.0.0.1.
-        private string? PreferredLocalIp => string.IsNullOrEmpty(AppSettings.Default.LocalIp)
-            ? _localIps.FirstOrDefault()
-            : AppSettings.Default.LocalIp;
+        private string? _preferredLocalIp;
+
+        private void RefreshPreferredLocalIp()
+        {
+            _preferredLocalIp = _packageHelper.PreferredLocalIp(SelectedDevice?.IpAddress);
+            // What Core is given as this machine's address (the Jellyfin dev-logs shim): the same one.
+            AppSettings.Default.LocalIp = _preferredLocalIp ?? string.Empty;
+            RefreshLocalIpHint();
+        }
+
+        // Settings, Advanced: the line under the network card choice.
+        private void RefreshLocalIpHint()
+        {
+            var settings = _settingsViewModel?.Application;
+            if (settings is null)
+                return;
+            var device = SelectedDevice;
+            var tvIp = device is null || device.IpAddress == L("lblOther") ? null : device.IpAddress;
+            var picked = AppSettings.Default.LocalIpPicked == true;
+            var pickedIp = AppSettings.Default.PickedLocalIp;
+            var onPickedNetwork = string.IsNullOrEmpty(tvIp) || string.IsNullOrEmpty(pickedIp)
+                || !_networkService.IsDifferentSubnet(pickedIp, tvIp);
+            var (text, warn) = Apps2Samsung.Services.NetworkCardHint.Describe(new(
+                picked, AppSettings.Default.SavedNetworkInterfaceName, pickedIp, tvIp, device?.DeviceName,
+                _preferredLocalIp, settings.CardNameOf(_preferredLocalIp), onPickedNetwork), L);
+            settings.LocalIpHint = text;
+            settings.LocalIpHintWarn = warn;
+        }
 
         /// <summary>The route pill on the card: "via TV-Store relay" / "relay off"; empty for a direct TV.</summary>
         [ObservableProperty]
@@ -915,6 +1178,7 @@ namespace Apps2Samsung.ViewModels
                 case TvCardAction.CheckAgain:
                 case TvCardAction.Restarted:
                     _localIps = _packageHelper.LocalIps();
+                    RefreshPreferredLocalIp();
                     await _packageHelper.RefreshDeviceAsync(device);
                     _packageHelper.ClearInstallFailure();
                     SetStatus(IsSelectedDeviceReady ? "Ready" : DeviceNotReadyStatusKey(device));
@@ -983,6 +1247,8 @@ namespace Apps2Samsung.ViewModels
         {
             await _settingsViewModel.Application.RefreshNetworkInterfacesAsync();
             _localIps = _packageHelper.LocalIps();
+            RefreshPreferredLocalIp();
+            UpdateTvCard();
         }
 
         // The SDB engine reuses one connection per TV; after a sleep that connection follows a route
@@ -1001,7 +1267,7 @@ namespace Apps2Samsung.ViewModels
             try
             {
                 Trace.WriteLine(ScanDiagnostics.Describe(
-                    AppSettings.Default.LocalIp,
+                    _preferredLocalIp,
                     _networkService.GetLocalIPAddress(),
                     _localIps,
                     AvailableDevices.Where(d => d.IpAddress != L("lblOther"))));
@@ -1145,11 +1411,12 @@ namespace Apps2Samsung.ViewModels
                 // makes our own connect fail; clear those before scanning.
                 ProcessHelper.KillSdbServers();
 
-                await LoadReleasesAsync(token);
-                token.ThrowIfCancellationRequested();
-
+                // The catalog and the TV scan side by side (#1267): a catalog that cannot connect
+                // took minutes to give up, and the scan waited behind it all that time.
+                var catalog = LoadReleasesAsync(token);
                 SetStatus("ScanningNetwork");
-                await LoadDevicesAsync(token);
+                await Task.WhenAll(catalog, LoadDevicesAsync(token));
+                token.ThrowIfCancellationRequested();
                 CustomWgtPath = AppSettings.Default.CustomWgtPath ?? "";
             }
             catch (OperationCanceledException)
@@ -1318,17 +1585,16 @@ namespace Apps2Samsung.ViewModels
                 // Only load releases and devices if they haven't been loaded yet.
                 // Note: Releases always contains the "Custom WGT / TPK" entry, so we
                 // check for *real* provider releases, not just any entry.
-                if (!HasRealReleases)
-                {
-                    await LoadReleasesAsync(token);
-                    token.ThrowIfCancellationRequested();
-                }
-
+                // Side by side, as at startup (#1267).
+                var catalog = HasRealReleases ? Task.CompletedTask : LoadReleasesAsync(token);
+                var scan = Task.CompletedTask;
                 if (!AvailableDevices.Any(d => d.IpAddress != L("lblOther")))
                 {
                     SetStatus("ScanningNetwork");
-                    await LoadDevicesAsync(token);
+                    scan = LoadDevicesAsync(token);
                 }
+                await Task.WhenAll(catalog, scan);
+                token.ThrowIfCancellationRequested();
 
                 CustomWgtPath = AppSettings.Default.CustomWgtPath ?? "";
             }
@@ -1458,7 +1724,10 @@ namespace Apps2Samsung.ViewModels
                                 onSamsungLoginStarted: OnSamsungLoginStarted,
                                 installProgress: InstallProgressSink,
                                 catalogKey: Apps2Samsung.Install.PackageIdCollisions.CatalogKey(
-                                    SelectedRelease, SelectedAsset ?? SelectedRelease.Assets.FirstOrDefault()));
+                                    SelectedRelease, SelectedAsset ?? SelectedRelease.Assets.FirstOrDefault()),
+                                recordedInstallUtc: Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(
+                                    SelectedRelease, SelectedAsset ?? SelectedRelease.Assets.FirstOrDefault(),
+                                    AppSettings.Default.InstalledVariantsJson, SelectedDevice.IpAddress));
                         }
                         finally
                         {
@@ -1515,13 +1784,16 @@ namespace Apps2Samsung.ViewModels
             try
             {
                 var vm = new InstalledAppsViewModel(_tizenInstaller, _dialogService, SelectedDevice!.IpAddress, SelectedTvLabel,
-                    catalog: () => Releases.ToList(),
+                    // Every app the catalog shows, not the category in view: with "Tools" picked, an
+                    // installed streaming app would have no catalog entry to be compared with.
+                    catalog: () => VisibleReleases,
                     removed: () => _removedApps,
                     update: UpdateFromCatalogAsync,
                     refreshCatalog: () => LoadReleasesAsync(),
                     icons: _catalogIcons);
                 vm.OnRequestClose += () => SelectedSection = Section.Install;
                 vm.UseUpdateAll((items, onItem, stop) => UpdateAllFromCatalogAsync(items, onItem, stop));
+                vm.UseMove(MoveToOwnIdAsync);
                 // Restore a TV (#1069) is the same queue; an app that is not on the TV installs the way an update does.
                 vm.UseRestore(UpdateAllFromCatalogAsync, (release, asset) => CollectUserSettingsAsync(release, asset));
                 InstalledAppsVm = vm;
@@ -1626,7 +1898,9 @@ namespace Apps2Samsung.ViewModels
                         onSamsungLoginStarted: OnSamsungLoginStarted,
                         installProgress: InstallProgressSink,
                         catalogKey: Apps2Samsung.Install.PackageIdCollisions.CatalogKey(release, asset),
-                        reportFailure: m => failure = m);
+                        reportFailure: m => failure = m,
+                        recordedInstallUtc: Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(
+                            release, asset, AppSettings.Default.InstalledVariantsJson, device.IpAddress));
                 }
                 finally
                 {
@@ -1672,6 +1946,66 @@ namespace Apps2Samsung.ViewModels
                 await DownloadAndInstallAsync();
         }
 
+        /// <summary>
+        /// "Move to its own package id" from On the TV (#1276, Core <c>OwnIdMove</c>): the catalog file
+        /// is installed under the id its package declares, and only once the TV lists it there is the
+        /// old copy removed. A failed install leaves the TV and the remembered rename as they were.
+        /// </summary>
+        private async Task MoveToOwnIdAsync(Apps2Samsung.Install.OwnIdMove.Plan plan, string appName)
+        {
+            if (SelectedDevice is not { } device || string.IsNullOrWhiteSpace(device.IpAddress))
+                return;
+
+            var renamesBefore = AppSettings.Default.PackageIdRenamesJson;
+            AppSettings.Default.InstallUnderOwnPackageId = true;
+            try
+            {
+                await UpdateFromCatalogAsync(plan.Release, plan.Asset);
+            }
+            finally
+            {
+                AppSettings.Default.InstallUnderOwnPackageId = false;
+            }
+
+            IReadOnlyList<InstalledApp>? onTv = null;
+            try
+            {
+                onTv = await _tizenInstaller.GetInstalledAppsAsync(device.IpAddress);
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[OwnIdMove] The TV's list could not be read after the install: {ex.Message}");
+            }
+
+            if (!Apps2Samsung.Install.OwnIdMove.Landed(plan, onTv))
+            {
+                // Not there under its own id: the old copy stays, and so does what says which app it is.
+                Trace.WriteLine($"[OwnIdMove] {plan.OwnAppId} is not on the TV after the install; {plan.OldAppId} is left where it is.");
+                AppSettings.Default.PackageIdRenamesJson = renamesBefore;
+                AppSettings.Default.Save();
+                // A failed install has said why on this line; only the unread list is news.
+                if (onTv is null)
+                    StatusBar = string.Format(L("statusOwnIdMoveUnchecked"), appName);
+                else
+                    Trace.WriteLine("[OwnIdMove] " + string.Format(L("statusOwnIdMoveNotInstalled"), appName));
+                return;
+            }
+
+            try
+            {
+                var verdict = await _tizenInstaller.UninstallAndCheckAsync(device.IpAddress, plan.OldAppId);
+                Trace.WriteLine($"[OwnIdMove] {plan.OwnAppId} is on the TV; the old copy {plan.OldAppId}: {verdict.Outcome} {verdict.Reply}");
+                StatusBar = verdict.Outcome == Apps2Samsung.Sdb.UninstallOutcome.Kept
+                    ? string.Format(L("statusOwnIdMoveOldKept"), appName, plan.OldAppId)
+                    : string.Format(L("statusOwnIdMoved"), appName);
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[OwnIdMove] Removing the old copy {plan.OldAppId} failed: {ex.Message}");
+                StatusBar = string.Format(L("statusOwnIdMoveOldKept"), appName, plan.OldAppId);
+            }
+        }
+
         [RelayCommand]
         private async Task ShowDeviceInfoAsync()
         {
@@ -1691,13 +2025,7 @@ namespace Apps2Samsung.ViewModels
                 var label = string.IsNullOrWhiteSpace(SelectedDevice.DisplayText)
                     ? SelectedDevice.IpAddress
                     : SelectedDevice.DisplayText;
-                // This computer's IP: the interface chosen in Settings, else whatever the OS routes out of.
-                var localIp = AppSettings.Default.LocalIp;
-                if (string.IsNullOrWhiteSpace(localIp))
-                {
-                    try { localIp = _networkService.GetLocalIPAddress(); }
-                    catch { localIp = null; }
-                }
+                var localIp = _packageHelper.PreferredLocalIp(SelectedDevice.IpAddress);
                 var vm = new DeviceInfoViewModel(_tizenInstaller, SelectedDevice.IpAddress, label, SelectedDevice.DebugPortOpen, localIp);
                 var window = new Views.DeviceInfoWindow(vm);
                 await window.ShowDialog(desktop.MainWindow);
@@ -1780,7 +2108,30 @@ namespace Apps2Samsung.ViewModels
 
                 var vm = new TvToolboxViewModel(tvIp, label, _sdbEngine, installWgt, signingProfile, packageHooks);
                 var window = new Views.TvToolboxWindow(vm);
+                vm.Confirm = (title, question) => _dialogService.ShowConfirmationAsync(
+                    title, question, "lblUninstall".Localized(), "lblCancel".Localized(), destructive: true, owner: window);
+                // An app the TV's list left out, removed in the toolbox: offered again from the catalog,
+                // because a fresh install is what puts it back in the TV's own list.
+                Apps2Samsung.Catalog.CatalogMatch? reinstall = null;
+                vm.OfferReinstall = async (app, removal) =>
+                {
+                    var match = Apps2Samsung.Agent.UnlistedApps.CatalogEntry(app, VisibleReleases, _removedApps,
+                        AppSettings.Default.PackageIdRenamesJson, AppSettings.Default.InstalledVariantsJson, tvIp,
+                        AppSettings.Default.ShowBetaVersions);
+                    if (match is null)
+                        return false;
+                    var (title, body) = Apps2Samsung.Agent.UnlistedApps.ReinstallQuestionKeys(removal);
+                    if (!await _dialogService.ShowConfirmationAsync(
+                            string.Format(title.Localized(), app.DisplayName),
+                            string.Format(body.Localized(), match.Release.Name),
+                            "lblInstall".Localized(), "lblLater".Localized(), owner: window))
+                        return false;
+                    reinstall = match;
+                    return true;
+                };
                 await window.ShowDialog(desktop.MainWindow);
+                if (reinstall is { } again)
+                    await UpdateFromCatalogAsync(again.Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(again));
             }
             catch (Exception ex)
             {
@@ -1794,15 +2145,22 @@ namespace Apps2Samsung.ViewModels
         // Sign a package… (#979) asks the same, Partner when the package needs it, and falls
         // back to the first manual DUID from Settings when the TV cannot be read over SDB (a
         // Host PC IP that points elsewhere), as the CLI's --duids does.
+        // Null comes with its reason reported: the DUID that could not be read, or no certificate.
+        // The callers leave that message standing; they used to write "no certificate" over both.
         private Func<bool, Action<string>, Task<Apps2Samsung.Install.SigningProfile?>> SigningProfileFor(string tvIp) => async (requirePartner, report) =>
         {
+            Apps2Samsung.Install.SigningProfile? NoCertificate()
+            {
+                report(L("lblToolboxTvStoreNoCertificate"));
+                return null;
+            }
             // A Tizen certificate (#988) names no TV: no DUID to read, the profile is the
             // one on disk (made now when missing). Unless its sheet switched to Samsung.
             if (Apps2Samsung.Certificate.CertificateKind.IsTizen(AppSettings.Default.CertificateKind))
             {
                 using var tizenTimeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
                 if (await _tizenInstaller.PrepareCertificateAsync(tvIp, tizenTimeout.Token, requirePartner) == CertificatePreparation.Failed)
-                    return null;
+                    return NoCertificate();
                 if (Apps2Samsung.Certificate.CertificateKind.IsTizen(AppSettings.Default.CertificateKind))
                 {
                     var tizen = await Apps2Samsung.Certificate.TizenProfileStore.EnsureAsync(AppSettings.CertificatePath,
@@ -1830,12 +2188,12 @@ namespace Apps2Samsung.ViewModels
                     report(L("lblToolboxPackageNoDuid"));
                     return null;
                 }
-                return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, manual, preferred);
+                return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, manual, preferred) ?? NoCertificate();
             }
             using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
             if (await _tizenInstaller.PrepareCertificateAsync(tvIp, timeout.Token, requirePartner) == CertificatePreparation.Failed)
-                return null;
-            return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, duid, preferred);
+                return NoCertificate();
+            return Apps2Samsung.Certificate.SigningCertificatePem.FindProfileCovering(AppSettings.CertificatePath, duid, preferred) ?? NoCertificate();
         };
 
         // The package pickers (the main window's storage provider) and the install's customization
@@ -1929,9 +2287,10 @@ namespace Apps2Samsung.ViewModels
         {
             if (!string.IsNullOrEmpty(AppSettings.Default.CustomWgtPath))
             {
+                // Your own file needs no catalog (#1267): a catalog that is still loading, or that
+                // cannot connect, does not hold its install back.
                 var files = AppSettings.Default.CustomWgtPath.Split(';', StringSplitOptions.RemoveEmptyEntries);
                 return files.All(File.Exists) &&
-                       !IsLoading &&
                        IsSelectedDeviceReady;
             }
 
@@ -1960,9 +2319,12 @@ namespace Apps2Samsung.ViewModels
 
         // Actionable status-bar message for a TV that was detected but isn't installable yet
         // (debug port closed). The classification is shared with the mobile head (Core).
-        private static string DeviceNotReadyStatusKey(NetworkDevice device) =>
+        // Compared with the address this machine has toward that TV, the one its card and guide name.
+        private string DeviceNotReadyStatusKey(NetworkDevice device) =>
             TizenDeviceReadiness.MessageKey(
-                TizenDeviceReadiness.WhyNotReady(device, AppSettings.Default.LocalIp));
+                TizenDeviceReadiness.WhyNotReady(device, ReferenceEquals(device, SelectedDevice)
+                    ? _preferredLocalIp
+                    : _packageHelper.PreferredLocalIp(device.IpAddress)));
 
 
         // True once the release list holds something other than the always-present
@@ -1983,18 +2345,116 @@ namespace Apps2Samsung.ViewModels
             await LoadReleasesAsync();
         }
 
-        private async Task LoadReleasesAsync(CancellationToken cancellationToken = default)
+        /// <summary>
+        /// Asked on a timer and when the window comes back to the front (#1157): when the server has
+        /// a newer catalog, the list is rebuilt from it without the loading placeholder, and the
+        /// status line says what it brought. While the user is in the middle of something (another
+        /// window on top, an install or a sign-in running, a search typed) it waits for the next ask.
+        /// </summary>
+        public async Task CheckForNewerCatalogAsync(bool windowActive)
         {
-            // Guard against concurrent loads (init vs. the recovery/refresh paths).
-            if (IsLoading)
+            if (!HasRealReleases || IsLoading || _quietLoading)
+                return;
+            if (!_catalogRefreshPending && !await _catalogWatcher.HasNewerAsync())
                 return;
 
-            IsLoading = true;
+            bool busy = !windowActive || IsLoadingDevices || IsInstallProgressVisible || IsSamsungLoginActive
+                        || !string.IsNullOrEmpty(SearchText);
+            if (busy)
+            {
+                _catalogRefreshPending = true;
+                return;
+            }
+
+            _catalogRefreshPending = false;
+            _lastCatalogChanges = CatalogChanges.None;
+            try
+            {
+                await LoadReleasesAsync(quiet: true);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            ShowCatalogNews(sayWhenNothing: false);
+        }
+
+        /// <summary>
+        /// "Refresh the catalog" in the menu (#1162): the same refresh, now, past the ten minutes a
+        /// download is otherwise reused for, and it says so when nothing changed.
+        /// </summary>
+        [RelayCommand]
+        private async Task RefreshCatalogAsync()
+        {
+            if (IsLoading || _quietLoading)
+                return;
+            _catalogWatcher.Invalidate();
+            _catalogRefreshPending = false;
+            _lastCatalogChanges = CatalogChanges.None;
+            try
+            {
+                // Before there is a list this is the first load, with its placeholder.
+                await LoadReleasesAsync(quiet: HasRealReleases);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            ShowCatalogNews(sayWhenNothing: true);
+        }
+
+        private void ShowCatalogNews(bool sayWhenNothing)
+        {
+            if (_lastCatalogChanges.Any)
+            {
+                Trace.WriteLine($"[Catalog] A newer catalog was shown: {_lastCatalogChanges.NewApps.Count} new app(s), {_lastCatalogChanges.NewVersions} new version(s).");
+                // Not a key: the counts are in the text, so a language switch keeps this line as it is.
+                _currentStatusKey = string.Empty;
+                StatusBar = _lastCatalogChanges.Describe(L);
+                // "Update available" on the On the TV section was worked out with the older catalog
+                // (#820): while that section is not the one on screen it starts over the next time it
+                // is shown. On screen it stays as it is; its own Refresh is right there.
+                if (InstalledAppsVm is not null && SelectedSection != Section.OnTheTv)
+                {
+                    InstalledAppsVm.Dispose();
+                    InstalledAppsVm = null;
+                }
+            }
+            else if (sayWhenNothing)
+            {
+                // A refresh that ended on the saved copy is not "up to date": it could not look.
+                if (SavedCatalogCopy.Notice(_catalogSavedAt, L) is { } savedCopy)
+                {
+                    _currentStatusKey = string.Empty;
+                    StatusBar = savedCopy;
+                }
+                else
+                {
+                    SetStatus("statusCatalogUpToDate");
+                }
+            }
+        }
+
+        private async Task LoadReleasesAsync(CancellationToken cancellationToken = default, bool quiet = false)
+        {
+            // Guard against concurrent loads (init vs. the recovery/refresh paths).
+            if (IsLoading || _quietLoading)
+                return;
+
+            // A quiet load (#1157) swaps the list without the loading placeholder.
+            if (quiet)
+                _quietLoading = true;
+            else
+                IsLoading = true;
             try
             {
                 var list = new List<GitHubRelease>();
                 var removed = new List<CommunityCatalogRemoved>();
+                var savedAt = new List<DateTimeOffset?>();
                 _multiVersionApps.Clear();
+                // Every load, a Refresh included, tries each host again (#1267).
+                _addLatestRelease.StartLoad();
                 // Fetched alongside the providers; never fails, at worst there are no counts.
                 var stats = _downloadStats.GetAsync(cancellationToken);
                 var manifest = await _providerManifestService.GetAsync();
@@ -2021,6 +2481,7 @@ namespace Apps2Samsung.ViewModels
                     var release = fetched.Releases;
                     if (release.Count == 0)
                         continue;
+                    savedAt.Add(fetched.SavedAt);
 
                     // Apps declaring cert_level: partner auto-request Partner signing at install.
                     bool requiresPartner = string.Equals(provider.CertLevel, "partner", StringComparison.OrdinalIgnoreCase);
@@ -2040,6 +2501,7 @@ namespace Apps2Samsung.ViewModels
                             AppCategories.Use(catalog);
                             CatalogPreviews.Use(catalog);
                             CatalogSchema.Use(catalog);
+                            Apps2Samsung.Plugins.StorePlugins.Use(catalog);
                         }
                         DownloadStatsService.Stamp(apps, provider, await stats);
                         list.AddRange(apps);
@@ -2064,10 +2526,25 @@ namespace Apps2Samsung.ViewModels
                 cancellationToken.ThrowIfCancellationRequested();
                 // Show every app alphabetically (A-Z, 0-9) regardless of manifest/fetch order.
                 list.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+                if (quiet)
+                {
+                    // Nothing came back (offline by now): the list on screen is worth more than an empty one.
+                    if (list.Count == 0)
+                        return;
+                    _lastCatalogChanges = CatalogChanges.Between(_allReleases, list);
+                    _catalogNews = _lastCatalogChanges.After(_catalogNews);
+                }
                 _allReleases = list;
                 _removedApps = removed;
+                _catalogSavedAt = SavedCatalogCopy.Oldest(savedAt);
+                if (_catalogSavedAt is { } saved)
+                    Trace.WriteLine($"[Catalog] Showing the copy saved on disk, generated {saved:u}: the catalog could not be reached.");
+                ShowCatalogNotice(nothingLoaded: list.Count == 0 && providers.Count > 0);
+                // The catalog just named its plugins: read their files before the list is drawn.
+                await Plugins.RefreshAsync();
                 RebuildCategories();
                 ApplyCategoryFilter();
+                _catalogWatcher.MarkShown();
             }
             catch (OperationCanceledException)
             {
@@ -2076,7 +2553,9 @@ namespace Apps2Samsung.ViewModels
             catch (Exception ex)
             {
                 Trace.WriteLine(ex);
-                await _dialogService.ShowErrorAsync($"{L(Constants.LocalizationKeys.FailedLoadingReleases)} {ex}");
+                // A refresh nobody asked for does not get to open an error dialog.
+                if (!quiet)
+                    await _dialogService.ShowErrorAsync($"{L(Constants.LocalizationKeys.FailedLoadingReleases)} {ex}");
             }
             finally
             {
@@ -2084,6 +2563,7 @@ namespace Apps2Samsung.ViewModels
                 if (!Releases.Contains(CustomEntry))
                     Releases.Add(CustomEntry);
                 IsLoading = false;
+                _quietLoading = false;
             }
             if (_reloadReleasesWhenDone)
             {
@@ -2096,9 +2576,12 @@ namespace Apps2Samsung.ViewModels
         // root ones while "Show root apps" is off: what the category dropdown, the counts, the
         // grouped list and the search are built from. With "Show closed-source apps" off a grouped
         // app shows only its open-source variants (#1016).
+        // The apps of a catalog plugin that is turned off are out as well (TV-Store#206).
         private List<GitHubRelease> VisibleReleases =>
-            CommunityAppList.Visible(_allReleases, AppSettings.Default.ShowAdultApps, AppSettings.Default.ShowRootApps,
-                AppSettings.Default.ShowClosedSourceApps).ToList();
+            Apps2Samsung.Plugins.StorePlugins.Visible(
+                CommunityAppList.Visible(_allReleases, AppSettings.Default.ShowAdultApps, AppSettings.Default.ShowRootApps,
+                    AppSettings.Default.ShowClosedSourceApps),
+                Apps2Samsung.Plugins.StorePlugins.HiddenCategories(Plugins.Entries)).ToList();
 
         // The synthetic "Custom WGT / TPK" row: one instance, so the selection survives a re-filter.
         private GitHubRelease CustomEntry => _customEntry ??= new GitHubRelease

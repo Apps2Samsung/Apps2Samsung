@@ -29,12 +29,29 @@ namespace Apps2Samsung.ViewModels
         [ObservableProperty] private string certificateBackupText = string.Empty;
         [ObservableProperty] private string certificateBackupLocation = string.Empty;
         [ObservableProperty] private string certificateBackupNote = string.Empty;
+        [ObservableProperty] private string certificateBackupNoneText = string.Empty;
+        // The switch for the automatic ones (#1280), shared with the CLI through settings.json.
+        [ObservableProperty] private bool automaticCertificateBackups = true;
 
         private string? _certificateBackupFolder;
 
         private void InitCertificateBackups()
         {
             CertificateBackups.StatusChanged += () => Dispatcher.UIThread.Post(RefreshCertificateBackups);
+            AutomaticCertificateBackups = Apps2Samsung.Helpers.AppSettings.Default.AutomaticCertificateBackups;
+            RefreshCertificateBackups();
+        }
+
+        partial void OnAutomaticCertificateBackupsChanged(bool value)
+        {
+            if (value == Apps2Samsung.Helpers.AppSettings.Default.AutomaticCertificateBackups)
+                return;
+            Apps2Samsung.Helpers.AppSettings.Default.AutomaticCertificateBackups = value;
+            Apps2Samsung.Helpers.AppSettings.Default.Save();
+            CertificateBackups.Automatic = value;
+            // On again: what was made in the meantime is backed up now, not at the next certificate.
+            if (value)
+                CertificateBackups.Changed();
             RefreshCertificateBackups();
         }
 
@@ -52,6 +69,7 @@ namespace Apps2Samsung.ViewModels
                 status = null;
             }
 
+            CertificateBackupNoneText = (CertificateBackups.Automatic ? "lblCertBackupNone" : "lblCertBackupNoneOff").Localized();
             CertificateBackupRows.Clear();
             if (status is null)
             {
@@ -80,7 +98,7 @@ namespace Apps2Samsung.ViewModels
                 ? "lblCertBackupSafe".Localized()
                 : missing == 1 ? "lblCertBackupMissingOne".Localized() : string.Format("lblCertBackupMissingMany".Localized(), missing);
             CertificateBackupText = CertificatesSafe && status.Latest is { } latest
-                ? string.Format("lblCertBackupSafeHint".Localized(), latest.CreatedUtc.ToLocalTime().ToString("d MMMM yyyy, HH:mm", CultureInfo.CurrentUICulture))
+                ? string.Format((CertificateBackups.Automatic ? "lblCertBackupSafeHint" : "lblCertBackupSafeHintOff").Localized(), latest.CreatedUtc.ToLocalTime().ToString("d MMMM yyyy, HH:mm", CultureInfo.CurrentUICulture))
                 : "lblCertBackupMissingHint".Localized();
             if (status.LastError is { } error)
                 CertificateBackupText += "\n" + string.Format("lblCertBackupFailed".Localized(), error);

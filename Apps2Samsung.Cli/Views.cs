@@ -231,14 +231,14 @@ internal static class Views
             return new Rows(rows);
         }
         foreach (var tv in tvs)
-            rows.Add(TvCard(tv, unicode, tizen, duid));
+            rows.Add(TvCard(tv, unicode, tizen, duid, showLocalIp: localIp is null));
         var count = tvs.Count == 1 ? "1 TV" : $"{tvs.Count} TVs";
         rows.Add(new Markup(Muted(localIp is null ? count : $"{count} {Dot(unicode)} this machine is {localIp}")));
         return new Rows(rows);
     }
 
     /// <summary>One TV as a card: LED and address in the border, name and model, the Developer Mode state and why it is not ready.</summary>
-    public static Panel TvCard(TvState tv, bool unicode, string? tizen = null, string? duid = null)
+    public static Panel TvCard(TvState tv, bool unicode, string? tizen = null, string? duid = null, bool showLocalIp = false)
     {
         var led = tv.Ready ? OkHex : WarnHex;
         var lines = new List<string>();
@@ -254,6 +254,8 @@ internal static class Views
         var route = tv.Route == "relay" ? (tv.RelayDown ? $" {Dot(unicode)} via TV-Store relay, relay off" : $" {Dot(unicode)} via TV-Store relay") : "";
         var dev = tv.DeveloperMode ? $"developer mode on {Dot(unicode)} host {tv.DeveloperIp ?? "?"}{route}" : "developer mode off";
         lines.Add($"[{led} bold]{(tv.Ready ? "Ready" : "Not ready")}[/]  {Muted(dev)}");
+        if (showLocalIp && tv.LocalIp is not null)
+            lines.Add(Muted($"Host PC IP for this TV: {tv.LocalIp}"));
         if (duid is not null)
             lines.Add(Muted($"DUID {duid}"));
         if (tv.NotReadyReason is not null)
@@ -264,7 +266,8 @@ internal static class Views
 
     // ---- catalog ----
 
-    public static IRenderable Catalog(IReadOnlyList<CatalogCommand.Entry> apps, int width, bool unicode)
+    /// <param name="added">Show the day each app was added to the catalog (`catalog --sort added`, #1226).</param>
+    public static IRenderable Catalog(IReadOnlyList<CatalogCommand.Entry> apps, int width, bool unicode, bool added = false)
     {
         if (apps.Count == 0)
             return new Markup($"[{WarnHex}]No app matches.[/]");
@@ -281,9 +284,10 @@ internal static class Views
                 if (Newest(e) is { } v) meta.Add(v);
                 if (TizenOf(e) is { } t) meta.Add($"Tizen {t}+");
                 if (e.Downloads is { } n) meta.Add($"{n:N0} downloads");
+                if (added && e.Added is not null) meta.Add($"added {e.Added}");
                 if (e.Category.Length > 0) meta.Add(e.Category);
                 if (meta.Count > 0) body.Add(new Markup(Muted(string.Join($" {Dot(unicode)} ", meta))));
-                if (e.Description.Length > 0) body.Add(new Markup(Esc(e.Description)));
+                if (EntryDescription(e) is { } about) body.Add(new Markup(Esc(about)));
                 if (e.SelfUpdating) body.Add(new Markup(Muted(CatalogCommand.Entry.SelfUpdatingNote)));
                 body.AddRange(FileRows(e, unicode));
                 rows.Add(new Padder(new Rows(body), new Padding(2, 0, 0, 0)));
@@ -309,11 +313,12 @@ internal static class Views
         foreach (var e in apps)
         {
             var app = new List<IRenderable> { new Markup($"[bold]{Esc(e.Name)}[/]{Flags(e)}") };
-            if (e.Description.Length > 0) app.Add(new Markup(Muted(e.Description)));
+            if (EntryDescription(e) is { } about) app.Add(new Markup(Muted(about)));
             if (e.SelfUpdating) app.Add(new Markup(Muted(CatalogCommand.Entry.SelfUpdatingNote)));
             var meta = new List<string>();
             if (!categoryColumn && e.Category.Length > 0) meta.Add(e.Category);
             if (TizenOf(e) is { } t) meta.Add($"Tizen {t}+");
+            if (added && e.Added is not null) meta.Add($"added {e.Added}");
             if (meta.Count > 0) app.Add(new Markup(Muted(string.Join($" {Dot(unicode)} ", meta))));
             app.AddRange(FileRows(e, unicode));
             var cells = new List<IRenderable> { new Markup(Tile(e)), new Rows(app) };
@@ -339,6 +344,8 @@ internal static class Views
         if (e.Root) flags.Add("root");
         if (e.SelfUpdating) flags.Add("self-updating");
         if (e.ClosedSource) flags.Add("closed source");
+        if (e.Paid) flags.Add("paid");
+        else if (e.Freemium) flags.Add("freemium");
         if (e.From != "Official") flags.Add(e.Installable ? e.From : $"{e.From}, not installable now");
         return flags.Count == 0 ? "" : " " + Muted($"({string.Join(", ", flags)})");
     }
@@ -348,6 +355,11 @@ internal static class Views
     private static string? TizenOf(CatalogCommand.Entry e) => e.Files.Count == 0 ? null : DefaultFile(e).Tizen;
 
     /// <summary>The files to choose from and the values an app asks for, as the plain listing has them, when there is a choice.</summary>
+    // An app whose variants are forks from several repositories has no description of its own:
+    // each file row carries its own (FileRows), instead of the first fork's standing for all.
+    private static string? EntryDescription(CatalogCommand.Entry e) =>
+        e.Description.Length == 0 || e.Files.Any(f => f.Description is not null) ? null : e.Description;
+
     private static IEnumerable<IRenderable> FileRows(CatalogCommand.Entry e, bool unicode)
     {
         if (e.Files.Count <= 1 && !e.Files.Any(f => f.Settings is not null))
@@ -359,7 +371,10 @@ internal static class Views
             if (f.Version is not null) line += $" [bold]v{Esc(f.Version)}[/]";
             if (f.Default) line += " " + Muted("(default)");
             if (f.Tizen is not null) line += "  " + Muted($"Tizen {f.Tizen}+");
+            if (f.Author is not null) line += "  " + Muted($"by {f.Author}");
             yield return new Markup(line);
+            if (f.Description is not null)
+                yield return new Padder(new Markup(Muted(f.Description)), new Padding(2, 0, 0, 0));
             if (f.Settings is null)
                 continue;
             var settings = new List<IRenderable>();

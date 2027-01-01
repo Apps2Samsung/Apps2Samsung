@@ -74,9 +74,22 @@ public static class CertCommand
         if (CertificateBackups.Status() is { Profiles.Count: > 0 } backups)
         {
             var missing = backups.NotBackedUp.Count();
-            text.Add(missing == 0
-                ? $"Backups: every certificate is in one ({backups.DisplayLocation}). cert backups lists them."
-                : $"Backups: {missing} certificate(s) in no backup. Run: cert backups");
+            if (!CertificateBackups.Automatic)
+            {
+                text.Add(missing == 0
+                    ? $"Backups: automatic backups are off; every certificate is in an earlier one ({backups.DisplayLocation})."
+                    : $"Backups: automatic backups are off and {missing} certificate(s) are in no backup.");
+                // Off is a choice, but a certificate that exists nowhere else is still worth a line on every `cert` (#1280).
+                if (missing > 0)
+                    s.Out.Warn($"{missing} certificate(s) are in no automatic backup. Keep your own copy (cert --export <file>, or a backup of {CliPaths.DataDir}), " +
+                        "or turn them back on: cert backups --auto on");
+            }
+            else
+            {
+                text.Add(missing == 0
+                    ? $"Backups: every certificate is in one ({backups.DisplayLocation}). cert backups lists them."
+                    : $"Backups: {missing} certificate(s) in no backup. Run: cert backups");
+            }
         }
         if (tvDuid is not null)
         {
@@ -186,9 +199,39 @@ public static class CertCommand
     };
 
     // cert backups (#1068): the automatic backups, and one now when a certificate is in none.
+    // cert backups --auto on|off (#1280): the switch for them, shared with the desktop app.
     private static int Backups(CliServices s)
     {
+        if (s.Options.AutoBackup is { } auto)
+        {
+            try { s.Desktop.AutomaticCertificateBackups = auto; }
+            catch (InvalidOperationException ex) { return s.Out.Fail(ex.Message); }
+            CertificateBackups.Automatic = auto;
+            // On again: what was made in the meantime is backed up now, not at the next certificate.
+            CertificateBackups.Changed();
+        }
+
         var status = CertificateBackups.Status();
+        if (!CertificateBackups.Automatic)
+        {
+            var folder = status?.DisplayLocation;
+            var off = new List<string> { "Automatic certificate backups are off: a new, renewed or imported certificate is not copied anywhere by itself." };
+            foreach (var p in status?.Profiles ?? Array.Empty<CertificateBackupProfileStatus>())
+                off.Add(p.BackedUpUtc is { } at
+                    ? $"{p.Profile.ProfileName}: in the backup of {at.ToLocalTime():yyyy-MM-dd HH:mm}"
+                    : $"{p.Profile.ProfileName}: NOT in a backup");
+            off.Add("Keep your own copy (cert --export <file>), or turn them back on: cert backups --auto on");
+            return s.Out.Result(
+                new
+                {
+                    ok = true,
+                    automatic = false,
+                    folder,
+                    latest = status?.Latest?.Location,
+                    profiles = (status?.Profiles ?? Array.Empty<CertificateBackupProfileStatus>()).Select(p => new { name = p.Profile.ProfileName, backedUp = p.BackedUpUtc }),
+                },
+                off);
+        }
         if (status is { AllBackedUp: false })
         {
             // The automatic one at startup failed or the file was deleted: try once more, and say why if not.
@@ -197,7 +240,7 @@ public static class CertCommand
             status = CertificateBackups.Status();
         }
         if (status is null || status.Profiles.Count == 0)
-            return s.Out.Result(new { ok = true, folder = status?.DisplayLocation, profiles = Array.Empty<object>() },
+            return s.Out.Result(new { ok = true, automatic = true, folder = status?.DisplayLocation, profiles = Array.Empty<object>() },
                 new[] { "No certificate on this machine yet. The first one is backed up as soon as it is made." });
 
         var text = new List<string> { $"Backups go to {status.DisplayLocation} (the last {CertificateBackups.Keep} are kept)." };
@@ -211,6 +254,7 @@ public static class CertCommand
             new
             {
                 ok = status.AllBackedUp,
+                automatic = true,
                 folder = status.DisplayLocation,
                 latest = status.Latest?.Location,
                 profiles = status.Profiles.Select(p => new { name = p.Profile.ProfileName, backedUp = p.BackedUpUtc }),

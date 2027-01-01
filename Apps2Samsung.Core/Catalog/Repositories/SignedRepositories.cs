@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Apps2Samsung.Catalog;
 using Apps2Samsung.Models;
 
 namespace Apps2Samsung.Catalog.Repositories
@@ -186,6 +187,9 @@ namespace Apps2Samsung.Catalog.Repositories
                 var releases = p.Releases.Where(r => !r.Draft && r.Assets.Count > 0).ToList();
                 if (releases.Count == 0)
                     continue;
+                // The repository's beta of this app (#1191), offered only while Show beta versions is on.
+                if (p.Beta is { Draft: false } beta)
+                    BetaVersions.Attach(releases[0], beta);
                 foreach (var release in releases)
                 {
                     if (string.IsNullOrWhiteSpace(release.Name))
@@ -195,10 +199,15 @@ namespace Apps2Samsung.Catalog.Repositories
                     // #1016's labels: per file too, so "Show closed-source apps" off drops them like the catalog's own.
                     release.IsClosedSource = HasFlag(p, "closed-source");
                     release.IsSelfUpdating = HasFlag(p, "self-updating");
+                    // The pricing labels (#1223): paid wins if a repository carries both.
+                    release.IsPaid = HasFlag(p, "paid");
+                    release.IsFreemium = !release.IsPaid && HasFlag(p, "freemium");
                     foreach (var asset in release.Assets)
                     {
                         asset.IsClosedSource = release.IsClosedSource;
                         asset.IsSelfUpdating = release.IsSelfUpdating;
+                        asset.IsPaid = release.IsPaid;
+                        asset.IsFreemium = release.IsFreemium;
                     }
                 }
                 providers.Add(new ProviderEntry

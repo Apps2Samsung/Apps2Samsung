@@ -11,6 +11,7 @@ using Apps2Samsung.Helpers;
 using Apps2Samsung.Interfaces;
 using Apps2Samsung.Extensions;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using System.IO;
 using System.Diagnostics;
@@ -58,7 +59,9 @@ namespace Apps2Samsung.Services
             TaskCompletionSource<bool>? tcs = null,
             string yesText = "Yes",
             string noText = "No",
-            Action<Button, Button>? onButtonsCreated = null)
+            Action<Button, Button>? onButtonsCreated = null,
+            string? closeText = null,
+            bool destructive = false)
         {
             // Get theme from AppSettings
             var isDarkMode = AppSettings.Default.DarkMode;
@@ -125,36 +128,46 @@ namespace Apps2Samsung.Services
                     Margin = new Thickness(0, 15, 0, 0)
                 };
 
+                // Sized to the label (#1124): a fixed 90 px cut "Deinstallieren" and "Leave them out".
+                // Enter takes the answer, Escape declines; a destructive answer (uninstall, forget,
+                // remove) is drawn as danger and is not the Enter default.
                 var yesButton = new Button
                 {
                     Content = yesText,
-                    Width = 90,
+                    MinWidth = 90,
                     Height = 35,
-                    Background = DesignTheme.Brush("Accent"),
+                    Padding = new Thickness(16, 0),
+                    Background = DesignTheme.Brush(destructive ? "Bad" : "Accent"),
                     Foreground = DesignTheme.Brush("OnAccent"),
                     CornerRadius = new CornerRadius(8),
                     HorizontalContentAlignment = HorizontalAlignment.Center,
-                    VerticalContentAlignment = VerticalAlignment.Center
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    IsDefault = !destructive
                 };
 
                 var noButton = new Button
                 {
                     Content = noText,
-                    Width = 90,
+                    MinWidth = 90,
                     Height = 35,
+                    Padding = new Thickness(16, 0),
                     Background = DesignTheme.Brush("Muted"),
                     Foreground = DesignTheme.Brush("OnAccent"),
                     CornerRadius = new CornerRadius(8),
                     HorizontalContentAlignment = HorizontalAlignment.Center,
-                    VerticalContentAlignment = VerticalAlignment.Center
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    IsCancel = true
                 };
 
                 // Click is raised while the PointerReleased that caused it is still being routed. Closing
                 // the window synchronously here disposes its PlatformImpl mid-route, and the rest of that
                 // input event then lands on a dead window ("[Control] PlatformImpl is null, couldn't
                 // handle input"). Let the event finish first, then close.
-                yesButton.Click += (_, _) => { tcs.SetResult(true); Dispatcher.UIThread.Post(dialog.Close); };
-                noButton.Click += (_, _) => { tcs.SetResult(false); Dispatcher.UIThread.Post(dialog.Close); };
+                yesButton.Click += (_, _) => { tcs.TrySetResult(true); Dispatcher.UIThread.Post(dialog.Close); };
+                noButton.Click += (_, _) => { tcs.TrySetResult(false); Dispatcher.UIThread.Post(dialog.Close); };
+                // The title bar's X (or Alt+F4) is a "no": without this the caller waited forever and
+                // its command stayed running, so its button stayed disabled (#1124).
+                dialog.Closed += (_, _) => tcs.TrySetResult(false);
 
                 buttons.Children.Add(yesButton);
                 buttons.Children.Add(noButton);
@@ -164,6 +177,29 @@ namespace Apps2Samsung.Services
                 // Lets a caller keep hold of the buttons (e.g. to gate "Install now" on a countdown)
                 // instead of hunting for them in the visual tree by their label.
                 onButtonsCreated?.Invoke(yesButton, noButton);
+            }
+            else if (closeText != null)
+            {
+                // A message or an error: one button that Enter and Escape both press (#1124). These
+                // used to have no button at all, the title bar's X was the only way out.
+                var closeButton = new Button
+                {
+                    Content = closeText,
+                    MinWidth = 90,
+                    Height = 35,
+                    Padding = new Thickness(16, 0),
+                    Margin = new Thickness(0, 15, 0, 0),
+                    Background = DesignTheme.Brush("Accent"),
+                    Foreground = DesignTheme.Brush("OnAccent"),
+                    CornerRadius = new CornerRadius(8),
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    HorizontalContentAlignment = HorizontalAlignment.Center,
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    IsDefault = true,
+                    IsCancel = true
+                };
+                closeButton.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                mainPanel.Children.Add(closeButton);
             }
 
             dialog.Content = mainPanel;
@@ -183,7 +219,7 @@ namespace Apps2Samsung.Services
                 Foreground = foregroundBrush,
                 FontSize = 14,
                 Margin = new Thickness(0, 5, 0, 0)
-            });
+            }, closeText: "lblOk".Localized());
 
             if (window != null)
                 await dialog.ShowDialog(window);
@@ -192,6 +228,9 @@ namespace Apps2Samsung.Services
         public async Task ShowErrorAsync(string message)
         {
             var window = GetMainWindow();
+            // The title says it is an error; the text itself is read in the normal ink, a long
+            // message in saturated red was hard to read in both themes (#1124).
+            var foregroundBrush = GetThemeBrush("SystemControlForegroundBaseHighBrush", AppSettings.Default.DarkMode);
             Control contentControl;
             
             var logIndex = message.IndexOf("\n[Log written to:");
@@ -206,7 +245,7 @@ namespace Apps2Samsung.Services
                 {
                     Text = mainMessage,
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = Brushes.Red,
+                    Foreground = foregroundBrush,
                     FontSize = 14,
                     Margin = new Thickness(0, 5, 0, 0)
                 });
@@ -276,7 +315,7 @@ namespace Apps2Samsung.Services
                 {
                     Text = logMessage,
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = Brushes.Red,
+                    Foreground = foregroundBrush,
                     FontSize = 14,
                     Margin = new Thickness(0, 5, 0, 0)
                 });
@@ -289,13 +328,34 @@ namespace Apps2Samsung.Services
                 {
                     Text = message,
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = Brushes.Red,
+                    Foreground = foregroundBrush,
                     FontSize = 14,
                     Margin = new Thickness(0, 5, 0, 0)
                 };
             }
 
-            var dialog = CreateStyledDialog("Error", contentControl);
+            // Every error offers the debug log right here: a report needs it, and it was only to be
+            // found under Settings. The button closes this dialog and opens the log viewer, which
+            // reads, filters, copies and opens the folder.
+            var viewLogButton = new Button
+            {
+                Content = "lblViewDebugLog".Localized(),
+                Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+                CornerRadius = new CornerRadius(6),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(0, 14, 0, 0),
+                Padding = new Thickness(10, 6)
+            };
+            var withLog = new StackPanel { Orientation = Orientation.Vertical };
+            withLog.Children.Add(contentControl);
+            withLog.Children.Add(viewLogButton);
+
+            var dialog = CreateStyledDialog("lblErrorTitle".Localized(), withLog, closeText: "btn_Close".Localized());
+            viewLogButton.Click += (_, _) =>
+            {
+                dialog.Close();
+                _ = ShowLogViewerAsync();
+            };
 
             if (window != null)
                 await dialog.ShowDialog(window);
@@ -303,7 +363,7 @@ namespace Apps2Samsung.Services
 
         // The defaults have to be compile-time constants, so they are empty here and filled in
         // from the catalog below, otherwise an unlocalized "Yes"/"No" would ship.
-        public async Task<bool> ShowConfirmationAsync(string title, string message, string? yesText = null, string? noText = null, Window? owner = null)
+        public async Task<bool> ShowConfirmationAsync(string title, string message, string? yesText = null, string? noText = null, Window? owner = null, bool destructive = false)
         {
             yesText ??= "keyYes".Localized();
             noText ??= "keyNo".Localized();
@@ -319,13 +379,81 @@ namespace Apps2Samsung.Services
                 Foreground = foregroundBrush,
                 FontSize = 14,
                 Margin = new Thickness(0, 5, 0, 0)
-            }, showButtons: true, tcs: tcs, yesText: yesText, noText: noText);
+            }, showButtons: true, tcs: tcs, yesText: yesText, noText: noText, destructive: destructive);
 
-            if (window != null)
-                await dialog.ShowDialog(window);
+            if (window == null)
+                return false;
+            await dialog.ShowDialog(window);
 
             return await tcs.Task;
         }
+
+        // The confirmation dialog with a third button. There a closed window counts as the second
+        // answer; here the second answer is a real choice (install somewhere else), so only a press
+        // on one of the two answers counts and everything else is a cancel.
+        public async Task<bool?> ShowChoiceAsync(string title, string message, string firstText, string secondText, string cancelText)
+        {
+            var window = GetMainWindow();
+            if (window == null)
+                return null;
+
+            var tcs = new TaskCompletionSource<bool>();
+            var isDarkMode = AppSettings.Default.DarkMode;
+            var foregroundBrush = GetThemeBrush("SystemControlForegroundBaseHighBrush", isDarkMode);
+            bool? choice = null;
+
+            Window? dialog = null;
+            dialog = CreateStyledDialog(title, new TextBlock
+            {
+                Text = message,
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = foregroundBrush,
+                FontSize = 14,
+                Margin = new Thickness(0, 5, 0, 0)
+            }, showButtons: true, tcs: tcs, yesText: firstText, noText: secondText, onButtonsCreated: (first, second) =>
+            {
+                first.Click += (_, _) => choice = true;
+                second.Click += (_, _) => choice = false;
+                // Escape belongs to Cancel here, not to the second answer.
+                second.IsCancel = false;
+
+                var cancelButton = new Button
+                {
+                    Content = cancelText,
+                    MinWidth = 90,
+                    Height = 35,
+                    Padding = new Thickness(16, 0),
+                    Background = Brushes.Transparent,
+                    Foreground = foregroundBrush,
+                    BorderBrush = DesignTheme.Brush("Muted"),
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(8),
+                    HorizontalContentAlignment = HorizontalAlignment.Center,
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                    IsCancel = true
+                };
+                cancelButton.Click += (_, _) => Dispatcher.UIThread.Post(() => dialog?.Close());
+                if (first.Parent is Panel buttons)
+                    buttons.Children.Add(cancelButton);
+            });
+
+            await dialog.ShowDialog(window);
+            return choice;
+        }
+
+        public Task<(AuthorityChoice Choice, bool WithEnded)> ShowAuthoritiesEndedAsync(
+            Apps2Samsung.Certificate.AuthoritySet set, DateTimeOffset endedAt, string? tvName, bool offerSamsung,
+            Func<Task<(Apps2Samsung.Certificate.AuthorityRefresh Result, string? Detail)>>? download, string? nothingToFetchBody = null) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null)
+                    return (AuthorityChoice.Stop, false);
+                var dialog = new AuthorityEndedWindow(set, endedAt, tvName, offerSamsung, download, Localize, nothingToFetchBody);
+                // Closed with the window's X or Escape: the same as Stop.
+                var choice = await dialog.ShowDialog<AuthorityChoice?>(window) ?? AuthorityChoice.Stop;
+                return (choice, choice == AuthorityChoice.Continue && dialog.WentOnWithEnded);
+            });
 
         public Task<bool> ShowCertificateCountdownAsync(DateTime validFromLocal) =>
             Dispatcher.UIThread.InvokeAsync(async () =>
@@ -431,6 +559,7 @@ namespace Apps2Samsung.Services
                 var dialog = CreateStyledDialog(title, panel);
                 foreach (var (button, release) in buttons)
                     button.Click += (_, _) => { picked = release; Dispatcher.UIThread.Post(dialog.Close); };
+                cancel.IsCancel = true;
                 cancel.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
                 await dialog.ShowDialog(window);
                 return picked;
@@ -452,10 +581,296 @@ namespace Apps2Samsung.Services
                 row.Children.Add(action);
                 panel.Children.Add(row);
                 var dialog = CreateStyledDialog(title, panel);
+                close.IsCancel = true;
+                action.IsDefault = true;
                 close.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
                 action.Click += (_, _) => { act = true; Dispatcher.UIThread.Post(dialog.Close); };
                 await dialog.ShowDialog(window);
                 return act;
+            });
+
+        // ---- builds of a pull request (#1192) ----
+
+        public Task<Apps2Samsung.Catalog.PullRequestArtifact?> ShowPullRequestBuildAsync(Apps2Samsung.Catalog.PullRequestBuild build) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null || build.Artifacts.Count == 0)
+                    return null;
+                Apps2Samsung.Catalog.PullRequestArtifact? picked = null;
+                var panel = new StackPanel { Spacing = 14 };
+
+                var rows = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 16, RowSpacing = 8 };
+                void Row(string label, string value)
+                {
+                    var index = rows.RowDefinitions.Count;
+                    rows.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+                    var name = new TextBlock { Text = label, FontSize = 13, Foreground = DesignTheme.Brush("Muted") };
+                    var text = new TextBlock { Text = value, FontSize = 13, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Right, TextAlignment = TextAlignment.Right };
+                    Grid.SetRow(name, index);
+                    Grid.SetRow(text, index);
+                    Grid.SetColumn(text, 1);
+                    rows.Children.Add(name);
+                    rows.Children.Add(text);
+                }
+                Row("lblPrBuildRepository".Localized(), build.PullRequest.Repo);
+                Row("lblPrBuildPullRequest".Localized(), $"#{build.PullRequest.Number} {build.Title}".Trim());
+                Row("lblPrBuildAuthor".Localized(), build.Author ?? "?");
+                Row("lblPrBuildCommit".Localized(), build.BuiltAt is { } at
+                    ? $"{build.ShortSha}, {at.LocalDateTime:g}"
+                    : build.ShortSha ?? "?");
+                panel.Children.Add(new Border
+                {
+                    Background = DesignTheme.Brush("Surface2"),
+                    CornerRadius = new CornerRadius(12),
+                    Padding = new Thickness(14, 12),
+                    Child = rows,
+                });
+
+                // More than one file in the build: which one. The one whose name says "TV package" is first.
+                ComboBox? files = null;
+                if (build.Artifacts.Count > 1)
+                {
+                    files = new ComboBox
+                    {
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                        ItemsSource = build.Artifacts.Select(a => a.Name).ToList(),
+                        SelectedIndex = 0,
+                    };
+                    var choose = new StackPanel { Spacing = 6 };
+                    choose.Children.Add(new TextBlock { Text = "lblPrBuildFile".Localized(), FontSize = 13, Foreground = DesignTheme.Brush("Muted") });
+                    choose.Children.Add(files);
+                    panel.Children.Add(choose);
+                }
+
+                panel.Children.Add(new Border
+                {
+                    Background = DesignTheme.Brush("WarnSoft"),
+                    CornerRadius = new CornerRadius(12),
+                    Padding = new Thickness(14, 12),
+                    Child = new TextBlock
+                    {
+                        Text = (build.State == "merged" ? "lblPrBuildWarningMerged" : "lblPrBuildWarning").Localized(),
+                        FontSize = 13,
+                        TextWrapping = TextWrapping.Wrap,
+                    },
+                });
+
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
+                var cancel = LinkButton("lblCancel".Localized(), primary: false);
+                var use = LinkButton("lblPrBuildUse".Localized(), primary: true);
+                row.Children.Add(cancel);
+                row.Children.Add(use);
+                panel.Children.Add(row);
+                var dialog = CreateStyledDialog("lblPrBuildTitle".Localized(), panel);
+                cancel.IsCancel = true;
+                cancel.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                use.Click += (_, _) =>
+                {
+                    var index = files?.SelectedIndex ?? 0;
+                    picked = build.Artifacts[index < 0 ? 0 : index];
+                    Dispatcher.UIThread.Post(dialog.Close);
+                };
+                await dialog.ShowDialog(window);
+                return picked;
+            });
+
+        public Task<string?> ShowGitHubTokenPromptAsync() =>
+            AskForTextAsync("lblGitHubSignInTitle".Localized(), "lblGitHubSignInBody".Localized(), "ghp_xxxxxxxxxxxxxxxxxxxx",
+                "lblGitHubSignInSave".Localized(), secret: true, linkText: "lblGitHubSignInCreate".Localized(), linkUrl: "https://github.com/settings/tokens");
+
+        public async Task<string?> ShowGitHubSignInAsync(System.Net.Http.HttpClient http)
+        {
+            var flow = new Apps2Samsung.Catalog.GitHubDeviceFlow(http);
+            if (!flow.IsConfigured)
+                return await ShowGitHubTokenPromptAsync();
+            var (token, useToken) = await ShowGitHubDeviceFlowAsync(flow);
+            return useToken ? await ShowGitHubTokenPromptAsync() : token;
+        }
+
+        // The token GitHub handed out, or UseToken when the user would rather paste one.
+        private Task<(string? Token, bool UseToken)> ShowGitHubDeviceFlowAsync(Apps2Samsung.Catalog.GitHubDeviceFlow flow) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null)
+                    return ((string?)null, false);
+                string? token = null;
+                var useToken = false;
+                using var cancel = new System.Threading.CancellationTokenSource();
+
+                var panel = new StackPanel { Spacing = 14 };
+                var body = LinkText("lblGitHubDeviceBody".Localized());
+                panel.Children.Add(body);
+
+                // The code, once GitHub has given one.
+                var code = new TextBlock
+                {
+                    FontSize = 30, FontWeight = FontWeight.SemiBold, FontFamily = new FontFamily("Consolas, Menlo, monospace"),
+                    HorizontalAlignment = HorizontalAlignment.Center, LetterSpacing = 2,
+                };
+                var copy = LinkButton("lblGitHubDeviceCopy".Localized(), primary: false);
+                copy.HorizontalAlignment = HorizontalAlignment.Center;
+                var codeBox = new Border
+                {
+                    Background = DesignTheme.Brush("Surface2"), CornerRadius = new CornerRadius(12), Padding = new Thickness(14, 16),
+                    IsVisible = false,
+                    Child = new StackPanel { Spacing = 10, Children = { code, copy } },
+                };
+                panel.Children.Add(codeBox);
+                var status = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Foreground = DesignTheme.Brush("Muted"), IsVisible = false };
+                panel.Children.Add(status);
+
+                var signIn = LinkButton("lblGitHubDeviceSignIn".Localized(), primary: true);
+                signIn.HorizontalAlignment = HorizontalAlignment.Stretch;
+                signIn.HorizontalContentAlignment = HorizontalAlignment.Center;
+                panel.Children.Add(signIn);
+
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
+                var withToken = LinkButton("lblGitHubDeviceUseToken".Localized(), primary: false);
+                var close = LinkButton("lblCancel".Localized(), primary: false);
+                row.Children.Add(withToken);
+                row.Children.Add(close);
+                panel.Children.Add(row);
+
+                var dialog = CreateStyledDialog("lblGitHubDeviceTitle".Localized(), panel);
+                close.IsCancel = true;
+                close.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                withToken.Click += (_, _) => { useToken = true; Dispatcher.UIThread.Post(dialog.Close); };
+                dialog.Closed += (_, _) => cancel.Cancel();
+
+                string? page = null;
+                void OpenPage()
+                {
+                    if (page is null)
+                        return;
+                    try { Process.Start(new ProcessStartInfo { FileName = page, UseShellExecute = true }); }
+                    catch (Exception ex) { Trace.WriteLine($"[github-sign-in] could not open {page}: {ex.Message}"); }
+                }
+                copy.Click += async (_, _) =>
+                {
+                    try
+                    {
+                        if (dialog.Clipboard is { } clipboard && !string.IsNullOrEmpty(code.Text))
+                            await clipboard.SetTextAsync(code.Text);
+                    }
+                    catch (Exception ex) { Trace.WriteLine($"[github-sign-in] clipboard: {ex.Message}"); }
+                };
+                signIn.Click += async (_, _) =>
+                {
+                    // A second click, with the code already on screen: GitHub's page again.
+                    if (page is not null)
+                    {
+                        OpenPage();
+                        return;
+                    }
+                    signIn.IsEnabled = false;
+                    status.IsVisible = false;
+                    try
+                    {
+                        var device = await flow.StartAsync(cancel.Token);
+                        if (device is null)
+                        {
+                            status.Text = "lblGitHubDeviceFailed".Localized();
+                            status.IsVisible = true;
+                            signIn.IsEnabled = true;
+                            return;
+                        }
+                        code.Text = device.UserCode;
+                        codeBox.IsVisible = true;
+                        body.Text = "lblGitHubDeviceEnter".Localized();
+                        status.Text = "lblGitHubDeviceWaiting".Localized();
+                        status.IsVisible = true;
+                        page = device.VerificationUri;
+                        signIn.Content = "lblGitHubDeviceOpen".Localized();
+                        signIn.IsEnabled = true;
+                        OpenPage();
+
+                        var result = await flow.WaitAsync(device, cancel.Token);
+                        if (result.Status == Apps2Samsung.Catalog.GitHubSignInStatus.Ok)
+                        {
+                            token = result.Token;
+                            dialog.Close();
+                            return;
+                        }
+                        // Declined or run out: the same dialog, ready for another try.
+                        page = null;
+                        codeBox.IsVisible = false;
+                        body.Text = "lblGitHubDeviceBody".Localized();
+                        signIn.Content = "lblGitHubDeviceSignIn".Localized();
+                        status.Text = (result.Status switch
+                        {
+                            Apps2Samsung.Catalog.GitHubSignInStatus.Denied => "lblGitHubDeviceDenied",
+                            Apps2Samsung.Catalog.GitHubSignInStatus.Expired => "lblGitHubDeviceExpired",
+                            _ => "lblGitHubDeviceFailed",
+                        }).Localized();
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        // The dialog was closed while waiting.
+                    }
+                };
+                await dialog.ShowDialog(window);
+                return (token, useToken);
+            });
+
+        public Task<string?> ShowPullRequestInputAsync() =>
+            AskForTextAsync("lblPrInputTitle".Localized(), "lblPrInputBody".Localized(), "https://github.com/owner/app/pull/12",
+                "lblPrInputFind".Localized(), secret: false);
+
+        // One line of text and two buttons; null when cancelled or left empty.
+        private Task<string?> AskForTextAsync(string title, string message, string watermark, string actionText, bool secret, string? linkText = null, string? linkUrl = null) =>
+            Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                var window = GetMainWindow();
+                if (window == null)
+                    return null;
+                string? result = null;
+                var panel = new StackPanel { Spacing = 14 };
+                panel.Children.Add(LinkText(message));
+                var box = new TextBox { Watermark = watermark, AcceptsReturn = false };
+                if (secret)
+                    box.PasswordChar = '*';
+                panel.Children.Add(box);
+                if (linkText is not null && linkUrl is not null)
+                {
+                    var link = new Button
+                    {
+                        Content = linkText,
+                        Padding = new Thickness(0),
+                        Background = Brushes.Transparent,
+                        BorderThickness = new Thickness(0),
+                        Foreground = DesignTheme.Brush("Accent"),
+                        Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+                    };
+                    link.Click += (_, _) =>
+                    {
+                        try { Process.Start(new ProcessStartInfo { FileName = linkUrl, UseShellExecute = true }); }
+                        catch (Exception ex) { Trace.WriteLine($"[dialog] could not open {linkUrl}: {ex.Message}"); }
+                    };
+                    panel.Children.Add(link);
+                }
+                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
+                var cancel = LinkButton("lblCancel".Localized(), primary: false);
+                var action = LinkButton(actionText, primary: true);
+                row.Children.Add(cancel);
+                row.Children.Add(action);
+                panel.Children.Add(row);
+                var dialog = CreateStyledDialog(title, panel);
+                cancel.IsCancel = true;
+                action.IsDefault = true;
+                cancel.Click += (_, _) => Dispatcher.UIThread.Post(dialog.Close);
+                action.Click += (_, _) =>
+                {
+                    var text = box.Text?.Trim();
+                    if (string.IsNullOrEmpty(text))
+                        return;
+                    result = text;
+                    Dispatcher.UIThread.Post(dialog.Close);
+                };
+                dialog.Opened += (_, _) => box.Focus();
+                await dialog.ShowDialog(window);
+                return result;
             });
 
         private static TextBlock LinkText(string text) => new()
@@ -593,17 +1008,6 @@ namespace Apps2Samsung.Services
             }
         }
 
-        public async Task<string?> PromptForIpAsync()
-        {
-            var window = GetMainWindow();
-            var dialog = new IpInputDialog();
-
-            if (window != null)
-                return await dialog.ShowDialog<string?>(window);
-
-            return null;
-        }
-
         public async Task<string?> PromptForTextAsync(string title, string message, string placeholder)
         {
             var window = GetMainWindow();
@@ -635,7 +1039,8 @@ namespace Apps2Samsung.Services
             // Reuse the app's styled dialog chrome (same Fluent look as the confirmation/IP prompts),
             // wiring OK/Cancel through a bool TCS and returning the entered text only on OK.
             var tcs = new TaskCompletionSource<bool>();
-            var dialog = CreateStyledDialog(title, panel, showButtons: true, tcs: tcs, yesText: "Remove", noText: "Cancel");
+            var dialog = CreateStyledDialog(title, panel, showButtons: true, tcs: tcs, yesText: "lblRemove".Localized(), noText: "lblCancel".Localized());
+            dialog.Opened += (_, _) => textBox.Focus();
 
             await dialog.ShowDialog(window);
 

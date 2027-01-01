@@ -12,7 +12,8 @@ namespace Apps2Samsung.Catalog
     /// what the heads did inline: one entry per asset, named after the file. With the release's
     /// <c>catalog.json</c> every entry gets its display name and category, and files that share
     /// a group fold into one entry whose assets are offered as variants. The package's description
-    /// rides along for the app sheet (#835); a group takes the description of its first file.
+    /// rides along for the app sheet (#835); a group takes the description of its first file for
+    /// the list, and every file keeps its own for the sheet (<see cref="VariantDetails"/>).
     /// </summary>
     public static class CommunityAppList
     {
@@ -40,8 +41,16 @@ namespace Apps2Samsung.Catalog
                     asset.RequiredVersion = Clean(entry?.RequiredVersion) ?? asset.RequiredVersion;
                     asset.IsClosedSource = entry?.IsClosedSource == true;
                     asset.IsSelfUpdating = entry?.IsSelfUpdating == true;
+                    asset.IsPaid = entry?.IsPaid == true;
+                    asset.IsFreemium = entry?.IsFreemium == true;
+                    asset.Added = entry?.AddedOn;
                     asset.CatalogRepo = Clean(entry?.Repo);
+                    // The file's own description, screenshot and repository: a group can span repositories (VariantDetails).
+                    asset.Description = Clean(entry?.Description);
+                    asset.PreviewImage = CatalogPreviews.Https(entry?.PreviewImage);
+                    SourceRepo.Stamp(asset, entry?.Repo, entry?.Host);
                     asset.MovedTo = entry?.MovedTo is { Url.Length: > 0, Fingerprint.Length: > 0 } moved ? moved : null;
+                    asset.Beta = BetaVersions.FromBundle(asset, entry?.Beta, r.BetaAssets);
 
                     if (entry != null && !string.IsNullOrWhiteSpace(entry.Group))
                     {
@@ -74,6 +83,10 @@ namespace Apps2Samsung.Catalog
                         // Closed source per file (#1016): Visible hides only those files, not the group.
                         group.IsClosedSource |= entry.IsClosedSource;
                         group.IsSelfUpdating |= entry.IsSelfUpdating;
+                        // Pricing per file (#1223): the group shows "paid" when any file is, else "freemium".
+                        group.StampPricingFromAssets();
+                        // Added (#1226): the earliest of its files, so a new variant does not make an old app new.
+                        group.Added = CatalogAdded.OfGroup(group.Assets);
                         group.RequiresPartner |= entry.RequiresPartner;
                         group.PreviewImage ??= CatalogPreviews.Https(entry.PreviewImage);
                         continue;
@@ -95,6 +108,9 @@ namespace Apps2Samsung.Catalog
                         IsRoot = entry?.IsRoot == true,
                         IsClosedSource = entry?.IsClosedSource == true,
                         IsSelfUpdating = entry?.IsSelfUpdating == true,
+                        IsPaid = entry?.IsPaid == true,
+                        IsFreemium = entry?.IsFreemium == true,
+                        Added = entry?.AddedOn,
                         PreviewImage = CatalogPreviews.Https(entry?.PreviewImage),
                     };
                     if (entry != null)

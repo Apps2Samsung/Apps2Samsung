@@ -16,6 +16,8 @@ namespace Apps2Samsung.Helpers.Core
         private readonly HttpClient _httpClient;
         private readonly Func<string?>? _tokenProvider;
         private readonly ResolvedCatalogService? _snapshot;
+        // Hosts that just failed to connect are not asked again for a minute (#1267).
+        private readonly Apps2Samsung.Network.UnreachableHosts _unreachable = new();
 
         /// <param name="tokenProvider">
         /// Optional GitHub PAT source. The desktop leaves this null (its HttpClient handler injects
@@ -34,11 +36,20 @@ namespace Apps2Samsung.Helpers.Core
         }
 
         /// <summary>
+        /// Call when a catalog load starts (#1267). A host that did not connect is skipped for the rest
+        /// of one load only: a new load, and so a press on Refresh, tries every host again.
+        /// </summary>
+        public void StartLoad() => _unreachable.Clear();
+
+        /// <summary>
         /// One manifest provider's releases, plus where they came from. <paramref name="Catalog"/>
         /// is the community bundle's <c>catalog.json</c> when the snapshot carried it inline, so the
         /// caller can skip that download too; null means "fetch it yourself if you need it".
+        /// <paramref name="SavedAt"/> is set only for <see cref="ProviderReleaseSource.CachedSnapshot"/>:
+        /// when the copy on disk was generated (see <see cref="SavedCatalogCopy"/>).
         /// </summary>
-        public sealed record ProviderReleases(List<GitHubRelease> Releases, bool Ok, CommunityCatalog? Catalog, ProviderReleaseSource Source);
+        public sealed record ProviderReleases(List<GitHubRelease> Releases, bool Ok, CommunityCatalog? Catalog, ProviderReleaseSource Source,
+            DateTimeOffset? SavedAt = null);
 
         public enum ProviderReleaseSource { Snapshot, Live, CachedSnapshot, None, Repository }
 
@@ -86,12 +97,13 @@ namespace Apps2Samsung.Helpers.Core
 
             if (_snapshot is not null)
             {
-                var cached = ResolvedCatalogService.Find(await _snapshot.GetCachedAsync(), provider);
+                var saved = await _snapshot.GetCachedAsync();
+                var cached = ResolvedCatalogService.Find(saved, provider);
                 if (cached is not null)
                 {
                     Trace.WriteLine($"[AddLatestRelease] {provider.Url}: live fetch failed, serving the cached snapshot from {cached.LatestTag}.");
                     return new ProviderReleases(
-                        ResolvedCatalogService.CopyReleases(cached, take), true, cached.Catalog, ProviderReleaseSource.CachedSnapshot);
+                        ResolvedCatalogService.CopyReleases(cached, take), true, cached.Catalog, ProviderReleaseSource.CachedSnapshot, saved!.GeneratedAt);
                 }
             }
 
@@ -161,6 +173,15 @@ namespace Apps2Samsung.Helpers.Core
             if (UserSources.IsDirectFile(url))
                 return await GetDirectFileAsync(url, displayName);
 
+            // A host that did not connect a moment ago is not waited for again (#1267): the caller
+            // falls back on the saved catalog at once, not after another timeout per source.
+            var host = Apps2Samsung.Network.UnreachableHosts.HostOf(url);
+            if (host is not null && _unreachable.Contains(host))
+            {
+                Trace.WriteLine($"[AddLatestRelease] {url}: skipped, {host} did not connect a moment ago.");
+                return (new List<GitHubRelease>(), false);
+            }
+
             try
             {
                 using var request = BuildRequest(url);
@@ -188,6 +209,9 @@ namespace Apps2Samsung.Helpers.Core
                     r.CatalogUrl = r.Assets?
                         .FirstOrDefault(a => string.Equals(a.FileName, CatalogFileName, StringComparison.OrdinalIgnoreCase))
                         ?.DownloadUrl;
+                    // The bundle's beta files (#1191) are no apps of their own: kept aside for Expand.
+                    var betas = r.Assets?.Where(a => BetaVersions.IsBetaFile(a.FileName)).ToList();
+                    r.BetaAssets = betas is { Count: > 0 } ? betas : null;
                     r.Assets = r.Assets?
                         .Where(a => !string.IsNullOrWhiteSpace(a.FileName) &&
                             (a.FileName.EndsWith(".wgt", StringComparison.OrdinalIgnoreCase) ||
@@ -195,9 +219,36 @@ namespace Apps2Samsung.Helpers.Core
                         .ToList() ?? new List<Asset>();
                 }
 
+                // The bundle that counts is the one published last, which is not always the first
+                // one GitHub lists (tizen-community-packages#362: community-999 came before
+                // community-1001). Everything below, and every caller, takes the first.
+                releases = CommunityBundle.NewestFirst(releases);
+
+                // The community bundle in delta mode (tizen-community-packages#362): its release only
+                // holds the files that changed, sometimes none at all, and catalog.json says where the
+                // other files are. Put those on the asset list before anything looks at it, so the
+                // bundle reads the same as one that carries every file. A bundle whose catalog cannot
+                // be read is a failed fetch, not a short app list: the caller then falls back to a
+                // snapshot it has instead of showing a handful of apps.
+                var newest = releases.FirstOrDefault(r => !r.Draft);
+                if (newest is not null && !string.IsNullOrWhiteSpace(newest.CatalogUrl))
+                {
+                    var catalog = await GetCommunityCatalogAsync(newest.CatalogUrl);
+                    if (catalog is null)
+                    {
+                        Trace.WriteLine($"[AddLatestRelease] {url}: {newest.TagName} has a catalog.json that could not be read; not listing the bundle from its own assets.");
+                        return (new List<GitHubRelease>(), false);
+                    }
+                    CommunityBundle.Complete(newest, catalog);
+                }
+
                 releases = releases.Where(r => r.Assets.Count > 0).ToList();
                 if (releases.Count == 0)
                     return (new List<GitHubRelease>(), true); // reached GitHub fine, just nothing installable
+
+                // A provider's own prereleases (#1191): never the normal version while there is a
+                // stable release; the newest one that is newer than it becomes that release's beta.
+                releases = BetaVersions.SplitPrereleases(releases);
 
                 var result = releases.Count > take ? releases.GetRange(0, take) : releases;
                 foreach (var r in result)
@@ -208,6 +259,8 @@ namespace Apps2Samsung.Helpers.Core
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.WriteLine($"Failed to fetch release from {url}: {ex}");
+                if (host is not null && Apps2Samsung.Network.UnreachableHosts.IsConnectFailure(ex))
+                    _unreachable.Mark(host);
                 return (new List<GitHubRelease>(), false);
             }
         }

@@ -48,7 +48,7 @@ namespace Apps2Samsung.ViewModels
         private List<(GitHubRelease Release, Asset Asset, string Name)> UpdateTargets() =>
             Apps.Select(vm => vm.App)
                 .Where(a => a.HasUpdate && _matches.TryGetValue(a.TizenId, out var m) && m.State == CatalogVersionState.UpdateAvailable)
-                .Select(a => (_matches[a.TizenId].Release, _matches[a.TizenId].Asset, a.DisplayName))
+                .Select(a => (_matches[a.TizenId].Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(_matches[a.TizenId]), a.DisplayName))
                 .ToList();
 
         /// <summary>Called after the list is read: the banner's count and names.</summary>

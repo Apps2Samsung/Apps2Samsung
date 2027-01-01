@@ -31,6 +31,21 @@ namespace Apps2Samsung.Packaging
         /// <summary>The package file name, for the record.</summary>
         [JsonPropertyName("packageFile")]
         public string? PackageFile { get; set; }
+        /// <summary>
+        /// The catalog file the rename was made for (<c>&lt;repo&gt;/&lt;file&gt;</c>, PackageIdCollisions.CatalogKey);
+        /// null for a file that came from no catalog, and on records written before this was kept.
+        /// </summary>
+        [JsonPropertyName("catalogKey")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? CatalogKey { get; set; }
+        /// <summary>
+        /// When a record without a <see cref="CatalogKey"/> was first left out for another catalog
+        /// file. Until then every install of the original package id on this TV went under
+        /// <see cref="NewPackageId"/>, whatever file it was; from then on that no longer holds.
+        /// </summary>
+        [JsonPropertyName("declinedAtUtc")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public DateTimeOffset? DeclinedAtUtc { get; set; }
         [JsonPropertyName("renamedAtUtc")]
         public DateTimeOffset RenamedAtUtc { get; set; }
     }
@@ -68,6 +83,29 @@ namespace Apps2Samsung.Packaging
             return Read(json).LastOrDefault(r =>
                 string.Equals(r.TvDuid, tvDuid, StringComparison.OrdinalIgnoreCase) &&
                 string.Equals(r.OriginalPackageId, originalPackageId, StringComparison.Ordinal));
+        }
+
+        /// <summary>
+        /// Whether <paramref name="record"/> was made for the file now being installed. An app and its
+        /// forks are built with one package id, so the record's key (TV, original package id) fits them
+        /// all; only the catalog file tells them apart.
+        /// A file from no catalog (<paramref name="catalogKey"/> empty) takes the record as it always
+        /// did. A record without a key (written before keys were kept) is another file's only when
+        /// that can be read from it: its id is not the one derived for this file, and it names another
+        /// package file.
+        /// </summary>
+        public static bool IsFor(PackageIdRenameRecord record, string? catalogKey, string? packageFile)
+        {
+            ArgumentNullException.ThrowIfNull(record);
+            if (string.IsNullOrWhiteSpace(catalogKey))
+                return true;
+            var key = catalogKey.Trim();
+            if (!string.IsNullOrWhiteSpace(record.CatalogKey))
+                return string.Equals(record.CatalogKey.Trim(), key, StringComparison.OrdinalIgnoreCase);
+            if (string.Equals(record.NewPackageId, Apps2Samsung.Install.PackageIdCollisions.DerivedId(key), StringComparison.Ordinal))
+                return true;
+            return string.IsNullOrWhiteSpace(record.PackageFile) || string.IsNullOrWhiteSpace(packageFile) ||
+                   string.Equals(record.PackageFile.Trim(), packageFile.Trim(), StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>Adds or replaces the record for (TV, original package id).</summary>
@@ -119,6 +157,18 @@ namespace Apps2Samsung.Packaging
             var installedPackage = dot > 0 ? installedAppId[..dot] : installedAppId;
             record = Read(json).LastOrDefault(r => string.Equals(r.NewPackageId, installedPackage, StringComparison.OrdinalIgnoreCase));
             return record is null ? null : dot > 0 ? record.OriginalPackageId + installedAppId[dot..] : record.OriginalPackageId;
+        }
+
+        /// <summary>The rename record behind the id the TV lists an app under, or null when it is not a renamed app.</summary>
+        public static PackageIdRenameRecord? RecordOf(string? json, string? installedAppId)
+        {
+            if (string.IsNullOrWhiteSpace(installedAppId))
+                return null;
+            var records = Read(json);
+            var dot = installedAppId.IndexOf('.');
+            var installedPackage = dot > 0 ? installedAppId[..dot] : installedAppId;
+            return records.LastOrDefault(r => !string.IsNullOrEmpty(r.NewAppId) && string.Equals(r.NewAppId, installedAppId, StringComparison.OrdinalIgnoreCase))
+                ?? records.LastOrDefault(r => string.Equals(r.NewPackageId, installedPackage, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>The installed application id for a catalog app id on <paramref name="tvDuid"/>, when it was renamed there; else the id itself.</summary>

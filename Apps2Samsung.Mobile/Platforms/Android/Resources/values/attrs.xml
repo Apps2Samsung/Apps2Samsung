@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colour roles of the native controls, as the app's own attributes. Maui.Material3.Theme.Base
+     (values/styles.xml) points its roles at these; MainActivity fills them with AppColors or, with
+     "Use system theme" on, SystemColors. -->
+<resources>
+    <attr name="a2sColorPrimary" format="color|reference" />
+    <attr name="a2sColorOnPrimary" format="color|reference" />
+    <attr name="a2sColorPrimaryContainer" format="color|reference" />
+    <attr name="a2sColorOnPrimaryContainer" format="color|reference" />
+    <attr name="a2sColorSecondary" format="color|reference" />
+    <attr name="a2sColorOnSecondary" format="color|reference" />
+    <attr name="a2sColorSecondaryContainer" format="color|reference" />
+    <attr name="a2sColorOnSecondaryContainer" format="color|reference" />
+    <attr name="a2sColorTertiary" format="color|reference" />
+    <attr name="a2sColorOnTertiary" format="color|reference" />
+    <attr name="a2sColorError" format="color|reference" />
+    <attr name="a2sColorOnError" format="color|reference" />
+    <attr name="a2sColorBackground" format="color|reference" />
+    <attr name="a2sColorOnBackground" format="color|reference" />
+    <attr name="a2sColorSurface" format="color|reference" />
+    <attr name="a2sColorOnSurface" format="color|reference" />
+    <attr name="a2sColorSurfaceVariant" format="color|reference" />
+    <attr name="a2sColorOnSurfaceVariant" format="color|reference" />
+    <attr name="a2sColorSurfaceContainerLowest" format="color|reference" />
+    <attr name="a2sColorSurfaceContainerLow" format="color|reference" />
+    <attr name="a2sColorSurfaceContainer" format="color|reference" />
+    <attr name="a2sColorSurfaceContainerHigh" format="color|reference" />
+    <attr name="a2sColorSurfaceContainerHighest" format="color|reference" />
+    <attr name="a2sColorOutline" format="color|reference" />
+    <attr name="a2sColorOutlineVariant" format="color|reference" />
+</resources>

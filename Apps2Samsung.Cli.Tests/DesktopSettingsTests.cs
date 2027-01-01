@@ -41,6 +41,24 @@ public sealed class DesktopSettingsTests : IDisposable
     }
 
     [Fact]
+    public void ReadsTheDesktopsNetworkCardChoice()
+    {
+        Assert.Null(new DesktopSettings(_dir).LocalIpPicked);
+        Assert.Equal(string.Empty, new DesktopSettings(_dir).SavedNetworkInterfaceName);
+
+        // A settings file from before the choice existed: a name, and no word on whether it was picked.
+        WriteSettings(new JsonObject { ["SavedNetworkInterfaceName"] = "wlan0" });
+        Assert.Null(new DesktopSettings(_dir).LocalIpPicked);
+        Assert.Equal("wlan0", new DesktopSettings(_dir).SavedNetworkInterfaceName);
+
+        WriteSettings(new JsonObject { ["SavedNetworkInterfaceName"] = "wlan0", ["LocalIpPicked"] = true });
+        Assert.True(new DesktopSettings(_dir).LocalIpPicked);
+
+        WriteSettings(new JsonObject { ["SavedNetworkInterfaceName"] = "", ["LocalIpPicked"] = false });
+        Assert.False(new DesktopSettings(_dir).LocalIpPicked);
+    }
+
+    [Fact]
     public void ReadsTheDesktopsChoices()
     {
         WriteSettings(new JsonObject
@@ -200,5 +218,20 @@ public sealed class DesktopSettingsTests : IDisposable
         File.WriteAllText(SettingsPath, "{ not json");
         Assert.Throws<InvalidOperationException>(() => new DesktopSettings(_dir).CertificatePreference = "Public");
         Assert.Equal("{ not json", File.ReadAllText(SettingsPath));
+    }
+
+    [Fact]
+    public void AutomaticCertificateBackups_IsOnUntilTurnedOff_AndKeepsTheDesktopsOtherKeys()
+    {
+        Assert.True(new DesktopSettings(_dir).AutomaticCertificateBackups);
+
+        WriteSettings(new JsonObject { ["LocalIp"] = "192.168.1.2" });
+        new DesktopSettings(_dir).AutomaticCertificateBackups = false;
+
+        var settings = new DesktopSettings(_dir);
+        Assert.False(settings.AutomaticCertificateBackups);
+        Assert.Equal("192.168.1.2", settings.LocalIp);
+        // The desktop writes it as a JSON boolean; so does the CLI.
+        Assert.False(JsonNode.Parse(File.ReadAllText(SettingsPath))!["AutomaticCertificateBackups"]!.GetValue<bool>());
     }
 }

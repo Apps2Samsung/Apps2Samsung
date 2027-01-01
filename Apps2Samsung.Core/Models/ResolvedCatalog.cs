@@ -16,11 +16,26 @@ namespace Apps2Samsung.Models
     {
         /// <summary>The schema a client must understand to use the file; see <see cref="CurrentSchemaVersion"/>.</summary>
         public const int CurrentSchemaVersion = 1;
+        public const string DataLicense = "CC-BY-SA-4.0";
+        public const string AttributionName = "Apps2Samsung app catalog";
+        public const string AttributionUrl = "https://github.com/Apps2Samsung/tizen-community-packages/blob/main/docs/catalog.md#licence-and-attribution";
 
         public int SchemaVersion { get; set; } = CurrentSchemaVersion;
         public DateTimeOffset GeneratedAt { get; set; }
         /// <summary>The <c>schemaVersion</c> of the manifest the snapshot was resolved from.</summary>
         public int ManifestSchemaVersion { get; set; }
+        /// <summary>
+        /// The SPDX id of the licence this file is shared under, as a compilation: the same one the
+        /// community catalog inside it carries. Stamped on every snapshot, at the top of the file,
+        /// so a tool that reads it finds the terms without looking anywhere else. Clients ignore it.
+        /// </summary>
+        public string License { get; set; } = DataLicense;
+        /// <summary>The name and link to credit the file with, next to <see cref="License"/>.</summary>
+        public CommunityCatalogAttribution Attribution { get; set; } = new()
+        {
+            Name = AttributionName,
+            Url = AttributionUrl,
+        };
         public List<ResolvedProvider> Providers { get; set; } = new();
     }
 
@@ -36,6 +51,16 @@ namespace Apps2Samsung.Models
         /// such a provider as absent and takes its own live path.
         /// </summary>
         public bool Ok { get; set; }
+        /// <summary>
+        /// Set while the generator could not fetch the community bundle and serves the last one it
+        /// resolved instead, as <see cref="Ok"/> true: when that started. Such a list is complete and
+        /// every file in it still exists, it only misses the newest bundle, and that is better than
+        /// sending a client to list the newest release itself: in delta mode that release only holds
+        /// the files that changed (tizen-community-packages#362). Clients ignore the field; the
+        /// snapshot workflow fails once it is a day old. Null, and left out, on a fresh provider.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public DateTimeOffset? StaleSince { get; set; }
         /// <summary>Latest release tag, as <c>BuildInfoService.GetLatestReleaseTagAsync</c> reports it.</summary>
         public string LatestTag { get; set; } = "";
         /// <summary>

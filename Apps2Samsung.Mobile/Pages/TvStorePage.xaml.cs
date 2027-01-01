@@ -56,6 +56,7 @@ public partial class TvStorePage : ContentPage
 		_tv.Changed -= OnTvChanged;
 		_tv.Changed += OnTvChanged;
 		ShowTvSources();
+		ShowTvPlugins();
 		await ShowSelectedTvAsync(force: false);
 	}
 
@@ -240,11 +241,10 @@ public partial class TvStorePage : ContentPage
 			SetArmStatus(L10n.Get("lblToolboxTvStoreCertificate"));
 			var signingProfile = TvToolHooks.SigningProfileFor(_certFlow, _sdb, Navigation, tvIp, _tvLabel);
 			var profile = await signingProfile(false, message => MainThread.BeginInvokeOnMainThread(() => SetArmStatus(message)));
+			// Null means the TV's DUID could not be read and Settings lists none: the hook has said
+			// so already, and "no certificate" over it hid the developer connection as the cause.
 			if (profile is null)
-			{
-				SetArmStatus(L10n.Get("lblToolboxTvStoreNoCertificate"));
 				return;
-			}
 			// Every profile on this phone goes along, the covering one first (#44), so TV-Store can
 			// update an app whichever of them installed it. The store is the profile's parent folder.
 			var pems = SigningCertificatePem.OpenAll(profile, SigningCertificatePem.ProfilesIn(System.IO.Path.GetDirectoryName(profile.ProfileDir)));
@@ -283,6 +283,64 @@ public partial class TvStorePage : ContentPage
 	}
 
 	private void SetArmStatus(string message) => ArmStatusLabel.Text = message;
+
+	// ---- Send plugins to TV (TV-Store#206) ----
+
+	// The plugins added by address on Settings > Plugins, by name. The catalog's own need no sending.
+	private void ShowTvPlugins()
+	{
+		var added = Apps2Samsung.Plugins.StorePluginSettings.Parse(MobileSettings.PluginsJson).Added;
+		TvPluginsLabel.Text = added.Count == 0 ? L10n.Get("lblSendPluginsNone") : string.Join(", ", added.Select(a => a.Name.Length > 0 ? a.Name : a.Id));
+		SendPluginsBtn.IsVisible = added.Count > 0;
+	}
+
+	/// <summary>
+	/// Hands the added plugins to TV-Store by their address. TV-Store reads each file itself, shows
+	/// the person at the TV what it is and asks; this waits for the answers.
+	/// </summary>
+	private async void OnSendPluginsClicked(object? sender, EventArgs e)
+	{
+		var urls = Apps2Samsung.Plugins.StorePluginSettings.Parse(MobileSettings.PluginsJson).Added.Select(a => a.Url).ToList();
+		if (urls.Count == 0)
+		{
+			PluginsStatusLabel.Text = L10n.Get("lblSendPluginsNone");
+			return;
+		}
+		if (_busy || !_tv.HasTv)
+			return;
+
+		_busy = true;
+		SendPluginsBtn.IsEnabled = false;
+		try
+		{
+			var renames = MobileSettings.PackageIdRenamesJson;
+			var progress = new Progress<string>(key => PluginsStatusLabel.Text = L10n.Get(key));
+			await using var store = await TvStoreClient.AttachAsync(_sdb, _tvIp, progress, renames);
+			PluginsStatusLabel.Text = L10n.Get("lblSendPluginsWaiting");
+			var results = await store.AddPluginsAsync(urls);
+			var lines = new List<string> { string.Format(L10n.Get("lblSendPluginsDone"), results.Count(r => r.Added), results.Count) };
+			lines.AddRange(results.Where(r => !r.Added).Select(r => string.Format(L10n.Get("lblToolboxSendSourcesNotAdded"), r.Name ?? r.Url, r.Error)));
+			PluginsStatusLabel.Text = string.Join(Environment.NewLine, lines);
+		}
+		catch (TvStoreNotInstalledException ex)
+		{
+			PluginsStatusLabel.Text = L10n.Get(ex.IsOutdated ? "lblToolboxTvStoreOutdated" : "lblToolboxTvStoreNotInstalled");
+		}
+		catch (TvStoreUnreachableException ex)
+		{
+			PluginsStatusLabel.Text = string.Format(L10n.Get("lblToolboxTvStoreUnreachable"), ex.Reason);
+		}
+		catch (Exception ex)
+		{
+			System.Diagnostics.Trace.WriteLine($"[tvstore] send plugins failed: {ex}");
+			PluginsStatusLabel.Text = ex is NotSupportedException ? L10n.Get("lblSendPluginsOldStore") : string.Format(L10n.Get("lblToolboxTvStoreFailed"), ex.Message);
+		}
+		finally
+		{
+			_busy = false;
+			SendPluginsBtn.IsEnabled = true;
+		}
+	}
 
 	// ---- Send sources to TV (#1018, TV-Store#82) ----
 

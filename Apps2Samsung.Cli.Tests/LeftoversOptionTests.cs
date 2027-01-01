@@ -29,4 +29,35 @@ public sealed class LeftoversOptionTests
         var (_, error) = CliOptions.Parse(new[] { "leftovers", "--tv", "192.168.1.8", "--delete" });
         Assert.NotNull(error);
     }
+
+    // ---- #1280 ----
+
+    [Fact]
+    public void Prune_IsAFlag()
+    {
+        var (o, error) = CliOptions.Parse(new[] { "installed", "--tv", "192.168.1.8", "--prune" });
+        Assert.Null(error);
+        Assert.True(o.Prune);
+    }
+
+    [Theory]
+    [InlineData("on", true)]
+    [InlineData("OFF", false)]
+    public void Auto_TakesOnOrOff(string value, bool expected)
+    {
+        var (o, error) = CliOptions.Parse(new[] { "cert", "backups", "--auto", value });
+        Assert.Null(error);
+        Assert.Equal(expected, o.AutoBackup);
+        Assert.Equal(new[] { "backups" }, o.Arguments);
+    }
+
+    [Theory]
+    [InlineData("--auto")]
+    [InlineData("--auto", "maybe")]
+    public void Auto_WithoutOnOrOff_IsAUsageError(params string[] tail)
+    {
+        var (o, error) = CliOptions.Parse(new[] { "cert", "backups" }.Concat(tail).ToArray());
+        Assert.NotNull(error);
+        Assert.Null(o.AutoBackup);
+    }
 }

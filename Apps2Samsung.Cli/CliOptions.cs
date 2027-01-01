@@ -27,8 +27,12 @@ public sealed class CliOptions
     public bool All { get; set; }
     /// <summary>List the entries the catalog flags adult-only (#850); left out otherwise, as in the apps.</summary>
     public bool Adult { get; set; }
+    /// <summary>Beta versions of catalog apps (#1191): listed by `catalog`, installed by `install`, followed by `update`.</summary>
+    public bool Beta { get; set; }
     /// <summary>Most downloaded first, as the apps' "Most downloaded" group, instead of A-Z.</summary>
     public bool Popular { get; set; }
+    /// <summary>`catalog --sort added|downloads` (#1226); --popular is the older word for downloads.</summary>
+    public string? Sort { get; set; }
     public string GitHubToken { get; set; } = Environment.GetEnvironmentVariable("GITHUB_TOKEN") ?? string.Empty;
     /// <summary>Sources for this run only (a repository, release or .wgt/.tpk link), on top of the stored ones.</summary>
     public List<string> Sources { get; } = new();
@@ -56,6 +60,8 @@ public sealed class CliOptions
     public bool NewId { get; set; }
     /// <summary>Back to the package's own id on this TV (#839): forget the rename remembered for it.</summary>
     public bool OwnId { get; set; }
+    /// <summary>`update <app> --move-to-own-id` (#1276): install an app that sits under another file's package id under its own, then remove the old copy.</summary>
+    public bool MoveToOwnId { get; set; }
 
     // Certificate
     public bool Prepare { get; set; }
@@ -88,13 +94,29 @@ public sealed class CliOptions
     public string? Fingerprint { get; set; }
     /// <summary><c>install --via tvstore</c>: send the package to TV-Store's upload page instead of SDB.</summary>
     public bool ViaTvStore { get; set; }
+    /// <summary>True when <c>--via tvstore</c> itself was given, not only implied by <c>--usb</c>.</summary>
+    public bool ViaTvStoreAsked { get; set; }
+    /// <summary>
+    /// <c>install --usb</c> (#1275): ask TV-Store to put the app on a USB drive plugged into the TV.
+    /// Only TV-Store can do that (it asks the TV's own installer on the TV itself), so this sends the
+    /// package the <c>--via tvstore</c> way.
+    /// </summary>
+    public bool Usb { get; set; }
+    /// <summary><c>installed --prune</c> (#1280): forget what this machine wrote down about apps that are no longer on the TV.</summary>
+    public bool Prune { get; set; }
+    /// <summary><c>cert backups --auto on|off</c> (#1280): whether certificates are backed up by themselves. Null: leave it.</summary>
+    public bool? AutoBackup { get; set; }
     /// <summary>leftovers: delete every package in the TV's staging folder.</summary>
     public bool Clear { get; set; }
     /// <summary>leftovers: delete this one file (by name) from the TV's staging folder.</summary>
     public string? DeleteFile { get; set; }
+    /// <summary>unlisted: ask the TV to remove this app (by app id) that its own app list leaves out.</summary>
+    public string? RemoveApp { get; set; }
 
     /// <summary><c>tv save --with-settings</c> (#1069): put the values typed for packages that ask for some (server addresses, API keys) in the profile too.</summary>
     public bool WithSettings { get; set; }
+    /// <summary><c>tv save</c> and <c>tv restore --no-tvstore</c> (#1179): leave TV-Store's own data out, so TV-Store is not started on the TV.</summary>
+    public bool NoTvStore { get; set; }
 
     /// <summary><c>self-update --check</c>: say whether a newer CLI exists, change nothing.</summary>
     public bool Check { get; set; }
@@ -120,9 +142,11 @@ public sealed class CliOptions
                 continue;
             }
 
+            // The value after an option. Another option is not a value (#1128): `install x --tv --yes`
+            // used to set the TV to "--yes".
             string? Next(string name)
             {
-                if (i + 1 >= args.Length)
+                if (i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
                     return null;
                 return args[++i];
             }
@@ -131,7 +155,9 @@ public sealed class CliOptions
             switch (arg)
             {
                 case "-h" or "--help": o.Help = true; break;
-                case "-V" or "--version" when o.Command.Length == 0: o.ShowVersion = true; break;
+                case "--version" when o.Command.Length == 0: o.ShowVersion = true; break;
+                // -V has one meaning wherever it stands; --version after a verb is a release tag.
+                case "-V": o.ShowVersion = true; break;
                 case "--json": o.Json = true; break;
                 case "-q" or "--quiet": o.Quiet = true; break;
                 case "--plain": o.Plain = true; break;
@@ -148,8 +174,10 @@ public sealed class CliOptions
                 case "--all-versions": o.AllVersions = true; break;
                 case "--all": o.All = true; break;
                 case "--adult": o.Adult = true; break;
+                case "--beta": o.Beta = true; break;
                 case "--popular": o.Popular = true; break;
-                case "--github-token": o.GitHubToken = Next(arg) ?? string.Empty; break;
+                case "--sort": o.Sort = Next(arg); if (o.Sort is null) return (o, "--sort needs an order: added or downloads"); break;
+                case "--github-token": { var t = Next(arg); if (t is null) return (o, "--github-token needs a token"); o.GitHubToken = t; break; }
                 case "--source":
                 {
                     var link = Next(arg);
@@ -193,6 +221,7 @@ public sealed class CliOptions
                 }
                 case "--new-id": o.NewId = true; break;
                 case "--own-id": o.OwnId = true; break;
+                case "--move-to-own-id": o.MoveToOwnId = true; break;
                 case "--launch": o.Launch = true; break;
                 // Not launching is the default now, as in the apps; still accepted so older scripts keep working.
                 case "--no-launch": o.Launch = false; break;
@@ -209,7 +238,7 @@ public sealed class CliOptions
                     o.LoginTimeoutSeconds = seconds;
                     break;
                 }
-                case "--duids": o.ManualDuids = Next(arg) ?? string.Empty; break;
+                case "--duids": { var d = Next(arg); if (d is null) return (o, "--duids needs one or more DUIDs, comma-separated"); o.ManualDuids = d; break; }
                 case "--export": o.ExportPath = Next(arg); if (o.ExportPath is null) return (o, "--export needs a file to write"); break;
                 case "--import": o.ImportPath = Next(arg); if (o.ImportPath is null) return (o, "--import needs a file to read"); break;
                 case "-o" or "--output": o.OutputPath = Next(arg); if (o.OutputPath is null) return (o, "-o needs the file to write"); break;
@@ -222,14 +251,25 @@ public sealed class CliOptions
                     break;
                 }
                 case "--clear": o.Clear = true; break;
+                case "--prune": o.Prune = true; break;
+                case "--auto":
+                {
+                    var v = Next(arg)?.ToLowerInvariant();
+                    if (v is not ("on" or "off")) return (o, "--auto needs on or off");
+                    o.AutoBackup = v == "on";
+                    break;
+                }
                 case "--with-settings": o.WithSettings = true; break;
+                case "--no-tvstore": o.NoTvStore = true; break;
+                case "--remove": o.RemoveApp = Next(arg); if (o.RemoveApp is null) return (o, "--remove needs the app id as `unlisted` lists it"); break;
                 case "--delete": o.DeleteFile = Next(arg); if (o.DeleteFile is null) return (o, "--delete needs the file's name as `leftovers` lists it"); break;
                 case "--from": o.From = Next(arg); if (o.From is null) return (o, "--from needs a source: official, or a repository's name or id"); break;
                 case "--fingerprint": o.Fingerprint = Next(arg); if (o.Fingerprint is null) return (o, "--fingerprint needs the repository key's fingerprint"); break;
+                case "--usb": o.Usb = true; o.ViaTvStore = true; break;
                 case "--via":
                 {
                     var v = Next(arg)?.ToLowerInvariant();
-                    if (v is "tvstore" or "tv-store") o.ViaTvStore = true;
+                    if (v is "tvstore" or "tv-store") { o.ViaTvStore = true; o.ViaTvStoreAsked = true; }
                     else if (v is not "sdb") return (o, "--via needs sdb or tvstore");
                     break;
                 }
@@ -239,5 +279,20 @@ public sealed class CliOptions
                 o.Passthrough.AddRange(args[start..(i + 1)]);
         }
         return (o, null);
+    }
+
+    /// <summary>
+    /// <paramref name="args"/> with the value of every secret option replaced by a placeholder, for
+    /// a command line that is shown on screen (#1128): the menu's "The same as:" line ends up in
+    /// screenshots for bug reports.
+    /// </summary>
+    public static IEnumerable<string> WithoutSecrets(IEnumerable<string> args)
+    {
+        var hide = false;
+        foreach (var arg in args)
+        {
+            yield return hide ? "<token>" : arg;
+            hide = arg == "--github-token";
+        }
     }
 }

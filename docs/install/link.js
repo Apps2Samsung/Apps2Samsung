@@ -1,4 +1,5 @@
-// Install links (#1066): /install?app=<name|package id|app id>[&file=<file>] and /source?url=<https>.
+// Install links (#1066): /install?app=<name|package id|app id>[&file=<file>], /source?url=<https>,
+// and /install?repo=<owner>/<name>&pr=<number> for the build of a pull request (#1192).
 // The page hands the same query to apps2samsung:// at once; when no app took it after 2 seconds,
 // it shows the downloads. It checks the link the way the app does (Core InstallLink) and never
 // fetches anything: the app looks the name up in its own catalog and the user's sources.
@@ -59,7 +60,21 @@
 
   var scheme;
   var head = [];
-  if (kind === "install") {
+  if (kind === "install" && (params.has("repo") || params.has("pr"))) {
+    // The build of a pull request (#1192): both values, and nothing that names a catalog app next to them.
+    var repo = value("repo");
+    var pr = value("pr");
+    if (params.has("app") || params.has("file")) return broken();
+    if (!repo || !/^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}$/.test(repo) || /\/\.\.?$/.test(repo)) return broken();
+    if (!pr || !/^[0-9]{1,9}$/.test(pr) || Number(pr) < 1) return broken();
+    pr = String(Number(pr));
+    scheme = "apps2samsung://install?repo=" + repo + "&pr=" + pr;
+    document.title = repo + " #" + pr + ": open in Apps2Samsung";
+    head.push(el("div", { class: "tile", "aria-hidden": "true" }, "#"));
+    head.push(el("h1", null, "Opening the test build of " + repo + " #" + pr + " in Apps2Samsung…"));
+    head.push(el("p", { class: "muted" }, "Your browser may ask whether to open Apps2Samsung. Say yes: the app shows what the build is before it fetches anything. Nothing installs by itself."));
+    head.push(el("p", { class: "warn" }, "A test build comes from a pull request that has not been reviewed, and replaces the copy of the app that is on your TV. Install it only when its developer asked you to try it."));
+  } else if (kind === "install") {
     var app = value("app");
     var hasFile = params.has("file");
     var file = hasFile ? value("file") : null;
@@ -103,7 +118,7 @@
       : "apps2samsung-cli sources add " + location.href;
   fallback.appendChild(el("p", { class: "small" }, "On the command line:"));
   fallback.appendChild(el("code", null, cli));
-  if (kind === "install")
+  if (kind === "install" && !params.has("pr"))
     fallback.appendChild(el("p", { class: "small" }, "With TV-Store on the TV, you can also search for the app there."));
 
   render(head.concat([fallback]));

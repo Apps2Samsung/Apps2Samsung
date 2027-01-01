@@ -62,6 +62,28 @@ namespace Apps2Samsung.Remote
         /// <summary>Raised when the TV grants or renews a token — persist the value.</summary>
         public event Action<string>? TokenIssued;
 
+        /// <summary>
+        /// Raised when the TV opens its own keyboard for a text field (<c>ms.remote.imeStart</c>). Comes
+        /// in on the receive loop, not on the UI thread. Apps that draw their own keyboard (YouTube,
+        /// Netflix) send no such event, so this is never the only way to know a field is open.
+        /// </summary>
+        public event Action? TextFieldOpened;
+
+        /// <summary>
+        /// Raised when the TV closes its own keyboard (<c>ms.remote.imeEnd</c>): the field that was being
+        /// typed into is gone. Comes in on the receive loop, not on the UI thread.
+        /// </summary>
+        public event Action? TextFieldClosed;
+
+        /// <summary>
+        /// Raised with the text the TV says its field holds (<c>ms.remote.imeUpdate</c>). The TV's remote
+        /// server has this event next to imeStart and imeEnd (read in the 2020 firmware); that its data
+        /// is the text in base64 is how other clients of this channel read it, not something the
+        /// firmware strings show, so a message that does not decode is ignored. Also comes back as the
+        /// echo of text this client sent. Comes in on the receive loop, not on the UI thread.
+        /// </summary>
+        public event Action<string>? TextFieldChanged;
+
         /// <summary>True while a connection is open.</summary>
         public bool IsConnected => _socket?.State == WebSocketState.Open;
 
@@ -468,7 +490,7 @@ namespace Apps2Samsung.Remote
             }
         }
 
-        private void HandleMessage(string message)
+        internal void HandleMessage(string message)
         {
             try
             {
@@ -503,6 +525,33 @@ namespace Apps2Samsung.Remote
                         _handshake?.TrySetResult(false);
                         break;
 
+                    // The TV's own keyboard opening and closing. Only the event name is read: what else
+                    // these messages carry is not relied on, and it is not traced, since it may hold the
+                    // text of the field.
+                    case "ms.remote.imeStart":
+                        Trace.WriteLine($"[remote] {_ip} opened its keyboard.");
+                        Raise(TextFieldOpened);
+                        break;
+
+                    case "ms.remote.imeEnd":
+                        Trace.WriteLine($"[remote] {_ip} closed its keyboard.");
+                        Raise(TextFieldClosed);
+                        break;
+
+                    // The text of the TV's field. Its length is traced, never the text.
+                    case "ms.remote.imeUpdate":
+                        if (TryReadFieldText(node?["data"], out var fieldText))
+                        {
+                            Trace.WriteLine($"[remote] {_ip} says its field holds {fieldText.Length} characters.");
+                            var changed = TextFieldChanged;
+                            Raise(changed is null ? null : () => changed(fieldText));
+                        }
+                        else
+                        {
+                            Trace.WriteLine($"[remote] {_ip} sent a field update that is not base64 text.");
+                        }
+                        break;
+
                     default:
                         Trace.WriteLine($"[remote] {_ip} → {message}");
                         break;
@@ -511,6 +560,43 @@ namespace Apps2Samsung.Remote
             catch (JsonException)
             {
                 Trace.WriteLine($"[remote] {_ip} sent a non-JSON message: {message}");
+            }
+        }
+
+        // The data of ms.remote.imeUpdate: the field's text as base64 of UTF-8. Anything else (no string,
+        // not base64, bytes that are not UTF-8) is no text.
+        internal static bool TryReadFieldText(JsonNode? data, out string text)
+        {
+            text = string.Empty;
+            if (data is not JsonValue value || !value.TryGetValue<string>(out var encoded))
+                return false;
+
+            try
+            {
+                text = new UTF8Encoding(false, throwOnInvalidBytes: true).GetString(Convert.FromBase64String(encoded));
+                return true;
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+        }
+
+        // A listener that throws must not end the receive loop, which is what would happen if its
+        // exception left HandleMessage.
+        private void Raise(Action? handler)
+        {
+            try
+            {
+                handler?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[remote] {_ip} keyboard event listener failed: {ex.Message}");
             }
         }
 

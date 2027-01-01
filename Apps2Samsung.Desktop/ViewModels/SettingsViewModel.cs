@@ -24,13 +24,14 @@ namespace Apps2Samsung.ViewModels
     /// </summary>
     public partial class SettingsViewModel : ViewModelBase, IDisposable
     {
-        public enum Page { Installing, AppCustomization, Language, Backup, Advanced }
+        public enum Page { Installing, AppCustomization, Plugins, Language, Backup, Advanced }
 
         private readonly ILocalizationService _localizationService;
         private readonly IDialogService _dialogService;
 
         public AppSettingsViewModel Application { get; }
         public AppIconsViewModel AppIcons { get; }
+        public PluginsViewModel Plugins { get; }
 
         /// <summary>The rows on the left, in two groups.</summary>
         public ObservableCollection<SettingsRow> MainRows { get; } = new();
@@ -45,7 +46,7 @@ namespace Apps2Samsung.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsInstallingPage), nameof(IsAppCustomizationPage), nameof(IsLanguagePage),
-            nameof(IsBackupPage), nameof(IsAdvancedPage), nameof(PageTitle))]
+            nameof(IsBackupPage), nameof(IsAdvancedPage), nameof(IsPluginsPage), nameof(PageTitle))]
         private Page selectedPage = Page.Installing;
 
         /// <summary>A per-app page or App icons, opened from App customization; null = none.</summary>
@@ -56,6 +57,7 @@ namespace Apps2Samsung.ViewModels
         public bool HasPushedPage => PushedPage is not null;
         public bool IsInstallingPage => SelectedPage == Page.Installing;
         public bool IsAppCustomizationPage => SelectedPage == Page.AppCustomization;
+        public bool IsPluginsPage => SelectedPage == Page.Plugins;
         public bool IsLanguagePage => SelectedPage == Page.Language;
         public bool IsBackupPage => SelectedPage == Page.Backup;
         public bool IsAdvancedPage => SelectedPage == Page.Advanced;
@@ -64,7 +66,7 @@ namespace Apps2Samsung.ViewModels
         // The update card: the version, what the last manual check found, Check and the Beta toggle.
         // The check itself (and its dialogs) lives with the main window, which sets the delegate.
         // The version gets its own wrapping line: a test build's is long (3.0.0-beta.787+b2a6ca8).
-        public string VersionText => $"{L("lblVersion")} {AppSettings.Default.AppVersion}";
+        public string VersionText => $"{L("lblVersion")} {Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppSettings.Default.AppVersion)}";
 
         [ObservableProperty]
         private string updateStatus = string.Empty;
@@ -98,12 +100,14 @@ namespace Apps2Samsung.ViewModels
         public SettingsViewModel(
             AppSettingsViewModel application,
             AppIconsViewModel appIcons,
+            PluginsViewModel plugins,
             IEnumerable<IAppSettingsProvider> providers,
             ILocalizationService localizationService,
             IDialogService dialogService)
         {
             Application = application;
             AppIcons = appIcons;
+            Plugins = plugins;
             _localizationService = localizationService;
             _dialogService = dialogService;
 
@@ -111,6 +115,8 @@ namespace Apps2Samsung.ViewModels
                 "M12 3v12M7 10l5 5 5-5M4 19h16"));
             MainRows.Add(new SettingsRow(Page.AppCustomization, "lblAppCustomization", "summaryAppCustomization", "TileMedia",
                 "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"));
+            MainRows.Add(new SettingsRow(Page.Plugins, "lblPlugins", "summaryPlugins", "TileIptv",
+                "M9 3v4M15 3v4M6 7h12v5a6 6 0 0 1-12 0zM12 18v3"));
             MainRows.Add(new SettingsRow(Page.Language, "lblLanguage", null, "TileGames",
                 "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"));
             MoreRows.Add(new SettingsRow(Page.Backup, "lblBackupAndDiagnostics", "summaryBackupAndDiagnostics", "TileTools",
@@ -234,6 +240,9 @@ namespace Apps2Samsung.ViewModels
 
         partial void OnSelectedPageChanged(Page value)
         {
+            // The page shows the files as they are now, not as the catalog load left them.
+            if (value == Page.Plugins)
+                _ = Plugins.RefreshAsync(fresh: true);
             foreach (var row in MainRows.Concat(MoreRows))
                 row.IsSelected = row.Page == value;
         }

@@ -23,8 +23,12 @@ public partial class SettingsBackupPage : ContentPage
 	{
 		base.OnAppearing();
 		CertificateBackups.StatusChanged += OnBackupStatusChanged;
+		_loaded = false;
+		CertAutomaticSwitch.IsToggled = MobileSettings.AutomaticCertificateBackups;
+		_loaded = true;
 		ShowCertificateBackups();
 		Apps2Samsung.Catalog.SavedTvs.Changed += OnSavedTvsChanged;
+		Apps2Samsung.Catalog.TvBackups.StatusChanged += OnSavedTvsChanged;
 		ShowSavedTvs();
 	}
 
@@ -32,6 +36,7 @@ public partial class SettingsBackupPage : ContentPage
 	{
 		CertificateBackups.StatusChanged -= OnBackupStatusChanged;
 		Apps2Samsung.Catalog.SavedTvs.Changed -= OnSavedTvsChanged;
+		Apps2Samsung.Catalog.TvBackups.StatusChanged -= OnSavedTvsChanged;
 		base.OnDisappearing();
 	}
 
@@ -39,8 +44,24 @@ public partial class SettingsBackupPage : ContentPage
 
 	private void OnSavedTvsChanged() => MainThread.BeginInvokeOnMainThread(ShowSavedTvs);
 
+	// Where the automatic copies of the lists go (#1177), and the last failure when there was one.
+	private void ShowTvBackups()
+	{
+		Apps2Samsung.Catalog.TvBackupStatus? status;
+		try { status = Apps2Samsung.Catalog.TvBackups.Status(); }
+		catch { status = null; }
+		TvBackupHint.IsVisible = status is not null;
+		if (status is null)
+			return;
+		var text = string.Format(L10n.Get("hintTvBackupGoesTo"), status.DisplayLocation, Apps2Samsung.Catalog.TvBackups.Keep);
+		if (status.LastError is { } error)
+			text += "\n" + string.Format(L10n.Get("lblTvBackupFailed"), error);
+		TvBackupHint.Text = text;
+	}
+
 	private void ShowSavedTvs()
 	{
+		ShowTvBackups();
 		var tvs = Apps2Samsung.Catalog.SavedTvs.All().OrderByDescending(t => t.LastSeenUtc).ToList();
 		SavedTvsNoneCard.IsVisible = tvs.Count == 0;
 		SavedTvsCard.IsVisible = tvs.Count > 0;
@@ -113,7 +134,16 @@ public partial class SettingsBackupPage : ContentPage
 			{
 				var safe = string.Concat(title.Select(c => Array.IndexOf(Path.GetInvalidFileNameChars(), c) >= 0 ? '-' : c));
 				var path = Path.Combine(FileSystem.CacheDirectory, $"{safe}-{tv.Profile.SavedAtUtc.ToLocalTime():yyyy-MM-dd}.a2stv");
-				File.WriteAllText(path, Apps2Samsung.Catalog.TvProfiles.Serialize(tv.Profile));
+				// With TV-Store's own backup of this TV (#1179) when this phone has one and the user wants it in.
+				var shared = Apps2Samsung.Catalog.TvProfiles.Parse(Apps2Samsung.Catalog.TvProfiles.Serialize(tv.Profile));
+				if (Apps2Samsung.TvStore.TvStoreBackups.Get(key)?.Backup is { } tvStore &&
+					Apps2Samsung.TvStore.TvStoreBackup.Describe(tvStore) is { } info)
+				{
+					var ask = L10n.Get("lblTvStoreShareAsk") + (info.HasSecrets ? " " + L10n.Get("lblTvStoreRestoreAskSecrets") : string.Empty);
+					if (await DisplayAlert(L10n.Get("lblTvStoreBackupTitle"), ask, L10n.Get("lblTvStoreBackupYes"), L10n.Get("lblTvStoreBackupNo")))
+						Apps2Samsung.Catalog.TvProfiles.SetTvStore(shared, tvStore);
+				}
+				File.WriteAllText(path, Apps2Samsung.Catalog.TvProfiles.Serialize(shared));
 				await Share.Default.RequestAsync(new ShareFileRequest(L10n.Get("lblSavedTvShareTitle"), new ShareFile(path)));
 			}
 			catch (Exception ex)
@@ -124,7 +154,11 @@ public partial class SettingsBackupPage : ContentPage
 		else if (choice == forget)
 		{
 			if (await DisplayAlert(forget, string.Format(L10n.Get("lblSavedTvForgetAsk"), title), forget, L10n.Get("lblCancel")))
+			{
 				Apps2Samsung.Catalog.SavedTvs.Forget(key);
+				// TV-Store's backup of that TV goes with it (#1179).
+				Apps2Samsung.TvStore.TvStoreBackups.Forget(key);
+			}
 		}
 	}
 
@@ -155,6 +189,22 @@ public partial class SettingsBackupPage : ContentPage
 	private static Style? StyleOf(string key) =>
 		Application.Current?.Resources.TryGetValue(key, out var value) == true ? value as Style : null;
 
+	// Setting the switch from the stored value fires Toggled too; only a tap is a choice.
+	private bool _loaded;
+
+	// The switch for the automatic backups (#1280).
+	private void OnCertAutomaticToggled(object? sender, ToggledEventArgs e)
+	{
+		if (!_loaded || e.Value == MobileSettings.AutomaticCertificateBackups)
+			return;
+		MobileSettings.AutomaticCertificateBackups = e.Value;
+		CertificateBackups.Automatic = e.Value;
+		// On again: what was made in the meantime is backed up now, not at the next certificate.
+		if (e.Value)
+			Task.Run(CertificateBackups.Changed);
+		ShowCertificateBackups();
+	}
+
 	private void ShowCertificateBackups()
 	{
 		CertificateBackupStatus? status;
@@ -166,6 +216,7 @@ public partial class SettingsBackupPage : ContentPage
 		}
 
 		var has = status is { Profiles.Count: > 0 };
+		CertNoneText.Text = L10n.Get(CertificateBackups.Automatic ? "lblCertBackupNone" : "lblCertBackupNoneOff");
 		CertNoneCard.IsVisible = !has;
 		CertStatusCard.IsVisible = CertRowsCard.IsVisible = has;
 		CertLocation.IsVisible = status is not null;
@@ -186,7 +237,7 @@ public partial class SettingsBackupPage : ContentPage
 			? L10n.Get("lblCertBackupSafe")
 			: missing == 1 ? L10n.Get("lblCertBackupMissingOne") : string.Format(L10n.Get("lblCertBackupMissingMany"), missing);
 		var text = safe && status.Latest is { } latest
-			? string.Format(L10n.Get("lblCertBackupSafeHint"), latest.CreatedUtc.ToLocalTime().ToString("d MMMM yyyy, HH:mm"))
+			? string.Format(L10n.Get(CertificateBackups.Automatic ? "lblCertBackupSafeHint" : "lblCertBackupSafeHintOff"), latest.CreatedUtc.ToLocalTime().ToString("d MMMM yyyy, HH:mm"))
 			  + " " + L10n.Get("hintCertBackupPhoneCopy")
 			: L10n.Get("lblCertBackupMissingHint");
 		if (status.LastError is { } error)
@@ -282,28 +333,7 @@ public partial class SettingsBackupPage : ContentPage
 	// Hands the current session's debug log to the OS share sheet. The file lives in private app
 	// storage (FileSystem.AppDataDirectory/Logs) with no way to reach it otherwise, so this is how a
 	// user gets logs off the phone when reporting an issue. Saving is set up in MauiProgram via FileLog.
-	private async void OnShareLogClicked(object? sender, EventArgs e)
-	{
-		var logPath = Apps2Samsung.Diagnostics.FileLog.CurrentLogFile;
-		if (string.IsNullOrEmpty(logPath) || !File.Exists(logPath))
-		{
-			await DisplayAlert(L10n.Get("lblDebugLog"), L10n.Get("statusNoLogFile"), L10n.Get("btn_Close"));
-			return;
-		}
-
-		try
-		{
-			await Share.Default.RequestAsync(new ShareFileRequest
-			{
-				Title = L10n.Get("lblDebugLog"),
-				File = new ShareFile(logPath),
-			});
-		}
-		catch (Exception ex)
-		{
-			await DisplayAlert(L10n.Get("lblDebugLog"), string.Format(L10n.Get("statusLogShareFailed"), ex.Message), L10n.Get("btn_Close"));
-		}
-	}
+	private async void OnShareLogClicked(object? sender, EventArgs e) => await DebugLogShare.ShareAsync(this);
 
 	// TV-Store's own log from the TV the app is working with, saved next to the debug logs and handed
 	// to the share sheet. TV-Store serves it to the LAN while it is open on the TV; no Developer Mode needed.
@@ -342,6 +372,29 @@ public partial class SettingsBackupPage : ContentPage
 		finally
 		{
 			TvStoreLogButton.IsEnabled = true;
+		}
+	}
+
+	// Whether apps2samsung.com and GitHub answer from this phone over IPv4 and over IPv6: one line per
+	// address and a verdict, also written to the debug log.
+	private async void OnCheckConnectionClicked(object? sender, EventArgs e)
+	{
+		CheckConnectionButton.IsEnabled = false;
+		ConnectionStatus.Text = L10n.Get("statusCheckingConnection");
+		ConnectionStatus.IsVisible = true;
+		try
+		{
+			var results = await Task.Run(() => Apps2Samsung.Network.ConnectionCheck.RunAsync());
+			ConnectionStatus.Text = string.Join(Environment.NewLine, Apps2Samsung.Network.ConnectionCheck.Report(results, L10n.Get));
+		}
+		catch (Exception ex)
+		{
+			System.Diagnostics.Trace.WriteLine($"[connection] the check failed: {ex}");
+			ConnectionStatus.Text = ex.Message;
+		}
+		finally
+		{
+			CheckConnectionButton.IsEnabled = true;
 		}
 	}
 

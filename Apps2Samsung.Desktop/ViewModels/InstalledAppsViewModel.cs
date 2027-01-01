@@ -238,7 +238,8 @@ namespace Apps2Samsung.ViewModels
                     // With the variant this TV got last time (#975), so an app with several files is
                     // compared with the right one and Update installs that one again.
                     if (Apps2Samsung.Catalog.InstalledAppUpdates.Find(apps[i], catalog, Apps2Samsung.Helpers.AppSettings.Default.PackageIdRenamesJson,
-                            Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson, _tvIp) is { } match)
+                            Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson, _tvIp,
+                            betaVersions: Apps2Samsung.Helpers.AppSettings.Default.ShowBetaVersions) is { } match)
                     {
                         _matches[apps[i].TizenId] = match;
                         apps[i] = apps[i] with { CatalogLine = CatalogLine(match), HasUpdate = match.HasUpdate };
@@ -255,8 +256,21 @@ namespace Apps2Samsung.ViewModels
                     viewModels.Add(new InstalledAppViewModel(apps[i]));
                 }
 
+                // An app under another catalog file's id can be moved to its own (#1276). Asked once
+                // every row is known: the move is not offered while another app holds that id.
+                if (_move is not null)
+                {
+                    foreach (var row in viewModels)
+                        row.CanMoveToOwnId = _matches.TryGetValue(row.App.TizenId, out var rowMatch) &&
+                                             Apps2Samsung.Install.OwnIdMove.For(row.App, rowMatch, apps) is not null;
+                }
+
                 // The list as it is now, written down for this TV; apps gone since last time are offered again (#1069).
                 SnapshotTv(apps, catalog, removed);
+
+                // An app under another catalog file's id (the original under a fork's): TV-Store on the
+                // TV has only the id to go by, so it is told what this head has written down.
+                _ = Apps2Samsung.TvStore.TvStoreTold.SendAsync(_tvIp, apps.Select(a => Apps2Samsung.TvStore.TvStoreTold.For(a, _matches.TryGetValue(a.TizenId, out var m) ? m : null)).ToList());
 
                 var hints = Apps2Samsung.Catalog.Repositories.MovedApps.Hints(_matches.Values,
                     Apps2Samsung.Catalog.UserSources.Parse(Apps2Samsung.Helpers.AppSettings.Default.UserSourcesJson));
@@ -271,7 +285,8 @@ namespace Apps2Samsung.ViewModels
                 
                 // Start loading bitmaps in the background. An app that came from the catalog takes the
                 // catalog's icon (#1000): the store-icon list only knows store apps, so Jellyfin,
-                // TizenTube and the community apps drew their letter.
+                // TizenTube and the community apps drew their letter. The icon is the matched file's
+                // own, grouped or not; a group has none to lend (#1252).
                 var matches = new System.Collections.Generic.Dictionary<string, Apps2Samsung.Catalog.CatalogMatch>(_matches, StringComparer.OrdinalIgnoreCase);
                 _ = Task.Run(async () =>
                 {
@@ -281,7 +296,7 @@ namespace Apps2Samsung.ViewModels
                         {
                             try
                             {
-                                if (await _icons.PathForAsync(m.Release) is { } path && Apps2Samsung.Helpers.CatalogIconBitmaps.For(path) is { } bitmap)
+                                if (await _icons.PathForInstalledAsync(m.Release, m.Asset) is { } path && Apps2Samsung.Helpers.CatalogIconBitmaps.For(path) is { } bitmap)
                                 {
                                     vm.IconBitmap = bitmap;
                                     continue;
@@ -303,7 +318,9 @@ namespace Apps2Samsung.ViewModels
                 // throws and lands in the catch below.
                 StatusText = apps.Count == 0
                     ? "statusNoInstalledApps".Localized()
-                    : $"{apps.Count} apps · {totalUsed} used · {removable} removable";
+                    : apps.Count == 1
+                        ? string.Format("lblAppsOnTvStatusOne".Localized(), totalUsed, removable)
+                        : string.Format("lblAppsOnTvStatus".Localized(), apps.Count, totalUsed, removable);
             }
             catch (Exception ex)
             {
@@ -324,7 +341,10 @@ namespace Apps2Samsung.ViewModels
 
         private static string? CatalogLine(Apps2Samsung.Catalog.CatalogMatch match) => match.State switch
         {
+            // A grouped app's line names the file it is about (#1252): the update can be a fork's.
+            Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable when match.VariantName is { } variant => string.Format("lblCatalogUpdateAvailableVariant".Localized(), match.CatalogVersion, variant),
             Apps2Samsung.Catalog.CatalogVersionState.UpdateAvailable => string.Format("lblCatalogUpdateAvailable".Localized(), match.CatalogVersion),
+            Apps2Samsung.Catalog.CatalogVersionState.Different when match.VariantName is { } variant => string.Format("lblCatalogDifferentVersionVariant".Localized(), match.CatalogVersion, variant),
             Apps2Samsung.Catalog.CatalogVersionState.Different => string.Format("lblCatalogDifferentVersion".Localized(), match.CatalogVersion),
             Apps2Samsung.Catalog.CatalogVersionState.UpToDate => "lblCatalogUpToDate".Localized(),
             // A Jellyfin this app did not install, or installed before it kept the version (#1113).
@@ -338,7 +358,35 @@ namespace Apps2Samsung.ViewModels
         {
             if (app is null || _update is null || !_matches.TryGetValue(app.TizenId, out var match))
                 return;
-            await _update(match.Release, match.Asset);
+            // A TV on the beta line (#1191) is updated to the beta, not back to the stable version.
+            await _update(match.Release, Apps2Samsung.Catalog.BetaVersions.UpdateAsset(match));
+        }
+
+        private Func<Apps2Samsung.Install.OwnIdMove.Plan, string, Task>? _move;
+
+        /// <summary>How "Move to its own package id" (#1276) installs and removes: the main window's install flow.</summary>
+        public void UseMove(Func<Apps2Samsung.Install.OwnIdMove.Plan, string, Task> move) => _move = move;
+
+        /// <summary>
+        /// Installs an app that sits under another catalog file's package id again under its own,
+        /// then removes the old copy. The TV keeps an app's data with its package id, so the app
+        /// starts empty: asked first, with that said.
+        /// </summary>
+        [RelayCommand]
+        private async Task MoveToOwnId(InstalledApp? app)
+        {
+            if (app is null || IsBusy || _move is null || !_matches.TryGetValue(app.TizenId, out var match))
+                return;
+            if (Apps2Samsung.Install.OwnIdMove.For(app, match, Apps.Select(a => a.App)) is not { } plan)
+                return;
+
+            var confirm = await _dialogService.ShowConfirmationAsync(
+                string.Format("lblMoveToOwnIdTitle".Localized(), app.DisplayName),
+                string.Format("lblMoveToOwnIdBody".Localized(), app.DisplayName, TvLabel,
+                    Apps2Samsung.Install.OwnIdMove.PackageOf(plan.OldAppId), Apps2Samsung.Install.OwnIdMove.PackageOf(plan.OwnAppId)),
+                "lblMoveToOwnIdYes".Localized(), "lblCancel".Localized(), destructive: true);
+            if (confirm)
+                await _move(plan, app.DisplayName);
         }
 
         /// <summary>Reloads the catalog and the TV's list, then says how many apps have a newer version (#820).</summary>
@@ -366,10 +414,14 @@ namespace Apps2Samsung.ViewModels
             if (app is null || IsBusy)
                 return;
 
+            // An app the TV lists as one of its own (#1175) gets a question of its own: the TV may
+            // well keep it, and one it does remove cannot be installed again from here.
             var confirm = await _dialogService.ShowConfirmationAsync(
                 "lblUninstallApp".Localized(),
-                string.Format("statusConfirmUninstall".Localized(), app.DisplayName, TvLabel, app.TizenId),
-                "lblUninstall".Localized(), "lblCancel".Localized());
+                app.IsRemovable
+                    ? string.Format("statusConfirmUninstall".Localized(), app.DisplayName, TvLabel, app.TizenId)
+                    : string.Format(Apps2Samsung.Sdb.AppUninstall.ConfirmBuiltInKey.Localized(), app.DisplayName, app.TizenId),
+                "lblUninstall".Localized(), "lblCancel".Localized(), destructive: true);
             if (!confirm)
                 return;
 
@@ -377,16 +429,25 @@ namespace Apps2Samsung.ViewModels
             StatusText = string.Format("statusUninstalling".Localized(), app.DisplayName);
             try
             {
-                var result = await _installer.UninstallAppAsync(_tvIp, app.TizenId);
-                // "failed[132]" = not installed - already gone, treat as success.
-                var ok = result.ExitCode == 0 ||
-                         (result.Output?.Contains("failed[132]", StringComparison.OrdinalIgnoreCase) ?? false);
-                if (!ok)
+                // Gone means gone from the TV's list read again, not what the answer said: a set
+                // can refuse without a word, and "failed[132]" is "was not there".
+                var verdict = await _installer.UninstallAndCheckAsync(_tvIp, app.TizenId);
+                if (verdict.Outcome == Apps2Samsung.Sdb.UninstallOutcome.Kept)
                 {
                     IsBusy = false;
-                    await _dialogService.ShowErrorAsync(
-                        string.IsNullOrWhiteSpace(result.Error) ? result.Output?.Trim() ?? "lblUninstallFailed".Localized() : result.Error);
+                    await _dialogService.ShowErrorAsync(app.IsRemovable
+                        ? verdict.Reply ?? "lblUninstallFailed".Localized()
+                        : Apps2Samsung.Sdb.AppUninstall.KeptBuiltInMessage(app.DisplayName, verdict.Reply, key => key.Localized()));
                     return;
+                }
+                // What the install wrote down about it (which file this TV got, #975) goes with it (#1280).
+                var variants = Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson;
+                var forgotten = Apps2Samsung.Packaging.InstalledVariantStore.Forget(variants,
+                    Apps2Samsung.Helpers.AppSettings.Default.PackageIdRenamesJson, _tvIp, app.TizenId);
+                if (!string.Equals(variants, forgotten, StringComparison.Ordinal))
+                {
+                    Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson = forgotten;
+                    Apps2Samsung.Helpers.AppSettings.Default.Save();
                 }
                 // Removed on purpose: not an app to offer again after the next read (#1069).
                 if (_matches.TryGetValue(app.TizenId, out var removedMatch))
@@ -453,6 +514,15 @@ namespace Apps2Samsung.ViewModels
         {
             if (app is null || IsBusy || IsDebugging) return;
 
+            // A native app has no web inspector: said here, before the app is restarted and the
+            // console waits out an answer the TV will not give.
+            if (Apps2Samsung.Catalog.NativeApps.IsKnownNative(app, _catalog?.Invoke(), Apps2Samsung.Helpers.AppSettings.Default.PackageIdRenamesJson,
+                    Apps2Samsung.Helpers.AppSettings.Default.InstalledVariantsJson, _tvIp))
+            {
+                await _dialogService.ShowMessageAsync("lblDebugConsole".Localized(), string.Format("statusDebugNativeApp".Localized(), app.DisplayName));
+                return;
+            }
+
             var console = new DebugConsoleViewModel(_installer, _dialogService, _tvIp, app);
             console.Attached += port =>
                 StatusText = string.Format("statusDebugging".Localized(), app.DisplayName, port);
@@ -502,7 +572,7 @@ namespace Apps2Samsung.ViewModels
             var confirm = await _dialogService.ShowConfirmationAsync(
                 "lblRemoveLeftoverTitle".Localized(),
                 string.Format("statusConfirmForceRemove".Localized(), id, TvLabel),
-                "lblRemove".Localized(), "lblCancel".Localized());
+                "lblRemove".Localized(), "lblCancel".Localized(), destructive: true);
             if (!confirm)
                 return;
 
@@ -568,6 +638,10 @@ namespace Apps2Samsung.ViewModels
         {
             App = app;
         }
+
+        /// <summary>The app sits under another catalog file's package id and its own is free: the row's menu offers the move (#1276).</summary>
+        [ObservableProperty]
+        private bool canMoveToOwnId;
 
         // ---- a removed app (#1033): what the line under its name opens ----
         public bool IsRemoved => App.IsRemoved;

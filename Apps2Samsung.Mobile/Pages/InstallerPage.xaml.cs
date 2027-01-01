@@ -55,6 +55,16 @@ public partial class InstallerPage : ContentPage
 	}
 	private bool _catalogLoading;
 	private int _catalogFailed;
+	// A newer catalog while the app is open (#1157): the watcher says when the server has one, the
+	// news is what it brought (the "New" labels stay for the session), and pending means one arrived
+	// while the user was in the middle of something.
+	private readonly CatalogWatcher _catalogWatcher;
+	private CatalogChanges _catalogNews = CatalogChanges.None;
+	private bool _catalogRefreshPending;
+	private bool _catalogRefreshing;
+	// Set while the list on screen is the copy saved on disk (SavedCatalogCopy): when it was saved.
+	private DateTimeOffset? _catalogSavedAt;
+	private IDispatcherTimer? _catalogTimer;
 	// The provider manifest, for the preview images the app sheet shows; null until it loaded.
 	private ProviderManifest? _manifest;
 
@@ -69,9 +79,11 @@ public partial class InstallerPage : ContentPage
 
 	public InstallerPage(INetworkService networkService, ISamsungLoginService loginService,
 		CertificateFlow certFlow, WgtInstaller installer, CatalogService catalog,
-		UpdateFlow updates, SessionState session, ISdbEngine sdb, TvSelection tv, CatalogIcons icons)
+		UpdateFlow updates, SessionState session, ISdbEngine sdb, TvSelection tv, CatalogIcons icons,
+		CatalogWatcher catalogWatcher)
 	{
 		InitializeComponent();
+		_catalogWatcher = catalogWatcher;
 		_tv = tv;
 		_icons = icons;
 		_networkService = networkService;
@@ -115,22 +127,50 @@ public partial class InstallerPage : ContentPage
 				_ = LoadCatalogAsync();
 				return;
 			}
+			// A plugin switched, added or removed under Settings > Plugins while this tab was hidden.
+			if (_drawnPlugins != MobileSettings.PluginsJson)
+			{
+				await MobilePlugins.RefreshAsync();
+				RebuildCatalog();
+			}
 			// Show adult (18+) apps / Show root apps changed from another tab's ⋯ while this one was hidden (#850).
 			if (_listedAdult != MobileSettings.ShowAdultApps || _listedRoot != MobileSettings.ShowRootApps
-				|| _listedClosedSource != MobileSettings.ShowClosedSourceApps)
+				|| _listedClosedSource != MobileSettings.ShowClosedSourceApps || _listedBeta != MobileSettings.ShowBetaVersions)
 				RebuildCatalog();
+			// Back on this tab: the moment to show a catalog that arrived meanwhile (#1157).
+			_ = CheckForNewerCatalogAsync();
 			return;
 		}
 		_initialized = true;
+		// While the app is open the catalog on the server moves on; ask again now and then, and
+		// when the app comes back to the front (#1157).
+		_catalogTimer = Dispatcher.CreateTimer();
+		_catalogTimer.Interval = CatalogWatcher.Interval;
+		_catalogTimer.Tick += (_, _) =>
+		{
+			// A page that was replaced (a language change rebuilds it) stops asking.
+			if (Handler is null)
+			{
+				_catalogTimer?.Stop();
+				return;
+			}
+			_ = CheckForNewerCatalogAsync();
+		};
+		_catalogTimer.Start();
+		if (Window is { } window)
+			window.Resumed += (_, _) => _ = CheckForNewerCatalogAsync();
 		CatalogStore.Refresh = async () => { await LoadCatalogAsync(); };
 		// "Update" and "View in catalog" on the On the TV tab (#820, #888): that app's sheet, here
 		// where installs run.
 		CatalogStore.Open = request => OpenAppAsync(request.Release, SublineFor(request.Release), request.InstalledVersion, request.IsUpdate, request.Asset, request.FromLink);
 		CatalogStore.Search = text => SearchEntry.Text = text;
+		// The build of a pull request (#1192): fetched by its own flow, installed here like a picked file.
+		CatalogStore.InstallFile = path => _busy ? Task.CompletedTask : InstallAsync(null, null, path);
 		// Install links (#1066), from now on and any that came while the app started.
 		InstallLinkInbox.Subscribe(link => _ = InstallLinkHandler.HandleAsync(link, Navigation, this));
 		CatalogStore.UpdateAll = items => UpdateAllAsync(items);
 		CatalogStore.Restore = items => UpdateAllAsync(items, restore: true);
+		CatalogStore.InstallUnderOwnId = InstallUnderOwnIdAsync;
 		CatalogStore.UpdatesChanged += () => MainThread.BeginInvokeOnMainThread(ShowUpdatesRow);
 
 		await MobileSettings.InitAsync();
@@ -149,6 +189,8 @@ public partial class InstallerPage : ContentPage
 			SetStatus(L10n.Get("statusCatalogEmpty"));
 		else if (catalog.Failed > 0)
 			SetStatus(string.Format(L10n.Get("statusCatalogPartial"), catalog.Failed, catalog.Total));
+		else if (SavedCatalogCopy.Notice(catalog.SavedAt, L10n.Get) is { } savedCopy)
+			SetStatus(savedCopy);
 
 		// Quietly check for a newer build (best-effort; never blocks the UI).
 		_ = CheckForUpdatesAsync();
@@ -160,6 +202,62 @@ public partial class InstallerPage : ContentPage
 	{
 		try { await _updates.RunAsync(this, manual: false); }
 		catch (Exception ex) { System.Diagnostics.Trace.WriteLine($"[installer] Update check failed: {ex.Message}"); }
+	}
+
+	/// <summary>
+	/// Asked on a timer, when the app comes back to the front and when this tab is shown again
+	/// (#1157): when the server has a newer catalog, the list is rebuilt from it without the loading
+	/// placeholder, and the status line says what it brought. While the user is in the middle of
+	/// something (an install, a sheet on top, a search typed, another tab) it waits for the next ask.
+	/// </summary>
+	private async Task CheckForNewerCatalogAsync()
+	{
+		try
+		{
+			if (!_uiReady || _catalogLoading || _catalogRefreshing || _allReleases.Count == 0)
+				return;
+			if (!_catalogRefreshPending && !await _catalogWatcher.HasNewerAsync())
+				return;
+
+			bool onScreen = Shell.Current?.CurrentPage == this && Navigation.ModalStack.Count == 0;
+			if (_busy || !onScreen || !string.IsNullOrEmpty(_query))
+			{
+				_catalogRefreshPending = true;
+				return;
+			}
+
+			_catalogRefreshPending = false;
+			_catalogRefreshing = true;
+			CatalogService.CatalogResult result;
+			try
+			{
+				result = await _catalog.LoadReleasesAsync();
+			}
+			finally
+			{
+				_catalogRefreshing = false;
+			}
+			// Nothing came back (offline by now): the list on screen is worth more than an empty one.
+			if (result.Releases.Count == 0)
+				return;
+
+			var changes = CatalogChanges.Between(_allReleases, result.Releases);
+			_catalogNews = changes.After(_catalogNews);
+			_allReleases = result.Releases;
+			CatalogStore.Set(_allReleases, result.Removed);
+			_catalogFailed = result.Failed;
+			_catalogSavedAt = result.SavedAt;
+			_catalogWatcher.MarkShown();
+			await MobilePlugins.RefreshAsync();
+			RebuildCatalog();
+			if (changes.Any)
+				SetStatus(changes.Describe(L10n.Get));
+		}
+		catch (Exception ex)
+		{
+			// A refresh nobody asked for stays quiet when it fails.
+			System.Diagnostics.Trace.WriteLine($"[installer] Catalog refresh failed: {ex.Message}");
+		}
 	}
 
 	private async Task<CatalogService.CatalogResult?> LoadCatalogAsync()
@@ -175,10 +273,13 @@ public partial class InstallerPage : ContentPage
 			_allReleases = result.Releases;
 			CatalogStore.Set(_allReleases, result.Removed);
 			_catalogFailed = result.Failed;
+			_catalogSavedAt = result.SavedAt;
+			_catalogWatcher.MarkShown();
 		}
 		catch (Exception ex)
 		{
 			SetStatus(string.Format(L10n.Get("statusCatalogFailed"), ex.Message));
+			_catalogSavedAt = null;
 			_allReleases = new List<GitHubRelease>();
 			CatalogStore.Set(_allReleases);
 		}
@@ -193,6 +294,8 @@ public partial class InstallerPage : ContentPage
 		try { _manifest = await _catalog.GetManifestAsync(); }
 		catch (Exception ex) { System.Diagnostics.Trace.WriteLine($"[installer] Manifest for previews failed: {ex.Message}"); }
 
+		// The catalog just named its plugins: their files are read before the list is drawn.
+		await MobilePlugins.RefreshAsync();
 		RebuildCatalog();
 		_uiReady = true;
 		return result;
@@ -215,8 +318,14 @@ public partial class InstallerPage : ContentPage
 	// The same for the root entries ("Show root apps").
 	private bool _listedRoot;
 	private bool _listedClosedSource;
+	private bool _listedBeta;
 	// The user's own sources (UserSources) the catalog was last read with; a change reloads it.
 	private string _loadedSources = string.Empty;
+
+	// Plugins (TV-Store#206): the settings the list was last drawn with, and the category of the
+	// plugin whose space is open (null on the groups).
+	private string _drawnPlugins = string.Empty;
+	private string? _openSpace;
 	// The last install on the selected TV failed: the card stays amber until the TV changes or the next install starts.
 	private bool _installFailed;
 
@@ -245,8 +354,11 @@ public partial class InstallerPage : ContentPage
 		_listedAdult = MobileSettings.ShowAdultApps;
 		_listedRoot = MobileSettings.ShowRootApps;
 		_listedClosedSource = MobileSettings.ShowClosedSourceApps;
+		_listedBeta = MobileSettings.ShowBetaVersions;
 		// With Show closed-source apps off a grouped app keeps only its open-source variants (#1016).
-		foreach (var release in CommunityAppList.Visible(_allReleases, _listedAdult, _listedRoot, _listedClosedSource))
+		// The apps of a catalog plugin that is turned off are out as well (TV-Store#206).
+		var hidden = Apps2Samsung.Plugins.StorePlugins.HiddenCategories(MobilePlugins.Entries);
+		foreach (var release in Apps2Samsung.Plugins.StorePlugins.Visible(CommunityAppList.Visible(_allReleases, _listedAdult, _listedRoot, _listedClosedSource), hidden))
 		{
 			if (!HasSeveralReleases(release.Name))
 				listed.Add(release);
@@ -276,8 +388,44 @@ public partial class InstallerPage : ContentPage
 		}
 
 		var listed = ListedReleases();
-		var groups = CatalogGroups.Build(listed, _query, _expanded, L10n.Get, _favorites);
+		_drawnPlugins = MobileSettings.PluginsJson;
+
+		// Plugins (TV-Store#206): a plugin that is on stands in the Hubs row as a card and its apps
+		// are behind it, not among the groups. A search finds them all, and leaves an open space.
+		var spaces = Apps2Samsung.Plugins.StorePlugins.Spaces(MobilePlugins.Entries)
+			.Select(e => (Plugin: e.Plugin!, Apps: listed.Where(r => string.Equals(AppCategories.Clean(r.Category), e.Plugin!.Category, StringComparison.OrdinalIgnoreCase)).ToList()))
+			.Where(s => s.Apps.Count > 0)
+			.ToList();
+		var searching = _query.Length > 0;
+		if (searching)
+			_openSpace = null;
+		if (_openSpace is not null)
+		{
+			var open = spaces.FirstOrDefault(s => s.Plugin.Category == _openSpace);
+			if (open.Plugin is not null)
+			{
+				CatalogList.Add(SpaceView(open.Plugin, open.Apps));
+				CatalogFoot.Text = string.Empty;
+				return;
+			}
+			// The plugin was turned off or left the catalog: back to the groups.
+			_openSpace = null;
+		}
+		var behind = spaces.Select(s => s.Plugin.Category).ToHashSet(StringComparer.OrdinalIgnoreCase);
+		var grouped = searching || behind.Count == 0 ? listed : listed.Where(r => !behind.Contains(AppCategories.Clean(r.Category))).ToList();
+		var groups = CatalogGroups.Build(grouped, _query, _expanded, L10n.Get, _favorites);
 		var any = false;
+		if (!searching && spaces.Count > 0)
+		{
+			any = true;
+			CatalogList.Add(new Label
+			{
+				Text = L10n.Get("lblHubs"), FontSize = 15, FontAttributes = FontAttributes.Bold,
+				TextColor = DesignTheme.ColorOf("Muted"), Margin = new Thickness(4, 8, 4, 0),
+			});
+			foreach (var space in spaces)
+				CatalogList.Add(PluginCard(space.Plugin, space.Apps.Count));
+		}
 		foreach (var group in groups)
 		{
 			if (group.Rows.Count == 0)
@@ -319,6 +467,148 @@ public partial class InstallerPage : ContentPage
 		// A catalog in a newer format than this build knows: said under the list.
 		if (CatalogSchema.Notice(L10n.Get) is { } newer)
 			CatalogFoot.Text += " " + newer;
+		if (SavedCatalogCopy.Notice(_catalogSavedAt, L10n.Get) is { } savedCopy)
+			CatalogFoot.Text += " " + savedCopy;
+	}
+
+	// A plugin's card in the Hubs row, in its maker's colours: a tap opens its space.
+	private View PluginCard(Apps2Samsung.Plugins.StorePlugin plugin, int apps)
+	{
+		var count = string.Format(L10n.Get("lblPluginApps"), apps);
+		var text = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center };
+		text.Add(new Label { Text = plugin.Name, FontSize = 16, FontAttributes = FontAttributes.Bold, TextColor = MobilePlugins.ColorOf(plugin, "text"), LineBreakMode = LineBreakMode.TailTruncation });
+		text.Add(new Label
+		{
+			Text = plugin.Tagline.Length > 0 ? plugin.Tagline + " · " + count : count, FontSize = 12,
+			TextColor = MobilePlugins.ColorOf(plugin, "muted"), LineBreakMode = LineBreakMode.WordWrap,
+		});
+		if (plugin.Badge.Length > 0)
+			text.Add(new Border
+			{
+				StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 999 },
+				BackgroundColor = MobilePlugins.ColorOf(plugin, "panel"), Padding = new Thickness(8, 2), Margin = new Thickness(0, 4, 0, 0),
+				HorizontalOptions = LayoutOptions.Start,
+				Content = new Label { Text = plugin.Badge, FontSize = 11, TextColor = MobilePlugins.ColorOf(plugin, "accent") },
+			});
+		var grid = new Grid
+		{
+			ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) },
+			ColumnSpacing = 12,
+		};
+		grid.Add(MobilePlugins.MarkTile(plugin, plugin.Mark.Length > 0 ? plugin.Mark : plugin.Name[..1].ToUpperInvariant(), 44), 0, 0);
+		grid.Add(text, 1, 0);
+		var card = new Border
+		{
+			Stroke = new SolidColorBrush(MobilePlugins.ColorOf(plugin, "accent")), StrokeThickness = 1.5,
+			StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "ground"), Padding = new Thickness(14), Content = grid,
+		};
+		var tap = new TapGestureRecognizer();
+		tap.Tapped += (_, _) =>
+		{
+			_openSpace = plugin.Category;
+			RebuildCatalog();
+		};
+		card.GestureRecognizers.Add(tap);
+		return card;
+	}
+
+	// A plugin's space: the way back, its mark, name and words, and its apps, all in its maker's
+	// colours. A row opens the app's sheet, as anywhere in the catalog.
+	private View SpaceView(Apps2Samsung.Plugins.StorePlugin plugin, List<GitHubRelease> apps)
+	{
+		var ink = MobilePlugins.ColorOf(plugin, "text");
+		var muted = MobilePlugins.ColorOf(plugin, "muted");
+		var accent = MobilePlugins.ColorOf(plugin, "accent");
+
+		var back = new Border
+		{
+			StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 999 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "panel"), Padding = new Thickness(14, 8), HorizontalOptions = LayoutOptions.Start,
+			Content = new Label { Text = "‹ " + L10n.Get("lblPluginBack"), FontSize = 13, TextColor = ink },
+		};
+		var leave = new TapGestureRecognizer();
+		leave.Tapped += (_, _) =>
+		{
+			_openSpace = null;
+			RebuildCatalog();
+		};
+		back.GestureRecognizers.Add(leave);
+
+		var words = new VerticalStackLayout { Spacing = 4 };
+		words.Add(new Label { Text = L10n.Get("lblPluginInApps2Samsung"), FontSize = 11, TextColor = muted });
+		words.Add(new Label { Text = plugin.Name, FontSize = 24, FontAttributes = FontAttributes.Bold, TextColor = ink });
+		if (plugin.Description.Length > 0)
+			words.Add(new Label { Text = plugin.Description, FontSize = 13, LineBreakMode = LineBreakMode.WordWrap, TextColor = MobilePlugins.ColorOf(plugin, "body") });
+		if (plugin.Runtime is { } runtime)
+			words.Add(new Label { Text = string.Format(L10n.Get("lblPluginNeedsRuntime"), runtime.Name), FontSize = 13, LineBreakMode = LineBreakMode.WordWrap, TextColor = accent });
+		if (plugin.HasScript)
+			words.Add(new Label { Text = L10n.Get("lblPluginCodeTvOnly"), FontSize = 12, LineBreakMode = LineBreakMode.WordWrap, TextColor = muted });
+		var head = new Grid
+		{
+			ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) },
+			ColumnSpacing = 14,
+		};
+		head.Add(MobilePlugins.MarkTile(plugin, plugin.Mark.Length > 0 ? plugin.Mark : plugin.Name[..1].ToUpperInvariant(), 56), 0, 0);
+		head.Add(words, 1, 0);
+
+		var rows = new VerticalStackLayout();
+		var first = true;
+		foreach (var release in apps.OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase))
+		{
+			if (!first)
+				rows.Add(new BoxView { HeightRequest = 1, Margin = new Thickness(16, 0, 0, 0), Color = MobilePlugins.ColorOf(plugin, "panelFocus") });
+			first = false;
+			var subline = SublineFor(release);
+			var text = new VerticalStackLayout
+			{
+				Spacing = 1, VerticalOptions = LayoutOptions.Center,
+				Children =
+				{
+					new Label { Text = release.Name, FontAttributes = FontAttributes.Bold, TextColor = ink, LineBreakMode = LineBreakMode.TailTruncation },
+					new Label { Text = subline, FontSize = 12, TextColor = muted, LineBreakMode = LineBreakMode.TailTruncation },
+				},
+			};
+			var row = new Grid
+			{
+				ColumnDefinitions = { new ColumnDefinition(44), new ColumnDefinition(GridLength.Star) },
+				ColumnSpacing = 12, Padding = new Thickness(16, 11), MinimumHeightRequest = 52,
+			};
+			row.Add(AppTile(release, _icons), 0, 0);
+			row.Add(text, 1, 0);
+			var open = new TapGestureRecognizer();
+			open.Tapped += async (_, _) => await OpenAppAsync(release, subline);
+			row.GestureRecognizers.Add(open);
+			rows.Add(row);
+		}
+
+		var body = new VerticalStackLayout { Spacing = 14 };
+		body.Add(back);
+		body.Add(head);
+		body.Add(new Label
+		{
+			Text = $"{(plugin.Heading.Length > 0 ? plugin.Heading : plugin.Name)} · {apps.Count}", FontSize = 13, FontAttributes = FontAttributes.Bold, TextColor = muted,
+		});
+		body.Add(new Border
+		{
+			StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "panel"), Content = rows,
+		});
+		return new Border
+		{
+			StrokeThickness = 0, StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 14 },
+			BackgroundColor = MobilePlugins.ColorOf(plugin, "ground"), Padding = new Thickness(16), Content = body,
+		};
+	}
+
+	// The phone's back button inside a plugin's space leaves the space, not the app.
+	protected override bool OnBackButtonPressed()
+	{
+		if (_openSpace is null)
+			return base.OnBackButtonPressed();
+		_openSpace = null;
+		RebuildCatalog();
+		return true;
 	}
 
 	private static Border GroupBorder(View content) => new()
@@ -381,7 +671,7 @@ public partial class InstallerPage : ContentPage
 			Spacing = 1, VerticalOptions = LayoutOptions.Center,
 			Children =
 			{
-				new Label { Text = release.Name, FontAttributes = FontAttributes.Bold, LineBreakMode = LineBreakMode.TailTruncation },
+				NameLine(release),
 				TaggedSubline(release, SelectedTvVersion, subline),
 			},
 		};
@@ -410,11 +700,45 @@ public partial class InstallerPage : ContentPage
 		return grid;
 	}
 
+	// The app's name, with "New" behind it on an app a catalog brought while the app was open (#1157)
+	// or that was added to the catalog in the last 14 days (#1226).
+	private View NameLine(GitHubRelease release)
+	{
+		var name = new Label { Text = release.Name, FontAttributes = FontAttributes.Bold, LineBreakMode = LineBreakMode.TailTruncation };
+		if (!_catalogNews.IsNew(release) && !CatalogAdded.IsRecent(release, CatalogAdded.Today))
+			return name;
+
+		var pill = new Border
+		{
+			StrokeThickness = 0,
+			StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 999 },
+			BackgroundColor = DesignTheme.ColorOf("AccentSoft"),
+			Padding = new Thickness(8, 1),
+			VerticalOptions = LayoutOptions.Center,
+			Content = new Label
+			{
+				Text = L10n.Get("lblCatalogNew"), FontSize = 11, FontAttributes = FontAttributes.Bold,
+				TextColor = DesignTheme.ColorOf("Accent"),
+			},
+		};
+		var line = new Grid
+		{
+			ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Auto) },
+			ColumnSpacing = 8,
+		};
+		line.Add(name, 0, 0);
+		line.Add(pill, 1, 0);
+		return line;
+	}
+
 	/// <summary>
 	/// The 44 px tile before an app's name: its letter on the category colour, replaced by the icon
 	/// from the catalog once that is on disk (#1000). A cached icon shows at once; none keeps the letter.
 	/// </summary>
-	internal static Border AppTile(GitHubRelease release, CatalogIcons? icons)
+	internal static Border AppTile(GitHubRelease release, CatalogIcons? icons) => AppTile(release, icons, CatalogIcons.IconAssetOf(release));
+
+	/// <param name="iconAsset">The file whose icon the tile shows; null leaves the letter.</param>
+	internal static Border AppTile(GitHubRelease release, CatalogIcons? icons, Asset? iconAsset)
 	{
 		var letter = new Label
 		{
@@ -429,8 +753,8 @@ public partial class InstallerPage : ContentPage
 			BackgroundColor = DesignTheme.TileColor(release.Category, release.Name),
 			Content = new Grid { Children = { letter, image } },
 		};
-		if (icons is not null && CatalogIcons.IconAssetOf(release) is { } asset)
-			_ = ShowIconAsync(icons, asset, image, letter);
+		if (icons is not null && iconAsset is not null)
+			_ = ShowIconAsync(icons, iconAsset, image, letter);
 		return tile;
 	}
 
@@ -453,7 +777,8 @@ public partial class InstallerPage : ContentPage
 	private static View TaggedSubline(GitHubRelease release, Version? tvVersion, string subline)
 	{
 		var rest = new Label { Text = subline, FontSize = 13, TextColor = DesignTheme.ColorOf("Muted"), LineBreakMode = LineBreakMode.TailTruncation };
-		var tags = Apps2Samsung.Design.CatalogTags.For(release, tvVersion, L10n.Get);
+		// With Show beta versions on (#1191), an app with a beta gets a "Beta x" tag.
+		var tags = Apps2Samsung.Design.CatalogTags.For(release, tvVersion, L10n.Get, MobileSettings.ShowBetaVersions);
 		if (tags.Count == 0)
 			return rest;
 		var text = new FormattedString();
@@ -518,7 +843,7 @@ public partial class InstallerPage : ContentPage
 		// The version the TV runs, when this sheet came from the On the TV tab (#888).
 		if (!string.IsNullOrWhiteSpace(installedVersion))
 			subline = string.Format(L10n.Get("lblInstalledVersionOnTv"), installedVersion) + " · " + subline;
-		var sheet = new AppSheetPage(versions, CatalogPreviews.For(_manifest, release), subline, tvName, tvReady,
+		var sheet = new AppSheetPage(versions, (version, asset) => CatalogPreviews.For(_manifest, version, asset), subline, tvName, tvReady,
 			_favorites.Contains(release.Name), SetFavorite, showAll, isUpdate,
 			// The developer's name tapped: the search box takes it, and the list shows their apps (#888).
 			searchAuthor: author => SearchEntry.Text = author,
@@ -614,8 +939,10 @@ public partial class InstallerPage : ContentPage
 		entries.Add((new(L10n.Get("lblShowAdultApps"), MoreMenu.IconShow, Checked: MobileSettings.ShowAdultApps), ToggleAdultAppsAsync));
 		entries.Add((new(L10n.Get("lblShowRootApps"), MoreMenu.IconShow, Checked: MobileSettings.ShowRootApps), ToggleRootAppsAsync));
 		entries.Add((new(L10n.Get("lblShowClosedSourceApps"), MoreMenu.IconShow, Checked: MobileSettings.ShowClosedSourceApps), ToggleClosedSourceAppsAsync));
+		entries.Add((new(L10n.Get("lblShowBetaVersions"), MoreMenu.IconShow, Checked: MobileSettings.ShowBetaVersions), ToggleBetaVersionsAsync));
 		// A source of the user's own (a repository, release or file link), listed from the next refresh.
 		entries.Add((new(L10n.Get("lblAddSource"), MoreMenu.IconAdd), AddSourceAsync));
+		entries.Add((new(L10n.Get("lblReloadCatalog"), MoreMenu.IconRescan), ReloadCatalogAsync));
 
 		var chosen = await MoreMenu.ShowAsync(this, entries.Select(entry => entry.Item).ToArray());
 		if (chosen >= 0)
@@ -641,6 +968,15 @@ public partial class InstallerPage : ContentPage
 		return Task.CompletedTask;
 	}
 
+	// Show beta versions (#1191): off by default. On, an app with a beta says so and its sheet offers it;
+	// the stable version stays the one that is selected.
+	private Task ToggleBetaVersionsAsync()
+	{
+		MobileSettings.ShowBetaVersions = !MobileSettings.ShowBetaVersions;
+		RebuildCatalog();
+		return Task.CompletedTask;
+	}
+
 	// Show closed-source apps (#1016): on by default, no confirmation; off hides only the closed files.
 	private Task ToggleClosedSourceAppsAsync()
 	{
@@ -661,6 +997,25 @@ public partial class InstallerPage : ContentPage
 		MobileSettings.UserSourcesJson = UserSources.Serialize(sources);
 		if (!_catalogLoading)
 			await LoadCatalogAsync();
+	}
+
+	// Reads the catalog again: the way out of an empty list after a failed load (#1127). Asked for
+	// by hand, from the menu or by pulling the list (#1162): past the ten minutes a download is
+	// otherwise reused for. When it ends on the saved copy again, the status line says so.
+	private async Task ReloadCatalogAsync()
+	{
+		if (_catalogLoading)
+			return;
+		_catalogWatcher.Invalidate();
+		var result = await LoadCatalogAsync();
+		if (SavedCatalogCopy.Notice(result?.SavedAt, L10n.Get) is { } savedCopy)
+			SetStatus(savedCopy);
+	}
+
+	private async void OnCatalogPulled(object? sender, EventArgs e)
+	{
+		try { await ReloadCatalogAsync(); }
+		finally { CatalogRefresher.IsRefreshing = false; }
 	}
 
 	private async Task RescanAsync()
@@ -817,6 +1172,56 @@ public partial class InstallerPage : ContentPage
 
 		var tvIp = tv.Ip;
 
+		// The USB drive (#1275): with the switch on, no install picks a place by itself (Core
+		// UsbInstallQuestion). A .wgt is asked about every time; a package that cannot go on a drive
+		// says so before it installs. Only TV-Store on the TV can install on a drive, and it needs
+		// nothing of the developer connection, so this goes before those checks.
+		var usbFileName = custom ? customPath! : asset!.FileName;
+		var usbAppName = custom ? Path.GetFileNameWithoutExtension(customPath!) : release!.Name;
+		var usbTvTizen = await Apps2Samsung.TvStore.UsbInstallQuestion.TvTizenAsync(MobileSettings.InstallToUsb, usbFileName, _sdb, tvIp);
+		switch (Apps2Samsung.TvStore.UsbInstallQuestion.For(MobileSettings.InstallToUsb, usbFileName, usbTvTizen))
+		{
+			case Apps2Samsung.TvStore.UsbInstallQuestionKind.AskWhere:
+			{
+				var toUsb = L10n.Get("usbAskWhereUsb");
+				var toTv = L10n.Get("usbAskWhereTv");
+				var picked = await DisplayActionSheet(
+					string.Format(L10n.Get("usbAskWhereTitle"), usbAppName), L10n.Get("lblCancel"), null, toUsb, toTv);
+				if (picked == toUsb)
+				{
+					await SendToTvStoreAsync(release, asset, customPath, tvIp, usb: true);
+					return;
+				}
+				// Cancel, a tap outside the sheet or the back button: nothing installs.
+				if (picked != toTv)
+				{
+					SetStatus(L10n.Get("statusInstallCancelled"));
+					return;
+				}
+				break;
+			}
+			case Apps2Samsung.TvStore.UsbInstallQuestionKind.TvStorageOnly:
+				if (!await DisplayAlert(
+						string.Format(L10n.Get("usbTvOnlyTitle"), usbAppName),
+						string.Format(L10n.Get("usbTvOnlyBody"), usbAppName),
+						L10n.Get("keyContinue"), L10n.Get("lblCancel")))
+				{
+					SetStatus(L10n.Get("statusInstallCancelled"));
+					return;
+				}
+				break;
+			case Apps2Samsung.TvStore.UsbInstallQuestionKind.TpkNeedsNewerTv:
+				if (!await DisplayAlert(
+						string.Format(L10n.Get("usbTvOnlyTitle"), usbAppName),
+						string.Format(L10n.Get("usbTpkOldBody"), usbAppName, usbTvTizen),
+						L10n.Get("keyContinue"), L10n.Get("lblCancel")))
+				{
+					SetStatus(L10n.Get("statusInstallCancelled"));
+					return;
+				}
+				break;
+		}
+
 		// The device list is a scan snapshot; re-read the TV's Developer-Mode fields now so a
 		// Developer-Mode IP corrected on the TV since the scan isn't still flagged as a mismatch.
 		await _tv.RefreshSelectedAsync();
@@ -972,7 +1377,8 @@ public partial class InstallerPage : ContentPage
 				{
 					await _installer.InstallAsync(tvIp, wgtPath, cert, SetStatus, SetStep, cancel.Token,
 						confirmRemove: () => ConfirmRemoveAsync(appName),
-						packageId: new PackageIdPolicy(cert.Duid, newPackageId, ownPackageId, catalogKey),
+						packageId: new PackageIdPolicy(cert.Duid, newPackageId, ownPackageId, catalogKey,
+							custom ? null : Apps2Samsung.Catalog.InstalledAppUpdates.RecordedInstallOf(release, asset, MobileSettings.InstalledVariantsJson, tvIp, cert.Duid)),
 						confirmReplace: ConfirmReplaceAsync,
 						renamed: r => rename = r);
 					break;
@@ -1115,6 +1521,26 @@ public partial class InstallerPage : ContentPage
 	/// that app. A package that gains root is left for its own Update (it needs its confirmation).
 	/// Ends with one alert that says what was updated and why anything was not.
 	/// </summary>
+	// One install under the package's own id, for On the TV's "Move to its own package id" (#1276).
+	// Run as a queue of one, so it answers whether it went through instead of ending on its own sheet.
+	private async Task<(bool Installed, string? Why)> InstallUnderOwnIdAsync(GitHubRelease release, Asset asset)
+	{
+		// A queue leaves out the question a root package asks first; such an app is moved from its catalog sheet.
+		if (_busy || _tv.Selected is null || release.IsRoot)
+			return (false, null);
+		var run = new BatchRun { Index = 0, Count = 1 };
+		_batch = run;
+		try
+		{
+			await InstallAsync(release, asset, null, ownPackageId: true);
+		}
+		finally
+		{
+			_batch = null;
+		}
+		return (run.Succeeded, run.Failure);
+	}
+
 	private async Task<IReadOnlyList<UpdateAllOutcome>> UpdateAllAsync(IReadOnlyList<(GitHubRelease Release, Asset Asset)> items, bool restore = false)
 	{
 		var outcomes = new List<UpdateAllOutcome>();
@@ -1220,7 +1646,7 @@ public partial class InstallerPage : ContentPage
 	/// page on the TV. TV-Store comes to the front and asks there; the install happens when Install
 	/// is pressed on the TV, so the sheet closes on "waiting on the TV", not on "installed".
 	/// </summary>
-	private async Task SendToTvStoreAsync(GitHubRelease? release, Asset? asset, string? customPath, string tvIp)
+	private async Task SendToTvStoreAsync(GitHubRelease? release, Asset? asset, string? customPath, string tvIp, bool usb = false)
 	{
 		var custom = customPath is not null;
 		if (!custom && !await InstallAllowedAsync(release!))
@@ -1271,6 +1697,20 @@ public partial class InstallerPage : ContentPage
 			Action<string> report = line => SetStatus(ProgressText.Localize(line, L10n.Get));
 			await _installer.CustomizeAsync(tvIp, wgtPath, report);
 			SetStep(InstallStep.Install);
+			if (usb)
+			{
+				// TV-Store installs it on the drive by itself; this waits for how that went.
+				var usbResult = await TvStoreUsbInstall.RunAsync(tvIp, wgtPath, appName, L10n.Get, report, cancel.Token);
+				if (usbResult.Failed)
+				{
+					FailProgress(usbResult.Body);
+					return;
+				}
+				SetStatus("✓ " + usbResult.Title);
+				await CloseProgressAsync();
+				await DisplayAlert(usbResult.Title, usbResult.Body, L10n.Get("lblOk"));
+				return;
+			}
 			var sent = await TvStoreHandoff.SendAsync(tvIp, wgtPath, report, cancel.Token);
 			var body = string.Format(L10n.Get(sent.TvStoreOpened ? "tvStoreSentBody" : "tvStoreSentBodyClosed"), sent.Upload.Name);
 			SetStatus("✓ " + body);

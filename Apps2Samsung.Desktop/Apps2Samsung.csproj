@@ -7,6 +7,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <AssemblyName>Apps2Samsung</AssemblyName>
+    <!-- Product name in the Windows file details; SignPath only signs files that carry it. -->
+    <Product>Apps2Samsung</Product>
 	<PublishSingleFile>true</PublishSingleFile>
 	<SelfContained>true</SelfContained>
 	<!-- Windows icon -->
@@ -15,7 +17,7 @@
 	<CFBundleName>Apps2Samsung</CFBundleName>
 	<CFBundleDisplayName>Apps2Samsung</CFBundleDisplayName>
 	<CFBundleIdentifier>com.madebypatrick.apps2samsung</CFBundleIdentifier>
-	<CFBundleVersion>3.3.1</CFBundleVersion>
+	<CFBundleVersion>3.3.3</CFBundleVersion>
 	<CFBundlePackageType>APPL</CFBundlePackageType>
 	<CFBundleSignature>????</CFBundleSignature>
 	<CFBundleExecutable>Apps2Samsung</CFBundleExecutable>
@@ -74,22 +76,22 @@
   </ItemGroup>
 
 	<ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia" Version="11.3.24" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
     <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.23">
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.24">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Fleck" Version="1.2.0" />
     <PackageReference Include="FluentAvaloniaUI" Version="2.5.1" />
-    <PackageReference Include="Jint" Version="4.18.0" />
-    <PackageReference Include="Microsoft.AspNetCore" Version="2.3.14" />
-  <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Core" Version="2.3.14" />
+    <PackageReference Include="Jint" Version="4.19.0" />
+    <PackageReference Include="Microsoft.AspNetCore" Version="2.3.15" />
+  <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Core" Version="2.3.15" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
   </ItemGroup>

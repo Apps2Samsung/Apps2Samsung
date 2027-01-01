@@ -85,7 +85,7 @@ namespace Apps2Samsung.Install
                 Directory.CreateDirectory(dir);
             File.Copy(staged.FilePath, outputPath, overwrite: true);
 
-            var (appId, packageId) = await WgtManifest.ReadIdsAsync(outputPath).ConfigureAwait(false);
+            var (appId, packageId) = await WgtManifest.ReadInstallIdsAsync(outputPath).ConfigureAwait(false);
             return new SignedPackage(System.IO.Path.GetFullPath(outputPath), appId, packageId);
         }
 

@@ -83,9 +83,16 @@ namespace Apps2Samsung
                 AppSettings.CertificatePath,
                 System.IO.Path.Combine(AppSettings.DataFolderPath, Apps2Samsung.Certificate.CertificateBackups.IndexFileName),
                 new Apps2Samsung.Certificate.FolderBackupTarget(Apps2Samsung.Certificate.CertificateBackups.DefaultFolder(AppSettings.DataFolderPath)));
+            Apps2Samsung.Certificate.CertificateBackups.Automatic = AppSettings.Default.AutomaticCertificateBackups; // #1280
             System.Threading.Tasks.Task.Run(Apps2Samsung.Certificate.CertificateBackups.Changed);
             // The app list of each TV, kept in the same data folder (#1069).
             Apps2Samsung.Catalog.SavedTvs.Configure(System.IO.Path.Combine(AppSettings.DataFolderPath, Apps2Samsung.Catalog.SavedTvs.FileName));
+            // TV-Store's own backup of each TV, when one was taken (#1179).
+            Apps2Samsung.TvStore.TvStoreBackups.Configure(System.IO.Path.Combine(AppSettings.DataFolderPath, Apps2Samsung.TvStore.TvStoreBackups.FileName));
+            // A copy of each list outside the data folder, next to the certificate backups (#1177).
+            Apps2Samsung.Catalog.TvBackups.Configure(
+                System.IO.Path.Combine(AppSettings.DataFolderPath, Apps2Samsung.Catalog.TvBackups.IndexFileName),
+                new Apps2Samsung.Certificate.FolderBackupTarget(Apps2Samsung.Catalog.TvBackups.DefaultFolder(AppSettings.DataFolderPath)));
         }
 
         private void ConfigureServices()
@@ -100,14 +107,12 @@ namespace Apps2Samsung
             services.AddSingleton(settings);
             services.AddSingleton<IDialogService, DialogService>();
             services.AddSingleton<ILocalizationService, LocalizationService>();
-            services.AddSingleton<IMacVendorLookup, ArpMacVendorLookup>();
             // The TV-name lookup is SDB-backed and lives on the installer; expose it under the
             // Core-side abstraction so NetworkService needn't know the full installer interface.
             services.AddSingleton<ITvNameResolver>(sp =>
                 (TizenInstallerService)sp.GetRequiredService<ITizenInstallerService>());
             services.AddSingleton<INetworkService>(sp => new NetworkService(
                 sp.GetRequiredService<ITvNameResolver>(),
-                sp.GetRequiredService<IMacVendorLookup>(),
                 () => AppSettings.Default.UserCustomIP));
             services.AddSingleton<ITizenCertificateService>(sp => new TizenCertificateService(
                 sp.GetRequiredService<HttpClient>(),
@@ -159,7 +164,6 @@ namespace Apps2Samsung
 
             // Per-app package patchers (edit the .wgt before signing/install).
             services.AddSingleton<IPackagePatcher>(sp => sp.GetRequiredService<JellyfinPackagePatcher>());
-            services.AddSingleton<IPackagePatcher, Apps2Samsung.Helpers.TvApp.TvAppPackagePatcher>();
             // ImmiTV: Immich server + login → js/config.js IMMICH_DEFAULTS at install (shared Core patcher).
             services.AddSingleton<IPackagePatcher, Apps2Samsung.Packaging.ImmiTvPackagePatcher>();
             services.AddSingleton<IPackagePatcher, Apps2Samsung.Packaging.TizenTubeProxyPatcher>();
@@ -215,6 +219,7 @@ namespace Apps2Samsung
             services.AddTransient<TvLogsViewModel>();
             services.AddSingleton<AppSettingsViewModel>();
             services.AddSingleton<AppIconsViewModel>();
+            services.AddSingleton<PluginsViewModel>();
             services.AddSingleton<JellyfinSettingsViewModel>();
             services.AddSingleton<TvAppSettingsViewModel>();
             services.AddSingleton<ImmiTvSettingsViewModel>();

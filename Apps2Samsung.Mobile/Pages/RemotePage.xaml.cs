@@ -86,8 +86,51 @@ public partial class RemotePage : ContentPage
 		var remote = _remote;
 		_remote = null;
 		if (remote is not null)
+		{
+			Unlisten(remote);
 			await remote.DisposeAsync();
+		}
 	}
+
+	private void Unlisten(SamsungRemoteClient remote)
+	{
+		remote.TextFieldOpened -= OnTvTextFieldOpened;
+		remote.TextFieldClosed -= OnTvTextFieldClosed;
+		remote.TextFieldChanged -= OnTvTextFieldChanged;
+	}
+
+	// The TV opened its keyboard for a field. Whatever was mirrored before went into another field (or
+	// into none), so nothing is known about this one: forget the mirror and the next change to the box
+	// is sent in full. The box itself is left alone, it may hold text typed ahead of the field opening.
+	// Raised on the channel's receive loop, hence the hop to the UI thread.
+	private void OnTvTextFieldOpened() => MainThread.BeginInvokeOnMainThread(() => _mirroredText = string.Empty);
+
+	// The TV says what its field holds. Taken only while the box is empty and nothing is mirrored yet,
+	// which is a field that opened with text in it (a search opened again): the box then starts with
+	// that text, so typing adds to it and does not replace it. Any other time this is the echo of what
+	// the box sent, or the box holds text typed ahead, and the box wins.
+	private void OnTvTextFieldChanged(string text) => MainThread.BeginInvokeOnMainThread(() =>
+	{
+		if (text.Length == 0 || _mirroredText.Length != 0 || !string.IsNullOrEmpty(TextEntry.Text))
+			return;
+
+		_mirroredText = text;
+		// Raises TextChanged, which finds the box equal to the mirror and sends nothing.
+		TextEntry.Text = text;
+	});
+
+	// The TV closed its keyboard: the field the box was mirrored into is gone. Left in the box, that
+	// text would be sent again in front of whatever is typed for the next field (#1313), and typing the
+	// same text again would be skipped as "already on the TV". So the box and the mirror start empty.
+	private void OnTvTextFieldClosed() => MainThread.BeginInvokeOnMainThread(() =>
+	{
+		// Also stops a send still in flight from stamping its text back over the cleared mirror.
+		_typingCts?.Cancel();
+		_typingCts = null;
+		_mirroredText = string.Empty;
+		// Raises TextChanged, which finds the box equal to the mirror and sends nothing.
+		TextEntry.Text = string.Empty;
+	});
 
 	// Another TV picked with the ▾: let go of this one and connect to that.
 	private async void OnTvChanged()
@@ -120,8 +163,8 @@ public partial class RemotePage : ContentPage
 	{
 		NavPanel.IsVisible = !media;
 		MediaPanel.IsVisible = media;
-		NavTab.BackgroundColor = media ? Colors.Transparent : DesignTheme.ColorOf("Surface");
-		MediaTab.BackgroundColor = media ? DesignTheme.ColorOf("Surface") : Colors.Transparent;
+		NavTab.BackgroundColor = DesignTheme.SegmentFill(!media);
+		MediaTab.BackgroundColor = DesignTheme.SegmentFill(media);
 	}
 
 	private void OnKeyboardClicked(object? sender, EventArgs e)
@@ -160,6 +203,12 @@ public partial class RemotePage : ContentPage
 			}
 
 			_remote = session.Client;
+			if (_remote is not null)
+			{
+				_remote.TextFieldOpened += OnTvTextFieldOpened;
+				_remote.TextFieldClosed += OnTvTextFieldClosed;
+				_remote.TextFieldChanged += OnTvTextFieldChanged;
+			}
 			// Nothing is known about what sits in the TV's text field on a new connection, so start from
 			// "unmirrored" and let the first keystroke transmit in full.
 			_mirroredText = string.Empty;
@@ -192,7 +241,10 @@ public partial class RemotePage : ContentPage
 		var stale = _remote;
 		_remote = null;
 		if (stale is not null)
+		{
+			Unlisten(stale);
 			await stale.DisposeAsync();
+		}
 		_tvIp = _tv.Ip!;
 		await ConnectAsync();
 	}

@@ -25,6 +25,8 @@ namespace Apps2Samsung.ViewModels
 
         [ObservableProperty] private bool hasSavedTvs;
         [ObservableProperty] private string savedTvsStatus = string.Empty;
+        /// <summary>Where the automatic copies of the lists go (#1177), and the last failure when there was one.</summary>
+        [ObservableProperty] private string savedTvsBackupHint = string.Empty;
 
         /// <summary>Set by the main window: opens the restore sheet for a list against the selected TV.</summary>
         public Func<TvProfile, Task>? RestoreProfile { get; set; }
@@ -32,7 +34,24 @@ namespace Apps2Samsung.ViewModels
         private void InitSavedTvs()
         {
             SavedTvs.Changed += () => Dispatcher.UIThread.Post(RefreshSavedTvs);
+            TvBackups.StatusChanged += () => Dispatcher.UIThread.Post(RefreshTvBackups);
             RefreshSavedTvs();
+        }
+
+        private void RefreshTvBackups()
+        {
+            TvBackupStatus? status;
+            try { status = TvBackups.Status(); }
+            catch { status = null; }
+            if (status is null)
+            {
+                SavedTvsBackupHint = string.Empty;
+                return;
+            }
+            var text = string.Format("hintTvBackupGoesTo".Localized(), status.DisplayLocation, TvBackups.Keep);
+            if (status.LastError is { } error)
+                text += "\n" + string.Format("lblTvBackupFailed".Localized(), error);
+            SavedTvsBackupHint = text;
         }
 
         /// <summary>Re-reads the saved lists. Also called when the Backup page is opened.</summary>
@@ -62,6 +81,7 @@ namespace Apps2Samsung.ViewModels
                     tv.Missing.Count > 0, (isSelected ? "lblSavedTvRestore" : "lblSavedTvRestoreOther").Localized(), isSelected));
             }
             HasSavedTvs = SavedTvRows.Count > 0;
+            RefreshTvBackups();
         }
 
         [RelayCommand]
@@ -109,9 +129,19 @@ namespace Apps2Samsung.ViewModels
                 });
                 if (file is null)
                     return;
+                // With TV-Store's own backup of this TV (#1179) when this computer has one and the user wants it in.
+                var shared = TvProfiles.Parse(TvProfiles.Serialize(tv.Profile));
+                if (Apps2Samsung.TvStore.TvStoreBackups.Get(row.Key)?.Backup is { } tvStore &&
+                    Apps2Samsung.TvStore.TvStoreBackup.Describe(tvStore) is { } info)
+                {
+                    var ask = "lblTvStoreShareAsk".Localized() + (info.HasSecrets ? " " + "lblTvStoreRestoreAskSecrets".Localized() : string.Empty);
+                    if (await _dialogService.ShowConfirmationAsync("lblTvStoreBackupTitle".Localized(), ask,
+                            "lblTvStoreBackupYes".Localized(), "lblTvStoreBackupNo".Localized()))
+                        TvProfiles.SetTvStore(shared, tvStore);
+                }
                 await using (var stream = await file.OpenWriteAsync())
                 await using (var writer = new StreamWriter(stream))
-                    await writer.WriteAsync(TvProfiles.Serialize(tv.Profile));
+                    await writer.WriteAsync(TvProfiles.Serialize(shared));
                 SavedTvsStatus = string.Format("statusRestoreSaved".Localized(), tv.Profile.Apps.Count, file.Name);
             }
             catch (Exception ex)
@@ -126,9 +156,11 @@ namespace Apps2Samsung.ViewModels
             if (row is null)
                 return;
             if (!await _dialogService.ShowConfirmationAsync("lblSavedTvForget".Localized(),
-                    string.Format("lblSavedTvForgetAsk".Localized(), row.Name), "lblSavedTvForget".Localized(), "lblCancel".Localized()))
+                    string.Format("lblSavedTvForgetAsk".Localized(), row.Name), "lblSavedTvForget".Localized(), "lblCancel".Localized(), destructive: true))
                 return;
             SavedTvs.Forget(row.Key);
+            // TV-Store's backup of that TV goes with it (#1179).
+            Apps2Samsung.TvStore.TvStoreBackups.Forget(row.Key);
         }
     }
 }

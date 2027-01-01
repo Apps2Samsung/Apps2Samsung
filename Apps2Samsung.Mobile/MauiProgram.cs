@@ -28,6 +28,14 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
+#if ANDROID
+		// Fit the pages' field styling to the native Material 3 controls (see NativeControls).
+		NativeControls.Configure();
+		// "Use system theme": the phone's font in place of Open Sans (see SystemFontManager; a
+		// pass-through while the setting is off).
+		builder.Services.AddSingleton<IFontManager>(sp =>
+			new SystemFontManager(new FontManager(sp.GetRequiredService<IFontRegistrar>(), sp)));
+#endif
 
 		// --------------------
 		// Shared Core services
@@ -76,6 +84,9 @@ public static class MauiProgram
 		// Shared reuse-aware provisioning: reuses a valid profile covering the TV and only logs in
 		// when it must (re)generate. Depends on the shared cert service + this head's login service.
 		builder.Services.AddSingleton<CertificateProvisioningService>();
+		// The certificate authorities in use (#1153): the shipped ones, or a newer set the user agreed to download.
+		builder.Services.AddSingleton(_ => new AuthorityStore(
+			Path.Combine(FileSystem.AppDataDirectory, "Authorities"), CertificateProvisioner.ShippedCaPath));
 		builder.Services.AddSingleton<CertificateProvisioner>();
 		builder.Services.AddSingleton<CertificateFlow>();
 
@@ -129,6 +140,9 @@ public static class MauiProgram
 
 		// App catalog (App/Version dropdowns), reuses the shared HttpClient for GitHub calls.
 		builder.Services.AddSingleton<CatalogService>();
+		// A newer catalog while the app is open (#1157).
+		builder.Services.AddSingleton(sp => new Apps2Samsung.Catalog.CatalogWatcher(
+			sp.GetRequiredService<Apps2Samsung.Catalog.ResolvedCatalogService>()));
 
 		// Self-update check (shared Core logic), matches the .apk asset on the latest release.
 		builder.Services.AddSingleton(sp => new GitHubUpdateChecker(sp.GetRequiredService<HttpClient>()));
@@ -159,6 +173,10 @@ public static class MauiProgram
 		CertificateBackupTargets.Configure();
 		// The app list of each TV, kept by itself (#1069).
 		Apps2Samsung.Catalog.SavedTvs.Configure(Path.Combine(FileSystem.AppDataDirectory, Apps2Samsung.Catalog.SavedTvs.FileName));
+		// TV-Store's own backup of each TV, when one was taken (#1179).
+		Apps2Samsung.TvStore.TvStoreBackups.Configure(Path.Combine(FileSystem.AppDataDirectory, Apps2Samsung.TvStore.TvStoreBackups.FileName));
+		// A copy of each list where the certificate backups go (#1177).
+		CertificateBackupTargets.ConfigureTvBackups();
 
 		return builder.Build();
 	}

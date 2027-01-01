@@ -19,7 +19,7 @@
                      whether it is in a backup. Filled in from Core CertificateBackups in the code-behind. -->
                 <Label Text="{l:Localize lblCertBackups}" Style="{StaticResource GroupTitle}" />
                 <Border x:Name="CertNoneCard" Style="{StaticResource Card}" Padding="16,12" IsVisible="False">
-                    <Label Style="{StaticResource RowHint}" Text="{l:Localize lblCertBackupNone}" />
+                    <Label x:Name="CertNoneText" Style="{StaticResource RowHint}" Text="{l:Localize lblCertBackupNone}" />
                 </Border>
                 <Border x:Name="CertStatusCard" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16,18" IsVisible="False">
                     <VerticalStackLayout Spacing="8">
@@ -38,9 +38,9 @@
                         <Label x:Name="CertStatusText" FontSize="13" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,6,0,0">
                             <Button x:Name="CertBackUpNowButton" Grid.Column="0" Text="{l:Localize lblCertBackupNow}"
-                                    Style="{StaticResource PrimaryButton}" CornerRadius="12" Clicked="OnBackUpNowClicked" />
+                                    Style="{StaticResource PrimaryButton}" CornerRadius="12" Padding="12,10" Clicked="OnBackUpNowClicked" />
                             <Button x:Name="CertShareButton" Grid.Column="1" Text="{l:Localize lblCertBackupShare}"
-                                    Style="{StaticResource PlainButton}" CornerRadius="12" Clicked="OnShareCertBackupClicked" />
+                                    Style="{StaticResource PlainButton}" CornerRadius="12" Padding="12,10" Clicked="OnShareCertBackupClicked" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
@@ -48,6 +48,17 @@
                     <VerticalStackLayout x:Name="CertRows" />
                 </Border>
                 <Label x:Name="CertLocation" Style="{StaticResource RowHint}" Margin="4,0" />
+                <!-- the switch for the automatic ones (#1280): off for someone who keeps their own copy -->
+                <Border Style="{StaticResource Card}">
+                    <Grid Style="{StaticResource SettingRow}">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{l:Localize lblCertBackupAutomatic}" FontSize="16" />
+                            <Label Style="{StaticResource RowHint}" Text="{l:Localize hintCertBackupAutomatic}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" x:Name="CertAutomaticSwitch" OnColor="{DynamicResource AccentColor}"
+                                VerticalOptions="Center" Toggled="OnCertAutomaticToggled" />
+                    </Grid>
+                </Border>
 
                 <!-- Saved TVs (#1069): the app list of each TV, kept by itself; a row restores it onto the
                      selected TV, shares it or forgets it. Filled in from Core SavedTvs in the code-behind. -->
@@ -61,6 +72,7 @@
                 <Button Text="{l:Localize lblSavedTvPick}" Style="{StaticResource PlainButton}" CornerRadius="12"
                         Clicked="OnRestoreTvFromFileClicked" />
                 <Label Style="{StaticResource RowHint}" Margin="4,0" Text="{l:Localize hintSavedTvsPhone}" />
+                <Label x:Name="TvBackupHint" Style="{StaticResource RowHint}" Margin="4,0" IsVisible="False" />
 
                 <Label Text="{l:Localize lblBackup}" Style="{StaticResource GroupTitle}" Margin="4,16,4,0" />
                 <Border Style="{StaticResource Card}" Padding="16,12">
@@ -68,9 +80,9 @@
                         <Label Style="{StaticResource RowHint}" Text="{l:Localize hintBackup}" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                             <Button Grid.Column="0" Text="{l:Localize lblExportBackup}" Style="{StaticResource SoftButton}"
-                                    CornerRadius="12" Clicked="OnExportBackupClicked" />
+                                    CornerRadius="12" Padding="12,10" Clicked="OnExportBackupClicked" />
                             <Button Grid.Column="1" Text="{l:Localize lblImportBackup}" Style="{StaticResource PlainButton}"
-                                    CornerRadius="12" Clicked="OnImportBackupClicked" />
+                                    CornerRadius="12" Padding="12,10" Clicked="OnImportBackupClicked" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
@@ -82,9 +94,9 @@
                         <Label Style="{StaticResource RowHint}" Text="{l:Localize hintCertificateArchive}" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                             <Button Grid.Column="0" Text="{l:Localize lblExportCertificate}" Style="{StaticResource SoftButton}"
-                                    CornerRadius="12" Clicked="OnExportCertificateClicked" />
+                                    CornerRadius="12" Padding="12,10" Clicked="OnExportCertificateClicked" />
                             <Button Grid.Column="1" Text="{l:Localize lblImportCertificate}" Style="{StaticResource PlainButton}"
-                                    CornerRadius="12" Clicked="OnImportCertificateClicked" />
+                                    CornerRadius="12" Padding="12,10" Clicked="OnImportCertificateClicked" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
@@ -95,15 +107,20 @@
                         <Label Style="{StaticResource RowHint}" Text="{l:Localize hintViewDebugLog}" />
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                             <Button Grid.Column="0" Text="{l:Localize lblViewDebugLog}" Style="{StaticResource SoftButton}"
-                                    CornerRadius="12" Clicked="OnViewLogClicked" />
+                                    CornerRadius="12" Padding="12,10" Clicked="OnViewLogClicked" />
                             <Button Grid.Column="1" Text="{l:Localize lblShareDebugLog}" Style="{StaticResource PlainButton}"
-                                    CornerRadius="12" Clicked="OnShareLogClicked" />
+                                    CornerRadius="12" Padding="12,10" Clicked="OnShareLogClicked" />
                         </Grid>
                         <!-- TV-Store's own log from the selected TV (GET :8077/log.txt), handed to the share sheet. -->
                         <Label Style="{StaticResource RowHint}" Text="{l:Localize hintGetTvStoreLog}" Margin="0,6,0,0" />
                         <Button x:Name="TvStoreLogButton" Text="{l:Localize lblGetTvStoreLog}" Style="{StaticResource SoftButton}"
                                 CornerRadius="12" Clicked="OnGetTvStoreLogClicked" />
                         <Label x:Name="TvStoreLogStatus" Style="{StaticResource RowHint}" IsVisible="False" />
+                        <!-- Whether apps2samsung.com and GitHub answer from this phone, per address family (ConnectionCheck). -->
+                        <Label Style="{StaticResource RowHint}" Text="{l:Localize hintCheckConnection}" Margin="0,6,0,0" />
+                        <Button x:Name="CheckConnectionButton" Text="{l:Localize lblCheckConnection}" Style="{StaticResource SoftButton}"
+                                CornerRadius="12" Clicked="OnCheckConnectionClicked" />
+                        <Label x:Name="ConnectionStatus" Style="{StaticResource RowHint}" IsVisible="False" />
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>

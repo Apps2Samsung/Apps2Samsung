@@ -157,7 +157,13 @@ namespace Apps2Samsung.Catalog
                 if (json.StartsWith("["))
                 {
                     var list = JsonSerializer.Deserialize<List<GitHubRelease>>(json, JsonSerializerOptionsProvider.Default);
-                    var first = list?.FirstOrDefault();
+                    // The community bundle's listing is not in bundle order (tizen-community-packages#362):
+                    // its latest is the one published last, as in AddLatestRelease.
+                    foreach (var release in list ?? new List<GitHubRelease>())
+                        release.CatalogUrl ??= release.Assets?
+                            .FirstOrDefault(a => string.Equals(a.FileName, AddLatestRelease.CatalogFileName, StringComparison.OrdinalIgnoreCase))
+                            ?.DownloadUrl;
+                    var first = list is null ? null : CommunityBundle.NewestFirst(list).FirstOrDefault();
                     return first?.TagName ?? first?.Name ?? string.Empty;
                 }
 

@@ -25,6 +25,8 @@ public class SamsungLoginActivity : Activity
     internal static TaskCompletionSource<string>? Pending;
 
     private SamsungCallbackListener? _listener;
+    // This sign-in's state: in the authorize URL, and what the callback has to hand back.
+    private readonly string _state = SamsungOAuth.NewState();
     private readonly CancellationTokenSource _cts = new();
     private AndroidWebView? _web;
     private AlertDialog? _googleNotice;
@@ -41,7 +43,7 @@ public class SamsungLoginActivity : Activity
         web.Settings.DatabaseEnabled = true;
         web.Settings.JavaScriptCanOpenWindowsAutomatically = true;
         web.Settings.SetSupportMultipleWindows(true);
-        // The final redirect goes to http://localhost from an https page — allow it.
+        // The final redirect goes to http://localhost from an https page: allow it.
         web.Settings.MixedContentMode = MixedContentHandling.AlwaysAllow;
         // Samsung's account pages behave badly under the default "; wv" WebView UA.
         web.Settings.UserAgentString =
@@ -59,14 +61,14 @@ public class SamsungLoginActivity : Activity
 
         _ = Task.Run(() => ListenForCallbackAsync(_cts.Token));
 
-        web.LoadUrl(SamsungOAuth.BuildAuthorizeUrl(SamsungCallbackListener.RedirectUri));
+        web.LoadUrl(SamsungOAuth.BuildAuthorizeUrl(SamsungCallbackListener.RedirectUri, _state));
     }
 
     private async Task ListenForCallbackAsync(CancellationToken ct)
     {
         try
         {
-            using var listener = new SamsungCallbackListener();
+            using var listener = new SamsungCallbackListener(_state);
             _listener = listener;
             var tokenJson = await listener.WaitForTokenAsync(ct);
             RunOnUiThread(() =>

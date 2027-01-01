@@ -154,8 +154,27 @@
 	<Style Selector="Button.settingsrow.selected /template/ ContentPresenter">
 		<Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
 	</Style>
+	<!-- a row's name takes a second line before it loses a letter (#1334) -->
+	<Style Selector="TextBlock.settingsrowlabel">
+		<Setter Property="TextWrapping" Value="Wrap"/>
+	</Style>
 	<Style Selector="Button.settingsrow.selected TextBlock.settingsrowlabel">
 		<Setter Property="FontWeight" Value="Bold"/>
+	</Style>
+	<!-- the divider between two panes (#1334): the pane's own hairline stays the line, this strip
+	     beside it takes the drag and shows itself under the pointer -->
+	<Style Selector="GridSplitter.panedivider">
+		<Setter Property="Width" Value="6"/>
+		<Setter Property="MinWidth" Value="6"/>
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="ResizeDirection" Value="Columns"/>
+		<Setter Property="ResizeBehavior" Value="PreviousAndNext"/>
+	</Style>
+	<Style Selector="GridSplitter.panedivider:pointerover">
+		<Setter Property="Background" Value="{DynamicResource HairBrush}"/>
+	</Style>
+	<Style Selector="GridSplitter.panedivider:focus-visible">
+		<Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
 	</Style>
 	<Style Selector="Border.icontile">
 		<Setter Property="Width" Value="26"/>

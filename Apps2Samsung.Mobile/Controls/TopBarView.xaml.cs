@@ -41,6 +41,8 @@ public partial class TopBarView : ContentView
 	public TopBarView()
 	{
 		InitializeComponent();
+		if (DesignTheme.SystemLook)
+			UseMaterialTopBar();
 		Render();
 	}
 
@@ -54,6 +56,12 @@ public partial class TopBarView : ContentView
 	public bool ShowLogo { get => (bool)GetValue(ShowLogoProperty); set => SetValue(ShowLogoProperty, value); }
 	public string BackText { get => (string)GetValue(BackTextProperty); set => SetValue(BackTextProperty, value); }
 	public TopBarAction Action { get => (TopBarAction)GetValue(ActionProperty); set => SetValue(ActionProperty, value); }
+	public static readonly BindableProperty GlyphDescriptionProperty = BindableProperty.Create(
+		nameof(GlyphDescription), typeof(string), typeof(TopBarView), string.Empty, propertyChanged: Rerender);
+
+	/// <summary>What the glyph button does, for a screen reader: a ⟳ or 📤 alone has no name (#1127).</summary>
+	public string GlyphDescription { get => (string)GetValue(GlyphDescriptionProperty); set => SetValue(GlyphDescriptionProperty, value); }
+
 	/// <summary>The text of the button on the right when <see cref="Action"/> is Glyph (⟳, 📤).</summary>
 	public string Glyph { get => (string)GetValue(GlyphProperty); set => SetValue(GlyphProperty, value); }
 
@@ -78,6 +86,28 @@ public partial class TopBarView : ContentView
 			TvLed.Busy => TopBarStatus.Busy,
 			_ => TopBarStatus.None,
 		};
+	}
+
+	// System look ("Use system theme" on Android): a Material 3 top app bar, the back arrow without a label and the page title on the
+	// left, instead of the iOS "‹ Settings" with a centred title. The TV pill stays centred.
+	private void UseMaterialTopBar()
+	{
+		BackGlyph.Data = (Microsoft.Maui.Controls.Shapes.Geometry)new Microsoft.Maui.Controls.Shapes.PathGeometryConverter()
+			.ConvertFromInvariantString("M20,12 L4,12 M11,5 L4,12 L11,19")!;
+		BackGlyph.WidthRequest = BackGlyph.HeightRequest = 24;
+		BackGlyph.Aspect = Stretch.Uniform;
+		BackGlyph.StrokeThickness = 2;
+		BackGlyph.SetDynamicResource(Microsoft.Maui.Controls.Shapes.Shape.StrokeProperty, "InkBrush");
+		BackLabel.IsVisible = false;
+		BackButton.Padding = new Thickness(8, 12, 12, 12);
+		TitleLabel.HorizontalTextAlignment = TextAlignment.Start;
+		TitleLabel.HorizontalOptions = LayoutOptions.Start;
+		// The column holding the title is centred too; let it fill, the TV pill centres itself.
+		if (TitleLabel.Parent is View titleColumn)
+			titleColumn.HorizontalOptions = LayoutOptions.Fill;
+		TitleLabel.Margin = new Thickness(8, 0, 0, 0);
+		TitleLabel.FontSize = 22;
+		TitleLabel.FontAttributes = FontAttributes.None;
 	}
 
 	private static void Rerender(BindableObject bindable, object oldValue, object newValue) => ((TopBarView)bindable).Render();
@@ -127,6 +157,8 @@ public partial class TopBarView : ContentView
 		PowerButton.IsVisible = Action == TopBarAction.Power;
 		GlyphButton.IsVisible = Action == TopBarAction.Glyph;
 		GlyphButton.Text = Glyph;
+		if (!string.IsNullOrEmpty(GlyphDescription))
+			SemanticProperties.SetDescription(GlyphButton, GlyphDescription);
 	}
 
 	private void OnTitleTapped(object? sender, TappedEventArgs e)

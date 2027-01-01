@@ -26,8 +26,22 @@ namespace Apps2Samsung.Models
         [JsonPropertyName("draft")]
         public bool Draft { get; set; }
 
+        /// <summary>GitHub's own mark for a release that is not the stable one. See <c>BetaVersions</c> (#1191).</summary>
+        [JsonPropertyName("prerelease")]
+        public bool Prerelease { get; set; }
+
         [JsonPropertyName("assets")]
         public List<Asset> Assets { get; set; } = new();
+
+        /// <summary>
+        /// The community bundle's beta files (<c>Overscan.wgt.beta</c>, #1191): kept apart from
+        /// <see cref="Assets"/>, where every file is an app. The bundle's catalog names the stable
+        /// file each one belongs to; <c>CommunityAppList.Expand</c> hangs it on that file's
+        /// <see cref="Asset.Beta"/>. Null when the release has none.
+        /// </summary>
+        [JsonPropertyName("beta_assets")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<Asset>? BetaAssets { get; set; }
 
         [JsonIgnore]
         public string? PrimaryDownloadUrl => Assets?.FirstOrDefault()?.DownloadUrl;
@@ -98,6 +112,38 @@ namespace Apps2Samsung.Models
         public bool IsSelfUpdating { get; set; }
 
         /// <summary>
+        /// True when the catalog flags this app <c>paid</c> (#1223): it stops working, or loses its
+        /// main features, without payment. A grouped app is paid when any of its files is
+        /// (<see cref="Asset.IsPaid"/> says which). Stamped from the catalog, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsPaid { get; set; }
+
+        /// <summary>
+        /// True when the catalog flags this app <c>freemium</c> (#1223): its main job stays free and
+        /// paying unlocks extras. Never together with <see cref="IsPaid"/>: a grouped app with a paid
+        /// file is shown as paid. Stamped from the catalog, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsFreemium { get; set; }
+
+        /// <summary>
+        /// The day the app was added to the community catalog (#1226): the "Recently added" group's
+        /// order and the "New" label. A grouped app takes the earliest of its files. Null for an app
+        /// without a date (an older bundle, a repository, a user source), which counts as old.
+        /// Stamped from the catalog, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public DateOnly? Added { get; set; }
+
+        /// <summary>Stamps the pricing labels of a grouped app from its files (#1223): paid wins over freemium.</summary>
+        public void StampPricingFromAssets()
+        {
+            IsPaid = Assets.Exists(a => a.IsPaid);
+            IsFreemium = !IsPaid && Assets.Exists(a => a.IsFreemium);
+        }
+
+        /// <summary>
         /// The screenshot the community catalog gives this app (<c>preview_image</c>), already checked
         /// to be an absolute HTTPS URL. A grouped app takes the first of its files that has one.
         /// Stamped from the catalog, never serialized; <see cref="Catalog.CatalogPreviews.For"/> prefers it.
@@ -129,6 +175,7 @@ namespace Apps2Samsung.Models
                 copy.HasVariants = HasVariants && open.Count > 1;
                 copy.IsClosedSource = false;
                 copy.IsSelfUpdating = open.Exists(a => a.IsSelfUpdating);
+                copy.StampPricingFromAssets();
                 _openVariants = copy;
             }
             return _openVariants;
@@ -205,6 +252,25 @@ namespace Apps2Samsung.Models
         [JsonPropertyName("digest")]
         public string? Digest { get; set; }
 
+        /// <summary>
+        /// The beta version of this file, when its developer has published one that is newer than
+        /// the stable release (#1191). It keeps this file's name, so it installs over it; its
+        /// <see cref="DownloadUrl"/>, <see cref="Digest"/>, version and ids are its own. The heads
+        /// only offer it while "Show beta versions" is on. Null for the usual file.
+        /// </summary>
+        [JsonPropertyName("beta")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public Asset? Beta { get; set; }
+
+        /// <summary>True on the file <c>BetaVersions.Pick</c> hands out for a beta: what is being installed is the beta. Never serialized.</summary>
+        [JsonIgnore]
+        public bool IsBeta { get; set; }
+
+        /// <summary>On a beta (<see cref="Beta"/>) from a provider's own releases: the tag of the prerelease it comes from.</summary>
+        [JsonPropertyName("release_tag")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? ReleaseTag { get; set; }
+
         /// <summary>The repository this file's app moved to (#1018), from the community catalog; stamped, never serialized.</summary>
         [JsonIgnore]
         public MovedTo? MovedTo { get; set; }
@@ -217,6 +283,22 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonIgnore]
         public string? CatalogRepo { get; set; }
+
+        /// <summary>
+        /// What this file's own catalog entry says about it: the description, the screenshot
+        /// (<c>preview_image</c>, already checked to be HTTPS), the repository and its owner. Per file
+        /// because a group can fold apps from several repositories (forks); a sheet showing the
+        /// group's first description next to another fork's file describes the wrong app. Read through
+        /// <see cref="Catalog.VariantDetails"/>. Stamped by <c>CommunityAppList</c>, never serialized.
+        /// </summary>
+        [JsonIgnore]
+        public string? Description { get; set; }
+        [JsonIgnore]
+        public string? PreviewImage { get; set; }
+        [JsonIgnore]
+        public string? SourceUrl { get; set; }
+        [JsonIgnore]
+        public string? Author { get; set; }
 
         [JsonIgnore]
         public bool IsDefault => FileName.Equals("Jellyfin.wgt", StringComparison.OrdinalIgnoreCase);
@@ -295,6 +377,14 @@ namespace Apps2Samsung.Models
         public bool IsClosedSource { get; set; }
         [JsonIgnore]
         public bool IsSelfUpdating { get; set; }
+        /// <summary>This file's pricing labels from the catalog (#1223): <c>paid</c> or <c>freemium</c>, never both; neither means free.</summary>
+        [JsonIgnore]
+        public bool IsPaid { get; set; }
+        [JsonIgnore]
+        public bool IsFreemium { get; set; }
+        /// <summary>The day this file was added to the community catalog (#1226); null when the catalog has no date for it.</summary>
+        [JsonIgnore]
+        public DateOnly? Added { get; set; }
 
         /// <summary>The variant label, or the bare file name when the file is not part of a group.</summary>
         [JsonIgnore]
@@ -304,9 +394,18 @@ namespace Apps2Samsung.Models
 
         /// <summary>What the desktop's version/variant dropdown shows: the variant label, then the file, when there is one.</summary>
         [JsonIgnore]
-        public string LongDisplayText => string.IsNullOrWhiteSpace(Variant)
-            ? DisplayText
-            : $"{Variant}: {DisplayText}";
+        public string LongDisplayText
+        {
+            get
+            {
+                var text = string.IsNullOrWhiteSpace(Variant) ? DisplayText : $"{Variant}: {DisplayText}";
+                return string.IsNullOrWhiteSpace(BetaRowLabel) ? text : $"{BetaRowLabel}: {text}";
+            }
+        }
+
+        /// <summary>On a beta a head lists next to its stable file (#1191): the localized "Beta 1.5.0" its row starts with. Never serialized.</summary>
+        [JsonIgnore]
+        public string? BetaRowLabel { get; set; }
 
         private static string FormatFileSize(long bytes)
         {

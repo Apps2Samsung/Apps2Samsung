@@ -183,12 +183,16 @@ namespace Apps2Samsung.ViewModels
                 }
 
                 TvStoreStatus = "lblToolboxTvStoreCertificate".Localized();
-                var profile = _signingProfile is null ? null : await _signingProfile(false, message => TvStoreStatus = message);
-                if (profile is null)
+                if (_signingProfile is null)
                 {
                     TvStoreStatus = "lblToolboxTvStoreNoCertificate".Localized();
                     return;
                 }
+                // Null comes with the reason already in the status (the DUID that could not be read,
+                // or no certificate): "no certificate" over it hid the developer connection as the cause.
+                var profile = await _signingProfile(false, message => TvStoreStatus = message);
+                if (profile is null)
+                    return;
                 // Every profile on this PC goes along, the covering one first (#44): the level
                 // profiles and imports under the certificate store, and the bundled one older sets
                 // get, so TV-Store can update an app whichever of them installed it.
@@ -311,6 +315,73 @@ namespace Apps2Samsung.ViewModels
             {
                 System.Diagnostics.Trace.WriteLine($"[tvstore] send sources failed: {ex}");
                 SourcesStatus = ex is NotSupportedException ? ex.Message : string.Format("lblToolboxTvStoreFailed".Localized(), ex.Message);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        // Send plugins to TV (TV-Store#206): the plugins added by address on Settings > Plugins.
+        // The catalog's own need no sending: TV-Store reads the same catalog.
+        [ObservableProperty]
+        private string pluginsStatus = string.Empty;
+
+        public string TvPluginsText
+        {
+            get
+            {
+                var added = Apps2Samsung.Plugins.StorePluginSettings.Parse(Apps2Samsung.Helpers.AppSettings.Default.PluginsJson).Added;
+                return added.Count == 0 ? "lblSendPluginsNone".Localized() : string.Join(", ", added.Select(a => a.Name.Length > 0 ? a.Name : a.Id));
+            }
+        }
+
+        /// <summary>
+        /// Hands the added plugins to TV-Store by their address. TV-Store reads each file itself,
+        /// shows the person at the TV what it is and asks; this waits for the answers.
+        /// </summary>
+        [RelayCommand]
+        private async Task SendPluginsToTv()
+        {
+            OnPropertyChanged(nameof(TvPluginsText));
+            if (_sdb is null)
+            {
+                PluginsStatus = "lblToolboxAgentNeedsSdb".Localized();
+                return;
+            }
+            var urls = Apps2Samsung.Plugins.StorePluginSettings.Parse(Apps2Samsung.Helpers.AppSettings.Default.PluginsJson).Added.Select(a => a.Url).ToList();
+            if (urls.Count == 0)
+            {
+                PluginsStatus = "lblSendPluginsNone".Localized();
+                return;
+            }
+            if (IsBusy)
+                return;
+
+            IsBusy = true;
+            try
+            {
+                var renames = Apps2Samsung.Helpers.AppSettings.Default.PackageIdRenamesJson;
+                var progress = new Progress<string>(key => PluginsStatus = key.Localized());
+                await using var store = await TvStoreClient.AttachAsync(_sdb, _tvIp, progress, renames);
+                PluginsStatus = "lblSendPluginsWaiting".Localized();
+                var results = await store.AddPluginsAsync(urls);
+                var lines = new System.Collections.Generic.List<string> { string.Format("lblSendPluginsDone".Localized(), results.Count(r => r.Added), results.Count) };
+                lines.AddRange(results.Where(r => !r.Added).Select(r => string.Format("lblToolboxSendSourcesNotAdded".Localized(), r.Name ?? r.Url, r.Error)));
+                PluginsStatus = string.Join(Environment.NewLine, lines);
+            }
+            catch (TvStoreNotInstalledException ex)
+            {
+                PluginsStatus = (ex.IsOutdated ? "lblToolboxTvStoreOutdated" : "lblToolboxTvStoreNotInstalled").Localized();
+            }
+            catch (TvStoreUnreachableException ex)
+            {
+                PluginsStatus = string.Format("lblToolboxTvStoreUnreachable".Localized(), ex.Reason);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.WriteLine($"[tvstore] send plugins failed: {ex}");
+                PluginsStatus = ex is NotSupportedException ? "lblSendPluginsOldStore".Localized() : string.Format("lblToolboxTvStoreFailed".Localized(), ex.Message);
             }
             finally
             {

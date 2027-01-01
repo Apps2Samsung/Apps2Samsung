@@ -1,4 +1,6 @@
 using System;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Apps2Samsung.Samsung
 {
@@ -12,7 +14,6 @@ namespace Apps2Samsung.Samsung
     {
         public const string SignInGateUrl = "https://account.samsung.com/accounts/be1dce529476c1a6d407c4c7578c31bd/signInGate";
         public const string ClientId = "v285zxnl3h";
-        public const string State = "accountcheckdogeneratedstatetext";
         public const string TokenType = "TOKEN";
 
         /// <summary>Loopback port the callback listener binds to (matches the desktop Kestrel callback).</summary>
@@ -24,19 +25,31 @@ namespace Apps2Samsung.Samsung
         /// lands on the same listener.</summary>
         public static readonly string LoopbackRedirectUri = $"http://localhost:{CallbackPort}{CallbackPath}";
 
-        /// <summary>Builds the SignInGate authorize URL for the given loopback <paramref name="redirectUri"/>.</summary>
-        public static string BuildAuthorizeUrl(string redirectUri) =>
-            $"{SignInGateUrl}?locale=&clientId={ClientId}" +
-            $"&redirect_uri={Uri.EscapeDataString(redirectUri)}" +
-            $"&state={State}&tokenType={TokenType}";
+        /// <summary>
+        /// A fresh, unguessable <c>state</c> for one sign-in attempt. The gate hands it back on the
+        /// callback, so only a callback that started from this attempt's authorize URL is accepted
+        /// (GHSA-j94p-cg69-66rf: a fixed, published value let anything that reached the port pose
+        /// as the gate).
+        /// </summary>
+        public static string NewState() => Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
 
         /// <summary>
-        /// True when the <c>state</c> returned on the callback matches the value we sent in
-        /// <see cref="BuildAuthorizeUrl"/>. The single implementation both heads use to reject a
-        /// callback whose state doesn't round-trip (CSRF / stray callback protection).
+        /// Builds the SignInGate authorize URL for the given loopback <paramref name="redirectUri"/>
+        /// and this attempt's <paramref name="state"/> (from <see cref="NewState"/>).
         /// </summary>
-        public static bool IsValidState(string? state) =>
-            string.Equals(state, State, StringComparison.Ordinal);
+        public static string BuildAuthorizeUrl(string redirectUri, string state) =>
+            $"{SignInGateUrl}?locale=&clientId={ClientId}" +
+            $"&redirect_uri={Uri.EscapeDataString(redirectUri)}" +
+            $"&state={Uri.EscapeDataString(state)}&tokenType={TokenType}";
+
+        /// <summary>
+        /// True when the <c>state</c> returned on the callback is the one this attempt sent in
+        /// <see cref="BuildAuthorizeUrl"/>. The single implementation every head uses to reject a
+        /// callback whose state doesn't round-trip (CSRF / stray or forged callback).
+        /// </summary>
+        public static bool IsValidState(string? expected, string? actual) =>
+            !string.IsNullOrEmpty(expected) && actual is not null &&
+            CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(actual));
 
         /// <summary>
         /// True when <paramref name="url"/> is Google's sign-in page, where SignInGate's "Sign in with

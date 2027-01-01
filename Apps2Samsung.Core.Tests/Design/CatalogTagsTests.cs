@@ -27,4 +27,20 @@ public class CatalogTagsTests
         Assert.False(tags[^1].IsWarning);
         Assert.Equal("The source code is not in the linked repository", tags[^1].Tooltip);
     }
+
+    // #1223: one grey pricing tag at most, after "Closed source"; a free app gets none.
+    [Theory]
+    [InlineData(true, false, "Paid")]
+    [InlineData(false, true, "Freemium")]
+    [InlineData(true, true, "Paid")]
+    public void PricingIsOneGreyTagAfterClosedSource(bool paid, bool freemium, string expected)
+    {
+        var release = new GitHubRelease { Name = "Air Player", IsClosedSource = true, IsRoot = true, IsPaid = paid, IsFreemium = freemium };
+
+        var tags = CatalogTags.For(release, null, English);
+
+        Assert.Equal(new[] { "Root", "Closed source", expected }, tags.Select(t => t.Text));
+        Assert.False(tags[^1].IsWarning);
+        Assert.False(string.IsNullOrWhiteSpace(tags[^1].Tooltip));
+    }
 }

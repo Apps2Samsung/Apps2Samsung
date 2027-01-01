@@ -56,8 +56,24 @@ namespace Apps2Samsung.Helpers
         // install to Partner signing even when the global PartnerSigning toggle is off. Runtime-only.
         [JsonIgnore]
         public bool RequiresPartnerSigning { get; set; }
+        /// <summary>
+        /// Runtime: this machine's address as the selected TV reaches it (the card picked in
+        /// Settings, else the network the TV is on). The main window keeps it up to date; the
+        /// Jellyfin dev-logs shim is built with it.
+        /// </summary>
         [JsonIgnore]
         public string LocalIp { get; set; } = "";
+
+        /// <summary>
+        /// Settings, Advanced, the network card: true for one card (its name is
+        /// <see cref="SavedNetworkInterfaceName"/>), false for automatic. Null in a settings file
+        /// from before the choice existed, until <c>NetworkCardChoice.Resolve</c> can tell.
+        /// </summary>
+        public bool? LocalIpPicked { get; set; }
+
+        /// <summary>Runtime: the picked card's address now; empty when automatic or while that card is gone.</summary>
+        [JsonIgnore]
+        public string PickedLocalIp { get; set; } = "";
         [JsonIgnore]
         public string TvIp { get; set; } = "";
         /// <summary>The catalog apps the user starred, by name, ';'-separated (#755 favorites).</summary>
@@ -125,12 +141,17 @@ namespace Apps2Samsung.Helpers
         public bool ShowAdultApps { get; set; } = false;
         // Catalog entries flagged root (they gain root on the TV) are listed unless this is turned off.
         public bool ShowRootApps { get; set; } = true;
+        /// <summary>Offer the beta version of the apps that have one (#1191); off by default.</summary>
+        public bool ShowBetaVersions { get; set; } = false;
         // Catalog files flagged closed-source (#1016) are listed unless this is turned off; then a
         // grouped app keeps its open-source variants.
         public bool ShowClosedSourceApps { get; set; } = true;
         // Sources the user added themselves (UserSources): JSON array of { name, url, category, partner },
         // listed in the catalog next to the manifest's providers on every load.
         public string UserSourcesJson { get; set; } = "";
+        // Plugins (TV-Store#206): the ones added by address and the switches, Core StorePluginSettings
+        // as JSON. The CLI reads and writes the same key.
+        public string PluginsJson { get; set; } = "";
         // When on, the in-app update check offers beta (pre-release) versions too, and downloads that
         // beta, not the older stable. Off by default on desktop (stable channel).
         public bool IncludeBetaUpdates { get; set; } = false;
@@ -172,6 +193,17 @@ namespace Apps2Samsung.Helpers
         public bool PatchYoutubePlugin { get; set; } = false;
         public string CustomCss { get; set; } = "";
         public bool DarkMode { get; set; } = false;
+        // Where the main window was left (#1129): its size, its top-left corner in screen pixels
+        // and whether it was maximized. Null until the window has been closed once.
+        public double? WindowWidth { get; set; }
+        public double? WindowHeight { get; set; }
+        public int? WindowX { get; set; }
+        public int? WindowY { get; set; }
+        public bool WindowMaximized { get; set; }
+        // Where the user dragged the two pane dividers (#1334): the sidebar's width and the
+        // Settings list's. Null until a divider has been dragged, and again after a double click on it.
+        public double? SidebarWidth { get; set; }
+        public double? SettingsListWidth { get; set; }
         public string GitHubToken { get; set; } = "";
         public string LocalYoutubeServer { get; set; } = string.Empty;
         public string TvAppChannelsJson { get; set; } = "";  // JSON array of {name,url} for TVApp
@@ -190,11 +222,16 @@ namespace Apps2Samsung.Helpers
         // Settings > Advanced > Skip Developer Mode checks (#1026), for testing: install to a TV that
         // reports Developer Mode off or whose install port didn't answer. Off by default.
         public bool SkipDevModeChecks { get; set; } = false;
+        // Settings > Advanced > Install apps on the TV's USB drive (#1275), an experiment: Install puts
+        // a .wgt on a USB drive plugged into the TV, through TV-Store on the TV. Off by default.
+        public bool InstallToUsb { get; set; } = false;
         public string ManualDuids { get; set; } = "";  // extra Tizen DUIDs to pre-authorize in the distributor cert (one per line / comma-separated)
         public string CustomAppIconsJson { get; set; } = "";  // JSON map { appKey -> "oblong" | custom launcher PNG path } applied to the wgt at install
         public string CustomAppTitlesJson { get; set; } = "";  // JSON map { appKey -> custom title } written into the wgt's config.xml <name> at install
         public string AppUserSettingsJson { get; set; } = "";
         public string PackageIdRenamesJson { get; set; } = "";  // JSON list of PackageIdRenameRecord: packages installed under another id, per TV (#839, PackageIdRenameStore)
+        // Settings > Backup > Back up certificates automatically (#1280), shared with the CLI. On by default.
+        public bool AutomaticCertificateBackups { get; set; } = true;
         public string InstalledVariantsJson { get; set; } = "";  // JSON list of InstalledVariantRecord: which file of an app with variants each TV got (#975, InstalledVariantStore); shared with the CLI
         /// <summary>The app sheet's "Install under a new package id" for the install that follows (#839). Runtime-only.</summary>
         [JsonIgnore]
@@ -230,7 +267,7 @@ namespace Apps2Samsung.Helpers
         [JsonIgnore]
         public string AuthorEndpoint { get; set; } = "https://dev.tizen.samsung.com/apis/v2/authors";
         [JsonIgnore]
-        public string AppVersion { get; set; } = "v3.3.1";
+        public string AppVersion { get; set; } = "v3.3.3";
         [JsonIgnore]
         public string JellyfinAvReleaseFork { get; set; } = "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases";
         [JsonIgnore]

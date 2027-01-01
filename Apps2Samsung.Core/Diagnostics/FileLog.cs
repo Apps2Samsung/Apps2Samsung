@@ -57,6 +57,8 @@ namespace Apps2Samsung.Diagnostics
                 HookGlobalExceptions();
 
                 Trace.WriteLine($"[FileLog] Logging started → {CurrentLogFile}");
+                if (BuildInfo.Marker.Length > 0)
+                    Trace.WriteLine($"[FileLog] Build {BuildInfo.Marker}");
             }
             catch { /* diagnostics must never crash the app */ }
         }

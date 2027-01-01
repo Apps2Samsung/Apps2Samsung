@@ -65,6 +65,10 @@ public partial class TvToolboxPage : ContentPage
 
 	// Everything the agent reported installed, behind the filtered list shown.
 	private IReadOnlyList<DebugAgentApp> _agentApps = Array.Empty<DebugAgentApp>();
+	// The ids of the apps in _agentApps that the TV's own app list leaves out.
+	private HashSet<string> _unlisted = new(StringComparer.Ordinal);
+	// False when the TV's own app list could not be read: then nothing is marked, and the status says so.
+	private bool _unlistedKnown;
 
 	// One action at a time: a second combination sent on top of a running one would interleave its
 	// presses with the first one's, which is not a combination the TV was ever shown.
@@ -465,7 +469,7 @@ public partial class TvToolboxPage : ContentPage
 	/// </summary>
 	/// <summary>
 	/// The agent's chip (#1041): attaches when there is no agent; once attached it offers what the
-	/// agent itself does, Evaluate and Detach.
+	/// agent itself does: Evaluate, Probe the TV's installer and Detach.
 	/// </summary>
 	private async void OnAgentChipClicked(object? sender, EventArgs e)
 	{
@@ -476,10 +480,13 @@ public partial class TvToolboxPage : ContentPage
 		}
 
 		var evaluate = L10n.Get("lblToolboxAgentEvaluate");
+		var probe = L10n.Get("lblToolboxInstallerProbe");
 		var detach = L10n.Get("lblToolboxAgentDetach");
-		var chosen = await DisplayActionSheet(AgentStatusLabel.Text, L10n.Get("lblCancel"), null, evaluate, detach);
+		var chosen = await DisplayActionSheet(AgentStatusLabel.Text, L10n.Get("lblCancel"), null, evaluate, probe, detach);
 		if (chosen == evaluate)
 			await EvaluateAgentAsync();
+		else if (chosen == probe)
+			await ProbeInstallerAsync();
 		else if (chosen == detach)
 			OnDetachAgentClicked(sender, e);
 	}
@@ -507,8 +514,8 @@ public partial class TvToolboxPage : ContentPage
 		agentList &= _agent is not null;
 		KnownAppsSection.IsVisible = !agentList;
 		AgentSection.IsVisible = agentList;
-		KnownAppsSegment.BackgroundColor = agentList ? Colors.Transparent : Apps2Samsung.Mobile.Resources.Styles.DesignTheme.ColorOf("Surface");
-		AgentAppsSegment.BackgroundColor = agentList ? Apps2Samsung.Mobile.Resources.Styles.DesignTheme.ColorOf("Surface") : Colors.Transparent;
+		KnownAppsSegment.BackgroundColor = Apps2Samsung.Mobile.Resources.Styles.DesignTheme.SegmentFill(!agentList);
+		AgentAppsSegment.BackgroundColor = Apps2Samsung.Mobile.Resources.Styles.DesignTheme.SegmentFill(agentList);
 	}
 
 	private void OnAppListSwitchClicked(object? sender, EventArgs e) => ShowAppList(ReferenceEquals(sender, AgentAppsSegment));
@@ -541,12 +548,18 @@ public partial class TvToolboxPage : ContentPage
 
 			var platform = await agent.PlatformAsync();
 			_agentApps = await agent.ListAppsAsync();
+			await FindUnlistedAsync();
 			ApplyAgentFilter();
 
 			ShowAgentChip(attached: true);
 			ShowAppList(agentList: true);
-			SetAgentStatus(string.Format(L10n.Get("lblToolboxAgentAttached"),
-				agent.AgentVersion, _agentApps.Count, _agentApps.Count(a => !a.Show), platform.Tizen ?? "?"));
+			var attachedText = string.Format(L10n.Get("lblToolboxAgentAttached"),
+				agent.AgentVersion, _agentApps.Count, _agentApps.Count(a => !a.Show), platform.Tizen ?? "?");
+			if (_unlisted.Count > 0)
+				attachedText += " " + string.Format(L10n.Get("lblToolboxAgentUnlistedCount"), _unlisted.Count);
+			else if (!_unlistedKnown)
+				attachedText += " " + L10n.Get("lblToolboxAgentUnlistedUnknown");
+			SetAgentStatus(attachedText);
 
 			// Read-only, and the one look at the folder that tells whether a clear is worth a tap.
 			StagingNeedsAgent.IsVisible = false;
@@ -612,11 +625,10 @@ public partial class TvToolboxPage : ContentPage
 			var needsPartner = WgtPrivileges.RequiresPartner(input);
 			SetPackageStatus(L10n.Get("lblToolboxTvStoreCertificate"));
 			var profile = await _signingProfile(needsPartner, message => MainThread.BeginInvokeOnMainThread(() => SetPackageStatus(message)));
+			// Null means the TV's DUID could not be read and Settings lists none: the hook has said
+			// so already, and "no certificate" over it hid the developer connection as the cause.
 			if (profile is null)
-			{
-				SetPackageStatus(L10n.Get("lblToolboxTvStoreNoCertificate"));
 				return;
-			}
 
 			var output = Path.Combine(FileSystem.CacheDirectory, "signed", PackageSigner.SuggestedOutputName(input));
 			SetPackageStatus(string.Format(L10n.Get("lblToolboxPackageSigning"), Path.GetFileName(input)));
@@ -660,6 +672,7 @@ public partial class TvToolboxPage : ContentPage
 		var agent = _agent;
 		_agent = null;
 		_agentApps = Array.Empty<DebugAgentApp>();
+		_unlisted = new HashSet<string>(StringComparer.Ordinal);
 		BindableLayout.SetItemsSource(AgentAppList, Array.Empty<ToolboxAgentAppRow>());
 		ShowAgentChip(attached: false);
 		ShowAppList(agentList: false);
@@ -692,14 +705,17 @@ public partial class TvToolboxPage : ContentPage
 		var filter = AgentSearch.Text?.Trim() ?? string.Empty;
 		var hiddenOnly = AgentHiddenOnly.IsToggled;
 		var hiddenLabel = L10n.Get("lblToolboxAgentHidden");
+		var unlistedOnly = AgentUnlistedOnly.IsToggled;
+		var unlistedLabel = L10n.Get("lblToolboxAgentUnlisted");
 
 		var rows = _agentApps
 			.Where(a => !hiddenOnly || !a.Show)
+			.Where(a => !unlistedOnly || _unlisted.Contains(a.Id))
 			.Where(a => string.IsNullOrEmpty(filter) ||
 						a.DisplayName.Contains(filter, StringComparison.CurrentCultureIgnoreCase) ||
 						a.Id.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
 						a.PackageId.Contains(filter, StringComparison.OrdinalIgnoreCase))
-			.Select(a => new ToolboxAgentAppRow(a, hiddenLabel))
+			.Select(a => new ToolboxAgentAppRow(a, hiddenLabel, _unlisted.Contains(a.Id) ? unlistedLabel : null))
 			.ToList();
 
 		BindableLayout.SetItemsSource(AgentAppList, rows);
@@ -709,6 +725,102 @@ public partial class TvToolboxPage : ContentPage
 	{
 		if (sender is Button { CommandParameter: ToolboxAgentAppRow row })
 			await LaunchViaAgentAsync(row.AppId, row.Name, control: false);
+	}
+
+	/// <summary>
+	/// Marks the apps the platform reports that the TV's own app list leaves out. Without that list
+	/// nothing is marked: an app is only called unlisted against a list that was read.
+	/// </summary>
+	private async Task FindUnlistedAsync()
+	{
+		_unlisted = new HashSet<string>(StringComparer.Ordinal);
+		_unlistedKnown = false;
+		if (_sdb is null)
+			return;
+		try
+		{
+			var listed = Apps2Samsung.Sdb.TizenInstalledApps.ParseOrThrow(await _sdb.AppsAsync(_tvIp));
+			var unlisted = UnlistedApps.Find(_agentApps, listed);
+			UnlistedApps.Log(_tvIp, unlisted);
+			_unlisted = new HashSet<string>(unlisted.Select(a => a.Id), StringComparer.Ordinal);
+			_unlistedKnown = true;
+		}
+		catch (Exception ex)
+		{
+			System.Diagnostics.Trace.WriteLine($"[toolbox] the TV's app list could not be read, no app is marked as unlisted: {ex.Message}");
+		}
+	}
+
+	/// <summary>
+	/// Removes an app the TV's app list leaves out, after asking, and says what the platform's own
+	/// list shows afterwards: the app list cannot tell, it never had the app.
+	/// </summary>
+	private async void OnUninstallAgentAppClicked(object? sender, EventArgs e)
+	{
+		if (sender is not Button { CommandParameter: ToolboxAgentAppRow row } || !row.IsUnlisted || _sdb is null)
+			return;
+		var agent = _agent;
+		if (agent is null)
+		{
+			SetStatus(L10n.Get("lblToolboxAgentNotAttached"));
+			return;
+		}
+
+		try
+		{
+			DebugAgentAppDetails? details = null;
+			try { details = await agent.AppDetailsAsync(row.AppId); }
+			catch (Exception ex) when (ex is not ObjectDisposedException)
+			{
+				System.Diagnostics.Trace.WriteLine($"[toolbox] details of {row.AppId}: {ex.Message}");
+			}
+			var about = UnlistedApps.Describe(details);
+			System.Diagnostics.Trace.WriteLine($"[unlisted] {row.AppId}: {(about.Length > 0 ? about : "no size or place known")}");
+
+			var question = string.Format(L10n.Get("statusConfirmUninstallUnlisted"), row.Name, row.AppId, _tvLabel);
+			if (about.Length > 0)
+				question += "\n\n" + about;
+			if (!await DisplayAlert(L10n.Get("lblUninstallApp"), question, L10n.Get("lblUninstall"), L10n.Get("lblCancel")))
+				return;
+
+			SetStatus(string.Format(L10n.Get("statusRemoving"), row.Name));
+			var result = await UnlistedApps.RemoveAsync(_sdb, _tvIp, row.App, ct => agent.ListAppsAsync(ct));
+			var answer = result.LastReply ?? L10n.Get("lblToolboxUnlistedNoAnswer");
+			SetStatus(result.Outcome switch
+			{
+				UnlistedRemovalOutcome.Removed => string.Format(L10n.Get("lblToolboxUnlistedRemoved"), row.Name),
+				UnlistedRemovalOutcome.Kept => UnlistedApps.KeptMessage(row.Name, result, L10n.Get),
+				_ => string.Format(L10n.Get("lblToolboxUnlistedUnverified"), row.Name, answer),
+			});
+
+			if (result.Outcome == UnlistedRemovalOutcome.Removed)
+			{
+				_agentApps = _agentApps.Where(a => !string.Equals(a.Id, row.AppId, StringComparison.Ordinal)).ToList();
+				_unlisted.Remove(row.AppId);
+				ApplyAgentFilter();
+			}
+
+			// Offered again from the catalog: a fresh install is what puts the app back in the TV's
+			// own list, also when the TV had no record to remove (132). The app's sheet opens on
+			// the Install tab, where Install is pressed.
+			if (UnlistedApps.ReinstallHelps(result))
+			{
+				var (askTitle, askBody) = UnlistedApps.ReinstallQuestionKeys(result);
+				var match = UnlistedApps.CatalogEntry(row.App, CatalogStore.Releases, CatalogStore.Removed,
+					MobileSettings.PackageIdRenamesJson, MobileSettings.InstalledVariantsJson, _tvIp, MobileSettings.ShowBetaVersions);
+				if (match is not null && await DisplayAlert(
+						string.Format(L10n.Get(askTitle), row.Name),
+						string.Format(L10n.Get(askBody), match.Release.Name),
+						L10n.Get("lblInstall"), L10n.Get("lblLater")))
+				{
+					await CatalogStore.OpenOnInstallTabAsync(new CatalogOpenRequest(match.Release, Asset: BetaVersions.UpdateAsset(match)));
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			SetStatus(string.Format(L10n.Get("lblToolboxAgentFailed"), ex.Message));
+		}
 	}
 
 	private async void OnLaunchAgentAppControlClicked(object? sender, EventArgs e)
@@ -820,6 +932,40 @@ public partial class TvToolboxPage : ContentPage
 		await DisplayAlert(expression, result, L10n.Get("lblOk"));
 	}
 
+	/// <summary>
+	/// Reads the app list of the TV's own installer (127.0.0.1:9013) once per app type, through the
+	/// agent, and shows the report with a way to copy it. Reads only.
+	/// </summary>
+	private async Task ProbeInstallerAsync()
+	{
+		var agent = _agent;
+		if (agent is null)
+		{
+			SetAgentStatus(L10n.Get("lblToolboxAgentNotAttached"));
+			return;
+		}
+
+		var before = AgentStatusLabel.Text;
+		string report;
+		try
+		{
+			DebugAgentPlatform? platform = null;
+			try { platform = await agent.PlatformAsync(); }
+			catch (Exception ex) when (ex is not ObjectDisposedException) { }
+			var rows = await InstallerProbe.RunAsync(agent, (done, total) =>
+				MainThread.BeginInvokeOnMainThread(() =>
+					SetAgentStatus(string.Format(L10n.Get("lblToolboxInstallerProbeProgress"), done + 1, total))));
+			report = InstallerProbe.Report(rows, platform);
+		}
+		catch (Exception ex)
+		{
+			report = ex.Message;
+		}
+		MainThread.BeginInvokeOnMainThread(() => SetAgentStatus(before ?? string.Empty));
+		if (await DisplayAlert(L10n.Get("lblToolboxInstallerProbe"), report, L10n.Get("lblToolboxInstallerProbeCopy"), L10n.Get("lblOk")))
+			await Clipboard.Default.SetTextAsync(report);
+	}
+
 	private void SetAgentStatus(string message)
 	{
 		AgentStatusLabel.Text = message;
@@ -906,15 +1052,21 @@ public sealed class ToolboxSequenceRow
 /// <summary>One row of the agent's app list: what the platform reports installed.</summary>
 public sealed class ToolboxAgentAppRow
 {
-	public ToolboxAgentAppRow(DebugAgentApp app, string hiddenLabel)
+	public ToolboxAgentAppRow(DebugAgentApp app, string hiddenLabel, string? unlistedLabel = null)
 	{
 		App = app;
+		IsUnlisted = !string.IsNullOrEmpty(unlistedLabel);
 		// The ID is what the launch is addressed to, so it stays visible; the platform's own hidden
 		// flag is the one piece of information the launcher never gave us.
 		Subtitle = app.Show
 			? $"{app.Id} · {app.Version}"
 			: $"{app.Id} · {app.Version} · {hiddenLabel}";
+		if (IsUnlisted)
+			Subtitle += $" · {unlistedLabel}";
 	}
+
+	/// <summary>The platform reports this app and the TV's own app list leaves it out.</summary>
+	public bool IsUnlisted { get; }
 
 	public DebugAgentApp App { get; }
 	public string Name => App.DisplayName;

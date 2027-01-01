@@ -9,8 +9,12 @@ namespace Apps2Samsung.Interfaces
         Task ShowMessageAsync(string title, string message);
         Task ShowErrorAsync(string message);
         /// <summary>Confirmation prompt. Null button labels fall back to the localized Yes/No.</summary>
-        Task<bool> ShowConfirmationAsync(string title, string message, string? yes = null, string? no = null, Window? owner = null);
-        Task<string?> PromptForIpAsync();
+        Task<bool> ShowConfirmationAsync(string title, string message, string? yes = null, string? no = null, Window? owner = null, bool destructive = false);
+        /// <summary>
+        /// A question with two answers and a way out: true for the first answer, false for the
+        /// second, null when it is cancelled (the Cancel button, Escape or the title bar's X).
+        /// </summary>
+        Task<bool?> ShowChoiceAsync(string title, string message, string firstText, string secondText, string cancelText);
 
         /// <summary>
         /// A message dialog whose primary button opens <paramref name="url"/> in the system browser
@@ -28,6 +32,15 @@ namespace Apps2Samsung.Interfaces
         /// wait is over and the user chose to continue, false if they cancelled.
         /// </summary>
         Task<bool> ShowCertificateCountdownAsync(DateTime validFromLocal);
+
+        /// <summary>
+        /// The certificates that come with the app have ended (#1153): says which and when, and asks
+        /// before <paramref name="download"/> runs. A null download means there is nothing to fetch.
+        /// The second value is true when the user went on with the ended ones (try anyway).
+        /// </summary>
+        Task<(Apps2Samsung.Views.AuthorityChoice Choice, bool WithEnded)> ShowAuthoritiesEndedAsync(
+            Apps2Samsung.Certificate.AuthoritySet set, DateTimeOffset endedAt, string? tvName, bool offerSamsung,
+            Func<Task<(Apps2Samsung.Certificate.AuthorityRefresh Result, string? Detail)>>? download, string? nothingToFetchBody = null);
 
         /// <summary>
         /// Opens the certificate sheet (not awaited: it stays open while the certificate is made)
@@ -63,6 +76,22 @@ namespace Apps2Samsung.Interfaces
 
         /// <summary>An install link that names nothing to open (#1066): the message, and true when the user takes the action.</summary>
         Task<bool> ShowLinkProblemAsync(string title, string message, string actionText, string closeText);
+        /// <summary>The build of a pull request (#1192): what it is and the warning; the file to fetch, or null when cancelled.</summary>
+        Task<Apps2Samsung.Catalog.PullRequestArtifact?> ShowPullRequestBuildAsync(Apps2Samsung.Catalog.PullRequestBuild build);
+
+        /// <summary>GitHub wants a sign-in for a build download (#1192): the token the user pasted, or null when cancelled.</summary>
+        Task<string?> ShowGitHubTokenPromptAsync();
+
+        /// <summary>
+        /// Sign in with GitHub (#1192): the code to enter on github.com, and the wait for it; "Use a
+        /// token instead" leads to <see cref="ShowGitHubTokenPromptAsync"/>. Without the OAuth App's
+        /// client id it is the token prompt straight away. The token, or null when cancelled.
+        /// </summary>
+        Task<string?> ShowGitHubSignInAsync(System.Net.Http.HttpClient http);
+
+        /// <summary>Settings > Advanced > Install from a pull request (#1192): the link the user pasted, or null when cancelled.</summary>
+        Task<string?> ShowPullRequestInputAsync();
+
         /// <summary>A signed repository whose key changed (#1018): its new key, to trust or not; the source to store instead, or null.</summary>
         Task<Apps2Samsung.Catalog.UserSource?> ShowReviewRepositoryKeyAsync(Apps2Samsung.Catalog.UserSource source);
 

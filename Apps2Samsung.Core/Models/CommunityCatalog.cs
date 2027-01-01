@@ -15,6 +15,22 @@ namespace Apps2Samsung.Models
         public int SchemaVersion { get; set; } = 1;
 
         /// <summary>
+        /// SPDX id of the licence the catalog data is under ("CC-BY-SA-4.0"; tizen-community-packages
+        /// docs/catalog.md, Licence and attribution). Null in a bundle built before the field existed;
+        /// written only when present, so the copy of the catalog in resolved.json carries the same
+        /// notice as catalog.json itself.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? License { get; set; }
+
+        /// <summary>
+        /// How to credit the catalog (name and link). Null in a bundle built before the field existed;
+        /// written only when present, like <see cref="License"/>.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public CommunityCatalogAttribution? Attribution { get; set; }
+
+        /// <summary>
         /// Category id → English display name (#1054). The key order is the display order, so it is
         /// kept as read and never sorted; the snapshot writes it back in that order. A head shows its
         /// own translation for an id it has one for, else this name.
@@ -30,6 +46,15 @@ namespace Apps2Samsung.Models
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public Dictionary<string, string>? CategoryColors { get; set; }
 
+        /// <summary>
+        /// The plugins the catalog vouches for (TV-Store#206): each a space of its own for one
+        /// category, described by its maker in the file at its address. Null in a bundle built before
+        /// the field existed; written only when present, so the snapshot round-trips it into
+        /// resolved.json, where TV-Store reads it.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<CommunityCatalogPlugin>? Plugins { get; set; }
+
         public List<CommunityCatalogEntry> Apps { get; set; } = new();
 
         /// <summary>
@@ -41,6 +66,20 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public List<CommunityCatalogRemoved>? Removed { get; set; }
+    }
+
+    /// <summary>One entry of <c>plugins</c> in <c>catalog.json</c>: a plugin's id and where its maker keeps its file.</summary>
+    public sealed class CommunityCatalogPlugin
+    {
+        public string Id { get; set; } = "";
+        public string Url { get; set; } = "";
+    }
+
+    /// <summary>The <c>attribution</c> block of <c>catalog.json</c>: the name and link to credit the catalog with.</summary>
+    public sealed class CommunityCatalogAttribution
+    {
+        public string Name { get; set; } = "";
+        public string Url { get; set; } = "";
     }
 
     /// <summary>
@@ -112,6 +151,32 @@ namespace Apps2Samsung.Models
         public string? RequiredVersion { get; set; }
 
         /// <summary>
+        /// The day the app was added to the catalog (<c>added</c>, a UTC date <c>yyyy-MM-dd</c>, #1226):
+        /// the day its manifest was merged in tizen-community-packages. Kept as the catalog wrote it
+        /// and written only when present, so the snapshot round-trips it as-is and TV-Store reads it
+        /// from resolved.json. Null in a bundle built before it was recorded.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Added { get; set; }
+
+        /// <summary><see cref="Added"/> as a date; null when it is missing or not a date, which counts as old.</summary>
+        [JsonIgnore]
+        public System.DateOnly? AddedOn => Apps2Samsung.Catalog.CatalogAdded.Parse(Added);
+
+        /// <summary>
+        /// Where the file is (tizen-community-packages docs/catalog.md, "Where the files are"): a
+        /// release asset of the community repository, with its size in bytes and its SHA-256 (hex).
+        /// Not always an asset of the release this catalog came with: a bundle in delta mode only
+        /// uploads the files that changed, and an unchanged file keeps the URL of the older release
+        /// it was uploaded to. <c>CommunityBundle.Complete</c> puts such files on the release's
+        /// asset list. Null in a bundle built before these were recorded.
+        /// </summary>
+        [JsonPropertyName("download_url")]
+        public string? DownloadUrl { get; set; }
+        public long? Size { get; set; }
+        public string? Sha256 { get; set; }
+
+        /// <summary>
         /// Values the user has to supply before this file installs (a per-user API key, a server
         /// address), written into the package by <c>UserSettingsPatcher</c>. Null for the usual
         /// package that needs nothing (#791).
@@ -130,8 +195,9 @@ namespace Apps2Samsung.Models
 
         /// <summary>
         /// What the heads tell the user about the package (<c>flags</c> in the manifest): <c>root</c>
-        /// (confirmed before install), <c>self-updating</c> (a badge and a line on the app sheet) and
-        /// <c>closed-source</c> (a neutral badge; hidden while "Show closed-source apps" is off).
+        /// (confirmed before install), <c>self-updating</c> (a badge and a line on the app sheet),
+        /// <c>closed-source</c> (a neutral badge; hidden while "Show closed-source apps" is off) and
+        /// the pricing labels <c>paid</c> and <c>freemium</c> (a neutral badge each, #1223).
         /// Unknown values are ignored. Null for the usual package; written only when present, so the
         /// snapshot round-trips it as-is.
         /// </summary>
@@ -151,6 +217,14 @@ namespace Apps2Samsung.Models
         /// </summary>
         [JsonPropertyName("moved_to")]
         public MovedTo? MovedTo { get; set; }
+
+        /// <summary>
+        /// The beta version of this file (#1191), in the bundle as <c>&lt;file&gt;.beta</c>. Present when
+        /// the app's newest prerelease is newer than its stable release. Written only when present,
+        /// so the snapshot round-trips it as-is.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public CommunityCatalogBeta? Beta { get; set; }
 
         /// <summary>
         /// HTTPS URL of the app's 16:9 screenshot (<c>preview_image</c> in the manifest), copied onto
@@ -192,6 +266,21 @@ namespace Apps2Samsung.Models
         [JsonIgnore]
         public bool IsSelfUpdating => HasFlag("self-updating");
 
+        /// <summary>
+        /// The app stops working, or loses its main features, without payment; a free trial may come
+        /// first (<c>flags: ["paid"]</c>, #1223). A neutral badge.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsPaid => HasFlag("paid");
+
+        /// <summary>
+        /// The app keeps doing its main job for free; paying unlocks extras or raises limits
+        /// (<c>flags: ["freemium"]</c>, #1223). A neutral badge. Never together with <c>paid</c>;
+        /// an entry with neither is free and gets no badge.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsFreemium => HasFlag("freemium") && !IsPaid;
+
         private bool HasFlag(string flag) =>
             Flags?.Exists(f => string.Equals(f, flag, System.StringComparison.OrdinalIgnoreCase)) == true;
     }
@@ -203,6 +292,25 @@ namespace Apps2Samsung.Models
     /// value that lands in several places). The schema lives in tizen-community-packages
     /// (<c>packages.schema.json</c>); the catalog copies the block through as-is.
     /// </summary>
+    /// <summary>The beta of a bundle file (#1191): where it is, its hash, and what its own manifest says.</summary>
+    public sealed class CommunityCatalogBeta
+    {
+        public string File { get; set; } = "";
+        public string? Sha256 { get; set; }
+        public string? Version { get; set; }
+        [JsonPropertyName("app_id")]
+        public string? AppId { get; set; }
+        [JsonPropertyName("package_id")]
+        public string? PackageId { get; set; }
+        [JsonPropertyName("required_version")]
+        public string? RequiredVersion { get; set; }
+
+        /// <summary>Where the beta file is and its size, as <see cref="CommunityCatalogEntry.DownloadUrl"/>. Null in an older bundle.</summary>
+        [JsonPropertyName("download_url")]
+        public string? DownloadUrl { get; set; }
+        public long? Size { get; set; }
+    }
+
     public sealed class UserSettingsSpec
     {
         /// <summary>A page that explains where the values come from; shown as a link above the form.</summary>

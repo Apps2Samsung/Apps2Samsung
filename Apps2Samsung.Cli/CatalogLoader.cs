@@ -23,12 +23,16 @@ public sealed class CatalogLoader
     private readonly Func<IReadOnlyList<UserSource>> _userSources;
     private readonly Apps2Samsung.Catalog.Repositories.SignedRepositories _repositories;
     private readonly Action<string>? _warn;
+    private readonly Func<string, string> _localize;
 
     /// <param name="userSources">The sources the user added (stored plus --source), read on every load.</param>
     /// <param name="warn">Where a signed repository's trouble is said (#1018): a changed key, a failed check.</param>
-    public CatalogLoader(HttpClient http, string token, Func<IReadOnlyList<UserSource>>? userSources = null, Action<string>? warn = null)
+    /// <param name="localize">Looks up a text of the apps' own (en.json), for what the loader says itself.</param>
+    public CatalogLoader(HttpClient http, string token, Func<IReadOnlyList<UserSource>>? userSources = null, Action<string>? warn = null,
+        Func<string, string>? localize = null)
     {
         _warn = warn;
+        _localize = localize ?? (key => key);
         _repositories = new Apps2Samsung.Catalog.Repositories.SignedRepositories(http, Path.Combine(CliPaths.CliDir, "repositories"));
         _http = http;
         _token = token;
@@ -59,6 +63,7 @@ public sealed class CatalogLoader
         // Fetched alongside the providers; never fails, at worst there are no counts.
         var stats = _downloadStats.GetAsync(ct);
 
+        _releases.StartLoad();   // every load tries each host again (#1267)
         var tasks = providers.Select(async provider =>
         {
             var take = provider.Take > 1 && !allVersions ? 1 : provider.Take;
@@ -80,6 +85,7 @@ public sealed class CatalogLoader
                     AppCategories.Use(catalog);
                     CatalogPreviews.Use(catalog);
                     CatalogSchema.Use(catalog);
+                    Apps2Samsung.Plugins.StorePlugins.Use(catalog);
                 }
             }
             else
@@ -98,12 +104,15 @@ public sealed class CatalogLoader
                 entries.AddRange(fetched.Releases);
             }
             DownloadStatsService.Stamp(entries, provider, await stats);
-            return (Entries: entries, fetched.Ok);
+            return (Entries: entries, fetched.Ok, fetched.SavedAt);
         }).ToList();
 
         var results = await Task.WhenAll(tasks);
         var list = results.SelectMany(r => r.Entries).ToList();
         list.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+        // The copy saved on disk, because the catalog could not be reached: said once per load.
+        if (SavedCatalogCopy.Notice(SavedCatalogCopy.Oldest(results.Select(r => r.SavedAt)), _localize) is { } savedCopy)
+            _warn?.Invoke(savedCopy);
         return new Catalog(manifest, list, results.Count(r => !r.Ok), multiVersion, removed);
     }
 

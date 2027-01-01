@@ -28,6 +28,25 @@ namespace Apps2Samsung.Agent
         public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Id : Name;
     }
 
+    /// <summary>
+    /// Where one app lives and what it takes, as the platform tells the agent. Every part may be
+    /// missing: the platform answers each on its own and may refuse any of them.
+    /// </summary>
+    /// <param name="SharedUri">The app's shared folder (<c>getAppSharedURI</c>): its place on the TV or on a drive.</param>
+    /// <param name="TotalSize">The whole package in bytes, from the package manager.</param>
+    /// <param name="DataSize">The data the app wrote, in bytes.</param>
+    public sealed record DebugAgentAppDetails(
+        string Id,
+        string? IconPath,
+        string? SharedUri,
+        long? TotalSize,
+        long? DataSize,
+        string? Author)
+    {
+        /// <summary>The folder to show for the app: its shared folder, else where its icon sits.</summary>
+        public string? Place => (SharedUri ?? IconPath)?.Replace("file://", string.Empty);
+    }
+
     /// <summary>One running app, from <c>tizen.application.getAppsContext()</c>.</summary>
     public sealed record DebugAgentContext(string AppId, string ContextId);
 
@@ -49,6 +68,13 @@ namespace Apps2Samsung.Agent
     /// <summary>What one clear of the staging folder did, file by file.</summary>
     public sealed record DebugAgentStagingClearResult(
         IReadOnlyList<DebugAgentStagedFile> Deleted, IReadOnlyList<string> Failed, long FreedBytes);
+
+    /// <summary>
+    /// The app list of the TV's own app service (127.0.0.1:9013) under one type mask, as the agent
+    /// read it. <see cref="Error"/> is set when the request did not get an answer; then
+    /// <see cref="Status"/> is null and <see cref="Body"/> empty.
+    /// </summary>
+    public sealed record DebugAgentInstallerList(int Type, int? Status, string Body, string? Error);
 
     /// <summary>What the agent knows about the set it runs on.</summary>
     public sealed record DebugAgentPlatform(string Agent, string? Tizen, string? Model, string? Firmware, string UserAgent);
@@ -174,6 +200,18 @@ namespace Apps2Samsung.Agent
 
         /// <summary>Whether the agent on the TV can delete a single staged file, package or not.</summary>
         public bool SupportsStagedDelete => Version.TryParse(AgentVersion, out var onTv) && onTv >= StagedDeleteSince;
+
+        /// <summary>The first agent with <c>A2S.installerApps()</c>, the app list of the TV's own app service.</summary>
+        public static readonly Version InstallerProbeSince = new(0, 6, 0);
+
+        /// <summary>Whether the agent on the TV can read the app list of the TV's own app service.</summary>
+        public bool SupportsInstallerProbe => Version.TryParse(AgentVersion, out var onTv) && onTv >= InstallerProbeSince;
+
+        /// <summary>The first agent with <c>A2S.appDetails()</c>, an app's place and size.</summary>
+        public static readonly Version AppDetailsSince = new(0, 7, 0);
+
+        /// <summary>Whether the agent on the TV can say where an app lives and what it takes.</summary>
+        public bool SupportsAppDetails => Version.TryParse(AgentVersion, out var onTv) && onTv >= AppDetailsSince;
 
         /// <summary>
         /// True when the TV runs an agent older than the one this build embeds
@@ -450,6 +488,51 @@ namespace Apps2Samsung.Agent
                 // turn a platform quirk in getAppsContext() into a refused launch.
                 return new DebugAgentLaunchResult(DebugAgentLaunchState.LaunchedNoContext, "ContextListingFailed", ex.Message, Array.Empty<DebugAgentContext>());
             }
+        }
+
+        /// <summary>
+        /// Where <paramref name="appId"/> lives and what it takes. Null when the agent predates this
+        /// or the platform does not know the app. Read-only.
+        /// </summary>
+        public async Task<DebugAgentAppDetails?> AppDetailsAsync(string appId, CancellationToken ct = default)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(appId);
+            if (!SupportsAppDetails)
+                return null;
+            var node = await CallAsync($"A2S.appDetails({Js(appId)})", ct).ConfigureAwait(false);
+            if (node is null || node["error"] is not null)
+                return null;
+            var package = node["package"];
+            return new DebugAgentAppDetails(
+                Id: appId,
+                IconPath: NullIfBlank(Str(node["iconPath"])),
+                SharedUri: NullIfBlank(Str(node["sharedUri"])),
+                TotalSize: Long(package?["totalSize"]),
+                DataSize: Long(package?["dataSize"]),
+                Author: NullIfBlank(Str(package?["author"])));
+        }
+
+        // A size as the platform gave it: a number, or nothing when the part was refused.
+        private static long? Long(JsonNode? node) =>
+            node is JsonValue v && v.TryGetValue<double>(out var number) && number >= 0 ? (long)number : null;
+
+        /// <summary>
+        /// The app list of the TV's own app service on 127.0.0.1:9013 under one type mask
+        /// (65535 is every type). Read-only: the agent asks for the list and nothing else.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">The agent predates this.</exception>
+        public async Task<DebugAgentInstallerList> InstallerAppsAsync(int type, CancellationToken ct = default)
+        {
+            if (!SupportsInstallerProbe)
+                throw new InvalidOperationException(
+                    $"The debug agent on the TV is v{AgentVersion}; reading the TV's installer needs v{InstallerProbeSince} or later.");
+            var node = await CallAsync($"A2S.installerApps({type.ToString(System.Globalization.CultureInfo.InvariantCulture)})", ct).ConfigureAwait(false);
+            var error = node?["error"];
+            if (node is null || error is not null)
+                return new DebugAgentInstallerList(type, null, string.Empty,
+                    error is null ? "no answer" : $"{Str(error["name"]) ?? "Error"}: {Str(error["message"]) ?? error.ToJsonString()}");
+            int? status = node["status"] is JsonValue v && v.TryGetValue<int>(out var code) ? code : null;
+            return new DebugAgentInstallerList(type, status, Str(node["body"]) ?? string.Empty, null);
         }
 
         /// <summary>

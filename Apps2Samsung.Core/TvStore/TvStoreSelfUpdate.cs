@@ -134,9 +134,18 @@ namespace Apps2Samsung.TvStore
         }
 
         /// <summary>The English failure for a TV-Store that did not come back, for the heads without a catalog of their own.</summary>
-        public static string NotBackMessage(TvStoreRestart restart) =>
-            $"TV-Store did not come back after the update{(restart.Version is null ? "" : $" (the TV still lists version {restart.Version})")}. " +
-            "Open TV-Store on the TV: if it is there, turn on \"Connect from Apps2Samsung\" in its Settings; if it is not, install it again.";
+        /// <remarks>
+        /// A version the TV still lists means TV-Store is there and the update did not land. The TV
+        /// said nothing, the relay went down with TV-Store, and a full TV is what does this most
+        /// (TV-Store#195): that is said, not the advice for a TV-Store that is gone.
+        /// </remarks>
+        public static string NotBackMessage(TvStoreRestart restart) => restart.Version is { } listed
+            ? string.Format(NotUpdatedText, listed)
+            : "TV-Store did not come back after the update. " +
+              "Open TV-Store on the TV: if it is there, turn on \"Connect from Apps2Samsung\" in its Settings; if it is not, install it again.";
+
+        /// <summary>The English of en.json's statusTvStoreNotUpdated.</summary>
+        public const string NotUpdatedText = "TV-Store was not updated: the TV still lists version {0}. The TV gave no reason, because it closes TV-Store during the update. A TV that is out of storage does this: free space on the TV (remove an app, or Settings > Support > Device Care > Manage Storage) and update again.";
 
         /// <summary>The install output a self-update ends in, in place of the <c>install completed</c> the relay could not deliver.</summary>
         public static string CompletedOutput(TvStoreRestart restart) =>

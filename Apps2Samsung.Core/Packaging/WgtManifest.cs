@@ -26,9 +26,10 @@ namespace Apps2Samsung.Packaging
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         /// <summary>
-        /// Reads the package's declared minimum Tizen version (<c>required_version</c>) from its
-        /// <c>config.xml</c>. Returns null if the file is missing, has no <c>config.xml</c>, or declares
-        /// no required version.
+        /// Reads the package's declared minimum Tizen version: <c>required_version</c> in the
+        /// <c>config.xml</c> of a web package, <c>api-version</c> in the <c>tizen-manifest.xml</c> of
+        /// a native one (written as major.minor, so a bare "8" reads as "8.0"). Returns null if the
+        /// file is missing, has neither manifest, or declares no version.
         /// </summary>
         public static async Task<string?> ReadRequiredVersionAsync(string wgtPath)
         {
@@ -41,7 +42,13 @@ namespace Apps2Samsung.Packaging
                 using var archive = new ZipArchive(fs, ZipArchiveMode.Read);
                 var configEntry = archive.GetEntry("config.xml");
                 if (configEntry is null)
-                    return null;
+                {
+                    var nativeEntry = archive.GetEntry("tizen-manifest.xml");
+                    if (nativeEntry is null)
+                        return null;
+                    using var nativeReader = new StreamReader(nativeEntry.Open(), Encoding.UTF8);
+                    return NormalizeApiVersion(ParseNativeManifest(await nativeReader.ReadToEndAsync()).RequiredVersion);
+                }
 
                 using var reader = new StreamReader(configEntry.Open(), Encoding.UTF8);
                 var configContent = await reader.ReadToEndAsync();
@@ -66,6 +73,29 @@ namespace Apps2Samsung.Packaging
         {
             var config = await ReadConfigAsync(wgtPath);
             return config is null ? (null, null) : ParseIds(config);
+        }
+
+        /// <summary>
+        /// The application id and package id an install works with: from <c>config.xml</c> for a web
+        /// package, from <c>tizen-manifest.xml</c> for a native one (#1262). <see cref="ReadIdsAsync"/>
+        /// stays web-only on purpose: the package id rename (#839, #1028) goes by it, and a native
+        /// package is never renamed. Nulls for anything unreadable.
+        /// </summary>
+        public static async Task<(string? ApplicationId, string? PackageId)> ReadInstallIdsAsync(string packagePath)
+        {
+            var info = await ReadPackageInfoAsync(packagePath);
+            return (info.ApplicationId, info.PackageId);
+        }
+
+        /// <summary>A native <c>api-version</c> as major.minor: "8" becomes "8.0", anything else is kept.</summary>
+        internal static string? NormalizeApiVersion(string? apiVersion)
+        {
+            if (string.IsNullOrWhiteSpace(apiVersion))
+                return null;
+            var trimmed = apiVersion.Trim();
+            return int.TryParse(trimmed, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out _)
+                ? trimmed + ".0"
+                : trimmed;
         }
 
         /// <summary>The package id (the <c>package</c> attribute) of any app's package.</summary>

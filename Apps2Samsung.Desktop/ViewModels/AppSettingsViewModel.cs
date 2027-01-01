@@ -178,6 +178,12 @@ namespace Apps2Samsung.ViewModels
         private bool showRootApps;
         public event Action? ShowRootAppsChanged;
 
+        // The catalog ⋯ > Show beta versions (#1191): off by default, no confirmation (the sheet says what a beta is).
+        // Fires ShowBetaVersionsChanged for the main window to rebuild its rows.
+        [ObservableProperty]
+        private bool showBetaVersions;
+        public event Action? ShowBetaVersionsChanged;
+
         // The catalog ⋯ > Show closed-source apps (#1016): on by default, no confirmation.
         // Fires ShowClosedSourceAppsChanged for the main window to refilter the catalog.
         [ObservableProperty]
@@ -190,6 +196,10 @@ namespace Apps2Samsung.ViewModels
         [ObservableProperty]
         private bool skipDevModeChecks;
         public event Action? SkipDevModeChecksChanged;
+
+        // Settings > Advanced > Install apps on the TV's USB drive (#1275), an experiment.
+        [ObservableProperty]
+        private bool installToUsb;
 
         /// <summary>
         /// Settings > Installing > Your sources, and the catalog ⋯ > Add a source: the repositories,
@@ -255,6 +265,7 @@ namespace Apps2Samsung.ViewModels
         public string LblIncludeBetaUpdates => _localizationService.GetString("lblIncludeBetaUpdates");
         public string LblShowAdultApps => _localizationService.GetString("lblShowAdultApps");
         public string LblShowRootApps => _localizationService.GetString("lblShowRootApps");
+        public string LblShowBetaVersions => _localizationService.GetString("lblShowBetaVersions");
         public string LblShowClosedSourceApps => _localizationService.GetString("lblShowClosedSourceApps");
         public string LblUserSources => _localizationService.GetString("lblUserSources");
         public string LblAddSource => _localizationService.GetString("lblAddSource");
@@ -268,6 +279,8 @@ namespace Apps2Samsung.ViewModels
         public string LblManualDuidsHint => _localizationService.GetString("lblManualDuidsHint");
         public string LblSkipDevModeChecks => _localizationService.GetString("lblSkipDevModeChecks");
         public string LblSkipDevModeChecksHint => _localizationService.GetString("hintSkipDevModeChecks");
+        public string LblInstallToUsb => _localizationService.GetString("lblInstallToUsb");
+        public string LblInstallToUsbHint => _localizationService.GetString("hintInstallToUsb");
         public string LblOpenLogsFolder => _localizationService.GetString("lblOpenLogsFolder");
 
         public AppSettingsViewModel(
@@ -339,6 +352,7 @@ namespace Apps2Samsung.ViewModels
             OnPropertyChanged(nameof(LblCertificateLevel));
             RefreshCertificateStatus();
             OnPropertyChanged(nameof(LblLocalIP));
+            _ = LoadNetworkInterfacesAsync();   // the "Automatic" entry is a text
             OnPropertyChanged(nameof(LblTryOverwrite));
             OnPropertyChanged(nameof(LblLaunchOnInstall));
             OnPropertyChanged(nameof(LblRememberIp));
@@ -347,6 +361,7 @@ namespace Apps2Samsung.ViewModels
             OnPropertyChanged(nameof(LblIncludeBetaUpdates));
             OnPropertyChanged(nameof(LblShowAdultApps));
             OnPropertyChanged(nameof(LblShowRootApps));
+            OnPropertyChanged(nameof(LblShowBetaVersions));
             OnPropertyChanged(nameof(LblShowClosedSourceApps));
             OnPropertyChanged(nameof(LblUserSources));
             OnPropertyChanged(nameof(LblAddSource));
@@ -361,6 +376,8 @@ namespace Apps2Samsung.ViewModels
             OnPropertyChanged(nameof(LblManualDuidsHint));
             OnPropertyChanged(nameof(LblSkipDevModeChecks));
             OnPropertyChanged(nameof(LblSkipDevModeChecksHint));
+            OnPropertyChanged(nameof(LblInstallToUsb));
+            OnPropertyChanged(nameof(LblInstallToUsbHint));
             OnPropertyChanged(nameof(LblOpenLogsFolder));
         }
 
@@ -380,19 +397,37 @@ namespace Apps2Samsung.ViewModels
             RefreshCertificateStatus();
             IncludeBetaUpdates = AppSettings.Default.IncludeBetaUpdates;
             RtlReading = AppSettings.Default.RTLReading;
-            LocalIP = AppSettings.Default.LocalIp ?? string.Empty;
+            LocalIP = AppSettings.Default.PickedLocalIp;
             TryOverwrite = AppSettings.Default.TryOverwrite;
             OpenAfterInstall = AppSettings.Default.OpenAfterInstall;
             KeepWGTFile = AppSettings.Default.KeepWGTFile;
             ShowAdultApps = AppSettings.Default.ShowAdultApps;
             ShowRootApps = AppSettings.Default.ShowRootApps;
+            ShowBetaVersions = AppSettings.Default.ShowBetaVersions;
             ShowClosedSourceApps = AppSettings.Default.ShowClosedSourceApps;
             LoadOwnSources();
             DarkMode = AppSettings.Default.DarkMode;
             GitHubToken = AppSettings.Default.GitHubToken ?? string.Empty;
             ManualDuids = AppSettings.Default.ManualDuids ?? string.Empty;
             SkipDevModeChecks = AppSettings.Default.SkipDevModeChecks;
+            InstallToUsb = AppSettings.Default.InstallToUsb;
         }
+
+        /// <summary>The line under the network card choice: this PC's address for the selected TV.</summary>
+        [ObservableProperty]
+        private string localIpHint = string.Empty;
+
+        [ObservableProperty]
+        private bool localIpHintWarn;
+
+        /// <summary>Raised when the list of cards was read again or the user picked an entry: the
+        /// main window then works out this PC's address for the selected TV and the line above.</summary>
+        public event Action? NetworkCardChoiceChanged;
+
+        /// <summary>The name of the card an address is on, empty when it is on none of the listed ones.</summary>
+        public string CardNameOf(string? address) =>
+            string.IsNullOrEmpty(address) ? string.Empty
+                : NetworkInterfaces.FirstOrDefault(i => i.IpAddress == address)?.Name ?? string.Empty;
 
         // True while LoadNetworkInterfacesAsync restores the selection: a programmatic pick must
         // not overwrite the card the user chose (see OnSelectedNetworkInterfaceChanged).
@@ -414,47 +449,58 @@ namespace Apps2Samsung.ViewModels
 
                 await Dispatcher.UIThread.InvokeAsync(() =>
                 {
+                    // From here on: emptying and refilling the list moves the selection, and none of
+                    // that is a pick by the user.
+                    _restoringNetworkInterfaces = true;
+                    try
+                    {
                     NetworkInterfaces.Clear();
 
                     foreach (var ni in interfaces)
                         NetworkInterfaces.Add(ni);
 
-                    // Restore previous selection: match by name first (stable across DHCP changes),
-                    // fall back to IP match, then default to first interface
-                    var savedName = AppSettings.Default.SavedNetworkInterfaceName;
-                    var savedIp = AppSettings.Default.LocalIp;
-                    var restored =
-                        (!string.IsNullOrEmpty(savedName)
-                            ? NetworkInterfaces.FirstOrDefault(i => i.Name == savedName)
-                            : null)
-                        ?? (!string.IsNullOrEmpty(savedIp)
-                            ? NetworkInterfaces.FirstOrDefault(i => i.IpAddress == savedIp)
-                            : null)
-                        ?? NetworkInterfaces.FirstOrDefault();
+                    // The first entry is "Automatic": the address this machine reaches each TV from.
+                    var automatic = new NetworkInterfaceOption { Label = _localizationService.GetString("lblNetworkCardAutomatic") };
+                    NetworkInterfaces.Insert(0, automatic);
 
-                    _restoringNetworkInterfaces = true;
-                    try
+                    var choice = Apps2Samsung.Services.NetworkCardChoice.Resolve(
+                        AppSettings.Default.LocalIpPicked, AppSettings.Default.SavedNetworkInterfaceName, interfaces);
+                    if (AppSettings.Default.LocalIpPicked != choice.Picked)
                     {
-                        SelectedNetworkInterface = restored;
-                        // Same card, new address (DHCP, or the card came back after a wake): the
-                        // setter above does not fire for an equal selection, so push the IP through.
-                        if (restored is not null && AppSettings.Default.LocalIp != restored.IpAddress)
+                        // A settings file from before the choice existed, now that its card can be read.
+                        AppSettings.Default.LocalIpPicked = choice.Picked;
+                        if (choice.Picked == false)
+                            AppSettings.Default.SavedNetworkInterfaceName = "";
+                        AppSettings.Default.Save();
+                    }
+
+                    var shown = automatic;
+                    if (choice.Picked == true)
+                    {
+                        shown = choice.Card is null ? null : NetworkInterfaces.FirstOrDefault(i => ReferenceEquals(i, choice.Card));
+                        if (shown is null)
                         {
-                            LocalIP = restored.IpAddress;
-                            AppSettings.Default.LocalIp = restored.IpAddress;
+                            // The picked card is gone (unplugged, Wi-Fi off). It stays the choice and wins
+                            // again when it is back; until then every TV gets the automatic address.
+                            shown = new NetworkInterfaceOption
+                            {
+                                Name = AppSettings.Default.SavedNetworkInterfaceName,
+                                Label = string.Format(_localizationService.GetString("lblNetworkCardGone"), AppSettings.Default.SavedNetworkInterfaceName),
+                            };
+                            NetworkInterfaces.Add(shown);
                         }
-                        // No card at all (offline): forget the stale address rather than keep
-                        // comparing the TV against an interface that is gone.
-                        if (restored is null)
-                        {
-                            LocalIP = string.Empty;
-                            AppSettings.Default.LocalIp = string.Empty;
-                        }
+                    }
+
+                    // Before LocalIP below, which raises the change the TV card listens to.
+                    AppSettings.Default.PickedLocalIp = choice.Address;
+                    SelectedNetworkInterface = shown;
+                    LocalIP = choice.Address;
                     }
                     finally
                     {
                         _restoringNetworkInterfaces = false;
                     }
+                    NetworkCardChoiceChanged?.Invoke();
                 });
             }
             catch (Exception ex)
@@ -747,6 +793,40 @@ namespace Apps2Samsung.ViewModels
 
         private bool CanGetTvStoreLog() => !IsGettingTvStoreLog;
 
+        [ObservableProperty]
+        private string connectionStatus = string.Empty;
+
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(CheckConnectionCommand))]
+        private bool isCheckingConnection;
+
+        /// <summary>
+        /// Backup and diagnostics > Check connection: whether apps2samsung.com and GitHub answer from
+        /// this PC over IPv4 and over IPv6, one line per address and a verdict.
+        /// </summary>
+        [RelayCommand(CanExecute = nameof(CanCheckConnection))]
+        private async Task CheckConnection()
+        {
+            IsCheckingConnection = true;
+            ConnectionStatus = "statusCheckingConnection".Localized();
+            try
+            {
+                var results = await Apps2Samsung.Network.ConnectionCheck.RunAsync();
+                ConnectionStatus = string.Join(Environment.NewLine, Apps2Samsung.Network.ConnectionCheck.Report(results, key => key.Localized()));
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"[connection] the check failed: {ex}");
+                ConnectionStatus = ex.Message;
+            }
+            finally
+            {
+                IsCheckingConnection = false;
+            }
+        }
+
+        private bool CanCheckConnection() => !IsCheckingConnection;
+
         // A folder in the file manager, a file in its default app.
         private static void OpenWithShell(string path)
         {
@@ -769,17 +849,21 @@ namespace Apps2Samsung.ViewModels
 
         partial void OnSelectedNetworkInterfaceChanged(NetworkInterfaceOption? value)
         {
-            if (value == null)
+            // While the list is being restored the load sets everything itself; only a pick by the
+            // user changes the choice.
+            if (value == null || _restoringNetworkInterfaces)
+                return;
+            // The entry of a picked card that is gone has a name and no address: nothing to change.
+            if (value.Name.Length > 0 && value.IpAddress.Length == 0)
                 return;
 
-            LocalIP = value.IpAddress;
-            AppSettings.Default.LocalIp = value.IpAddress;
-            // Remember the card only when the user picked it (or nothing was remembered yet). A
-            // restore that fell through to "first card" because the chosen one is momentarily down
-            // must not replace the choice: when the Wi-Fi comes back it has to win again.
-            if (!_restoringNetworkInterfaces || string.IsNullOrEmpty(AppSettings.Default.SavedNetworkInterfaceName))
-                AppSettings.Default.SavedNetworkInterfaceName = value.Name;
+            var automatic = value.Name.Length == 0;
+            AppSettings.Default.LocalIpPicked = !automatic;
+            AppSettings.Default.SavedNetworkInterfaceName = value.Name;
+            AppSettings.Default.PickedLocalIp = value.IpAddress;
             AppSettings.Default.Save();
+            LocalIP = value.IpAddress;
+            NetworkCardChoiceChanged?.Invoke();
         }
 
         partial void OnSelectedLanguageChanged(LanguageOption? value)
@@ -811,12 +895,6 @@ namespace Apps2Samsung.ViewModels
 
             SelectedCertificateObject = AvailableCertificates.FirstOrDefault(c => c.Name == value);
             AppSettings.Default.ChosenCertificates = SelectedCertificateObject;
-        }
-
-        partial void OnLocalIPChanged(string value)
-        {
-            AppSettings.Default.LocalIp = value;
-            AppSettings.Default.Save();
         }
 
         partial void OnTryOverwriteChanged(bool value)
@@ -863,6 +941,15 @@ namespace Apps2Samsung.ViewModels
             AppSettings.Default.ShowAdultApps = false;
             AppSettings.Default.Save();
             ShowAdultAppsChanged?.Invoke();
+        }
+
+        partial void OnShowBetaVersionsChanged(bool value)
+        {
+            if (value == AppSettings.Default.ShowBetaVersions)
+                return;
+            AppSettings.Default.ShowBetaVersions = value;
+            AppSettings.Default.Save();
+            ShowBetaVersionsChanged?.Invoke();
         }
 
         partial void OnShowRootAppsChanged(bool value)
@@ -923,6 +1010,16 @@ namespace Apps2Samsung.ViewModels
             SaveOwnSources(sources);
         }
 
+        /// <summary>Set by the main window: asks for a pull request and puts its build ready to install (#1192).</summary>
+        public Func<Task>? InstallFromPullRequestHandler { get; set; }
+
+        [RelayCommand]
+        private async Task InstallFromPullRequestAsync()
+        {
+            if (InstallFromPullRequestHandler is { } handler)
+                await handler();
+        }
+
         /// <summary>A source link (#1066): the Add a source form, filled in with it; stored only when the user adds it.</summary>
         public async Task AddUserSourceFromLinkAsync(string url)
         {
@@ -962,7 +1059,8 @@ namespace Apps2Samsung.ViewModels
                 _localizationService.GetString("lblRemoveSourceTitle"),
                 string.Format(_localizationService.GetString("lblRemoveSourceBody"), row.Name),
                 _localizationService.GetString("lblRemove"),
-                _localizationService.GetString("lblCancel"));
+                _localizationService.GetString("lblCancel"),
+                destructive: true);
             if (!ok)
                 return;
             var sources = Apps2Samsung.Catalog.UserSources.Parse(AppSettings.Default.UserSourcesJson);
@@ -1018,6 +1116,14 @@ namespace Apps2Samsung.ViewModels
         partial void OnDarkModeChanged(bool value)
         {
             _themeService.SetTheme(value);
+        }
+
+        partial void OnInstallToUsbChanged(bool value)
+        {
+            if (value == AppSettings.Default.InstallToUsb)
+                return;
+            AppSettings.Default.InstallToUsb = value;
+            AppSettings.Default.Save();
         }
 
         partial void OnSkipDevModeChecksChanged(bool value)

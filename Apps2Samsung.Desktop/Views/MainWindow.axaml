@@ -10,8 +10,8 @@
 		xmlns:helpers="clr-namespace:Apps2Samsung.Helpers.Converters"
 		xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
 		xmlns:controls="clr-namespace:Apps2Samsung.Views.Controls"
-        Width="820" Height="740"
-        MinWidth="720" MinHeight="600"
+        Width="960" Height="740"
+        MinWidth="780" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BgBrush}"
         Title="Apps2Samsung">
@@ -31,7 +31,11 @@
 		<StyleInclude Source="avares://Apps2Samsung/Styles/Sections.axaml"/>
 	</Window.Styles>
 
-	<Grid ColumnDefinitions="188,*">
+	<!-- The sidebar is 232 px (#1123): at 188 the TV name got 104 px and labels such as
+	     "На этом телевизоре" were cut. Its divider can be dragged (#1334; PaneDivider sets the limits),
+	     a section's name wraps to a second line, and what still does not fit is trimmed and has its
+	     full text as a tooltip. -->
+	<Grid x:Name="PaneGrid" ColumnDefinitions="232,Auto,*">
 		<!-- Sidebar (#755, option C): the TV in use on top (its name and status; with more than one
 		     TV found it gets a ▾ and opens the TV picker), the four sections, and the version, licence and theme switch at the foot. -->
 		<Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
@@ -39,7 +43,8 @@
 			<DockPanel>
 				<StackPanel DockPanel.Dock="Top" Spacing="4">
 					<Button Classes="settingsrow" Background="{DynamicResource FillBrush}" CornerRadius="10" Padding="10,8" Margin="0,0,0,12"
-					        Command="{Binding ChangeTvCommand}" IsHitTestVisible="{Binding CanSwitchTv}">
+					        Command="{Binding ChangeTvCommand}" IsHitTestVisible="{Binding CanSwitchTv}"
+					        ToolTip.Tip="{Binding TvCard.Name}">
 						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
 							<Border Classes="icontile" Width="30" Height="30" CornerRadius="8" Background="{DynamicResource AccentBrush}">
 								<Viewbox Width="17" Height="15">
@@ -49,57 +54,66 @@
 								</Viewbox>
 							</Border>
 							<StackPanel Grid.Column="1" VerticalAlignment="Center">
-								<StackPanel Orientation="Horizontal" Spacing="5">
-									<TextBlock Text="{Binding TvCard.Name}" FontSize="14" FontWeight="Bold" MaxWidth="104"
+								<Grid ColumnDefinitions="*,Auto" ColumnSpacing="5">
+									<TextBlock Text="{Binding TvCard.Name}" FontSize="14" FontWeight="Bold"
 									           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource InkBrush}"/>
-									<PathIcon Width="10" Height="7" Data="M1,1.5 L5,5.5 L9,1.5" Foreground="{DynamicResource AccentBrush}"
+									<PathIcon Grid.Column="1" Width="10" Height="7" Data="M1,1.5 L5,5.5 L9,1.5" Foreground="{DynamicResource AccentBrush}"
 									          VerticalAlignment="Center" IsVisible="{Binding CanSwitchTv}"/>
-								</StackPanel>
-								<StackPanel Orientation="Horizontal" Spacing="5">
+								</Grid>
+								<Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
 									<Ellipse Width="7" Height="7" Fill="{Binding TvLedBrush}" VerticalAlignment="Center"/>
-									<TextBlock Text="{Binding TvCard.Message}" FontSize="12" MaxWidth="110" TextTrimming="CharacterEllipsis"
+									<TextBlock Grid.Column="1" Text="{Binding TvCard.Message}" FontSize="12" TextTrimming="CharacterEllipsis"
 									           Foreground="{DynamicResource MutedBrush}" ToolTip.Tip="{Binding TvCard.Message}"/>
-								</StackPanel>
+								</Grid>
 							</StackPanel>
 						</Grid>
 					</Button>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsInstallSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="Install">
-						<StackPanel Orientation="Horizontal" Spacing="10">
-							<fa:SymbolIcon Symbol="Download"/><TextBlock Text="{Binding LblInstall}"/>
-						</StackPanel>
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+							<fa:SymbolIcon Symbol="Download"/><TextBlock Grid.Column="1" Text="{Binding LblInstall}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblInstall}"/>
+						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsOnTheTvSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="OnTheTv">
-						<StackPanel Orientation="Horizontal" Spacing="10">
-							<fa:SymbolIcon Symbol="ViewAll"/><TextBlock Text="{Binding LblOnTheTv}"/>
-						</StackPanel>
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+							<fa:SymbolIcon Symbol="ViewAll"/><TextBlock Grid.Column="1" Text="{Binding LblOnTheTv}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblOnTheTv}"/>
+						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsTvStoreSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="TvStore">
-						<StackPanel Orientation="Horizontal" Spacing="10">
-							<fa:SymbolIcon Symbol="Shop"/><TextBlock Text="{Binding LblTvStoreTab}"/>
-						</StackPanel>
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+							<fa:SymbolIcon Symbol="Shop"/><TextBlock Grid.Column="1" Text="{Binding LblTvStoreTab}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblTvStoreTab}"/>
+						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsRemoteSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="Remote">
-						<StackPanel Orientation="Horizontal" Spacing="10">
-							<fa:SymbolIcon Symbol="Play"/><TextBlock Text="{Binding LblRemoteTab}"/>
-						</StackPanel>
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+							<!-- a remote control, the phone's tab icon (#1129); "Play" read as a media player -->
+							<Viewbox Width="18" Height="18">
+								<Canvas Width="24" Height="24">
+									<Path Stroke="{Binding $self.(TextElement.Foreground)}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round"
+									      Data="M12,2 A5,5 0 0 1 17,7 V17 A5,5 0 0 1 7,17 V7 A5,5 0 0 1 12,2 Z M10,8 A2,2 0 1 0 14,8 A2,2 0 1 0 10,8 M10,14 H14 M10,17 H14"/>
+								</Canvas>
+							</Viewbox>
+							<TextBlock Grid.Column="1" Text="{Binding LblRemoteTab}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblRemoteTab}"/>
+						</Grid>
 					</ToggleButton>
 					<ToggleButton Classes="nav" IsChecked="{Binding IsSettingsSection, Mode=OneWay}"
 					              Command="{Binding ShowSectionCommand}" CommandParameter="Settings">
-						<StackPanel Orientation="Horizontal" Spacing="10">
-							<fa:SymbolIcon Symbol="Settings"/><TextBlock Text="{Binding LblSettingsTab}"/>
-						</StackPanel>
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+							<fa:SymbolIcon Symbol="Settings"/><TextBlock Grid.Column="1" Text="{Binding LblSettingsTab}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding LblSettingsTab}"/>
+						</Grid>
 					</ToggleButton>
 				</StackPanel>
 				<Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" ColumnSpacing="4" Margin="8,0,0,0">
 					<StackPanel VerticalAlignment="Center" ToolTip.Tip="{Binding FooterText}">
 						<TextBlock Text="{Binding VersionText}" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}"/>
+						<TextBlock Text="{Binding BuildText}" IsVisible="{Binding HasBuildText}" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}"/>
 						<controls:LicenseFooter/>
 					</StackPanel>
-					<ToggleButton Grid.Column="1" Classes="nav" Padding="8" VerticalAlignment="Center" IsChecked="{Binding DarkMode}">
+					<ToggleButton Grid.Column="1" Classes="nav" Padding="8" VerticalAlignment="Center" IsChecked="{Binding DarkMode}"
+					              ToolTip.Tip="{l:Localize lblSwitchTheme}" AutomationProperties.Name="{l:Localize lblSwitchTheme}">
 						<Panel>
 							<TextBlock Text="&#x2600;" FontSize="16" IsVisible="{Binding DarkMode}"/>
 							<TextBlock Text="&#x1F319;" FontSize="14" IsVisible="{Binding !DarkMode}"/>
@@ -110,13 +124,15 @@
 			</DockPanel>
 		</Border>
 
+		<GridSplitter x:Name="SidebarDivider" Grid.Column="1" Classes="panedivider"/>
+
 		<!-- Content: one section at a time, each with its toolbar on top -->
-		<Panel Grid.Column="1">
+		<Panel Grid.Column="2">
 
 			<!-- Install -->
 			<DockPanel IsVisible="{Binding IsInstallSection}">
 				<Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="20,16,20,0">
-					<TextBox Classes="search tool" Text="{Binding SearchText, Mode=TwoWay}" Watermark="{Binding LblSearchApps}"/>
+					<TextBox x:Name="SearchBox" Classes="search tool" Text="{Binding SearchText, Mode=TwoWay}" Watermark="{Binding LblSearchApps}"/>
 					<Button Grid.Column="1" Classes="tool" Content="{l:Localize lblInstallAFile}" ToolTip.Tip="{Binding CustomFileSubline}"
 					        Command="{Binding InstallOwnFileCommand}"/>
 					<Button Grid.Column="2" Classes="tool square" Content="⋯" FontSize="18" ToolTip.Tip="{l:Localize lblMore}">
@@ -124,6 +140,7 @@
 							<MenuFlyout Placement="BottomEdgeAlignedRight">
 								<MenuItem Header="{l:Localize lblChangeTv}" Command="{Binding ChangeTvCommand}" IsVisible="{Binding CanSwitchTv}"/>
 								<MenuItem Header="{l:Localize lblRescanForTvs}" Command="{Binding RefreshDevicesCommand}"/>
+								<MenuItem Header="{l:Localize lblRefreshCatalog}" Command="{Binding RefreshCatalogCommand}"/>
 								<MenuItem Header="{l:Localize lblAddTvByIp}" Command="{Binding AddTvByIpCommand}"/>
 								<MenuItem Header="{l:Localize lblTvInformation}" Command="{Binding ShowDeviceInfoCommand}"/>
 								<MenuItem Header="{l:Localize lblToolbox}" Command="{Binding ShowTvToolboxCommand}"/>
@@ -136,6 +153,9 @@
 								<MenuItem Header="{Binding Settings.Application.LblShowRootApps}" ToggleType="CheckBox"
 								          IsChecked="{Binding Settings.Application.ShowRootApps, Mode=TwoWay}"
 								          ToolTip.Tip="{l:Localize hintShowRootApps}"/>
+								<MenuItem Header="{Binding Settings.Application.LblShowBetaVersions}" ToggleType="CheckBox"
+								          IsChecked="{Binding Settings.Application.ShowBetaVersions, Mode=TwoWay}"
+								          ToolTip.Tip="{l:Localize hintShowBetaVersions}"/>
 								<MenuItem Header="{Binding Settings.Application.LblShowClosedSourceApps}" ToggleType="CheckBox"
 								          IsChecked="{Binding Settings.Application.ShowClosedSourceApps, Mode=TwoWay}"
 								          ToolTip.Tip="{l:Localize hintShowClosedSourceApps}"/>
@@ -147,8 +167,36 @@
 						</Button.Flyout>
 					</Button>
 				</Grid>
-				<ScrollViewer>
+				<ScrollViewer x:Name="InstallScroll">
 					<StackPanel Spacing="14" Margin="20,14,20,20">
+						<!-- A category's page ("Show all"): "Show less" back to the groups, what it lists, the order. -->
+						<Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="14" IsVisible="{Binding IsCategoryOpen}">
+							<Button Classes="tool" Command="{Binding CloseCategoryCommand}">
+								<StackPanel Orientation="Horizontal" Spacing="8">
+									<PathIcon Width="8" Height="13" VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}" Data="M7,1 L1,6.5 L7,12"/>
+									<TextBlock Text="{Binding LblCloseCategory}" VerticalAlignment="Center"/>
+								</StackPanel>
+							</Button>
+							<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+								<TextBlock Text="{Binding OpenCategoryTitle}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource InkBrush}"/>
+								<TextBlock Text="{Binding OpenCategoryCount}" FontSize="15" VerticalAlignment="Bottom" Margin="0,0,0,3" Foreground="{DynamicResource MutedBrush}"/>
+							</StackPanel>
+							<Button Grid.Column="3" Classes="tool" Content="{Binding CategorySortHeader}">
+								<Button.Flyout>
+									<MenuFlyout Placement="BottomEdgeAlignedRight">
+										<MenuItem Header="{l:Localize lblSortName}" ToggleType="Radio" GroupName="categoryOrder"
+										          IsChecked="{Binding IsCategorySortName, Mode=OneWay}"
+										          Command="{Binding SortCategoryCommand}" CommandParameter="Name"/>
+										<MenuItem Header="{l:Localize lblMostDownloaded}" ToggleType="Radio" GroupName="categoryOrder"
+										          IsChecked="{Binding IsCategorySortDownloads, Mode=OneWay}"
+										          Command="{Binding SortCategoryCommand}" CommandParameter="Downloads"/>
+										<MenuItem Header="{l:Localize lblRecentlyAdded}" ToggleType="Radio" GroupName="categoryOrder"
+										          IsChecked="{Binding IsCategorySortNewest, Mode=OneWay}"
+										          Command="{Binding SortCategoryCommand}" CommandParameter="Newest"/>
+									</MenuFlyout>
+								</Button.Flyout>
+							</Button>
+						</Grid>
 						<!-- VPN / tunnel adapter warning -->
 						<Border Background="{DynamicResource WarnSoftBrush}" CornerRadius="6" Padding="12,10"
 						        BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1"
@@ -159,10 +207,25 @@
 							</Grid>
 						</Border>
 
+						<!-- The catalog could not be reached (#1267): what is shown instead, and "Try again". -->
+						<Border Background="{DynamicResource WarnSoftBrush}" CornerRadius="12" Padding="16,12"
+						        IsVisible="{Binding HasCatalogNotice}">
+							<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+								<Ellipse Width="10" Height="10" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center"/>
+								<StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+									<TextBlock Text="{l:Localize lblCatalogNotReached}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap"/>
+									<TextBlock Text="{Binding CatalogNotice}" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+								</StackPanel>
+								<Button Grid.Column="2" Classes="primary" CornerRadius="10" Padding="18,10" VerticalAlignment="Center"
+								        Content="{l:Localize lblTryAgain}" Command="{Binding RefreshCatalogCommand}"/>
+							</Grid>
+						</Border>
+
 						<!-- The TV: name, model + IP, an LED with the status line and the install bar (#755).
 						     Its actions live in the toolbar's ⋯ and the sidebar's TV picker. A TV that isn't
 						     ready yet: clicking the card opens the Developer Mode guide. -->
-						<controls:TvCard State="{Binding TvCard}" Command="{Binding OpenTvGuideCommand}" RouteLabel="{Binding TvCardRouteText}">
+						<controls:TvCard State="{Binding TvCard}" Command="{Binding OpenTvGuideCommand}" RouteLabel="{Binding TvCardRouteText}"
+						                 IsVisible="{Binding !IsCategoryOpen}">
 							<controls:TvCard.Actions>
 								<!-- the chips while the TV isn't ready: the way to the fix (TvCardStates.ActionsFor) -->
 								<ItemsControl ItemsSource="{Binding TvCardActions}" IsVisible="{Binding HasTvCardActions}">
@@ -204,36 +267,90 @@
 						<!-- Cancel a running Samsung sign-in -->
 						<Button Classes="icon" HorizontalAlignment="Center"
 						        IsVisible="{Binding IsSamsungLoginActive}"
-						        Command="{Binding CancelSamsungLoginCommand}">
+						        Command="{Binding CancelSamsungLoginCommand}"
+						        ToolTip.Tip="{l:Localize lblCancelSignIn}" AutomationProperties.Name="{l:Localize lblCancelSignIn}">
 							<fa:SymbolIcon Symbol="Cancel" Width="20" Height="20"/>
 						</Button>
 
-						<!-- The catalog (#755): the grouped list; a row opens the app sheet. -->
+						<!-- The catalog (#755): the grouped list; a row opens the app sheet. Inside a plugin's
+						     space (TV-Store#206) the ground and the rows take the plugin's colours: MainWindow.axaml.cs
+						     puts them on this border as resources, so everything inside follows. -->
+						<Border x:Name="SpaceGround" CornerRadius="14">
 						<StackPanel Spacing="10">
-								<!-- skeleton while the catalog loads -->
+								<!-- the head of a plugin's space: its mark, name, words, what its apps need -->
+								<Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Margin="4,4,4,8" IsVisible="{Binding IsSpaceOpen}">
+									<Border Width="56" Height="56" CornerRadius="13" VerticalAlignment="Top" Background="{Binding OpenSpace.MarkGround}">
+										<TextBlock Text="{Binding OpenSpace.Mark}" FontWeight="Bold" FontSize="22" Foreground="{Binding OpenSpace.Accent}"
+										           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<StackPanel Grid.Column="1" Spacing="4">
+										<TextBlock Text="{l:Localize lblPluginInApps2Samsung}" FontSize="11" Foreground="{Binding OpenSpace.Muted}"/>
+										<TextBlock Text="{Binding OpenSpace.Name}" FontSize="24" FontWeight="Bold" Foreground="{Binding OpenSpace.Ink}"/>
+										<TextBlock Text="{Binding OpenSpace.Description}" FontSize="13" TextWrapping="Wrap" Foreground="{Binding OpenSpace.Body}"
+										           IsVisible="{Binding OpenSpace.HasDescription}"/>
+										<TextBlock Text="{Binding OpenSpace.RuntimeText}" FontSize="13" TextWrapping="Wrap" Foreground="{Binding OpenSpace.Accent}"
+										           IsVisible="{Binding OpenSpace.HasRuntime}"/>
+										<TextBlock Text="{l:Localize lblPluginCodeTvOnly}" FontSize="12" TextWrapping="Wrap" Foreground="{Binding OpenSpace.Muted}"
+										           IsVisible="{Binding OpenSpace.HasCode}"/>
+									</StackPanel>
+								</Grid>
+								<!-- Hubs: one card per plugin that is on; its apps are behind it -->
+								<StackPanel Spacing="6" Margin="0,0,0,6" IsVisible="{Binding HasPluginCards}">
+									<TextBlock Text="{l:Localize lblHubs}" FontSize="15" FontWeight="SemiBold" Margin="4,8,4,0" Foreground="{DynamicResource MutedBrush}"/>
+									<ItemsControl ItemsSource="{Binding PluginCards}">
+										<ItemsControl.ItemsPanel>
+											<ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+										</ItemsControl.ItemsPanel>
+										<ItemsControl.ItemTemplate>
+											<DataTemplate x:DataType="viewModels:MainWindowViewModel+PluginCard">
+												<Button Padding="0" Margin="0,0,12,12" Background="Transparent" BorderThickness="0" CornerRadius="12"
+												        Command="{Binding $parent[ItemsControl].((viewModels:MainWindowViewModel)DataContext).EnterSpaceCommand}"
+												        CommandParameter="{Binding}">
+													<Border Width="250" CornerRadius="12" Padding="14" Background="{Binding Ground}"
+													        BorderBrush="{Binding Accent}" BorderThickness="1.5">
+														<StackPanel Spacing="8">
+															<Border Width="44" Height="44" CornerRadius="10" HorizontalAlignment="Left" Background="{Binding MarkGround}">
+																<TextBlock Text="{Binding Mark}" FontWeight="Bold" FontSize="18" Foreground="{Binding Accent}"
+																           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+															</Border>
+															<TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Foreground="{Binding Ink}"/>
+															<TextBlock Text="{Binding Line}" FontSize="12" TextWrapping="Wrap" Foreground="{Binding Muted}"/>
+															<Border CornerRadius="999" Padding="8,2" HorizontalAlignment="Left" Background="{Binding Panel}" IsVisible="{Binding HasBadge}">
+																<TextBlock Text="{Binding Badge}" FontSize="11" Foreground="{Binding Accent}"/>
+															</Border>
+														</StackPanel>
+													</Border>
+												</Button>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+								</StackPanel>
+								<!-- skeleton while the catalog loads; it shimmers only while it shows, a hidden animation keeps the window redrawing (#1228) -->
 								<Border CornerRadius="12" ClipToBounds="True" Background="{DynamicResource SurfaceBrush}" IsVisible="{Binding IsLoading}">
 									<StackPanel>
-										<Border Classes="skeleton"/>
+										<Border Classes="skeleton" Classes.shimmer="{Binding IsLoading}"/>
 										<Border Classes="hairline"/>
-										<Border Classes="skeleton"/>
+										<Border Classes="skeleton" Classes.shimmer="{Binding IsLoading}"/>
 										<Border Classes="hairline"/>
-										<Border Classes="skeleton"/>
+										<Border Classes="skeleton" Classes.shimmer="{Binding IsLoading}"/>
 									</StackPanel>
 								</Border>
 								<Border CornerRadius="12" Background="{DynamicResource SurfaceBrush}" Padding="16,14" IsVisible="{Binding IsCatalogEmpty}">
 									<TextBlock Text="{Binding LblNoAppMatches}" Foreground="{DynamicResource MutedBrush}"/>
 								</Border>
-								<!-- one short group per category, two across; "Show all" expands it; a search is one flat group -->
+								<!-- one short group per category, two across; "Show all" opens the category as a page of its
+								     own: that one group at full width, its apps in columns; a search is one flat group -->
 								<ItemsControl ItemsSource="{Binding CatalogGroupsView}">
 									<ItemsControl.ItemsPanel>
 										<ItemsPanelTemplate>
-											<UniformGrid Columns="{Binding $parent[ItemsControl].((viewModels:MainWindowViewModel)DataContext).CatalogColumns}"/>
+											<!-- not a UniformGrid: that makes every cell as tall as the tallest group (#1222) -->
+											<controls:RowGridPanel Columns="{Binding $parent[ItemsControl].((viewModels:MainWindowViewModel)DataContext).CatalogColumns}"/>
 										</ItemsPanelTemplate>
 									</ItemsControl.ItemsPanel>
 									<ItemsControl.ItemTemplate>
 										<DataTemplate x:DataType="viewModels:MainWindowViewModel+CatalogGroupView">
 											<StackPanel Spacing="6" IsVisible="{Binding !IsEmpty}" Margin="0,0,14,14" VerticalAlignment="Top">
-												<Grid ColumnDefinitions="*,Auto" Margin="4,8,4,0">
+												<Grid ColumnDefinitions="*,Auto" Margin="4,8,4,0" IsVisible="{Binding HasHeader}">
 													<StackPanel Orientation="Horizontal" Spacing="6">
 														<TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
 														<TextBlock Text="{Binding Count}" FontSize="15" Foreground="{DynamicResource MutedBrush}" Opacity="0.7"/>
@@ -244,6 +361,11 @@
 												</Grid>
 												<Border CornerRadius="12" ClipToBounds="True" Background="{DynamicResource SurfaceBrush}">
 													<ItemsControl ItemsSource="{Binding Rows}">
+														<ItemsControl.ItemsPanel>
+															<ItemsPanelTemplate>
+																<controls:RowGridPanel Columns="{Binding $parent[ItemsControl;1].((viewModels:MainWindowViewModel)DataContext).CatalogRowColumns}"/>
+															</ItemsPanelTemplate>
+														</ItemsControl.ItemsPanel>
 														<ItemsControl.ItemTemplate>
 															<DataTemplate x:DataType="viewModels:MainWindowViewModel+CatalogRow">
 																<StackPanel>
@@ -261,7 +383,14 @@
 																				</Border>
 																			</Panel>
 																			<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
-																				<TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource InkBrush}"/>
+																				<!-- the name, and "New" on an app a catalog brought while the app was open (#1157) -->
+																				<Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
+																					<TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource InkBrush}" ToolTip.Tip="{Binding Name}"/>
+																					<Border Grid.Column="1" Padding="8,1" CornerRadius="999" VerticalAlignment="Center" Background="{DynamicResource AccentSoftBrush}"
+																					        IsVisible="{Binding IsNew}">
+																						<TextBlock Text="{l:Localize lblCatalogNew}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+																					</Border>
+																				</Grid>
 																				<!-- the tags (18+, root, self-updating, Needs Tizen X, closed source) open the grey line
 																				     (#1041 follow-up, option B): amber for a warning, grey for information. They never
 																				     shorten; the category and downloads after them do. -->
@@ -332,6 +461,7 @@
 								</StackPanel>
 								<TextBlock Text="{Binding CatalogFoot}" FontSize="13" Margin="4,0" Foreground="{DynamicResource MutedBrush}"/>
 						</StackPanel>
+						</Border>
 					</StackPanel>
 				</ScrollViewer>
 			</DockPanel>
@@ -341,7 +471,7 @@
 				<Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10" Margin="20,16,20,0" MinHeight="36"
 				      IsVisible="{Binding InstalledAppsVm, Converter={x:Static ObjectConverters.IsNotNull}}">
 					<TextBlock DataContext="{Binding InstalledAppsVm}" x:DataType="viewModels:InstalledAppsViewModel" Text="{Binding StatusText}" FontSize="13" VerticalAlignment="Center"
-					           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}"/>
+					           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedBrush}" ToolTip.Tip="{Binding StatusText}"/>
 					<Button Grid.Column="1" Classes="tool" Content="{l:Localize lblRefresh}" DataContext="{Binding InstalledAppsVm}" x:DataType="viewModels:InstalledAppsViewModel" Command="{Binding LoadCommand}"
 					        IsVisible="{Binding !IsDebugging}"/>
 					<Button Grid.Column="2" Classes="tool square" ToolTip.Tip="{l:Localize lblStopDebugging}"
@@ -411,7 +541,7 @@
 					<StackPanel Grid.Column="1" VerticalAlignment="Center">
 						<TextBlock Text="{Binding StatusText}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource InkBrush}"/>
 						<TextBlock Text="{l:Localize lblRemoteKeyboardHint}" FontSize="12" TextTrimming="CharacterEllipsis"
-						           Foreground="{DynamicResource MutedBrush}"/>
+						           Foreground="{DynamicResource MutedBrush}" ToolTip.Tip="{l:Localize lblRemoteKeyboardHint}"/>
 					</StackPanel>
 					<!-- Live typing: the laptop keyboard is forwarded to the TV. d-pad mode presses every
 					     character on the app's own grid (works where typed text is ignored); direct mode

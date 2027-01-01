@@ -21,41 +21,59 @@ public static class Help
                                        `update <app>... --tv <ip>` updates only the named apps
           sign <file> -o <out> --tv <ip>  sign a local .wgt/.tpk for a TV without installing it
           uninstall <appId> --tv <ip>  remove an app; the app id as `installed` prints it
-          launch <appId> --tv <ip>
+          launch <appId> --tv <ip>     start an installed app on the TV
+          menu                         pick a TV and what to do from lists (what runs without a command on a terminal)
           cert [--tv <ip>]             the signing certificates on this machine; --prepare makes one now,
                                        --export / --import move one between devices
           tvstore --tv <ip>            arm the TV-Store app on the TV: hand it the signing certificate once
           tvstore status --tv <ip>     TV-Store's setup check: installed, version, what Host PC IP means for it
           tvstore log --tv <ip>        save TV-Store's own log from the TV (TV-Store open on the TV)
           tvstore sources --tv <ip>    hand your signed repositories to TV-Store; the TV asks before adding each
+          tvstore plugins --tv <ip>    hand the plugins you added to TV-Store; the TV asks before adding each
           leftovers --tv <ip>          the packages left in the TV's install staging folder; --clear deletes
                                        them, --delete <file> one file (the toolbox's Install leftovers)
+          installer-probe --tv <ip>    which app type the TV's own installer gives each kind of app (reads
+                                       only; the toolbox's Probe the TV's installer)
+          unlisted --tv <ip>           the apps the TV still has that its own app list leaves out;
+                                       --remove <appId> --yes asks the TV to remove one
+          login | logout               sign in to GitHub, for installing the build of a pull request; logout
+                                       forgets the sign-in
           logs [show]                  where the session logs are; `logs show` prints the newest, for a bug report
+          connection                   whether apps2samsung.com and GitHub answer from here, over IPv4 and IPv6
           self-update                  replace this CLI with the newest release; --check only says whether
                                        there is one, --channel stable|beta picks which releases count
           sources [add|remove ...]     your own sources: a GitHub repository, a release, a .wgt/.tpk link or a
                                        .json feed, listed by `catalog` next to the community apps
+          plugins [on|off|add|remove]  plugins: a space of its own in the catalog, made by its maker; from the
+                                       catalog (on until turned off) or added by the address of its file
+          icons [set|reset ...]        your own launcher icon for an app: a PNG that goes into the package at
+                                       every install of it
+          apk <file.apk|code>          what an Android app is, who signed it and whether it can run on a TV
+                                       through TizenForge; takes a file or a Downloader code
 
         options
           --json                       one JSON document on stdout instead of text (progress stays on stderr)
           -q, --quiet                  no progress lines
           --plain                      text only: no colours, cards or live progress (as when piped, or with NO_COLOR)
-          -y, --yes                    continue past pre-install warnings
+          -y, --yes                    answer yes where a command would stop and ask: pre-install warnings,
+                                       overwriting a file, replacing a certificate, trusting a repository key,
+                                       removing one of the TV's own apps
           --tv <ip>                    the TV's IP address (from `scan`)
-          --local-ip <ip>              this machine's address on the TV's network (default: the desktop app's
-                                       network setting, else the default route; set it on a VPN)
+          --local-ip <ip>              Host PC IP seen by the TV; use on a VPN or behind NAT (WSL, Docker,
+                                       a VM). Default: the network card picked in the desktop app, else the address this
+                                       machine reaches the TV from
           --data-dir <path>            where certificates and caches live (default: the desktop app's folder)
           --github-token <token>       GitHub token for the catalog's API calls (or GITHUB_TOKEN)
           --source <link>              a source for this run only (repeatable): a GitHub repository, a release,
                                        a .wgt/.tpk link or a .json feed, listed as if added with `sources add`
-          -h, --help                   this text, or `<command> --help` for one command
-          --version                    the CLI version
+          -h, --help                   this text, or `<command> --help` (or `help <command>`) for one command
+          -V, --version                the CLI version (after a command, --version <tag> picks a release)
 
-        exit codes: 0 done, 1 failed, 2 usage, 3 stopped at a check (rerun with --yes to continue)
+        exit codes: 0 done, 1 failed, 2 usage, 3 stopped at a check (the message names the flag that continues)
         """;
 
     private const string Catalog = """
-        usage: apps2samsung-cli catalog [words...] [--category <id>] [--all-versions] [--adult] [--popular] [--source <link>] [--json]
+        usage: apps2samsung-cli catalog [words...] [--category <id>] [--all-versions] [--adult] [--beta] [--popular] [--sort <order>] [--source <link>] [--json]
 
         Lists the apps Apps2Samsung can install: name, category, description, the files or variants to
         choose from (with the version each would install) and where the source lives. Words narrow the
@@ -65,7 +83,10 @@ public static class Help
         history (Jellyfin) instead of only the newest. Apps the catalog marks adult-only are left out
         unless --adult is given; they are listed with (18+) then. Apps that gain root on the TV are
         listed with (root); `install` needs --allow-root for them. Each app shows its all-time downloads
-        when apps2samsung.com has the counts; --popular lists the most downloaded first.
+        when apps2samsung.com has the counts; --popular lists the most downloaded first. --sort added lists the
+        apps newest in the catalog first, with the day each was added; apps the catalog has no date for
+        come last (--sort downloads is --popular). --beta adds
+        the beta version of the apps that have one; `install <app> --beta` installs it.
 
         An app that needs values from you before it installs (an API key, a server address) lists them
         under "settings"; pass them to `install` with --set key=value. Apps from your own sources
@@ -81,8 +102,20 @@ public static class Help
                                 https://apps2samsung.com/install; app is the exact catalog name, or a
                                 package id or app id from the catalog; the rest of the options still apply
           <file>                a local .wgt or .tpk instead of a catalog app
-          --file <name>         which file or variant of the app, when it has several (default: the app's default file)
+          <pull request>        the build of a pull request on GitHub, to try a fix before it is merged
+                                (issue #1192): its page (https://github.com/<owner>/<name>/pull/<n>),
+                                <owner>/<name>#<n>, or an install link with repo=<owner>/<name>&pr=<n>.
+                                Takes the newest finished build of its newest commit; needs a GitHub
+                                sign-in (`login`, --github-token or GITHUB_TOKEN), GitHub hands build
+                                files to nobody else.
+                                The build is unreviewed code and replaces the app on the TV
+          --file <name>         which file or variant of the app, when it has several (default: the app's default file);
+                                for a pull request: which of the build's files, or which package in it
           --version <tag>       which release, for an app with a version history (implies --all-versions)
+          --beta                the app's beta version instead of its stable one, when it has one
+                                (`catalog --beta` shows which do; issue #1191). Newer and less
+                                tested; it replaces the copy on the TV, and installing without
+                                --beta goes back
           --from <source>       which source, when several offer the app: official, or a repository's name
                                 or id (`catalog` labels each app with its source)
           --set key=value       a value the app asks for before it installs (repeatable; `catalog` lists the keys)
@@ -101,13 +134,22 @@ public static class Help
           --new-id              install under a fresh package id, for a TV that refuses this app's own id
                                 ([118, -22]); remembered per TV, so later installs update the same tile
           --own-id              back to the app's own package id on this TV: forget the id remembered by
-                                --new-id (the TV then shows a new tile next to the renamed copy)
+                                --new-id (the TV then shows a new tile next to the renamed copy; to
+                                remove that copy as well: `update <app> --move-to-own-id`)
           --launch              open the app on the TV afterwards
           --remove-first        uninstall the installed copy before installing (erases its data on the TV)
           --keep                keep the downloaded package in the cache folder
           --via tvstore         send the package to TV-Store's upload page instead of installing over SDB:
                                 TV-Store comes to the front and asks on the TV, and signs it itself
                                 (done by itself when SDB does not answer and TV-Store is running)
+          --usb                 install it on a USB drive plugged into the TV instead of the TV's own
+                                storage (an experiment; switch it on in TV-Store's Settings on the TV
+                                first). Goes the --via tvstore way: only TV-Store can install to a
+                                drive. It installs by itself; without the switch or a drive the file
+                                waits on the TV for OK instead
+                                A .tpk on a drive needs TV-Store 0.3.67 or newer on the TV: with an
+                                older one, or when the TV does not take it there, it installs on the
+                                TV's own storage
           -y, --yes             continue past pre-install warnings
           --allow-remove        allow removing the installed copy when only a remove-and-reinstall gets
                                 the new one on (erases the app's data on the TV)
@@ -165,6 +207,7 @@ public static class Help
     private const string Update = """
         usage: apps2samsung-cli update --all --tv <ip> [install options] [--json]
                apps2samsung-cli update <app>... --tv <ip> [install options] [--json]
+               apps2samsung-cli update <app> --tv <ip> --move-to-own-id [--yes] [--json]
 
         Installs the catalog's newer version of apps on the TV, one after the other, each exactly as
         `install <app> --file <the file this TV got> --from <its source>` would: the same certificate
@@ -174,13 +217,21 @@ public static class Help
         gets the ones given with --set, else the ones the desktop app saved. A failure does not stop
         the run; the summary at the end says what was updated and what failed. Install options such
         as --yes, --partner, --tizen-cert, --allow-remove, --allow-root and --local-ip apply to every app.
+        With --beta an app that runs its beta version is updated to the next beta; an app on its
+        stable version is never moved to a beta by an update.
         With --json: one document with each app's result and its install answer.
+
+        An app can sit on a TV under the package id made for another build (the original under the id
+        of one of its forks); `installed` then says so. An update lands on that copy and keeps its data.
+        --move-to-own-id installs the app again under its own package id and then removes the old copy.
+        The TV keeps an app's data with its package id, so the app starts empty: without --yes this
+        only says what it would do. The old copy is removed only once the TV lists the new one.
         """;
 
     private const string Tv = """
         usage: apps2samsung-cli tv <ip>
-               apps2samsung-cli tv save <file> --tv <ip> [--with-settings] [--yes] [--json]
-               apps2samsung-cli tv restore <file> --tv <ip> [app...] [install options] [--json]
+               apps2samsung-cli tv save <file> --tv <ip> [--with-settings] [--no-tvstore] [--yes] [--json]
+               apps2samsung-cli tv restore <file> --tv <ip> [app...] [--no-tvstore] [install options] [--json]
 
         tv <ip> checks one TV: Developer Mode, debug port, Tizen version, DUID.
 
@@ -190,6 +241,11 @@ public static class Help
         counted. The values typed for packages that ask for some (a server address, an API key) are
         only written with --with-settings; keep such a file private. --yes writes over an existing file.
 
+        When TV-Store is on the TV (a version after 0.3.40), tv save also takes TV-Store's own backup
+        into the file: the pinned apps, its Settings and the sources. TV-Store starts again on the TV
+        for this. Its signing certificates and the settings typed for apps on the TV go in only with
+        --with-settings. --no-tvstore leaves TV-Store's data out.
+
         tv restore installs the profile's apps on a TV, after a factory reset, a Smart Hub reset or
         on a new set. Each app is installed exactly as `install <app> --file <its variant> --from
         <its source>` would, in the catalog's current version. An app the TV has already is skipped;
@@ -198,6 +254,10 @@ public static class Help
         the desktop app saved; without them it is reported with the install line to run. Names
         after the file restore only those apps. A failure does not stop the run. Install options
         such as --yes, --partner, --tizen-cert, --allow-root and --local-ip apply to every app.
+
+        A file with TV-Store's own backup hands it to TV-Store once the apps are back. The TV shows
+        what it holds and asks: press Restore there, the command waits for it (up to ten minutes).
+        Not when apps are named after the file, and not with --no-tvstore.
         """;
 
     private const string Cert = """
@@ -205,7 +265,7 @@ public static class Help
                apps2samsung-cli cert --prepare --tizen-cert [public|partner|platform] [--tizen-chain legacy|new] [--force-login]
                apps2samsung-cli cert --export <file> [--partner]
                apps2samsung-cli cert --import <file> [--tv <ip>] [--yes]
-               apps2samsung-cli cert backups [--json]
+               apps2samsung-cli cert backups [--auto on|off] [--json]
 
         Shows the Public and Partner signing certificates on this machine: whether one exists, until
         when it is valid and which TVs (DUIDs) it covers. With --tv, also whether that TV is covered.
@@ -231,6 +291,11 @@ public static class Help
         Documents/Apps2Samsung/Certificate backups (the data folder when there is no Documents), the
         same folder the desktop app uses. cert backups lists which certificates are in a backup and
         writes one now when a certificate is in none.
+        cert backups --auto off stops that, for a machine whose whole data folder is backed up
+        already (Termux, where the backups land inside it): nothing is written by itself any more,
+        `cert` warns while a certificate is in no backup, and cert --export <file> makes a copy by
+        hand. --auto on turns it back on and backs up what is missing. The setting is the desktop
+        app's Settings > Backup switch.
         """;
 
     private const string TvStore = """
@@ -265,6 +330,41 @@ public static class Help
         <file>. TV-Store has to be open on the TV; Developer Mode is not needed.
         """;
 
+    private const string Unlisted = """
+        usage: apps2samsung-cli unlisted --tv <ip> [--remove <appId> --yes] [--json]
+
+        A TV keeps two lists of apps. Its own app list is what Smart Hub, `installed` and the
+        Installed page show. The platform underneath keeps another, and an app can be in that one
+        alone: it opens by id and takes room, and no screen of the TV offers to remove it. This
+        prints those apps, with their size and place where the TV tells. The TV's own software
+        (org.tizen, com.samsung and the like) is left out and is never removed from here.
+
+        --remove <appId> asks the TV to remove one of them, by its app id and then by its package
+        id, and reads the platform's list again: the app counts as removed when that list no
+        longer has it. Without --yes the command says what it would remove and stops. The TV may
+        refuse; the answer it gave is printed.
+
+        Both go through the Apps2Samsung Debug agent, a small app on the TV, installed or replaced
+        as `leftovers` does (Developer Mode and a developer connection from this machine). The same
+        as the desktop and phone apps' TV toolbox, "Not in the TV's list" and Uninstall.
+        """;
+
+    private const string InstallerProbe = """
+        usage: apps2samsung-cli installer-probe --tv <ip> [--json]
+
+        Samsung TVs run an app service of their own on the TV (127.0.0.1:9013), the one the TV's
+        store installs through. Its app list is asked with a type that reads as a mask of sixteen
+        bits. This reads that list once with every type and once per bit, and prints one line per
+        read: how many apps came back, a few of their ids and the app types the answer names. The
+        bit that brings back the native apps is the type a .tpk would be installed under; when no
+        bit does, that installer does not know native apps.
+
+        Nothing is installed, launched or changed. The reads go through the Apps2Samsung Debug
+        agent, a small app on the TV, installed or replaced as `leftovers` does (Developer Mode and
+        a developer connection from this machine). The same as the desktop and phone apps' TV
+        toolbox, "Probe the TV's installer".
+        """;
+
     private const string Leftovers = """
         usage: apps2samsung-cli leftovers --tv <ip> [--json]
                apps2samsung-cli leftovers --tv <ip> --clear [--json]
@@ -281,6 +381,74 @@ public static class Help
         installed like any package when the TV lacks it, or replaced when it is older than the one
         this build carries: the first time, that takes the signing certificate, so a Samsung sign-in
         in the browser when none covers the TV yet. It is stopped again when the command ends.
+        """;
+
+    private const string Apk = """
+        usage: apps2samsung-cli apk <file.apk> [split.apk ...] [--json]
+               apps2samsung-cli apk <code> [--json]
+
+        Checks an Android app and says what it is: its name, package, version, the Android versions
+        it is for, the processors of its native code, and who signed it. Then whether anything in it
+        stands in the way of running on a TV through the TizenForge Android runtime.
+
+        The signature is verified first, the way Android 12 does (schemes v3, v2 and v1), so what is
+        shown is the developer's file and not a changed copy. The fingerprint is the SHA-256 of the
+        signing certificate: compare it with the one the developer publishes.
+
+        An app that ships in parts needs all of them: the base APK and its split APKs, in any order.
+
+        A code is a Downloader code, the short number of the Downloader app by AFTVnews. It is looked
+        up at aftv.news, which names a web address, and the file there is downloaded and checked like
+        any other. A code says nothing about the file behind it, and many lead to a web page and not
+        to an APK. The download is deleted afterwards.
+
+        Nothing is sent to a TV: installing an APK is not in this version yet.
+        """;
+
+    private const string Icons = """
+        usage: apps2samsung-cli icons [--json]
+               apps2samsung-cli icons set <app|file.wgt> <image.png> [--from <source>]
+               apps2samsung-cli icons reset <app>
+
+        Your own launcher icon for an app, the same choice the desktop app keeps under Settings >
+        App icons (shared through its settings.json). `icons` lists the icons that are set.
+
+        `icons set` takes a catalog app by name, as `install` does, or a .wgt file of your own, and a
+        PNG image. The image is copied into the data folder, so the original can go. From then on
+        every `install`, `update` and `sign` of that app writes it into the package before signing,
+        whichever variant or version is installed.
+
+        An app that is on the TV already keeps its icon until it is installed again:
+          apps2samsung-cli install <app> --tv <ip>
+
+        `icons reset <app>` goes back to the app's own icon, again from the next install on.
+
+        Only .wgt web apps: a native .tpk app's icon cannot be swapped. The TV shows the image as it
+        is, so give it the shape of the app's own icon. A title set in the desktop app is applied
+        here too.
+        """;
+
+    private const string Plugins = """
+        usage: apps2samsung-cli plugins [--json]
+               apps2samsung-cli plugins on <id> [--yes]
+               apps2samsung-cli plugins off <id>
+               apps2samsung-cli plugins add <https address of a plugin file>
+               apps2samsung-cli plugins remove <id>
+               apps2samsung-cli tvstore plugins --tv <ip> [id ...]
+
+        A plugin gives one catalog category a space of its own, in its maker's words and colours.
+        The maker keeps one JSON file at an address of their own; nothing about any one plugin is
+        built into Apps2Samsung. The list and the switches are the desktop app's (Settings >
+        Plugins, shared through its settings.json).
+
+        A plugin of the catalog is on until you turn it off. Off leaves its apps out of `catalog`.
+        A plugin you add by its address is off until you turn it on, and `plugins on` asks for
+        --yes: nobody at Apps2Samsung has looked at it. Turned off, an added plugin changes nothing.
+
+        A plugin may bring code of its own. That code never runs here: only on the TV, in TV-Store,
+        in a closed frame. `tvstore plugins` hands the plugins you added to TV-Store by their
+        address; the TV shows what each is and asks the person at it before adding it. The catalog's
+        plugins need no sending: TV-Store reads the same catalog.
         """;
 
     private const string Sources = """
@@ -329,6 +497,18 @@ public static class Help
         For a single run without storing anything, pass --source <link> to `catalog` or `install`.
         """;
 
+    private const string Connection = """
+        usage: apps2samsung-cli connection [--json]
+
+        Checks whether the addresses the catalog, the update check and the downloads go to answer from
+        this device: apps2samsung.com, github.com, api.github.com and raw.githubusercontent.com. Each
+        one is looked up and a TLS connection on port 443 is opened over IPv4 and over IPv6, with six
+        seconds for each. "has no address" means the name has none of that kind: github.com and
+        api.github.com have no IPv6 address.
+
+        The result also goes into the session log. Exit code 0 when everything needed answers.
+        """;
+
     private const string Logs = """
         usage: apps2samsung-cli logs [show] [--json]
 
@@ -341,6 +521,23 @@ public static class Help
                                        makes a file to attach to a GitHub issue
 
         In the menu, "Session log" shows the log the menu is writing right now.
+        """;
+
+    private const string Login = """
+        usage: apps2samsung-cli login
+               apps2samsung-cli logout
+
+        Signs in to GitHub, for the one thing GitHub only hands to a signed-in user: the build of a
+        pull request (`install <owner>/<name>#<n>`, issue #1192). login prints a short code and the
+        address github.com/login/device; you sign in there in a browser, on this device or another,
+        and enter the code. No password passes through this tool. GitHub asks you to allow read and
+        write on public repositories: it hands out build files for nothing less and has no
+        read-only form of it. This tool only downloads builds with it. The sign-in is kept in the
+        settings file the desktop app uses (its Settings > Advanced shows it), so the two share
+        it. logout forgets it; github.com > Settings > Applications takes the permission back.
+
+        --github-token <token> and GITHUB_TOKEN still work and take precedence for one run; a
+        classic token needs the public_repo scope for a build download.
         """;
 
     private const string SelfUpdate = """
@@ -360,10 +557,71 @@ public static class Help
         In the menu: "Update Apps2Samsung" in the list of TVs.
         """;
 
+    public const string Scan = """
+        usage: apps2samsung-cli scan [--virtual] [--json]
+
+        Looks for Samsung TVs on this machine's network and prints each one with what stands in the way
+        of an install, if anything. --virtual includes VPN and virtual adapters; the scan tries that by
+        itself when nothing turns up.
+        A TV that is missing: check that it is on and on the same network. `tv <ip>` asks one address
+        directly.
+        """;
+
+    public const string Installed = """
+        usage: apps2samsung-cli installed --tv <ip> [--prune] [--json]
+
+        The apps on the TV: name, version and app id, and whether the catalog has a newer version.
+        The app id is what `uninstall` and `launch` take.
+
+        --prune also forgets what this machine wrote down (which file of an app this TV got) about
+        apps that are no longer on the TV: removed on the TV itself, or by another tool. `uninstall`
+        clears its own. Only this TV's records go; the JSON lists them as "pruned".
+
+        Reading a TV also writes its catalog apps down, as the desktop app does: the saved list is
+        shared with it, and a copy goes to Documents/Apps2Samsung/TV backups as a file `tv restore`
+        reads whenever the apps changed (the last 5 per TV are kept, no typed values in it).
+        """;
+
+    public const string Uninstall = """
+        usage: apps2samsung-cli uninstall <appId> --tv <ip> [--yes] [--json]     (alias: remove)
+
+        Removes an app from the TV. <appId> is the id `installed --tv <ip>` prints, not the catalog name.
+        An id that is not on the TV is reported as such and still exits 0, so a script that only wants
+        the app gone can run it twice. Whether the app is gone is read off the TV's app list afterwards.
+        What this machine wrote down about the app on this TV (which of its files it got) is cleared too.
+
+        An app the TV lists as one of its own (not removable in `installed`) stops with exit code 3
+        unless --yes is given. The TV may refuse to remove it, and its answer is then printed. If it
+        does remove it, the app has to come from the TV's own Apps store again.
+        """;
+
+    public const string Launch = """
+        usage: apps2samsung-cli launch <appId> --tv <ip> [--json]     (alias: open)
+
+        Starts an installed app on the TV. <appId> is the id `installed --tv <ip>` prints.
+        """;
+
+    public const string Menu = """
+        usage: apps2samsung-cli menu [options]
+
+        The same commands from lists: pick a TV, then install, update, remove, sign or look at what is
+        on it. Runs when the CLI is started without a command on a terminal. Every choice shows the
+        command line it runs, for a script. Options given here (--data-dir, --adult, --source ...)
+        carry through to those commands. ctrl+c leaves the menu.
+        """;
+
     public static string For(string command) => command switch
     {
+        "scan" => Scan,
+        "installed" => Installed,
+        "uninstall" or "remove" => Uninstall,
+        "launch" or "open" => Launch,
+        "menu" => Menu,
         "catalog" or "search" or "apps" => Catalog,
         "sources" or "source" => Sources,
+        "plugins" or "plugin" => Plugins,
+        "icons" or "icon" => Icons,
+        "apk" => Apk,
         "tv" => Tv,
         "install" => Install,
         "update" or "upgrade" => Update,
@@ -371,8 +629,12 @@ public static class Help
         "cert" or "certificate" => Cert,
         "tvstore" or "tv-store" => TvStore,
         "leftovers" or "staging" => Leftovers,
+        "installer-probe" or "probe-installer" => InstallerProbe,
+        "unlisted" => Unlisted,
         "logs" or "log" => Logs,
+        "connection" => Connection,
         "self-update" or "selfupdate" => SelfUpdate,
+        "login" or "logout" => Login,
         _ => Usage,
     };
 }

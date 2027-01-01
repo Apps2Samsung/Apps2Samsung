@@ -15,7 +15,16 @@ namespace Apps2Samsung.Cli.Commands;
 /// </summary>
 public static class UpdateCommand
 {
-    private sealed record Target(string Name, GitHubRelease Release, Asset Asset, string? From, string? Installed, string? To);
+    private sealed record Target(string Name, GitHubRelease Release, Asset Asset, string? From, string? Installed, string? To, bool Beta = false);
+
+    /// <summary>Every name an installed app answers to on the command line: its own, its id, and the catalog's name for it.</summary>
+    private static IEnumerable<string> Names(InstalledApp app, IReadOnlyList<GitHubRelease> entries, string? renames, string? variants, string ip)
+    {
+        yield return app.DisplayName;
+        yield return app.TizenId;
+        if (InstalledAppUpdates.Find(app, entries, renames, variants, ip) is { } match)
+            yield return match.Release.Name;
+    }
 
     public static async Task<int> RunAsync(CliServices s, CancellationToken ct)
     {
@@ -32,6 +41,14 @@ public static class UpdateCommand
         string? variants = null;
         try { variants = s.Desktop.InstalledVariantsJson; } catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException) { }
 
+        // A name that is no app on this TV is a mistake to say out loud (#1128), not "No update for":
+        // that reads the same as an app that is simply up to date, and it exited 0.
+        var absent = names.Where(n => !apps.Any(a => Names(a, catalog.Entries, s.Config.PackageIdRenamesJson, variants, ip)
+            .Any(known => string.Equals(known, n, StringComparison.OrdinalIgnoreCase)))).ToList();
+        if (absent.Count > 0)
+            return s.Out.Fail($"Not on {ip}: {string.Join(", ", absent)}. Nothing was updated. `apps2samsung-cli installed --tv {ip}` prints what is there.",
+                details: new { notInstalled = absent });
+
         var targets = new List<Target>();
         var notFound = new List<string>();
         var leftToDesktop = new List<string>();
@@ -39,7 +56,8 @@ public static class UpdateCommand
         {
             if (RemovedApps.Find(app, removed, catalog.Entries, s.Config.PackageIdRenamesJson) is not null)
                 continue;
-            if (InstalledAppUpdates.Find(app, catalog.Entries, s.Config.PackageIdRenamesJson, variants, ip) is not { } match)
+            // With --beta an app that runs its beta is compared with the beta, and updated to the next one (#1191).
+            if (InstalledAppUpdates.Find(app, catalog.Entries, s.Config.PackageIdRenamesJson, variants, ip, betaVersions: s.Options.Beta) is not { } match)
                 continue;
             var named = names.Any(n => string.Equals(n, match.Release.Name, StringComparison.OrdinalIgnoreCase)
                                        || string.Equals(n, app.DisplayName, StringComparison.OrdinalIgnoreCase)
@@ -57,7 +75,7 @@ public static class UpdateCommand
             }
             // A Jellyfin build is compared on its jellyfin-web version; the TV says 0.1.0 for all of them.
             targets.Add(new Target(match.Release.Name, match.Release, match.Asset, SourcesCommand.FromValue(match.Release.Source),
-                match.InstalledVersion ?? (string.IsNullOrWhiteSpace(app.Version) ? null : app.Version), match.CatalogVersion));
+                match.InstalledVersion ?? (string.IsNullOrWhiteSpace(app.Version) ? null : app.Version), match.CatalogVersion, match.OnBeta));
         }
         foreach (var n in names)
             if (!targets.Any(t => string.Equals(t.Name, n, StringComparison.OrdinalIgnoreCase)) &&
@@ -71,7 +89,7 @@ public static class UpdateCommand
         {
             var nothing = new List<string>(desktopLines);
             if (notFound.Count > 0)
-                nothing.Add($"No update for: {string.Join(", ", notFound)}.");
+                nothing.Add($"Up to date, or not in the catalog: {string.Join(", ", notFound)}.");
             if (nothing.Count == 0)
                 nothing.Add($"Every app on {ip} is up to date with the catalog.");
             return s.Out.Result(new { ok = true, tv = ip, updated = Array.Empty<object>(), notFound, leftToDesktop }, nothing);
@@ -114,8 +132,13 @@ public static class UpdateCommand
     }
 
     // The `install` line for one app, with the options of this run that matter to an install.
-    private static List<string> InstallArgs(CliServices s, string ip, Target t) =>
-        InstallLine(s, ip, t.Name, t.Asset, t.From);
+    private static List<string> InstallArgs(CliServices s, string ip, Target t)
+    {
+        var args = InstallLine(s, ip, t.Name, t.Asset, t.From);
+        if (t.Beta)
+            args.Add("--beta");
+        return args;
+    }
 
     /// <summary>
     /// The `install` line that puts <paramref name="asset"/> of the catalog app <paramref name="name"/>

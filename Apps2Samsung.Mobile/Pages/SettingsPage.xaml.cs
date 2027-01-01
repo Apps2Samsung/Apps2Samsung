@@ -19,9 +19,9 @@ public partial class SettingsPage : ContentPage
 	public SettingsPage()
 	{
 		InitializeComponent();
-		AppVersionLabel.Text = $"{L10n.Get("lblVersion")} {AppInfo.Current.VersionString}";
+		AppVersionLabel.Text = $"{L10n.Get("lblVersion")} {Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppInfo.Current.VersionString)}";
 		// Shows the app version (ApplicationDisplayVersion), so it stays in sync with the build.
-		VersionLabel.Text = $"v{AppInfo.Current.VersionString}";
+		VersionLabel.Text = $"v{Apps2Samsung.Diagnostics.BuildInfo.WithMarker(AppInfo.Current.VersionString)}";
 	}
 
 	protected override void OnAppearing()
@@ -31,6 +31,7 @@ public partial class SettingsPage : ContentPage
 		// Load current values without firing the change handlers; a sub-page may have changed them.
 		_loaded = false;
 		BetaUpdatesSwitch.IsToggled = MobileSettings.IncludeBetaUpdates;
+		SystemThemeSwitch.IsToggled = MobileSettings.UseSystemTheme;
 		InstallingSummary.Text = CertificateName(MobileSettings.CertificatePreference);
 		LanguageSummary.Text = L10n.GetDisplayName(L10n.CurrentLanguage);
 		ShowUpdateState();
@@ -93,10 +94,18 @@ public partial class SettingsPage : ContentPage
 			MobileSettings.IncludeBetaUpdates = e.Value;
 	}
 
+	// Rebuilds the app in the chosen look (DesignTheme recreates the window).
+	private void OnSystemThemeToggled(object? sender, ToggledEventArgs e)
+	{
+		if (_loaded)
+			DesignTheme.SetSystemLook(e.Value);
+	}
+
 	private async void OnInstallingTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsInstallPage());
 
 	private async void OnAppsTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsAppsPage());
 
+	private async void OnPluginsTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsPluginsPage());
 	private async void OnLanguageTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsLanguagePage());
 
 	private async void OnBackupTapped(object? sender, TappedEventArgs e) => await Navigation.PushAsync(new SettingsBackupPage());

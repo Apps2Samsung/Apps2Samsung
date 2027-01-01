@@ -19,7 +19,17 @@ namespace Apps2Samsung.Services
     {
         private IWebHost? _callbackServer;
 
+        // This attempt's state: the callback has to hand it back to be accepted.
+        private readonly string _state = SamsungOAuth.NewState();
+
         private string CallbackUrl => SamsungOAuth.LoopbackRedirectUri;
+
+        /// <summary>
+        /// The authorize URL of the sign-in that is waiting right now, or null when none is. What
+        /// "Copy sign-in link" hands out: the state in it is this attempt's, so only this link
+        /// completes on the listener that is waiting.
+        /// </summary>
+        public static string? ActiveSignInUrl { get; private set; }
 
         public Action<SamsungAuth>? CallbackReceived;
 
@@ -55,7 +65,8 @@ namespace Apps2Samsung.Services
 
             await service.StartCallbackServer();
 
-            string loginUrl = SamsungOAuth.BuildAuthorizeUrl(service.CallbackUrl);
+            string loginUrl = SamsungOAuth.BuildAuthorizeUrl(service.CallbackUrl, service._state);
+            ActiveSignInUrl = loginUrl;
 
             try
             {
@@ -67,6 +78,7 @@ namespace Apps2Samsung.Services
             }
             catch (Exception ex)
             {
+                ActiveSignInUrl = null;
                 await service.StopCallbackServer();
                 throw new InvalidOperationException("Failed to open system browser.", ex);
             }
@@ -77,6 +89,7 @@ namespace Apps2Samsung.Services
             }
             finally
             {
+                ActiveSignInUrl = null;
                 await service.StopCallbackServer();
             }
         }
@@ -112,8 +125,8 @@ namespace Apps2Samsung.Services
                                     codeEncoded = Uri.UnescapeDataString(kv[1]);
                             }
 
-                            // Reject a callback whose state doesn't round-trip (CSRF / stray callback).
-                            if (!SamsungOAuth.IsValidState(state))
+                            // Reject a callback whose state doesn't round-trip (CSRF / stray or forged callback).
+                            if (!SamsungOAuth.IsValidState(_state, state))
                             {
                                 context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
                                 await context.Response.WriteAsync("Invalid login response (state mismatch).");

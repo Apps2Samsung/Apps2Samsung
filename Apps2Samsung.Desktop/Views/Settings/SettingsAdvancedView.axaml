@@ -15,6 +15,10 @@
 				          ItemsSource="{Binding NetworkInterfaces}"
 				          SelectedItem="{Binding SelectedNetworkInterface, Mode=TwoWay}"
 				          DisplayMemberBinding="{Binding DisplayText}"/>
+				<!-- which address this PC has for the selected TV; amber when it needs a look -->
+				<TextBlock Classes="hint" Text="{Binding LocalIpHint}" IsVisible="{Binding !LocalIpHintWarn}"/>
+				<TextBlock Classes="hint" Text="{Binding LocalIpHint}" IsVisible="{Binding LocalIpHintWarn}"
+				           Foreground="{DynamicResource WarnBrush}"/>
 			</StackPanel>
 			<Border Classes="rowline"/>
 			<StackPanel Spacing="6" Margin="14,10">
@@ -40,6 +44,16 @@
 				<TextBlock Classes="hint" Text="{Binding LblManualDuidsHint}"/>
 			</StackPanel>
 			<Border Classes="rowline"/>
+			<!-- for testing (#1192): the build of a pull request, to try a fix before it is merged -->
+			<StackPanel Spacing="6" Margin="14,10">
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+					<TextBlock Classes="settinglabel" Text="{l:Localize lblPrInstall}" VerticalAlignment="Center"/>
+					<Button Grid.Column="1" VerticalAlignment="Center" Content="{l:Localize lblPrInstallButton}"
+					        Command="{Binding InstallFromPullRequestCommand}"/>
+				</Grid>
+				<TextBlock Classes="hint" Text="{l:Localize lblPrInstallHint}"/>
+			</StackPanel>
+			<Border Classes="rowline"/>
 			<!-- for testing (#1026): install to a TV that reports Developer Mode off -->
 			<StackPanel Spacing="6" Margin="14,10">
 				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
@@ -47,6 +61,15 @@
 					<ToggleSwitch Grid.Column="1" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding SkipDevModeChecks}"/>
 				</Grid>
 				<TextBlock Classes="hint" Text="{Binding LblSkipDevModeChecksHint}"/>
+			</StackPanel>
+			<Border Classes="rowline"/>
+			<!-- an experiment (#1275): Install goes to a USB drive in the TV, through TV-Store -->
+			<StackPanel Spacing="6" Margin="14,10">
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+					<TextBlock Classes="settinglabel" Text="{Binding LblInstallToUsb}" VerticalAlignment="Center"/>
+					<ToggleSwitch Grid.Column="1" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding InstallToUsb}"/>
+				</Grid>
+				<TextBlock Classes="hint" Text="{Binding LblInstallToUsbHint}"/>
 			</StackPanel>
 		</StackPanel>
 	</Border>

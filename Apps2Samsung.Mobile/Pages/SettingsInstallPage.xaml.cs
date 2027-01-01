@@ -191,6 +191,19 @@ public partial class SettingsInstallPage : ContentPage
 
 	private static void ShowPick(Border row, Border radio, Microsoft.Maui.Controls.Shapes.Path check, Label label, bool on)
 	{
+		if (DesignTheme.SystemLook)
+		{
+			// Material 3 radio button: a ring, with a dot when chosen; the row itself stays plain.
+			var accent = DesignTheme.ColorOf("Accent");
+			row.BackgroundColor = Colors.Transparent;
+			radio.BackgroundColor = Colors.Transparent;
+			radio.Stroke = new SolidColorBrush(on ? accent : DesignTheme.ColorOf("Muted"));
+			radio.Padding = new Thickness(3);
+			radio.Content = on
+				? new Microsoft.Maui.Controls.Shapes.Ellipse { Fill = new SolidColorBrush(accent), WidthRequest = 10, HeightRequest = 10 }
+				: null;
+			return;
+		}
 		row.BackgroundColor = on ? DesignTheme.ColorOf("AccentSoft") : Colors.Transparent;
 		radio.BackgroundColor = on ? DesignTheme.ColorOf("Accent") : Colors.Transparent;
 		radio.Stroke = on ? new SolidColorBrush(DesignTheme.ColorOf("Accent")) : new SolidColorBrush(DesignTheme.ColorOf("Hair"));
@@ -253,7 +266,7 @@ public partial class SettingsInstallPage : ContentPage
 			ShowCertificateStatus();
 	}
 
-	private static Color Segment(bool on) => on ? DesignTheme.ColorOf("Surface") : Colors.Transparent;
+	private static Color Segment(bool on) => DesignTheme.SegmentFill(on);
 
 	private void OnCertificateClicked(object? sender, EventArgs e)
 	{

@@ -43,7 +43,6 @@ internal sealed class Menu
     private readonly CancellationToken _ct;
     private readonly IAnsiConsole _con;
     private readonly List<Tv> _tvs = new();
-    private readonly string? _localIp;
     private readonly bool _unicode;
     // The update check, started with the menu and never waited for: the TV list only names a newer
     // version when the answer is in by the time it is drawn.
@@ -55,7 +54,6 @@ internal sealed class Menu
         _ct = ct;
         _con = s.Out.Terminal!;
         _unicode = s.Out.Unicode;
-        _localIp = LocalIp.Of(s);
     }
 
     private string A(string text) => $"[{Views.AccentHex}]{text}[/]";
@@ -105,8 +103,8 @@ internal sealed class Menu
     {
         _s.Out.Clear();
         var version = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.0.0";
-        version = version.Split('+')[0];
-        Show(new Markup($"[bold]Apps2Samsung[/] {M($"{E(version)} {Dot} this {(OperatingSystem.IsAndroid() ? "phone" : "machine")} is {E(_localIp ?? "not on a network")}")}"));
+        version = Apps2Samsung.Diagnostics.BuildInfo.WithMarker(version.Split('+')[0]);
+        Show(new Markup($"[bold]Apps2Samsung[/] {M(E(version))}"));
         // 13 May: one line saying how old the app is. Only here, so plain and piped output never changes.
         if (Birthday.AgeToday() is { } age)
             Show(new Markup(A(E(string.Format(_s.Strings.GetString("lblBirthdayCli"), age)))));
@@ -129,7 +127,7 @@ internal sealed class Menu
         _tvs.Clear();
         var localIps = LocalIp.All(_s);
         foreach (var d in found.OrderBy(d => d.IpAddress, StringComparer.Ordinal))
-            _tvs.Add(new Tv(TvState.From(d, _localIp, localIps), d));
+            _tvs.Add(new Tv(TvState.From(d, LocalIp.Of(_s, d.IpAddress, localIps), localIps), d));
         ShowTvs();
     }
 
@@ -144,7 +142,8 @@ internal sealed class Menu
             return null;
         }
         device = await TizenDeveloperInfo.ReadAsync(device, _ct);
-        var tv = new Tv(TvState.From(device, _localIp, LocalIp.All(_s)), device);
+        var localIps = LocalIp.All(_s);
+        var tv = new Tv(TvState.From(device, LocalIp.Of(_s, device.IpAddress, localIps), localIps), device);
         _tvs.RemoveAll(t => t.State.Ip == tv.State.Ip);
         _tvs.Add(tv);
         _tvs.Sort((a, b) => string.CompareOrdinal(a.State.Ip, b.State.Ip));
@@ -159,7 +158,8 @@ internal sealed class Menu
             "No Samsung TV found on this network.",
             "A TV must be on, on the same network, and answer on port 8001. \"Another address\" below checks one directly.",
         };
-        Show(Views.Tvs(_tvs.Select(t => t.State).ToList(), _localIp, none, _unicode));
+        var addresses = _tvs.Select(t => t.State.LocalIp).Distinct().ToList();
+        Show(Views.Tvs(_tvs.Select(t => t.State).ToList(), addresses.Count == 1 ? addresses[0] : null, none, _unicode));
     }
 
     /// <summary>The TV list and its choices; <paramref name="listed"/> when the cards are on screen already (a scan just drew them).</summary>
@@ -175,6 +175,7 @@ internal sealed class Menu
             items.Add(new Item(TvLabel(tv), tv));
         items.Add(new Item($"{A("+")} Another address{Ellipsis}", "address"));
         items.Add(new Item($"{A("↻".Length == 1 && _unicode ? "↻" : "*")} Scan again", "scan"));
+        items.Add(new Item(M("App icons"), "icons"));
         items.Add(new Item(M("Session log"), "log"));
         items.Add(new Item(_update.IsCompletedSuccessfully && _update.Result is { Available: true } newer
             ? $"{A("Update Apps2Samsung")}  {M(E(newer.Rebuilt ? "a newer build of " + newer.Latest : newer.Latest + " is available"))}"
@@ -201,6 +202,9 @@ internal sealed class Menu
                 case "scan":
                     await ScanAsync();
                     return await PickTvAsync(listed: true);
+                case "icons":
+                    await AppIconsAsync();
+                    return await PickTvAsync();
                 case "log":
                     await SessionLogAsync();
                     return await PickTvAsync();
@@ -632,6 +636,49 @@ internal sealed class Menu
         await PauseAsync();
     }
 
+    // ---- app icons ----
+
+    /// <summary>The user's own launcher icons (#975): the list, then one to set or to take away. No TV involved.</summary>
+    private async Task AppIconsAsync()
+    {
+        while (true)
+        {
+            Screen();
+            _con.MarkupLine("[bold]App icons[/]");
+            _con.MarkupLine(M("Your own launcher icon for an app, written into the package at every install of it."));
+            _con.WriteLine();
+            await Dispatch.RunLineAsync(new[] { "icons" }.Concat(_s.Options.Passthrough).ToList(), _ct, _s.Sdb);
+            _con.WriteLine();
+            var set = IconsCommand.Load(_s.Desktop.CustomAppIconsJson).Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase).ToList();
+            var items = new List<Item> { Act("Set an icon", "a PNG for a catalog app or a .wgt file", "set") };
+            if (set.Count > 0)
+                items.Add(Act("Reset an icon", "back to the app's own", "reset"));
+            items.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
+            var pick = await SelectAsync(M("App icons"), items);
+            if (pick.Tag is "set")
+            {
+                var app = await AskAsync($"The app's catalog name, or a .wgt file{M(" (empty goes back)")}:", allowEmpty: true);
+                if (string.IsNullOrWhiteSpace(app))
+                    continue;
+                var image = await AskAsync($"The path of the PNG image{M(" (empty goes back)")}:", allowEmpty: true);
+                if (string.IsNullOrWhiteSpace(image))
+                    continue;
+                await RunAsync("icons", "set", app.Trim().Trim('"', '\''), image.Trim().Trim('"', '\''));
+            }
+            else if (pick.Tag is "reset")
+            {
+                var rows = set.Select(k => new Item(E(k), k)).ToList();
+                rows.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
+                var which = await SelectAsync(M("Reset which app's icon"), rows);
+                if (which.Tag is "back")
+                    continue;
+                await RunAsync("icons", "reset", (string)which.Tag!);
+            }
+            else
+                return;
+        }
+    }
+
     // ---- install ----
 
     private async Task InstallAsync(Tv tv)
@@ -652,7 +699,7 @@ internal sealed class Menu
             _s.Out.Warn($"{catalog.FailedProviders} source(s) could not be read; their apps are missing from this list");
         _s.Out.Idle();
 
-        var apps = CommunityAppList.Visible(catalog.Entries, _s.Options.Adult)
+        var apps = Apps2Samsung.Plugins.StorePlugins.Visible(CommunityAppList.Visible(catalog.Entries, _s.Options.Adult), await PluginsCommand.HiddenAsync(_s, _ct))
             .OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
@@ -672,6 +719,8 @@ internal sealed class Menu
             if (e.Root) parts.Add("root");
             if (e.SelfUpdating) parts.Add("self-updating");
             if (e.ClosedSource) parts.Add("closed source");
+            if (e.Paid) parts.Add("paid");
+            else if (e.Freemium) parts.Add("freemium");
             return new Item(E(string.Join("  ", parts)), r);
         }));
         choices.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
@@ -684,6 +733,7 @@ internal sealed class Menu
             .HighlightStyle(new Style(decoration: Decoration.Bold))
             .EnableSearch()
             .SearchPlaceholderText(M("type to search"))
+            .WrapAround()
             .AddChoices(choices);
         var pick = await prompt.ShowAsync(_con, _ct);
 
@@ -734,7 +784,11 @@ internal sealed class Menu
                 var files = FileRows(withFile: true);
                 if (files.Any(i => Views.Cells(Markup.Remove(i.Label)) > _s.Out.Width - 4))
                     files = FileRows(withFile: false);
+                // A way back from here too (#1128): after a wrong app the only exit was ctrl+c.
+                files.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
                 var picked = await SelectAsync(M("Which file"), files);
+                if (picked.Tag is "back")
+                    return;
                 chosen = (CatalogCommand.FileInfo)picked.Tag!;
                 if (!chosen.Default)
                     args.AddRange(new[] { "--file", chosen.Variant ?? Path.GetFileNameWithoutExtension(chosen.File) });
@@ -744,7 +798,10 @@ internal sealed class Menu
                 _con.MarkupLine(M($"{E(release.Name)} asks for a few values before it installs."));
                 foreach (var st in settings)
                 {
-                    var value = await AskAsync($"{E(st.Label)}{(st.Required ? "" : M(" (optional)"))}:", allowEmpty: !st.Required, defaultValue: st.Default, hint: st.HelpUrl);
+                    // A required value left empty is the way back (#1128): there was none short of ctrl+c.
+                    var value = await AskAsync($"{E(st.Label)}{M(st.Required ? " (empty goes back)" : " (optional)")}:", allowEmpty: true, defaultValue: st.Default, hint: st.HelpUrl);
+                    if (st.Required && string.IsNullOrWhiteSpace(value))
+                        return;
                     if (!string.IsNullOrWhiteSpace(value))
                         args.AddRange(new[] { "--set", $"{st.Key}={value.Trim()}" });
                 }
@@ -805,6 +862,9 @@ internal sealed class Menu
             var items = new List<Item>();
             foreach (var r in rows.Where(r => r.State == "update-available"))
                 items.Add(new Item($"{A("Update")} {E(r.Title)}{(r.CatalogVariant is null ? "" : $" {M(E(r.CatalogVariant))}")} {M($"v{E(r.Version ?? "?")} {(_unicode ? "→" : "->")} v{E(r.CatalogVersion ?? "?")}")}", ("update", r)));
+            // An app under another catalog file's package id (#1276): back under its own, the old copy removed.
+            foreach (var r in rows.Where(r => r.OwnAppId is not null && r.CatalogApp is not null))
+                items.Add(new Item($"{A("Move")} {E(r.Title)} {M("to its own package id")}", ("move", r)));
             items.Add(new Item($"{A("Open an app on the TV")}{Ellipsis}", "launch"));
             items.Add(new Item($"{A("Remove an app")}{Ellipsis}", "remove"));
             items.Add(new Item(M($"{(_unicode ? "←" : "<-")} Back"), "back"));
@@ -820,6 +880,15 @@ internal sealed class Menu
                         await RunAsync(args);
                     return;
                 }
+                case ("move", InstalledCommand.Row r):
+                {
+                    var args = new[] { "update", r.CatalogApp!, "--tv", ip, "--move-to-own-id", "--yes" };
+                    ShowLine(args);
+                    _con.MarkupLine($"[{Views.WarnHex}]{E($"{r.Title} is installed again under its own package id ({Apps2Samsung.Install.OwnIdMove.PackageOf(r.OwnAppId)}) and the old copy is removed. The TV keeps an app's data with its package id, so it starts empty: you sign in and set it up again on the TV.")}[/]");
+                    if (await ConfirmAsync($"Move {E(r.Title)} and erase its data on the TV?", defaultValue: false))
+                        await RunAsync(args);
+                    return;
+                }
                 case "launch":
                 {
                     var app = await PickAppAsync(rows, "Which app");
@@ -830,12 +899,22 @@ internal sealed class Menu
                 }
                 case "remove":
                 {
-                    var app = await PickAppAsync(rows.Where(r => r.Removable).ToList(), "Which app to remove");
+                    // The TV's own apps are in the list too (#1175), after the ones it calls
+                    // removable, and asked about with a warning of their own.
+                    var app = await PickAppAsync(rows.OrderByDescending(r => r.Removable).ToList(), "Which app to remove");
                     if (app is null) break;
-                    var args = new[] { "uninstall", app.AppId, "--tv", ip };
-                    ShowLine(args);
-                    if (await ConfirmAsync($"Remove {E(app.Title)} from the TV? Its data on the TV goes with it.", defaultValue: false))
-                        await RunAsync(args);
+                    var args = new List<string> { "uninstall", app.AppId, "--tv", ip };
+                    if (!app.Removable)
+                    {
+                        foreach (var line in UninstallCommand.BuiltInQuestion(_s.Strings.GetString, app.Title, app.AppId))
+                            _con.MarkupLine($"[{Views.WarnHex}]{E(line)}[/]");
+                        args.Add("--yes");
+                    }
+                    ShowLine(args.ToArray());
+                    if (await ConfirmAsync(app.Removable
+                            ? $"Remove {E(app.Title)} from the TV? Its data on the TV goes with it."
+                            : $"Ask the TV to remove {E(app.Title)}?", defaultValue: false))
+                        await RunAsync(args.ToArray());
                     return;
                 }
                 default:
@@ -914,16 +993,17 @@ internal sealed class Menu
     private IRenderable Guide(Tv tv, DevModeProblem problem)
     {
         string L(string key) => _s.Strings.GetString(key);
+        var localIp = tv.State.LocalIp;
         var rows = new List<IRenderable>
         {
             new Markup($"[bold]{E(L(DevModeGuide.TitleKey(problem)))}[/]"),
-            new Markup($"[{(problem == DevModeProblem.None ? Views.OkHex : Views.WarnHex)}]{E(DevModeGuide.Status(problem, tv.Device, _localIp, L))}[/]"),
+            new Markup($"[{(problem == DevModeProblem.None ? Views.OkHex : Views.WarnHex)}]{E(DevModeGuide.Status(problem, tv.Device, localIp, L))}[/]"),
             new Text(""),
         };
         foreach (var step in DevModeGuide.Steps(problem))
         {
             var number = step.Needed ? A(step.Number.ToString()) : M(step.Number.ToString());
-            var title = E(L(step.TitleKey)) + (step.ShowsLocalIp && _localIp is not null ? $": [bold]{E(_localIp)}[/]" : "");
+            var title = E(L(step.TitleKey)) + (step.ShowsLocalIp && localIp is not null ? $": [bold]{E(localIp)}[/]" : "");
             rows.Add(new Markup(step.Needed ? $"  {number}  {title}" : $"  {number}  {M(title)}"));
             rows.Add(new Padder(new Markup(M(E(L(step.HintKey)))), new Padding(5, 0, 0, 0)));
         }
@@ -942,7 +1022,7 @@ internal sealed class Menu
     private void ShowLine(IReadOnlyList<string> args)
     {
         _s.Out.Idle();
-        _con.MarkupLine($"{M("The same as:")} {A("apps2samsung-cli " + E(Shell.Join(args.Concat(_s.Options.Passthrough).ToList())))}");
+        _con.MarkupLine($"{M("The same as:")} {A("apps2samsung-cli " + E(Shell.Join(args.Concat(CliOptions.WithoutSecrets(_s.Options.Passthrough)).ToList())))}");
     }
 
     /// <summary>Runs a command and leaves what it printed on screen until a key is pressed; the next screen clears it.</summary>

@@ -18,6 +18,8 @@ internal sealed class SamsungLoginViewController : UIViewController
     private readonly CancellationTokenSource _cts;
     private WKWebView? _web;
     private SamsungCallbackListener? _listener;
+    // This sign-in's state: in the authorize URL, and what the callback has to hand back.
+    private readonly string _state = SamsungOAuth.NewState();
 
     public SamsungLoginViewController(TaskCompletionSource<string> result, CancellationToken cancellation)
     {
@@ -49,14 +51,14 @@ internal sealed class SamsungLoginViewController : UIViewController
 
         _ = Task.Run(() => ListenForCallbackAsync(_cts.Token));
 
-        _web.LoadRequest(new NSUrlRequest(new NSUrl(SamsungOAuth.BuildAuthorizeUrl(SamsungCallbackListener.RedirectUri))));
+        _web.LoadRequest(new NSUrlRequest(new NSUrl(SamsungOAuth.BuildAuthorizeUrl(SamsungCallbackListener.RedirectUri, _state))));
     }
 
     private async Task ListenForCallbackAsync(CancellationToken ct)
     {
         try
         {
-            using var listener = new SamsungCallbackListener();
+            using var listener = new SamsungCallbackListener(_state);
             _listener = listener;
             var tokenJson = await listener.WaitForTokenAsync(ct);
             InvokeOnMainThread(() =>
@@ -116,7 +118,7 @@ internal sealed class SamsungLoginViewController : UIViewController
     }
 
     // SignInGate's window.open() calls: WKWebView gives us no window to open, so load the request in
-    // the same view instead of dropping it (the Android side's PopupsInSameViewClient) — unless it is
+    // the same view instead of dropping it (the Android side's PopupsInSameViewClient), unless it is
     // the Google sign-in, which becomes the notice.
     private sealed class PopupsInSameViewDelegate(Func<string?, bool> blocksGoogleSignIn) : WKUIDelegate
     {

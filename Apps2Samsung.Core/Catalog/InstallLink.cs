@@ -12,6 +12,8 @@ namespace Apps2Samsung.Catalog
         Install,
         /// <summary>Open Add source on one independent repository, with its usual confirmation.</summary>
         Source,
+        /// <summary>Open the confirmation for the build of one pull request (#1192).</summary>
+        PullRequest,
     }
 
     /// <summary>
@@ -19,14 +21,17 @@ namespace Apps2Samsung.Catalog
     /// <list type="bullet">
     /// <item><c>apps2samsung://install?app=&lt;name|package id|app id&gt;[&amp;file=&lt;file or variant&gt;]</c>: a catalog app;</item>
     /// <item><c>apps2samsung://source?url=&lt;https url&gt;</c>: an independent repository to add;</item>
-    /// <item>the same two on <c>https://apps2samsung.com/install</c> and <c>/source</c>, the page a README links to
+    /// <item><c>apps2samsung://install?repo=&lt;owner/name&gt;&amp;pr=&lt;number&gt;</c>: the build of a pull request on GitHub (#1192);</item>
+    /// <item>the same on <c>https://apps2samsung.com/install</c> and <c>/source</c>, the page a README links to
     /// (GitHub strips custom schemes), which every head accepts as well.</item>
     /// </list>
     /// <c>app</c> takes the words TV-Store's own <c>app</c> key takes (TV-Store#102), so one name works in both.
     /// A link never carries a package URL: it can only name an app the catalog already lists, or a source
-    /// the user then confirms. Nothing installs by itself; the heads open the normal sheet.
+    /// the user then confirms. A pull request link names the repository and the number only; the head
+    /// looks the build up on GitHub itself and shows what it found before anything is fetched.
+    /// Nothing installs by itself; the heads open the normal sheet.
     /// </summary>
-    public sealed record InstallLink(InstallLinkKind Kind, string? App = null, string? File = null, string? SourceUrl = null)
+    public sealed record InstallLink(InstallLinkKind Kind, string? App = null, string? File = null, string? SourceUrl = null, PullRequestRef? PullRequest = null)
     {
         public const string Scheme = "apps2samsung";
         public const string WebHost = "apps2samsung.com";
@@ -92,6 +97,16 @@ namespace Apps2Samsung.Catalog
             {
                 case "install":
                 {
+                    // A pull request build: both values, and nothing that names a catalog app next to them.
+                    if (values.ContainsKey("repo") || values.ContainsKey("pr"))
+                    {
+                        if (values.ContainsKey("app") || values.ContainsKey("file"))
+                            return false;
+                        if (!PullRequestRef.TryCreate(Value(values, "repo"), Value(values, "pr"), out var pr))
+                            return false;
+                        link = new InstallLink(InstallLinkKind.PullRequest, PullRequest: pr);
+                        return true;
+                    }
                     var app = Value(values, "app");
                     if (app is null)
                         return false;
@@ -124,6 +139,8 @@ namespace Apps2Samsung.Catalog
         private string Path() => Kind switch
         {
             InstallLinkKind.Source => "source?url=" + Uri.EscapeDataString(SourceUrl ?? ""),
+            // The slash stays a slash: owner and name hold nothing that needs escaping.
+            InstallLinkKind.PullRequest => "install?repo=" + (PullRequest?.Repo ?? "") + "&pr=" + (PullRequest?.Number ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture),
             _ => "install?app=" + Uri.EscapeDataString(App ?? "") + (File is null ? "" : "&file=" + Uri.EscapeDataString(File)),
         };
 

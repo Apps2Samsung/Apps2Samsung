@@ -16,7 +16,10 @@
         <controls:TopBarView x:Name="TopBar" Grid.Row="0" ShowLogo="True" TvTitle="True" Action="More"
                              TitleTapped="OnChangeTvClicked" MoreTapped="OnMoreClicked" />
 
-        <ScrollView Grid.Row="1">
+        <!-- Pull down to read the catalog again (#1127): after a failed load (offline, GitHub's rate
+             limit) the list stayed empty until the app was restarted. -->
+        <RefreshView Grid.Row="1" x:Name="CatalogRefresher" Refreshing="OnCatalogPulled" RefreshColor="{DynamicResource AccentColor}">
+        <ScrollView>
             <VerticalStackLayout Padding="16,4,16,20" Spacing="14">
 
                 <!-- The TV: name, model + IP, an LED with the status line. What to do with it sits in
@@ -84,7 +87,9 @@
                         <Label x:Name="NoTvTitle" Text="{l:Localize lblNoTvYetTitle}" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" />
                         <Label x:Name="NoTvHint" Text="{l:Localize lblNoTvYetHint}" FontSize="13" TextColor="{DynamicResource MutedColor}"
                                HorizontalTextAlignment="Center" />
-                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,4,0,0">
+                        <!-- One under the other (#1125): side by side they ran off the card in most languages,
+                             a horizontal stack never shrinks its children. -->
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,4,0,0">
                             <Button Text="{l:Localize lblRescan}" Clicked="OnNoTvRescanClicked" HeightRequest="40" CornerRadius="20"
                                     Padding="16,0" FontAttributes="Bold" BackgroundColor="{DynamicResource AccentColor}"
                                     TextColor="{DynamicResource OnAccentColor}" />
@@ -96,7 +101,7 @@
                             <Button x:Name="NoTvSettingsBtn" IsVisible="False" Text="{l:Localize lblOpenSettings}" Clicked="OnNoTvSettingsClicked"
                                     HeightRequest="40" CornerRadius="20" Padding="16,0" BackgroundColor="{DynamicResource AccentSoftColor}"
                                     TextColor="{DynamicResource AccentColor}" />
-                        </HorizontalStackLayout>
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 
@@ -138,6 +143,7 @@
 
             </VerticalStackLayout>
         </ScrollView>
+        </RefreshView>
     </Grid>
 
 </ContentPage>
