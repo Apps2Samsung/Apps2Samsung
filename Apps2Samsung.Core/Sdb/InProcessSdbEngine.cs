@@ -139,7 +139,8 @@ namespace Apps2Samsung.Sdb
 
         public async Task<ProcessResult> AppsAsync(string tvIpAddress) => await RunWithRetry(tvIpAddress, $"apps {tvIpAddress}", async device =>
         {
-            foreach (var cmd in AppListCommands)
+            // On an open tunnel's connection only the TV's own verb is sent (see OnTunnel).
+            foreach (var cmd in OnTunnel.Value ? AppListCommands.Take(1) : AppListCommands)
             {
                 try
                 {
@@ -156,10 +157,13 @@ namespace Apps2Samsung.Sdb
                         return sb.ToString();
                     }
                 }
-                catch { /* try next command */ }
+                // A tunnel's connection that is gone answers nothing: say so, which sends the list to
+                // a connection of its own (see RunOnSlot). The library ends a command on a dead
+                // connection as cancelled. Off the tunnel nothing changes: the next command is tried.
+                catch (Exception ex) when (!(OnTunnel.Value && (ConnectionIsGone(ex.Message) || ex is OperationCanceledException))) { /* try next command */ }
             }
             return "Could not retrieve app list";
-        });
+        }, shareTunnel: true);
 
         public async Task<ProcessResult> LaunchAsync(string tvIpAddress, string appId) => await RunConnected(tvIpAddress, $"launch {tvIpAddress} \"{appId}\"", async device =>
         {
@@ -259,6 +263,15 @@ namespace Apps2Samsung.Sdb
             }
             catch
             {
+                // On an open tunnel's connection the TV's answer stands, and so does a failure
+                // (see OnTunnel): nothing else is sent there.
+                if (OnTunnel.Value)
+                {
+                    if (!string.IsNullOrEmpty(refusal))
+                        throw new InvalidOperationException(refusal);
+                    throw;
+                }
+
                 // A real refusal (not a dropped link): fall back to pkgcmd, matching the CLI.
                 var pkgName = PkgcmdName(packageId);
                 string fallback;
@@ -274,7 +287,7 @@ namespace Apps2Samsung.Sdb
                 }
                 return string.IsNullOrWhiteSpace(fallback) && !string.IsNullOrEmpty(refusal) ? refusal : fallback;
             }
-        });
+        }, shareTunnel: true);
 
         public async Task<ProcessResult> PermitInstallAsync(string tvIpAddress, string deviceXml, string sdkToolPath) =>
             await RunCapturingDeviceLog(tvIpAddress, $"permit-install {tvIpAddress} \"{deviceXml}\" {sdkToolPath}", device =>
@@ -293,7 +306,41 @@ namespace Apps2Samsung.Sdb
         public async Task<ProcessResult> ShellAsync(string tvIpAddress, string command) => await RunConnected(tvIpAddress, $"shell {tvIpAddress} {command}", async device =>
         {
             return await device.ShellCommandAsync(command);
-        });
+        }, shareTunnel: SharesTunnel(command));
+
+        // How long a service may take to write its answer and close.
+        private static readonly TimeSpan ServiceTimeout = TimeSpan.FromSeconds(60);
+
+        public async Task<ProcessResult> ServiceAsync(string tvIpAddress, string service) => await RunConnected(tvIpAddress, $"service {tvIpAddress} {service}", async device =>
+        {
+            using var stop = new CancellationTokenSource(ServiceTimeout);
+            var text = new StringBuilder();
+            var buffer = new byte[4096];
+            var decoder = Encoding.UTF8.GetDecoder();
+            var chars = new char[Encoding.UTF8.GetMaxCharCount(buffer.Length)];
+            await using var channel = await device.OpenAsync(service, stop.Token);
+            try
+            {
+                while (true)
+                {
+                    var read = await channel.ReadAsync(buffer, stop.Token);
+                    if (read <= 0)
+                        break;
+                    text.Append(chars, 0, decoder.GetChars(buffer, 0, read, chars, 0));
+                }
+            }
+            catch (Exception ex) when (text.Length > 0 && !stop.IsCancellationRequested && !ConnectionIsGone(ex.Message))
+            {
+                // The TV closed the service after its answer: the answer is what counts.
+            }
+            return text.ToString();
+        }, shareTunnel: service.StartsWith(Agent.UnlistedApps.AppCommandUninstall, StringComparison.Ordinal));
+
+        // The shell commands that may run on an open tunnel's connection: the package manager's own
+        // uninstall, which the toolbox sends with the debug agent attached. Everything else keeps to
+        // a connection of its own (see RunOnSlot).
+        internal static bool SharesTunnel(string command) =>
+            command.StartsWith(Agent.UnlistedApps.PackageManagerUninstall + " ", StringComparison.Ordinal);
 
         // How long reading goes on after the answer was recognised: the TV may deliver it in pieces
         // (a port number cut in two), and a TV that closes the channel by itself gets the time to.
@@ -384,18 +431,27 @@ namespace Apps2Samsung.Sdb
         private readonly Dictionary<string, TunnelConnection> _tunnels = new();
         private readonly SemaphoreSlim _tunnelGate = new(1, 1);
 
+        // _tunnels.Count, readable without the gate.
+        private int _tunnelCount;
+
         private sealed class TunnelConnection
         {
             public TunnelConnection(SdbTcpDevice device) => Device = device;
             public SdbTcpDevice Device { get; }
             public int Forwards { get; set; }
+
+            // Commands running on this connection right now (see RunOnSlot). The connection is closed
+            // when the last tunnel AND the last command are done with it, whichever ends later.
+            public int Commands { get; set; }
         }
 
         /// <summary>
         /// Opens a local→TV TCP tunnel (used to attach a debugger to a running app). Unlike every other
         /// call this does not use the pooled connection: the tunnel outlives the call that created it,
         /// and callers routinely <see cref="DisconnectAsync"/> the TV right afterwards, which would
-        /// tear the tunnel down with the pooled connection.
+        /// tear the tunnel down with the pooled connection. While a tunnel is open, the commands that
+        /// ask for it (the app list and the uninstalls) run on the tunnels' connection instead of the
+        /// pooled one (see RunOnSlot).
         ///
         /// Every tunnel to the same TV runs over one connection, opened for the first and closed with
         /// the last. The TV's sdbd takes one developer connection at a time (TV-Store#73), so a second
@@ -414,6 +470,7 @@ namespace Apps2Samsung.Sdb
                 {
                     tunnel = new TunnelConnection(await ConnectWithRetryAsync(tvIpAddress));
                     _tunnels[tvIpAddress] = tunnel;
+                    Volatile.Write(ref _tunnelCount, _tunnels.Count);
                 }
                 else
                 {
@@ -428,10 +485,11 @@ namespace Apps2Samsung.Sdb
                 }
                 catch
                 {
-                    if (tunnel.Forwards == 0)
+                    if (tunnel.Forwards == 0 && tunnel.Commands == 0)
                     {
                         _tunnels.Remove(tvIpAddress);
-                        await tunnel.Device.DisposeAsync();
+                        Volatile.Write(ref _tunnelCount, _tunnels.Count);
+                        try { await tunnel.Device.DisposeAsync(); } catch { /* already torn down */ }
                     }
                     throw;
                 }
@@ -449,12 +507,82 @@ namespace Apps2Samsung.Sdb
             {
                 try { await session.DisposeAsync(); } catch { /* tunnel already down */ }
 
-                if (--tunnel.Forwards > 0)
-                    return;
+                tunnel.Forwards--;
+                await CloseTunnelIfUnusedAsync(tvIpAddress, tunnel).ConfigureAwait(false);
+            }
+            finally
+            {
+                _tunnelGate.Release();
+            }
+        }
 
-                if (_tunnels.TryGetValue(tvIpAddress, out var current) && ReferenceEquals(current, tunnel))
-                    _tunnels.Remove(tvIpAddress);
-                try { await tunnel.Device.DisposeAsync(); } catch { /* already torn down */ }
+        // Under _tunnelGate. Out of the table first, so nothing new starts on a connection being closed.
+        private async Task CloseTunnelIfUnusedAsync(string tvIpAddress, TunnelConnection tunnel)
+        {
+            if (tunnel.Forwards > 0 || tunnel.Commands > 0)
+                return;
+
+            if (_tunnels.TryGetValue(tvIpAddress, out var current) && ReferenceEquals(current, tunnel))
+                _tunnels.Remove(tvIpAddress);
+            Volatile.Write(ref _tunnelCount, _tunnels.Count);
+            try { await tunnel.Device.DisposeAsync(); } catch { /* already torn down */ }
+        }
+
+        // Wordings that say the connection itself is gone, whichever stream was using it. A channel
+        // the TV refused ("Remote closed channel before sending OKAY") is not one of them: that is
+        // an answer on a connection that lives.
+        private static readonly string[] ConnectionGoneMarkers =
+        {
+            "Unable to write data to the transport connection",
+            "Unable to read data from the transport connection",
+            "Remote closed stream while reading",
+            "Connection reset by peer",
+            "forcibly closed by the remote host",
+            "Broken pipe",
+            "Cannot access a disposed object",
+        };
+
+        internal static bool ConnectionIsGone(string? text) =>
+            !string.IsNullOrEmpty(text) &&
+            ConnectionGoneMarkers.Any(marker => text.Contains(marker, StringComparison.OrdinalIgnoreCase));
+
+        private static bool TunnelLinkIsDown(ProcessResult result) =>
+            result.ExitCode != 0 && ConnectionIsGone($"{result.Error} {result.Output}");
+
+        // True while a command's body runs on an open tunnel's connection (see RunOnSlot). There the
+        // body sends only the verbs sdbd is known to answer: a plain shell command is what a retail
+        // TV drops, and a TV that drops the whole connection would end the attached agent.
+        private static readonly AsyncLocal<bool> OnTunnel = new();
+
+        // The tunnels' connection to this TV when one is open, marked as in use by one more command.
+        private async Task<TunnelConnection?> BorrowTunnelAsync(string ip)
+        {
+            // No tunnel to any TV (the usual case): no reason to queue behind _tunnelGate, which a
+            // forward to another TV may be holding while it connects.
+            if (Volatile.Read(ref _tunnelCount) == 0)
+                return null;
+
+            await _tunnelGate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                if (!_tunnels.TryGetValue(ip, out var tunnel))
+                    return null;
+                tunnel.Commands++;
+                return tunnel;
+            }
+            finally
+            {
+                _tunnelGate.Release();
+            }
+        }
+
+        private async Task ReturnTunnelAsync(string ip, TunnelConnection tunnel)
+        {
+            await _tunnelGate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                tunnel.Commands--;
+                await CloseTunnelIfUnusedAsync(ip, tunnel).ConfigureAwait(false);
             }
             finally
             {
@@ -468,20 +596,74 @@ namespace Apps2Samsung.Sdb
         // is no body-level retry here, so a failed install is never silently re-run — callers keep
         // their own recovery logic.
         private async Task<ProcessResult> WithDevice(
-            string ip, string command, Func<SdbTcpDevice, Task<ProcessResult>> body, bool logOutput = true)
+            string ip, string command, Func<SdbTcpDevice, Task<ProcessResult>> body, bool logOutput = true, bool shareTunnel = false)
         {
-            var result = await RunOnSlot(ip, body);
+            var result = await RunOnSlot(ip, body, shareTunnel);
             Log(command, result, logOutput);
             return result;
         }
 
-        private async Task<ProcessResult> RunOnSlot(string ip, Func<SdbTcpDevice, Task<ProcessResult>> body)
+        // shareTunnel: run on the tunnels' connection when one is open to this TV. Only for commands
+        // that are known not to make sdbd close the whole connection: `0 was_kill` and `0 debug` for
+        // an id the TV will not take do exactly that (#659), and on the tunnels' connection that
+        // would take an attached debugger or agent down with them.
+        private async Task<ProcessResult> RunOnSlot(string ip, Func<SdbTcpDevice, Task<ProcessResult>> body, bool shareTunnel = false)
         {
             var slot = _slots.GetOrAdd(ip, _ => new DeviceSlot());
 
             await slot.Gate.WaitAsync().ConfigureAwait(false);
             try
             {
+                // A tunnel to this TV is open (a debugger or the debug agent is attached): the TV's
+                // sdbd takes one connection at a time and closes a second one without answering, so
+                // a command that asked for it goes over the tunnels' connection as one more stream.
+                // On a connection of its own it failed with "Remote closed stream" for as long as the
+                // agent stayed attached, which is what left the toolbox without the TV's app list.
+                var tunnel = shareTunnel ? await BorrowTunnelAsync(ip).ConfigureAwait(false) : null;
+                if (tunnel is not null)
+                {
+                    ProcessResult shared;
+                    var ended = false;
+                    try
+                    {
+                        // No pooled connection may stay open beside it.
+                        await slot.DropAsync().ConfigureAwait(false);
+                        OnTunnel.Value = true;
+                        try
+                        {
+                            shared = await body(tunnel.Device).ConfigureAwait(false);
+                        }
+                        catch (OperationCanceledException ex)
+                        {
+                            // No command that runs here can be cancelled by its caller: this is the
+                            // library ending it because the connection's reader stopped.
+                            shared = Fail(ex);
+                            ended = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            shared = Fail(ex);
+                        }
+                        finally
+                        {
+                            OnTunnel.Value = false;
+                        }
+                    }
+                    finally
+                    {
+                        await ReturnTunnelAsync(ip, tunnel).ConfigureAwait(false);
+                    }
+
+                    // The connection is left alone whatever happened: it carries the tunnels. A link
+                    // failure may mean the tunnels' connection is dead while nobody has closed it yet
+                    // (a TV that dropped it), so the command goes on to a connection of its own below,
+                    // as it did before tunnels were shared. A command that died with the link never
+                    // ran (see RunWithRetry), so nothing runs twice.
+                    if (!ended && !TunnelLinkIsDown(shared))
+                        return shared;
+                    Trace.WriteLine($"[sdb] {ip}: the command did not get through on the open tunnel's connection, trying a connection of its own");
+                }
+
                 SdbTcpDevice device;
                 try
                 {
@@ -548,8 +730,8 @@ namespace Apps2Samsung.Sdb
         }
 
         // Success → ExitCode 0 with the body's text.
-        private Task<ProcessResult> RunConnected(string ip, string command, Func<SdbTcpDevice, Task<string>> body) =>
-            WithDevice(ip, command, async device => Ok(await body(device)));
+        private Task<ProcessResult> RunConnected(string ip, string command, Func<SdbTcpDevice, Task<string>> body, bool shareTunnel = false) =>
+            WithDevice(ip, command, async device => Ok(await body(device)), shareTunnel: shareTunnel);
 
         /// <summary>
         /// For install / permit-install: <c>TizenSdb.Core</c> streams the TV's own install log
@@ -613,13 +795,13 @@ namespace Apps2Samsung.Sdb
         // where install works). Never wrap install/resign, whose partial failures are not transient
         // and must not blindly repeat. See SdbTransportErrors.
         private async Task<ProcessResult> RunWithRetry(
-            string ip, string command, Func<SdbTcpDevice, Task<string>> body, int attempts = 3)
+            string ip, string command, Func<SdbTcpDevice, Task<string>> body, int attempts = 3, bool shareTunnel = false)
         {
-            var result = await RunConnected(ip, command, body);
+            var result = await RunConnected(ip, command, body, shareTunnel);
             for (int i = 1; i < attempts && SdbTransportErrors.IsTransient(result); i++)
             {
                 await Task.Delay(400 * i).ConfigureAwait(false); // brief backoff before retrying the reset
-                result = await RunConnected(ip, command, body);
+                result = await RunConnected(ip, command, body, shareTunnel);
             }
             return result;
         }

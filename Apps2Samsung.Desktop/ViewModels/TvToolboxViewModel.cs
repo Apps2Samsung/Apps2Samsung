@@ -71,6 +71,8 @@ namespace Apps2Samsung.ViewModels
 
         // The ids of the apps in _agentApps that the TV's own app list leaves out.
         private HashSet<string> _unlisted = new(StringComparer.Ordinal);
+        // False when the TV's own app list could not be read: then nothing is marked, and the status says so.
+        private bool _unlistedKnown;
 
         /// <summary>Asks before something that cannot be undone (title, question). Set by whoever opens the window.</summary>
         public Func<string, string, Task<bool>>? Confirm { get; set; }
@@ -680,6 +682,8 @@ namespace Apps2Samsung.ViewModels
                     agent.AgentVersion, _agentApps.Count, _agentApps.Count(a => !a.Show), platform.Tizen ?? "?");
                 if (_unlisted.Count > 0)
                     AgentStatus += " " + string.Format("lblToolboxAgentUnlistedCount".Localized(), _unlisted.Count);
+                else if (!_unlistedKnown)
+                    AgentStatus += " " + "lblToolboxAgentUnlistedUnknown".Localized();
 
                 // Read-only, and the one look at the folder that tells whether a clear is worth a click.
                 await RefreshStagingCoreAsync(agent);
@@ -749,6 +753,7 @@ namespace Apps2Samsung.ViewModels
         private async Task FindUnlistedAsync()
         {
             _unlisted = new HashSet<string>(StringComparer.Ordinal);
+            _unlistedKnown = false;
             if (_sdb is null)
                 return;
             try
@@ -757,6 +762,7 @@ namespace Apps2Samsung.ViewModels
                 var unlisted = UnlistedApps.Find(_agentApps, listed);
                 UnlistedApps.Log(_tvIp, unlisted);
                 _unlisted = new HashSet<string>(unlisted.Select(a => a.Id), StringComparer.Ordinal);
+                _unlistedKnown = true;
             }
             catch (Exception ex)
             {
@@ -848,7 +854,7 @@ namespace Apps2Samsung.ViewModels
         {
             UnlistedRemovalOutcome.Removed => string.Format("lblToolboxUnlistedRemoved".Localized(), name),
             UnlistedRemovalOutcome.Kept => UnlistedApps.KeptMessage(name, result, key => key.Localized()),
-            _ => string.Format("lblToolboxUnlistedUnverified".Localized(), name, result.Reply ?? "lblToolboxUnlistedNoAnswer".Localized()),
+            _ => string.Format("lblToolboxUnlistedUnverified".Localized(), name, result.LastReply ?? "lblToolboxUnlistedNoAnswer".Localized()),
         };
 
         [RelayCommand]

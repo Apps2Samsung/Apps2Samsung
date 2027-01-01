@@ -66,7 +66,7 @@ public static class UnlistedCommand
 
             s.Out.Progress(string.Format(s.Strings.GetString("statusRemoving"), app.DisplayName));
             var result = await UnlistedApps.RemoveAsync(s.Sdb, ip, app, token => agent.ListAppsAsync(token), ct);
-            var answer = result.Reply ?? s.Strings.GetString("lblToolboxUnlistedNoAnswer");
+            var answer = result.LastReply ?? s.Strings.GetString("lblToolboxUnlistedNoAnswer");
             var text = result.Outcome switch
             {
                 UnlistedRemovalOutcome.Removed => string.Format(s.Strings.GetString("lblToolboxUnlistedRemoved"), app.DisplayName),
@@ -82,7 +82,7 @@ public static class UnlistedCommand
             if (reinstall is not null)
                 lines.Add(string.Format(s.Strings.GetString("lblToolboxUnlistedReinstallCli"), reinstall.Value.Name, reinstall.Value.Line));
             return s.Out.Result(
-                new { ok = removed, tv = ip, appId = app.Id, removed, outcome = result.Outcome.ToString(), asked = result.Asked, answer = result.Reply, reinstall = reinstall?.Line },
+                new { ok = removed, tv = ip, appId = app.Id, removed, outcome = result.Outcome.ToString(), asked = result.Asked, answer = result.Reply, packageManagerAnswer = result.PackageManagerReply, reinstall = reinstall?.Line },
                 lines,
                 removed ? Output.Ok : Output.Failed);
         }

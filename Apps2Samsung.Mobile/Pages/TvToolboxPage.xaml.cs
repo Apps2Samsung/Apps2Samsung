@@ -67,6 +67,8 @@ public partial class TvToolboxPage : ContentPage
 	private IReadOnlyList<DebugAgentApp> _agentApps = Array.Empty<DebugAgentApp>();
 	// The ids of the apps in _agentApps that the TV's own app list leaves out.
 	private HashSet<string> _unlisted = new(StringComparer.Ordinal);
+	// False when the TV's own app list could not be read: then nothing is marked, and the status says so.
+	private bool _unlistedKnown;
 
 	// One action at a time: a second combination sent on top of a running one would interleave its
 	// presses with the first one's, which is not a combination the TV was ever shown.
@@ -555,6 +557,8 @@ public partial class TvToolboxPage : ContentPage
 				agent.AgentVersion, _agentApps.Count, _agentApps.Count(a => !a.Show), platform.Tizen ?? "?");
 			if (_unlisted.Count > 0)
 				attachedText += " " + string.Format(L10n.Get("lblToolboxAgentUnlistedCount"), _unlisted.Count);
+			else if (!_unlistedKnown)
+				attachedText += " " + L10n.Get("lblToolboxAgentUnlistedUnknown");
 			SetAgentStatus(attachedText);
 
 			// Read-only, and the one look at the folder that tells whether a clear is worth a tap.
@@ -730,6 +734,7 @@ public partial class TvToolboxPage : ContentPage
 	private async Task FindUnlistedAsync()
 	{
 		_unlisted = new HashSet<string>(StringComparer.Ordinal);
+		_unlistedKnown = false;
 		if (_sdb is null)
 			return;
 		try
@@ -738,6 +743,7 @@ public partial class TvToolboxPage : ContentPage
 			var unlisted = UnlistedApps.Find(_agentApps, listed);
 			UnlistedApps.Log(_tvIp, unlisted);
 			_unlisted = new HashSet<string>(unlisted.Select(a => a.Id), StringComparer.Ordinal);
+			_unlistedKnown = true;
 		}
 		catch (Exception ex)
 		{
@@ -779,7 +785,7 @@ public partial class TvToolboxPage : ContentPage
 
 			SetStatus(string.Format(L10n.Get("statusRemoving"), row.Name));
 			var result = await UnlistedApps.RemoveAsync(_sdb, _tvIp, row.App, ct => agent.ListAppsAsync(ct));
-			var answer = result.Reply ?? L10n.Get("lblToolboxUnlistedNoAnswer");
+			var answer = result.LastReply ?? L10n.Get("lblToolboxUnlistedNoAnswer");
 			SetStatus(result.Outcome switch
 			{
 				UnlistedRemovalOutcome.Removed => string.Format(L10n.Get("lblToolboxUnlistedRemoved"), row.Name),
