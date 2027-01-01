@@ -27,6 +27,12 @@ name: Catalog snapshot
 # (#1000, TV-Store#66); the signature over resolved.json covers those hashes, and TV-Store shows an
 # icon only when the bytes it fetches hash to that. The generator deletes the files no asset refers
 # to any more, so the folder is committed as a whole.
+#
+# TV-Store's texts in other languages go out the same way (#1330, TV-Store#229): every
+# lang/<code>.json on TV-Store's main becomes docs/catalog/lang/<code>.json.signed, the file with a
+# generatedAt added, in the same envelope and under the same key. A corrected word reaches the TVs
+# within the hour, without a TV-Store update. A language file is only written when its texts
+# changed: TV-Store sets no maximum age on one, it only refuses one older than the one it has.
 on:
   schedule:
     - cron: '*/30 * * * *'
@@ -69,6 +75,7 @@ jobs:
       SNAPSHOT: docs/catalog/resolved.json
       SIGNED: docs/catalog/resolved.json.signed
       ICONS: docs/catalog/icons
+      LANGS: docs/catalog/lang
     steps:
       - name: Check the push token is configured
         run: |
@@ -130,6 +137,80 @@ jobs:
           { base64 -w0 "$RUNNER_TEMP/resolved.sig"; printf '\n'; cat "$SNAPSHOT"; } > "$SIGNED"
           echo "Signed $SNAPSHOT -> $SIGNED ($(stat -c %s "$SIGNED") bytes)"
 
+      - name: Sign TV-Store's language files
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+          LANG_REPO: https://github.com/Apps2Samsung/TV-Store
+        run: |
+          set -euo pipefail
+          if [ -z "${CATALOG_SIGNING_KEY:-}" ]; then
+            echo "::warning::CATALOG_SIGNING_KEY is not set; the language files in $LANGS are left as they are."
+            exit 0
+          fi
+          # Only lang/ of TV-Store's main is needed. A public repository: no token.
+          SRC="$RUNNER_TEMP/tv-store"
+          if ! git clone -q --depth=1 --branch main --filter=blob:none --sparse "$LANG_REPO" "$SRC" \
+             || ! git -C "$SRC" sparse-checkout set lang; then
+            # The catalog must not wait for this: the published files stay, the next tick tries again.
+            echo "::warning::TV-Store could not be read; the language files in $LANGS are left as they are."
+            exit 0
+          fi
+          shopt -s nullglob
+          FILES=("$SRC"/lang/*.json)
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "TV-Store has no lang/*.json on main; nothing to sign."
+            exit 0
+          fi
+          WORK="$RUNNER_TEMP/lang"
+          KEY="$RUNNER_TEMP/lang-key.pem"
+          mkdir -p "$WORK" "$LANGS"
+          trap 'rm -f "$KEY"' EXIT
+          ( umask 077 && printf '%s\n' "$CATALOG_SIGNING_KEY" > "$KEY" )
+          openssl pkey -in "$KEY" -pubout -out "$WORK/pub.pem"
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          for f in "${FILES[@]}"; do
+            code=$(basename "$f" .json)
+            out="$LANGS/$code.json.signed"
+            if ! [[ "$code" =~ ^[a-z]{2,3}$ ]]; then
+              echo "::warning::lang/$code.json: the name is not a language code of two or three lower-case letters; skipped."
+              continue
+            fi
+            # What TV-Store checks on its side (tizen-app/service/lang.js): one object, for the
+            # language its name says, with its texts as an object. A file that fails is not
+            # published, and the one that is stays.
+            if ! jq -e --arg c "$code" 'type == "object" and .language == $c and (.texts | type == "object")' "$f" > /dev/null 2>&1; then
+              echo "::warning::lang/$code.json is refused (not JSON, .language is not \"$code\", or .texts is not an object); the published file stays."
+              continue
+            fi
+            # Unchanged texts keep their file and its date: the payload is the JSON after the
+            # signature line, compared with generatedAt stripped, as the catalog is.
+            if [ -f "$out" ] && cmp -s <(tail -n +2 "$out" | jq -S 'del(.generatedAt)' 2>/dev/null) \
+                                       <(jq -S 'del(.generatedAt)' "$f"); then
+              continue
+            fi
+            # TV-Store refuses a file older than the one it has, so the date never goes back.
+            if [ -f "$out" ]; then
+              PUBLISHED=$(tail -n +2 "$out" | jq -r '.generatedAt // empty' 2>/dev/null || true)
+              if [ -n "$PUBLISHED" ] && WAS=$(date -d "$PUBLISHED" +%s 2>/dev/null) && [ "$WAS" -ge "$(date -d "$NOW" +%s)" ]; then
+                echo "::warning::lang/$code.json: the published file is from $PUBLISHED, not before this run ($NOW); left for the next run."
+                continue
+              fi
+            fi
+            jq -c --arg at "$NOW" '.generatedAt = $at' "$f" > "$WORK/$code.json"
+            openssl dgst -sha256 -sign "$KEY" -out "$WORK/$code.sig" "$WORK/$code.json"
+            # The same check TV-Store makes, with the public half, before anything is written.
+            openssl dgst -sha256 -verify "$WORK/pub.pem" -signature "$WORK/$code.sig" "$WORK/$code.json" > /dev/null
+            { base64 -w0 "$WORK/$code.sig"; printf '\n'; cat "$WORK/$code.json"; } > "$WORK/$code.json.signed"
+            # TV-Store stops reading a language file at 512 KiB.
+            SIZE=$(stat -c %s "$WORK/$code.json.signed")
+            if [ "$SIZE" -gt 524288 ]; then
+              echo "::warning::lang/$code.json is $SIZE bytes signed, over the 512 KiB TV-Store reads; the published file stays."
+              continue
+            fi
+            mv "$WORK/$code.json.signed" "$out"
+            echo "Signed lang/$code.json -> $out ($SIZE bytes, $(jq '.texts | length' "$WORK/$code.json") texts)"
+          done
+
       - name: Commit when the catalog changed
         run: |
           set -euo pipefail
@@ -138,6 +219,7 @@ jobs:
           # unless the published one is more than 12 hours old: the heads ignore a snapshot older
           # than 24 hours and TV-Store one older than 7 days, so a quiet catalog still gets a fresh
           # timestamp (and signature) twice a day.
+          CATALOG=1
           if git cat-file -e "HEAD:$SNAPSHOT" 2>/dev/null \
              && git cat-file -e "HEAD:$SIGNED" 2>/dev/null \
              && cmp -s <(git show "HEAD:$SNAPSHOT" | jq -S 'del(.generatedAt)') \
@@ -151,18 +233,30 @@ jobs:
               # is a byte-identical copy, but keep the tree clean all the same.
               git checkout -- "$ICONS" 2>/dev/null || true
               git clean -fdq -- "$ICONS" 2>/dev/null || true
-              exit 0
+              CATALOG=0
+            else
+              echo "Catalog unchanged but published $PUBLISHED ($((AGE / 3600)) h ago); refreshing it."
             fi
-            echo "Catalog unchanged but published $PUBLISHED ($((AGE / 3600)) h ago); refreshing it."
           fi
           git config user.name "Patrick"
           git config user.email "patrick@madebypatrick.nl"
-          git add "$SNAPSHOT"
-          if [ -f "$SIGNED" ]; then git add "$SIGNED"; fi
-          # New icons and the ones pruned as unreferenced, in the same commit as the catalog that
-          # names them.
-          if [ -d "$ICONS" ]; then git add -A -- "$ICONS"; fi
-          git commit -m "chore(catalog): refresh resolved catalog"
+          MESSAGE="chore(catalog): refresh TV-Store language files"
+          if [ "$CATALOG" = 1 ]; then
+            MESSAGE="chore(catalog): refresh resolved catalog"
+            git add "$SNAPSHOT"
+            if [ -f "$SIGNED" ]; then git add "$SIGNED"; fi
+            # New icons and the ones pruned as unreferenced, in the same commit as the catalog that
+            # names them.
+            if [ -d "$ICONS" ]; then git add -A -- "$ICONS"; fi
+          fi
+          # The language files are written only when their texts changed (the step above), so
+          # whatever is new there is published, with the catalog or on its own.
+          if [ -d "$LANGS" ]; then git add -- "$LANGS"; fi
+          if git diff --cached --quiet; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          git commit -m "$MESSAGE"
           git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" beta
 
       - name: Fail when the community bundle has been stale for a day
