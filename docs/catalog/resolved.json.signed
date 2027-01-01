@@ -1,7 +1,7 @@
-BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5sV5cq5hXS4yYvN2IRO9pGEDuxZMW8h+4iU3CDJ4i4V744Ar0a+Pz/blofntuT2bTWjjydmFWJiJHXgXuB2oPcld+4Gk1nv7GsJ4k77LUWJbeRu08I/9+InIx7BDMzBvR7IDnlr2zw7XRiGzhg53iQ3B1z4Qgt2OL7aFXhGcD9x082+ZWR4FcJrt/6TaJW2gdx/O5dUl0Tiaz0MgyLlJw1HqswSTgb4jN8pvVq2ZZJXAoH2RlUcCRCUASDmRdVIywmH3uWUgg80h9co5h5yRxiGlCRfPdIGs5wFvCCj0Jz870zM5BoYp17hv6ie9ho92f4haD9KevZQ3tEFk18T9l7PmT9JUhZguomJiChni/L2hlRZNCj0U28qLHBOnK/7w8y97BmSuvajFaVLRozHo2LiGqD/5l5tuUx4dGdDgWIwP72SgR1
+YO484hUlG8XtJw7PawOTKV9Ld5BRtfg+NA1agxoA9m6Xomep9mfedWe4AHROLu1o3auTJgbc3WOOESBuXUgubluxbih8k9hbAnJigz96d4N8wZ4vm9X61bheto+LGJFtvcr1ZN8kHUOSYAg3I3iHAkiiGqcNQctYG4NzKLgW/IIfc+5cK1I1P4yn5Sw1cYKOT+eFWqvA9KuqdyafBAINzHGsbqF/RCLxPv7GF3XnCtmv+rxjgM5RHf1AA9ZmYm8EeRvXn98y7N3Ut7UIy1WiiuzL4oDRLrez6Ej/u4Ax0BBUJ8+Mdo/SsjEAPkNXJiDUZh/2HnfK0gmEWJ4M2TdJF+8oz7sgoY+WV3cxmBxTKbbtE3SFdxHlmu0zbseYAwyyMB/oxnRS3JeASjF/AwB2t7rKEYpRHxih3bV9QNJy1A54D5D48S4ZP1eLouYhjA8fpcTI2k4JB2eT5LA7j/rAGdC4lwH0viVC+tXGXMNDFcxNMe1JPrxLsANEaJ9MR4vP
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T05:58:39.2127338+00:00",
+  "generatedAt": "2027-01-01T07:11:42.7074556+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,39 +3270,27 @@ BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5s
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1443",
+      "latestTag": "community-1444",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506177681",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/506223505",
           "name": "Tizen Community",
-          "tag_name": "community-1443",
-          "published_at": "2027-01-01T05:57:53Z",
+          "tag_name": "community-1444",
+          "published_at": "2027-01-01T07:11:09Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Auger.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Auger.wgt",
-              "size": 3731474,
-              "digest": "sha256:a88aa915bd901cb70540b3dfa11d0124f8dccd61e3eee68dca26f82cf7681638",
-              "package_version": "1.28.1",
-              "app_id": "AugerTv001.Auger",
-              "package_id": "AugerTv001",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
-              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
-            },
-            {
-              "name": "Tmsa7-Player-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Tmsa7-Player-samsung.wgt",
-              "size": 278445,
-              "digest": "sha256:b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
-              "package_version": "1.7.35",
-              "app_id": "T7Player01.Player",
-              "package_id": "T7Player01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
-              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
+              "name": "AniUltimatiumLite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1444/AniUltimatiumLite.wgt",
+              "size": 428208,
+              "digest": "sha256:aafae478e77ab4e0dbffd9d71c0712271e3f56cfc0e900d2f500d1ed48dccc21",
+              "package_version": "2.19.0",
+              "app_id": "AnUltLite1.AniUltimatiumLite",
+              "package_id": "AnUltLite1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
+              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3461,18 +3449,6 @@ BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5s
               "icon_digest": "sha256:fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987"
             },
             {
-              "name": "AniUltimatiumLite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/AniUltimatiumLite.wgt",
-              "size": 425666,
-              "digest": "sha256:8439945d754ef654698c7345064e3de5b9a545c9fd487cbb6c91491e5c44abb2",
-              "package_version": "2.19.0",
-              "app_id": "AnUltLite1.AniUltimatiumLite",
-              "package_id": "AnUltLite1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
-              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
-            },
-            {
               "name": "Apex-TV.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Apex-TV.wgt",
               "size": 715884,
@@ -3625,6 +3601,18 @@ BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5s
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb.png",
               "icon_digest": "sha256:d5dd281191ea3e7f90ccdcc6207c23f4e0dbcbac7d82016cf6e3ac6afea33cdb"
+            },
+            {
+              "name": "Auger.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Auger.wgt",
+              "size": 3731474,
+              "digest": "sha256:a88aa915bd901cb70540b3dfa11d0124f8dccd61e3eee68dca26f82cf7681638",
+              "package_version": "1.28.1",
+              "app_id": "AugerTv001.Auger",
+              "package_id": "AugerTv001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9.png",
+              "icon_digest": "sha256:680b5205cc409a85f58cfe45cc95ff543d8e02bd64ee625f9ddac0c4f1548cb9"
             },
             {
               "name": "Baloney.tpk",
@@ -6608,6 +6596,18 @@ BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5s
               "icon_digest": "sha256:67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94"
             },
             {
+              "name": "Tmsa7-Player-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/Tmsa7-Player-samsung.wgt",
+              "size": 278445,
+              "digest": "sha256:b1ff5e13f2481507a30c9f669f868a7a6f8837e8eb18cfab1a724ccce40dc06d",
+              "package_version": "1.7.35",
+              "app_id": "T7Player01.Player",
+              "package_id": "T7Player01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
+              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
+            },
+            {
               "name": "TorrStream.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TorrStream.wgt",
               "size": 297391,
@@ -7136,7 +7136,7 @@ BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5s
               "icon_digest": "sha256:4f0d15e2c619862662f7e173e24b4c49102609cf2baae039f9280a30fe4009a8"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1443/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1444/catalog.json"
         }
       ],
       "catalog": {
@@ -7435,9 +7435,9 @@ BHNXrE5NHO5+h0Iyxmwp1XoS52V7mAXtlh2z88F2iSNwKkWwyO80Yvp/syzgP1k1jaYGLzdjw3jc3Z5s
             "package_id": "AnUltLite1",
             "required_version": "2.3",
             "added": "2026-10-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/AniUltimatiumLite.wgt",
-            "size": 425666,
-            "sha256": "8439945d754ef654698c7345064e3de5b9a545c9fd487cbb6c91491e5c44abb2"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1444/AniUltimatiumLite.wgt",
+            "size": 428208,
+            "sha256": "aafae478e77ab4e0dbffd9d71c0712271e3f56cfc0e900d2f500d1ed48dccc21"
           },
           {
             "file": "Apex-TV.wgt",
