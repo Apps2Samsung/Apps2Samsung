@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T14:17:48.4321103+00:00",
+  "generatedAt": "2027-01-02T15:00:54.6879754+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,22 +3269,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1472",
+      "latestTag": "community-1473",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507692540",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507733517",
           "name": "Tizen Community",
-          "tag_name": "community-1472",
-          "published_at": "2027-01-02T14:17:15Z",
+          "tag_name": "community-1473",
+          "published_at": "2027-01-02T15:00:18Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
               "name": "BoschTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/BoschTV.wgt",
-              "size": 9069868,
-              "digest": "sha256:deddaf11d488106f070c0bb8aa53feb953b7547007c4d41ce3a3a894ccce26ea",
-              "package_version": "2.49.4",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/BoschTV.wgt",
+              "size": 9070730,
+              "digest": "sha256:47eab174315a773a280f871c2a92fba2f45e2ff45befc5f13d9508cc6ddaa431",
+              "package_version": "2.49.5",
               "app_id": "BoschTV001.BoschTV",
               "package_id": "BoschTV001",
               "required_version": "5.0",
@@ -3292,64 +3292,52 @@
               "icon_digest": "sha256:31e68be700885b9ca6d8d1aef5bebe433d66714555f61f3f333e30b4874dd52a"
             },
             {
-              "name": "LumierTVPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/LumierTVPlayer.wgt",
-              "size": 1402135,
-              "digest": "sha256:111761084f28a7e70a875a410d1cb12223809a7965c27c3d0fca29727fbdf9ba",
-              "package_version": "1.0.9",
-              "app_id": "dkIhKH6hDw.LumierTVPlayer",
-              "package_id": "dkIhKH6hDw",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
-              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
-            },
-            {
-              "name": "Reelo.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Reelo.wgt",
-              "size": 16387160,
-              "digest": "sha256:1bfc56d8b3d2a82d6508994fe22de910370da9a051ee1015f08f66e439eead95",
-              "package_version": "0.17.80",
-              "app_id": "ReeloTVapp.Reelo",
-              "package_id": "ReeloTVapp",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
-              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Tessel-Lite.wgt",
-              "size": 105798,
-              "digest": "sha256:fe8bbab54218ab8948a270dfd1e7250dff0fa17498f1bd15efefed3af8f9ab4b",
-              "package_version": "1.1.3",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Tessel.wgt",
-              "size": 5985746,
-              "digest": "sha256:b925835791450d7316ca22923f8586728328f79bf4b49fbb3c08001213e1473b",
-              "package_version": "1.69.1",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tmsa7-Player-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Tmsa7-Player-samsung.wgt",
-              "size": 366344,
-              "digest": "sha256:650a9ebc77ffe77a83ed99f44c77c7d0b89c5cadb573cf0558945ccf48b781eb",
-              "package_version": "3.1.3",
-              "app_id": "T7Player01.Player",
-              "package_id": "T7Player01",
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/EasyPlay-Tizen.wgt",
+              "size": 965953,
+              "digest": "sha256:5bf45090b935f6f415d54d7ad4554c623959bc51ec9fa973ed89e4dd4f9011e0",
+              "package_version": "3.16.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
               "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
-              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
+              "name": "GuardianTube-Old-Experimental.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube-Old-Experimental.wgt",
+              "size": 1514695,
+              "digest": "sha256:d5eb65f3ca7fd92bf3d16cd08a3fddd866c800fec8ac8ed3fdc94ec398becf93",
+              "package_version": "1.7.2",
+              "app_id": "GuardnTube.GuardianTube",
+              "package_id": "GuardnTube",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85.png",
+              "icon_digest": "sha256:4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85"
+            },
+            {
+              "name": "GuardianTube.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube.wgt",
+              "size": 1514764,
+              "digest": "sha256:2526cc427293e058d134e8dbdff3466349a23810010f5fd4bdd47adf35297015",
+              "package_version": "1.7.2",
+              "app_id": "GuardnTube.GuardianTube",
+              "package_id": "GuardnTube",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85.png",
+              "icon_digest": "sha256:4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85"
+            },
+            {
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/Kinora.wgt",
+              "size": 55815,
+              "digest": "sha256:8291e1e4cd10dcbda84159ffe9584b10f4531ed328dc9eee05f2a7141f4b7938",
+              "package_version": "0.1.151",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4068,18 +4056,6 @@
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
             },
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1458/EasyPlay-Tizen.wgt",
-              "size": 959317,
-              "digest": "sha256:5bc66ea74287b53e9bfc3cde53e82098f3f509d8f2bf4a779e77225220830382",
-              "package_version": "3.15.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
               "name": "EDuke32.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/EDuke32.wgt",
               "size": 13640578,
@@ -4643,18 +4619,6 @@
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
             },
             {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1462/Kinora.wgt",
-              "size": 55815,
-              "digest": "sha256:a80a21c4ed166f777a48b2515378a4074901e471b01cdc269e888f7176746045",
-              "package_version": "0.1.144",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
-            },
-            {
               "name": "KLC-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/KLC-IPTV-Player.wgt",
               "size": 2925748,
@@ -4809,6 +4773,18 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6.png",
               "icon_digest": "sha256:c5339149c26fed65cc1441589a060ac796c9485ffa6c1a6d177487a2efc1b6b6"
+            },
+            {
+              "name": "LumierTVPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/LumierTVPlayer.wgt",
+              "size": 1402135,
+              "digest": "sha256:111761084f28a7e70a875a410d1cb12223809a7965c27c3d0fca29727fbdf9ba",
+              "package_version": "1.0.9",
+              "app_id": "dkIhKH6hDw.LumierTVPlayer",
+              "package_id": "dkIhKH6hDw",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528.png",
+              "icon_digest": "sha256:837e6e34a9e4538ad07908ef9442742b601beb21322f549445556ddf1e5aa528"
             },
             {
               "name": "Lumio-IPTV.wgt",
@@ -5607,6 +5583,18 @@
               "icon_digest": "sha256:8a9f0df11755016a582c83b9e1abb6f9d5b5a5e2887cbeedee887535fd3c74b9"
             },
             {
+              "name": "Reelo.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Reelo.wgt",
+              "size": 16387160,
+              "digest": "sha256:1bfc56d8b3d2a82d6508994fe22de910370da9a051ee1015f08f66e439eead95",
+              "package_version": "0.17.80",
+              "app_id": "ReeloTVapp.Reelo",
+              "package_id": "ReeloTVapp",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8.png",
+              "icon_digest": "sha256:3d2553d8400aa641c308cfc77b0280087bd258d95d1a093e9451b15927b34ce8"
+            },
+            {
               "name": "Reiverr.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1459/Reiverr.wgt",
               "size": 3845513,
@@ -6303,6 +6291,30 @@
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
             },
             {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Tessel-Lite.wgt",
+              "size": 105798,
+              "digest": "sha256:fe8bbab54218ab8948a270dfd1e7250dff0fa17498f1bd15efefed3af8f9ab4b",
+              "package_version": "1.1.3",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Tessel.wgt",
+              "size": 5985746,
+              "digest": "sha256:b925835791450d7316ca22923f8586728328f79bf4b49fbb3c08001213e1473b",
+              "package_version": "1.69.1",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
               "name": "Timeline.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Timeline.tpk",
               "size": 627656,
@@ -6689,6 +6701,18 @@
               "required_version": "1.0",
               "icon": "https://apps2samsung.com/catalog/icons/67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94.png",
               "icon_digest": "sha256:67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94"
+            },
+            {
+              "name": "Tmsa7-Player-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/Tmsa7-Player-samsung.wgt",
+              "size": 366344,
+              "digest": "sha256:650a9ebc77ffe77a83ed99f44c77c7d0b89c5cadb573cf0558945ccf48b781eb",
+              "package_version": "3.1.3",
+              "app_id": "T7Player01.Player",
+              "package_id": "T7Player01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
+              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
             },
             {
               "name": "TorrStream.wgt",
@@ -7239,7 +7263,7 @@
               "digest": "sha256:295cc8d6c730d4f8b98c62e81f994ef15826b1a1b9aef960626dbc5fbaedfb66"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/catalog.json"
         }
       ],
       "catalog": {
@@ -8054,14 +8078,14 @@
             "variant": "BoschTV",
             "repo": "boschtv/boschtv",
             "host": "github",
-            "version": "2.49.4",
+            "version": "2.49.5",
             "app_id": "BoschTV001.BoschTV",
             "package_id": "BoschTV001",
             "required_version": "5.0",
             "added": "2027-01-02",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1472/BoschTV.wgt",
-            "size": 9069868,
-            "sha256": "deddaf11d488106f070c0bb8aa53feb953b7547007c4d41ce3a3a894ccce26ea",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/BoschTV.wgt",
+            "size": 9070730,
+            "sha256": "47eab174315a773a280f871c2a92fba2f45e2ff45befc5f13d9508cc6ddaa431",
             "preview_image": "https://boschtv.github.io/boschtv/img/home-charge-1600.webp"
           },
           {
@@ -8547,14 +8571,14 @@
             "variant": "EasyPlay-Tizen",
             "repo": "mjyoke1111/EasyPlay-Tizen",
             "host": "github",
-            "version": "3.15.0",
+            "version": "3.16.0",
             "app_id": "EasyPlayTV.EasyPlay",
             "package_id": "EasyPlayTV",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1458/EasyPlay-Tizen.wgt",
-            "size": 959317,
-            "sha256": "5bc66ea74287b53e9bfc3cde53e82098f3f509d8f2bf4a779e77225220830382",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/EasyPlay-Tizen.wgt",
+            "size": 965953,
+            "sha256": "5bf45090b935f6f415d54d7ad4554c623959bc51ec9fa973ed89e4dd4f9011e0",
             "flags": [
               "closed-source"
             ]
@@ -8988,6 +9012,42 @@
             "size": 20223,
             "sha256": "6cc672cc32efab23795ef16f16c40a188dd7e97d905fdc0870df181b7b33a015",
             "preview_image": "https://raw.githubusercontent.com/mestela/grid-launcher-tizen/main/docs/screenshot.png"
+          },
+          {
+            "file": "GuardianTube-Old-Experimental.wgt",
+            "name": "GuardianTube",
+            "description": "Parental controls for YouTube: a parent PIN, blocking of channels, videos and words, and separate rules for each child\u0027s profile. Fork of TizenTube, with its credits and GPL-3.0 license kept.",
+            "category": "streaming",
+            "group": "GuardianTube",
+            "variant": "2017 to 2020, experimental",
+            "repo": "neil-bh/guardiantube",
+            "host": "github",
+            "version": "1.7.2",
+            "app_id": "GuardnTube.GuardianTube",
+            "package_id": "GuardnTube",
+            "required_version": "3.0",
+            "added": "2027-01-02",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube-Old-Experimental.wgt",
+            "size": 1514695,
+            "sha256": "d5eb65f3ca7fd92bf3d16cd08a3fddd866c800fec8ac8ed3fdc94ec398becf93"
+          },
+          {
+            "file": "GuardianTube.wgt",
+            "name": "GuardianTube",
+            "description": "Parental controls for YouTube: a parent PIN, blocking of channels, videos and words, and separate rules for each child\u0027s profile. Fork of TizenTube, with its credits and GPL-3.0 license kept.",
+            "category": "streaming",
+            "group": "GuardianTube",
+            "variant": "2021 or later",
+            "repo": "neil-bh/guardiantube",
+            "host": "github",
+            "version": "1.7.2",
+            "app_id": "GuardnTube.GuardianTube",
+            "package_id": "GuardnTube",
+            "required_version": "3.0",
+            "added": "2027-01-02",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube.wgt",
+            "size": 1514764,
+            "sha256": "2526cc427293e058d134e8dbdff3466349a23810010f5fd4bdd47adf35297015"
           },
           {
             "file": "HackTV.wgt",
@@ -9477,14 +9537,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.144",
+            "version": "0.1.151",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1462/Kinora.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/Kinora.wgt",
             "size": 55815,
-            "sha256": "a80a21c4ed166f777a48b2515378a4074901e471b01cdc269e888f7176746045"
+            "sha256": "8291e1e4cd10dcbda84159ffe9584b10f4531ed328dc9eee05f2a7141f4b7938"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
