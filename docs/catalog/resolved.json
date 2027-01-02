@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T15:36:24.1011969+00:00",
+  "generatedAt": "2027-01-02T15:59:09.3820703+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,27 +3269,39 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1475",
+      "latestTag": "community-1476",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507768299",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507790605",
           "name": "Tizen Community",
-          "tag_name": "community-1475",
-          "published_at": "2027-01-02T15:35:43Z",
+          "tag_name": "community-1476",
+          "published_at": "2027-01-02T15:58:39Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1475/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1476/Kinora.wgt",
+              "size": 58773,
+              "digest": "sha256:9d02a7659227ed254096a432490bc3a24f0b73405e5ed0a4df3f027c0500d54a",
+              "package_version": "0.1.157",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
+            },
+            {
+              "name": "KMTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1476/KMTV.wgt",
+              "size": 586036,
+              "digest": "sha256:bc8c71491331a07fdf687abef125c840484a0d52c45ee667d99ffda382aea8c7",
+              "package_version": "1.0.336",
+              "app_id": "KMTV000001.TV",
+              "package_id": "KMTV000001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/12dfcdbc5c383256d046a331acfc28aba905158f1283ffe413fcceae8cfb5842.png",
+              "icon_digest": "sha256:12dfcdbc5c383256d046a331acfc28aba905158f1283ffe413fcceae8cfb5842"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -4619,18 +4631,6 @@
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
             },
             {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/Kinora.wgt",
-              "size": 55815,
-              "digest": "sha256:8291e1e4cd10dcbda84159ffe9584b10f4531ed328dc9eee05f2a7141f4b7938",
-              "package_version": "0.1.151",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
-            },
-            {
               "name": "KLC-IPTV-Player.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/KLC-IPTV-Player.wgt",
               "size": 2925748,
@@ -4641,18 +4641,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98.png",
               "icon_digest": "sha256:29d13a6e69d2dc74a44bd28e2dda13484a1efae046432a6894e15c78184f4e98"
-            },
-            {
-              "name": "KMTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/KMTV.wgt",
-              "size": 865031,
-              "digest": "sha256:b4b46cb916f68521dfac5e7a2aea3415420e8224e41e339c228eb657bd3f6f2e",
-              "package_version": "1.0.328",
-              "app_id": "KMTV000001.TV",
-              "package_id": "KMTV000001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c69f3cd72e0e48e6b4ba41a4c3ed8ddd6bdee6cc641cc39d4945b2ff4fa36dc7.png",
-              "icon_digest": "sha256:c69f3cd72e0e48e6b4ba41a4c3ed8ddd6bdee6cc641cc39d4945b2ff4fa36dc7"
             },
             {
               "name": "Kodi-Chorus.wgt",
@@ -5689,6 +5677,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
+            },
+            {
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1475/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -7263,7 +7263,7 @@
               "digest": "sha256:295cc8d6c730d4f8b98c62e81f994ef15826b1a1b9aef960626dbc5fbaedfb66"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1475/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1476/catalog.json"
         }
       ],
       "catalog": {
@@ -9537,14 +9537,14 @@
             "variant": "Kinora",
             "repo": "gekomod/kinora",
             "host": "github",
-            "version": "0.1.151",
+            "version": "0.1.157",
             "app_id": "KinoraTV01.Kinora",
             "package_id": "KinoraTV01",
             "required_version": "4.0",
             "added": "2026-12-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/Kinora.wgt",
-            "size": 55815,
-            "sha256": "8291e1e4cd10dcbda84159ffe9584b10f4531ed328dc9eee05f2a7141f4b7938"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1476/Kinora.wgt",
+            "size": 58773,
+            "sha256": "9d02a7659227ed254096a432490bc3a24f0b73405e5ed0a4df3f027c0500d54a"
           },
           {
             "file": "KLC-IPTV-Player.wgt",
@@ -9575,14 +9575,14 @@
             "variant": "KMTV",
             "repo": "Ahmed-Makled/km-tv",
             "host": "github",
-            "version": "1.0.328",
+            "version": "1.0.336",
             "app_id": "KMTV000001.TV",
             "package_id": "KMTV000001",
             "required_version": "5.0",
             "added": "2026-12-05",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/KMTV.wgt",
-            "size": 865031,
-            "sha256": "b4b46cb916f68521dfac5e7a2aea3415420e8224e41e339c228eb657bd3f6f2e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1476/KMTV.wgt",
+            "size": 586036,
+            "sha256": "bc8c71491331a07fdf687abef125c840484a0d52c45ee667d99ffda382aea8c7",
             "flags": [
               "closed-source",
               "self-updating"
