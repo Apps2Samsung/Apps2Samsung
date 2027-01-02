@@ -1,7 +1,7 @@
-gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zssPKRjuOSGRY/qLvSWVkE7fz0gVv9n9GEMP8MQoHmNzesXALGZvEpsew4/Z0YTbsN9hM75tjcjRx7YpCKUwySF/8vwMnZtyYJg8xOWIlEm/pWDetTvKPDPsU1ootO3LAMYbGO1JUXvmuZIC+GehUbKVmJ/KUviy9bP4sFsT6lIEtk3a23JRY0mwyB/JZkXwXeuRHiQa8X/YDUrnSH1fadqbrOtSVxtebAFUwSH9/Cabg/upx9MwUPiXtgdGznZ8QZBH1Zt/W1b1KMqVWF2ocZtdomUC8RTbTPyPNGW2RfmSwCYjuE8H0q6f5yISnsIczuHZt1pCS6eiJbWeEDhfKvtGb7O/djjwUdyKgVkZhXimgJLFwnG1FqTzmSvXdOvLUrJBuOkNTYB01ZK7PWqgs+MRUcEF/J5Ct7wcZ+1XExHWNP6CDoi
+Qr4lMbejj0v3EP1mv/kxE+86Fb0JojWc3pUtYgW58rml4S+4jjhsPh0FwBvtP4eMg3fbOizBgt6YtQNAI4q1vZcbs/Prod/xXXU39QU0b/nxWQeRW2wtesH3jK1YVV6M86onIzfbmlpYvZxP5WF1L/7jztCgwUCRTWz0XAqPf+q/1muub3RtqIDmc/Zh4QiZ4zZsMoFXj9Wchs3eT7y/A2j5IBln34i9n2pejl/eD+OK7BT+C01gBeQbfPOidjmLmVvzFqLYHSc5DTPD4wrDQsnRhRMiRKrtuo3SnxqvRcfxvN3d+AzyfAu1XvWSIF05x5Nuae5wS9ckkwnjLUQj+4PicRZlrAhZ1Ukpi6XkYOgvnQoWz1Cb1YOpE4fwN1OXeqBcYpHJ3AdfMBOSVWsJlLbS+ap0Ku8wCL5SVONdHkzqxcfaPGWVCVq+MUnc74YCxf2ncYdPff76Gc2BkoMycFbBLukUUUU1l6RVXjETFAJ2Cwq/SgAIdEMiTXQf7peq
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T15:30:16.8349396+00:00",
+  "generatedAt": "2027-01-02T15:36:24.1011969+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3270,51 +3270,27 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1474",
+      "latestTag": "community-1475",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507762508",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507768299",
           "name": "Tizen Community",
-          "tag_name": "community-1474",
-          "published_at": "2027-01-02T15:29:47Z",
+          "tag_name": "community-1475",
+          "published_at": "2027-01-02T15:35:43Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AniUltimatiumLite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/AniUltimatiumLite.wgt",
-              "size": 484622,
-              "digest": "sha256:68925d98703a6644d8212f548dbd0538df137e52f55dd82d4297817e84d84226",
-              "package_version": "2.19.0",
-              "app_id": "AnUltLite1.AniUltimatiumLite",
-              "package_id": "AnUltLite1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
-              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
-            },
-            {
-              "name": "Elementum.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/Elementum.wgt",
-              "size": 234190,
-              "digest": "sha256:d8940af48158032c2c23203b004637b8c73e673c247f9031baa182ece51eae8a",
-              "package_version": "0.7.0",
-              "app_id": "ElmntmTV01.Elementum",
-              "package_id": "ElmntmTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593.png",
-              "icon_digest": "sha256:7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593"
-            },
-            {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/StremioK.wgt",
-              "size": 3870170,
-              "digest": "sha256:0700af9e0bf9bc34d05fc93eeff629b8fec25d839325b00b34b923f3b14cb44c",
-              "package_version": "2.5.6",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1475/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3471,6 +3447,18 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987.png",
               "icon_digest": "sha256:fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987"
+            },
+            {
+              "name": "AniUltimatiumLite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/AniUltimatiumLite.wgt",
+              "size": 484622,
+              "digest": "sha256:68925d98703a6644d8212f548dbd0538df137e52f55dd82d4297817e84d84226",
+              "package_version": "2.19.0",
+              "app_id": "AnUltLite1.AniUltimatiumLite",
+              "package_id": "AnUltLite1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
+              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
             },
             {
               "name": "Apex-TV.wgt",
@@ -4065,6 +4053,18 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/6f88ff4ac27e3da14cf55d20e946a03e7df6bb343333146ec68faaf482c9a7d1.png",
               "icon_digest": "sha256:6f88ff4ac27e3da14cf55d20e946a03e7df6bb343333146ec68faaf482c9a7d1"
+            },
+            {
+              "name": "Elementum.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/Elementum.wgt",
+              "size": 234190,
+              "digest": "sha256:d8940af48158032c2c23203b004637b8c73e673c247f9031baa182ece51eae8a",
+              "package_version": "0.7.0",
+              "app_id": "ElmntmTV01.Elementum",
+              "package_id": "ElmntmTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593.png",
+              "icon_digest": "sha256:7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593"
             },
             {
               "name": "EN-IPTV_Player.wgt",
@@ -5692,18 +5692,6 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
             },
             {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1468/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
-            },
-            {
               "name": "Route.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1458/Route.wgt",
               "size": 9957881,
@@ -6230,6 +6218,18 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
               "required_version": "2.3",
               "icon": "https://apps2samsung.com/catalog/icons/6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38.png",
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/StremioK.wgt",
+              "size": 3870170,
+              "digest": "sha256:0700af9e0bf9bc34d05fc93eeff629b8fec25d839325b00b34b923f3b14cb44c",
+              "package_version": "2.5.6",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "SubTizen.wgt",
@@ -7264,7 +7264,7 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
               "digest": "sha256:295cc8d6c730d4f8b98c62e81f994ef15826b1a1b9aef960626dbc5fbaedfb66"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1475/catalog.json"
         }
       ],
       "catalog": {
@@ -11273,7 +11273,7 @@ gilyEvJmKsUhNzP490ezYJ+Mx+OH3xfm0GLswPynt+y9oWNL/pB2FCP6Lz5TrOHj/+G5tHyfccxN/zss
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1468/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1475/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
