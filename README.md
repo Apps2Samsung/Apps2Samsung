@@ -30,7 +30,7 @@ yours. Missing a word, or your language? [Help translate on Crowdin](https://cro
 | Channel    | Version                                                             | Notes                        |
 |------------|---------------------------------------------------------------------|------------------------------|
 | **Stable** | [v3.3.3](https://github.com/Apps2Samsung/Apps2Samsung/releases/tag/v3.3.3)                                        | Recommended for most users   |
-| **Beta**   | [N/A](#)                                            | Includes new features        |
+| **Beta**   | [v3.3.4-beta](https://github.com/Apps2Samsung/Apps2Samsung/releases/tag/v3.3.4-beta)                                            | Includes new features        |
 
 <!-- versions:end -->
 
