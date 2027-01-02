@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:07:24.1766896+00:00",
+  "generatedAt": "2027-01-02T08:27:28.201066+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,27 +3269,63 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1466",
+      "latestTag": "community-1467",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507382047",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507396586",
           "name": "Tizen Community",
-          "tag_name": "community-1466",
-          "published_at": "2027-01-02T08:06:48Z",
+          "tag_name": "community-1467",
+          "published_at": "2027-01-02T08:26:50Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "OmniTV-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1466/OmniTV-samsung.wgt",
-              "size": 4667482,
-              "digest": "sha256:b361fe4dde52711f73fa6c2be76d2419910f62622ae488545af40604133ac98a",
-              "package_version": "1.6.0",
-              "app_id": "OmniTV0001.OmniTV",
-              "package_id": "OmniTV0001",
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
+            },
+            {
+              "name": "RustHome.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/RustHome.wgt",
+              "size": 180045,
+              "digest": "sha256:20ecb3748a4ae635cbd464b4884008524cfa0dafbd53694ef674fcd416be6285",
+              "package_version": "1.0.0",
+              "app_id": "RustHome01.Home",
+              "package_id": "RustHome01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/29ec811d3a00dbfe20dc29b384bab6230ca6d22fe6c31c3300bfdfb294b7976b.png",
+              "icon_digest": "sha256:29ec811d3a00dbfe20dc29b384bab6230ca6d22fe6c31c3300bfdfb294b7976b"
+            },
+            {
+              "name": "Tessel-Lite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/Tessel-Lite.wgt",
+              "size": 105798,
+              "digest": "sha256:fe8bbab54218ab8948a270dfd1e7250dff0fa17498f1bd15efefed3af8f9ab4b",
+              "package_version": "1.1.3",
+              "app_id": "tessellite.player",
+              "package_id": "tessellite",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
+            },
+            {
+              "name": "Tessel.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/Tessel.wgt",
+              "size": 5977687,
+              "digest": "sha256:2b83395433300d1d867358d20b46114f1f2304fa05b3545189d71082e8d1351f",
+              "package_version": "1.68.2",
+              "app_id": "madebypatk.vlcweb",
+              "package_id": "madebypatk",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/d75e26d6601e3118db1d70057170ed4052e98fabb9814d9ec6d1f4e838ef534a.png",
-              "icon_digest": "sha256:d75e26d6601e3118db1d70057170ed4052e98fabb9814d9ec6d1f4e838ef534a"
+              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
+              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -5259,6 +5295,18 @@
               "icon_digest": "sha256:aa01f15d56431611bf6d3d33006a898ef8e1d46057820febfdbe83b7a5c8e8db"
             },
             {
+              "name": "OmniTV-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1466/OmniTV-samsung.wgt",
+              "size": 4667482,
+              "digest": "sha256:b361fe4dde52711f73fa6c2be76d2419910f62622ae488545af40604133ac98a",
+              "package_version": "1.6.0",
+              "app_id": "OmniTV0001.OmniTV",
+              "package_id": "OmniTV0001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d75e26d6601e3118db1d70057170ed4052e98fabb9814d9ec6d1f4e838ef534a.png",
+              "icon_digest": "sha256:d75e26d6601e3118db1d70057170ed4052e98fabb9814d9ec6d1f4e838ef534a"
+            },
+            {
               "name": "opencream-tv.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/opencream-tv.wgt",
               "size": 2248672,
@@ -5629,18 +5677,6 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
-            },
-            {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -6229,30 +6265,6 @@
               "required_version": "3.0",
               "icon": "https://apps2samsung.com/catalog/icons/7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6.png",
               "icon_digest": "sha256:7bf00c429ab3cdf6aac47b399061750906731cedcaa023586c9104922b226bf6"
-            },
-            {
-              "name": "Tessel-Lite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1452/Tessel-Lite.wgt",
-              "size": 105798,
-              "digest": "sha256:fe8bbab54218ab8948a270dfd1e7250dff0fa17498f1bd15efefed3af8f9ab4b",
-              "package_version": "1.1.3",
-              "app_id": "tessellite.player",
-              "package_id": "tessellite",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
-            },
-            {
-              "name": "Tessel.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1452/Tessel.wgt",
-              "size": 5976941,
-              "digest": "sha256:2748b97f5f9f207207773bbebc6bcbb69a762bcebbeaacd27bacd6e804eafae8",
-              "package_version": "1.68.1",
-              "app_id": "madebypatk.vlcweb",
-              "package_id": "madebypatk",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20.png",
-              "icon_digest": "sha256:9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20"
             },
             {
               "name": "Timeline.tpk",
@@ -7203,7 +7215,7 @@
               "digest": "sha256:24c47ae14e47298f16c2e9e2b1a8a930a2972dab486fca84992c1af08de9683b"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1466/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/catalog.json"
         }
       ],
       "catalog": {
@@ -11138,7 +11150,7 @@
             "package_id": "RevoTz3Tv1",
             "required_version": "3.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/RevoPlayer.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/RevoPlayer.wgt",
             "size": 1056406,
             "sha256": "cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
             "flags": [
@@ -11220,6 +11232,60 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/RTSPViewer.wgt",
             "size": 176604,
             "sha256": "a40da25be5e60f2b6f33aeb34e18ba55d04b0f713d8029212c1f3cf61c9faa3f"
+          },
+          {
+            "file": "RustHome.wgt",
+            "name": "Rust Home",
+            "description": "Home screen drawn with WebGL, with its core in Rust (WebAssembly): dock and app grid, search, Continue watching and recommendations from Nuvio Sync or Trakt, weather, Control Center and Apple\u0027s Aerial screensaver. Apps, search, weather, volume and the screensaver work on any TV with Tizen 5.0 or newer; picture settings, inputs, starting with the TV and the Control Center over other apps need Vetro on a rooted screen (choose it in Vetro as the custom launcher). Optional TMDB and Trakt keys are written into the package on install.",
+            "category": "home",
+            "variant": "RustHome",
+            "repo": "crownly/RustHome",
+            "host": "github",
+            "version": "1.0.0",
+            "app_id": "RustHome01.Home",
+            "package_id": "RustHome01",
+            "required_version": "5.0",
+            "added": "2027-01-02",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/RustHome.wgt",
+            "size": 180045,
+            "sha256": "20ecb3748a4ae635cbd464b4884008524cfa0dafbd53694ef674fcd416be6285",
+            "user_settings": {
+              "help_url": "https://github.com/crownly/RustHome#install-with-apps2samsung",
+              "file": "config.js",
+              "fields": [
+                {
+                  "key": "tmdb",
+                  "label": "TMDB API key or read access token, for film rows, search and titles above the dock; optional",
+                  "type": "text",
+                  "required": false,
+                  "pattern": "^[A-Za-z0-9._-]\u002B$",
+                  "find": "tmdbKey: \u0027\u0027,",
+                  "replace": "tmdbKey: \u0027{value}\u0027,",
+                  "isNumber": false
+                },
+                {
+                  "key": "trakt_client_id",
+                  "label": "Trakt client ID, only for Trakt as the watching source; optional",
+                  "type": "text",
+                  "required": false,
+                  "pattern": "^[A-Za-z0-9]\u002B$",
+                  "find": "traktClientId: \u0027\u0027,",
+                  "replace": "traktClientId: \u0027{value}\u0027,",
+                  "isNumber": false
+                },
+                {
+                  "key": "trakt_client_secret",
+                  "label": "Trakt client secret, if your Trakt app has one; optional",
+                  "type": "text",
+                  "required": false,
+                  "pattern": "^[A-Za-z0-9]\u002B$",
+                  "find": "traktClientSecret: \u0027\u0027,",
+                  "replace": "traktClientSecret: \u0027{value}\u0027,",
+                  "isNumber": false
+                }
+              ]
+            },
+            "cert_level": "partner"
           },
           {
             "file": "RUVKids.wgt",
@@ -12148,7 +12214,7 @@
             "package_id": "tessellite",
             "required_version": "2.3",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1452/Tessel-Lite.wgt",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/Tessel-Lite.wgt",
             "size": 105798,
             "sha256": "fe8bbab54218ab8948a270dfd1e7250dff0fa17498f1bd15efefed3af8f9ab4b",
             "preview_image": "https://iili.io/CfGNeqb.png"
@@ -12162,14 +12228,14 @@
             "variant": "Full",
             "repo": "PatrickSt1991/tessel-tizen-tv",
             "host": "github",
-            "version": "1.68.1",
+            "version": "1.68.2",
             "app_id": "madebypatk.vlcweb",
             "package_id": "madebypatk",
             "required_version": "4.0",
             "added": "2026-09-25",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1452/Tessel.wgt",
-            "size": 5976941,
-            "sha256": "2748b97f5f9f207207773bbebc6bcbb69a762bcebbeaacd27bacd6e804eafae8",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1467/Tessel.wgt",
+            "size": 5977687,
+            "sha256": "2b83395433300d1d867358d20b46114f1f2304fa05b3545189d71082e8d1351f",
             "preview_image": "https://iili.io/CfGNeqb.png"
           },
           {
