@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T05:59:05.5975347+00:00",
+  "generatedAt": "2027-01-02T07:58:44.9332655+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,34 +3269,22 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1463",
+      "latestTag": "community-1465",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507295795",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507375742",
           "name": "Tizen Community",
-          "tag_name": "community-1463",
-          "published_at": "2027-01-02T05:58:35Z",
+          "tag_name": "community-1465",
+          "published_at": "2027-01-02T07:58:07Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "AmorecoFlix.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/AmorecoFlix.wgt",
-              "size": 232093,
-              "digest": "sha256:21f54f99b8ada8c5a207535bd1a2cbfdd66d35ee095d00e95732e36e98fcb54c",
-              "package_version": "2.0.0",
-              "app_id": "MYpLyr0001.MeuPlayer",
-              "package_id": "MYpLyr0001",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987.png",
-              "icon_digest": "sha256:fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987"
-            },
-            {
               "name": "Bilibili.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Bilibili.wgt",
-              "size": 708456,
-              "digest": "sha256:582f8bb6a239101ce3ee248ada00e88e51d724312828ed224bc1c202a93a561e",
-              "package_version": "1.6.14",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/Bilibili.wgt",
+              "size": 719121,
+              "digest": "sha256:2c4d10a60a17bb7537f5f7b209d845095af7ca2853a3a251de6da3944798e1b9",
+              "package_version": "1.6.16",
               "app_id": "BiliTvApp0.Bilibili",
               "package_id": "BiliTvApp0",
               "required_version": "3.0",
@@ -3304,52 +3292,16 @@
               "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
             },
             {
-              "name": "Pley.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Pley.wgt",
-              "size": 557279,
-              "digest": "sha256:aebf3841fe89aaebcdd7d0374276b782e5c07e7ad6b908a285caf3fde9f28444",
-              "package_version": "0.1.30",
-              "app_id": "PleyTizen1.pley",
-              "package_id": "PleyTizen1",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
-              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
-            },
-            {
-              "name": "RevoPlayer.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/RevoPlayer.wgt",
-              "size": 1056406,
-              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
-              "package_version": "1.26.77",
-              "app_id": "RevoTz3Tv1.RevoPlayer",
-              "package_id": "RevoTz3Tv1",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
-              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
-            },
-            {
-              "name": "Telegram-Videos.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Telegram-Videos.wgt",
-              "size": 2103988,
-              "digest": "sha256:52b274031f42e47b7a1197b7a5dfe8e76722b4e169453f603da823618222acf8",
-              "package_version": "1.7.0",
-              "app_id": "TgTvVideo0.TgVideo",
-              "package_id": "TgTvVideo0",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
-              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
-            },
-            {
-              "name": "Tmsa7-Player-samsung.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Tmsa7-Player-samsung.wgt",
-              "size": 353654,
-              "digest": "sha256:17f7fc60265e7bb038f57187679b56b092c6ba27b0c9a334811facafda67443b",
-              "package_version": "3.0.1",
-              "app_id": "T7Player01.Player",
-              "package_id": "T7Player01",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
-              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
+              "name": "TizenTube-old-tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/TizenTube-old-tizen.wgt",
+              "size": 1329464,
+              "digest": "sha256:57040bdbd74012c059f9c313acc2e45078d42641bcb8657c6fdb4f2070c1c048",
+              "package_version": "2.6.1",
+              "app_id": "TTIconT029.IconTest",
+              "package_id": "TTIconT029",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
+              "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3494,6 +3446,18 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/019a070a3f6e7a8d30c47136d32a508d0369caf407b3c2093fba3eff25152904.png",
               "icon_digest": "sha256:019a070a3f6e7a8d30c47136d32a508d0369caf407b3c2093fba3eff25152904"
+            },
+            {
+              "name": "AmorecoFlix.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/AmorecoFlix.wgt",
+              "size": 232093,
+              "digest": "sha256:21f54f99b8ada8c5a207535bd1a2cbfdd66d35ee095d00e95732e36e98fcb54c",
+              "package_version": "2.0.0",
+              "app_id": "MYpLyr0001.MeuPlayer",
+              "package_id": "MYpLyr0001",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987.png",
+              "icon_digest": "sha256:fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987"
             },
             {
               "name": "AniUltimatiumLite.wgt",
@@ -5475,6 +5439,18 @@
               "icon_digest": "sha256:053f4d02934d787f80dc43e4f53b75d2c69ee630156211449f1994dec118ab75"
             },
             {
+              "name": "Pley.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Pley.wgt",
+              "size": 557279,
+              "digest": "sha256:aebf3841fe89aaebcdd7d0374276b782e5c07e7ad6b908a285caf3fde9f28444",
+              "package_version": "0.1.30",
+              "app_id": "PleyTizen1.pley",
+              "package_id": "PleyTizen1",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece.png",
+              "icon_digest": "sha256:22b36de9cac7a866c4ba83fbdacd0b0fd654e69c0dc4e61a5ad45fe94e80bece"
+            },
+            {
               "name": "Prairie.tpk",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1459/Prairie.tpk",
               "size": 10944732,
@@ -5653,6 +5629,18 @@
               "required_version": "5.0",
               "icon": "https://apps2samsung.com/catalog/icons/7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0.png",
               "icon_digest": "sha256:7be315b93ad291d99630bedd9fb41ac373b903c073ffa193a6fce49b7ad47cd0"
+            },
+            {
+              "name": "RevoPlayer.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/RevoPlayer.wgt",
+              "size": 1056406,
+              "digest": "sha256:cf4ec31a38c3b1bf2f37d0bace98c241abaa27e3b9f3f96f9e91f6e9f72297f9",
+              "package_version": "1.26.77",
+              "app_id": "RevoTz3Tv1.RevoPlayer",
+              "package_id": "RevoTz3Tv1",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b.png",
+              "icon_digest": "sha256:3b5d7b1e39fc88d2ccae0c53e383abc33994d338b8cdda695c60283f37997d7b"
             },
             {
               "name": "Route.wgt",
@@ -6219,6 +6207,18 @@
               "icon_digest": "sha256:3203b048bb7d38cbeaf1d398967598bc2011b7b9d56970b5d0995644c8e994b5"
             },
             {
+              "name": "Telegram-Videos.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Telegram-Videos.wgt",
+              "size": 2103988,
+              "digest": "sha256:52b274031f42e47b7a1197b7a5dfe8e76722b4e169453f603da823618222acf8",
+              "package_version": "1.7.0",
+              "app_id": "TgTvVideo0.TgVideo",
+              "package_id": "TgTvVideo0",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7.png",
+              "icon_digest": "sha256:25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7"
+            },
+            {
               "name": "Televis.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/Televis.wgt",
               "size": 3531766,
@@ -6571,18 +6571,6 @@
               "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
-              "name": "TizenTube-old-tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TizenTube-old-tizen.wgt",
-              "size": 1327839,
-              "digest": "sha256:00d7c54ac862c816b646a5438e7abe47bd2a5610df750be6ed1c41a03115f3d6",
-              "package_version": "2.6.0",
-              "app_id": "TTIconT029.IconTest",
-              "package_id": "TTIconT029",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
-              "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
-            },
-            {
               "name": "TizenTubeButton.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TizenTubeButton.wgt",
               "size": 12136,
@@ -6641,6 +6629,18 @@
               "required_version": "1.0",
               "icon": "https://apps2samsung.com/catalog/icons/67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94.png",
               "icon_digest": "sha256:67571d7eef6127eb2504e1674e40b854d7043d6fc7cdeeccf6d8f3dd05d39d94"
+            },
+            {
+              "name": "Tmsa7-Player-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Tmsa7-Player-samsung.wgt",
+              "size": 353654,
+              "digest": "sha256:17f7fc60265e7bb038f57187679b56b092c6ba27b0c9a334811facafda67443b",
+              "package_version": "3.0.1",
+              "app_id": "T7Player01.Player",
+              "package_id": "T7Player01",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9.png",
+              "icon_digest": "sha256:ced0785d40eca3ada9127f2f297511ee6c3835982708d58cb6d202bd53cb9fd9"
             },
             {
               "name": "TorrStream.wgt",
@@ -7191,7 +7191,7 @@
               "digest": "sha256:24c47ae14e47298f16c2e9e2b1a8a930a2972dab486fca84992c1af08de9683b"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/catalog.json"
         }
       ],
       "catalog": {
@@ -7935,14 +7935,14 @@
             "variant": "Bilibili",
             "repo": "titlog/bilibili-tizen",
             "host": "github",
-            "version": "1.6.14",
+            "version": "1.6.16",
             "app_id": "BiliTvApp0.Bilibili",
             "package_id": "BiliTvApp0",
             "required_version": "3.0",
             "added": "2026-10-17",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1463/Bilibili.wgt",
-            "size": 708456,
-            "sha256": "582f8bb6a239101ce3ee248ada00e88e51d724312828ed224bc1c202a93a561e",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/Bilibili.wgt",
+            "size": 719121,
+            "sha256": "2c4d10a60a17bb7537f5f7b209d845095af7ca2853a3a251de6da3944798e1b9",
             "flags": [
               "self-updating"
             ]
@@ -12716,14 +12716,14 @@
             "variant": "numbereleven-a \u00B7 Old Tizen (2.4 and 3.0)",
             "repo": "numbereleven-a/TizenTube-old-tizen",
             "host": "github",
-            "version": "2.6.0",
+            "version": "2.6.1",
             "app_id": "TTIconT029.IconTest",
             "package_id": "TTIconT029",
             "required_version": "2.4",
             "added": "2026-10-24",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TizenTube-old-tizen.wgt",
-            "size": 1327839,
-            "sha256": "00d7c54ac862c816b646a5438e7abe47bd2a5610df750be6ed1c41a03115f3d6"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/TizenTube-old-tizen.wgt",
+            "size": 1329464,
+            "sha256": "57040bdbd74012c059f9c313acc2e45078d42641bcb8657c6fdb4f2070c1c048"
           },
           {
             "file": "TizenTubeButton.wgt",
