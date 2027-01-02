@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T07:58:44.9332655+00:00",
+  "generatedAt": "2027-01-02T08:07:24.1766896+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,39 +3269,27 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1465",
+      "latestTag": "community-1466",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507375742",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507382047",
           "name": "Tizen Community",
-          "tag_name": "community-1465",
-          "published_at": "2027-01-02T07:58:07Z",
+          "tag_name": "community-1466",
+          "published_at": "2027-01-02T08:06:48Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "Bilibili.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/Bilibili.wgt",
-              "size": 719121,
-              "digest": "sha256:2c4d10a60a17bb7537f5f7b209d845095af7ca2853a3a251de6da3944798e1b9",
-              "package_version": "1.6.16",
-              "app_id": "BiliTvApp0.Bilibili",
-              "package_id": "BiliTvApp0",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
-              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
-            },
-            {
-              "name": "TizenTube-old-tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/TizenTube-old-tizen.wgt",
-              "size": 1329464,
-              "digest": "sha256:57040bdbd74012c059f9c313acc2e45078d42641bcb8657c6fdb4f2070c1c048",
-              "package_version": "2.6.1",
-              "app_id": "TTIconT029.IconTest",
-              "package_id": "TTIconT029",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
-              "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
+              "name": "OmniTV-samsung.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1466/OmniTV-samsung.wgt",
+              "size": 4667482,
+              "digest": "sha256:b361fe4dde52711f73fa6c2be76d2419910f62622ae488545af40604133ac98a",
+              "package_version": "1.6.0",
+              "app_id": "OmniTV0001.OmniTV",
+              "package_id": "OmniTV0001",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/d75e26d6601e3118db1d70057170ed4052e98fabb9814d9ec6d1f4e838ef534a.png",
+              "icon_digest": "sha256:d75e26d6601e3118db1d70057170ed4052e98fabb9814d9ec6d1f4e838ef534a"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3670,6 +3658,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e.png",
               "icon_digest": "sha256:f901f57ffe3226a1484d7a39c870900b99996f895608d436ad10ca7c5d824e3e"
+            },
+            {
+              "name": "Bilibili.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/Bilibili.wgt",
+              "size": 719121,
+              "digest": "sha256:2c4d10a60a17bb7537f5f7b209d845095af7ca2853a3a251de6da3944798e1b9",
+              "package_version": "1.6.16",
+              "app_id": "BiliTvApp0.Bilibili",
+              "package_id": "BiliTvApp0",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55.png",
+              "icon_digest": "sha256:8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55"
             },
             {
               "name": "BiliTV.wgt",
@@ -6571,6 +6571,18 @@
               "icon_digest": "sha256:ca1646ad0bb1b54c12cb83c9b514d2b73bc472f54eb86a02cd4e3957b7716efe"
             },
             {
+              "name": "TizenTube-old-tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/TizenTube-old-tizen.wgt",
+              "size": 1329464,
+              "digest": "sha256:57040bdbd74012c059f9c313acc2e45078d42641bcb8657c6fdb4f2070c1c048",
+              "package_version": "2.6.1",
+              "app_id": "TTIconT029.IconTest",
+              "package_id": "TTIconT029",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b.png",
+              "icon_digest": "sha256:180ac5ade601ff44be45b6366556abf43d7f4e14c33b4519a290ca4d08159c0b"
+            },
+            {
               "name": "TizenTubeButton.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/TizenTubeButton.wgt",
               "size": 12136,
@@ -7191,7 +7203,7 @@
               "digest": "sha256:24c47ae14e47298f16c2e9e2b1a8a930a2972dab486fca84992c1af08de9683b"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1465/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1466/catalog.json"
         }
       ],
       "catalog": {
@@ -10480,6 +10492,28 @@
             "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/OmegaTube.tpk",
             "size": 2374048,
             "sha256": "78d7da627a475acfb768e8c3ad79699d035c2c4296db43b6cc864b6b33632698"
+          },
+          {
+            "file": "OmniTV-samsung.wgt",
+            "name": "OmniTV",
+            "description": "IPTV player for your own Xtream Codes and M3U playlists with live sports schedules, EPG TV guide, catch-up, multi-device sync, and subtitles for Samsung Tizen 5.0\u002B TVs. No channels, movies, or playlists included. Free trial, then a paid plan, paid on your phone or computer.",
+            "category": "iptv",
+            "variant": "OmniTV-samsung",
+            "repo": "stylianosc/omnitv-downloads",
+            "host": "github",
+            "version": "1.6.0",
+            "app_id": "OmniTV0001.OmniTV",
+            "package_id": "OmniTV0001",
+            "required_version": "4.0",
+            "added": "2027-01-02",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1466/OmniTV-samsung.wgt",
+            "size": 4667482,
+            "sha256": "b361fe4dde52711f73fa6c2be76d2419910f62622ae488545af40604133ac98a",
+            "flags": [
+              "closed-source",
+              "paid"
+            ],
+            "preview_image": "https://raw.githubusercontent.com/stylianosc/omnitv-downloads/main/preview.jpg"
           },
           {
             "file": "opencream-tv.wgt",
