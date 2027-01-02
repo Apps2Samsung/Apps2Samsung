@@ -68,6 +68,14 @@ namespace Apps2Samsung.Models
         public bool HasVariants { get; set; }
 
         /// <summary>
+        /// True when the community catalog lists this entry as a group of files under one name.
+        /// Unlike <see cref="HasVariants"/> it stays true when the group holds one file, or shows
+        /// one after a filter: it says what the entry is, not whether there is a choice to make.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsGroup { get; set; }
+
+        /// <summary>
         /// True when the community catalog flags this app adult-only (#850); a grouped app is adult
         /// when any of its files is. Hidden from every list, count and search until the user opts
         /// in (<c>CommunityAppList.Visible</c>), and shown with an 18+ badge after that. Stamped

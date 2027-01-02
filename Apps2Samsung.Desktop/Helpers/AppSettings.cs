@@ -76,7 +76,7 @@ namespace Apps2Samsung.Helpers
         public string PickedLocalIp { get; set; } = "";
         [JsonIgnore]
         public string TvIp { get; set; } = "";
-        /// <summary>The catalog apps the user starred, by name, ';'-separated (#755 favorites).</summary>
+        /// <summary>The catalog apps the user starred, ';'-separated, as <c>CatalogFavorites</c> keeps them (#755 favorites).</summary>
         public string FavoriteApps { get; set; } = "";
         /// <summary>How On the TV orders the apps (#888): an <see cref="Apps2Samsung.Sdb.InstalledAppOrder"/> name.</summary>
         public string InstalledAppsOrder { get; set; } = nameof(Apps2Samsung.Sdb.InstalledAppOrder.Size);
@@ -267,7 +267,7 @@ namespace Apps2Samsung.Helpers
         [JsonIgnore]
         public string AuthorEndpoint { get; set; } = "https://dev.tizen.samsung.com/apis/v2/authors";
         [JsonIgnore]
-        public string AppVersion { get; set; } = "v3.3.3";
+        public string AppVersion { get; set; } = "v3.3.4";
         [JsonIgnore]
         public string JellyfinAvReleaseFork { get; set; } = "https://api.github.com/repos/asamahy/tizen-jellyfin-avplay/releases";
         [JsonIgnore]

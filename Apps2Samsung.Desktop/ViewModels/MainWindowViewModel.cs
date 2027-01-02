@@ -332,9 +332,10 @@ namespace Apps2Samsung.ViewModels
         private readonly HashSet<string> _favorites = new(
             (AppSettings.Default.FavoriteApps ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
 
-        private void SetFavorite(string name, bool isFavorite)
+        // One app, not every app of its name (#1252): CatalogFavorites keeps the name with the repository.
+        private void SetFavorite(GitHubRelease release, bool isFavorite)
         {
-            if (isFavorite) _favorites.Add(name); else _favorites.Remove(name);
+            CatalogFavorites.Set(_favorites, release, isFavorite, _allReleases);
             AppSettings.Default.FavoriteApps = string.Join(";", _favorites);
             AppSettings.Default.Save();
             RebuildCatalogRows();
@@ -657,6 +658,7 @@ namespace Apps2Samsung.ViewModels
             var device = SelectedDevice;
             var hasTv = device is not null && !string.IsNullOrWhiteSpace(device.IpAddress) && device.IpAddress != L("lblOther");
             var tvName = !hasTv ? null : string.IsNullOrWhiteSpace(device!.DeviceName) ? device.IpAddress : device.DeviceName;
+            var starred = row.Release;
             var sheet = new AppDetailViewModel(
                 row.Release,
                 asset => CatalogPreviews.For(_manifest, row.Release, asset),
@@ -665,8 +667,8 @@ namespace Apps2Samsung.ViewModels
                 IsSelectedDeviceReady,
                 _httpClient,
                 L,
-                _favorites.Contains(row.Release.Name),
-                SetFavorite,
+                CatalogFavorites.IsFavorite(_favorites, starred, _allReleases),
+                (_, on) => SetFavorite(starred, on),
                 _multiVersionApps.Contains(row.Release.Name),
                 SelectedTvVersion,
                 row.TileBrush,
