@@ -210,7 +210,7 @@ public static class MobileSettings
 	}
 
 	private const string KeyFavoriteApps = "favorite_apps";
-	/// <summary>The catalog apps the user starred, by name, ';'-separated (#755 favorites).</summary>
+	/// <summary>The catalog apps the user starred, ';'-separated, as <c>CatalogFavorites</c> keeps them (#755 favorites).</summary>
 	public static string FavoriteApps
 	{
 		get => Preferences.Get(KeyFavoriteApps, string.Empty);

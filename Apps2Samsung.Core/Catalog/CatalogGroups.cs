@@ -46,8 +46,9 @@ namespace Apps2Samsung.Catalog
         /// <summary>The category id of the recently-added group.</summary>
         public const string RecentId = "recent";
 
-        /// <param name="favorites">App names the user starred: they lead the list as a group of
-        /// their own, never truncated, while the categories keep them too.</param>
+        /// <param name="favorites">The apps the user starred, as <see cref="CatalogFavorites"/> keeps
+        /// them: they lead the list as a group of their own, never truncated, while the categories
+        /// keep them too.</param>
         /// <remarks>After the favorites comes "Most downloaded": every app with a download count,
         /// highest first, truncated like a category, so "Show all" is the whole catalog by
         /// downloads. Left out when no counts were loaded. Then "Recently added" (#1226): every
@@ -72,7 +73,7 @@ namespace Apps2Samsung.Catalog
             var groups = new List<CatalogGroup>();
             if (favorites is { Count: > 0 })
             {
-                var starred = all.Where(r => favorites.Contains(r.Name)).ToList();
+                var starred = all.Where(r => CatalogFavorites.IsFavorite(favorites, r, all)).ToList();
                 if (starred.Count > 0)
                     groups.Add(new CatalogGroup(FavoritesId, localize("lblFavorites"), starred.Count, starred, false, false));
             }

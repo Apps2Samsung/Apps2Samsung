@@ -76,7 +76,7 @@ namespace Apps2Samsung.Helpers
         public string PickedLocalIp { get; set; } = "";
         [JsonIgnore]
         public string TvIp { get; set; } = "";
-        /// <summary>The catalog apps the user starred, by name, ';'-separated (#755 favorites).</summary>
+        /// <summary>The catalog apps the user starred, ';'-separated, as <c>CatalogFavorites</c> keeps them (#755 favorites).</summary>
         public string FavoriteApps { get; set; } = "";
         /// <summary>How On the TV orders the apps (#888): an <see cref="Apps2Samsung.Sdb.InstalledAppOrder"/> name.</summary>
         public string InstalledAppsOrder { get; set; } = nameof(Apps2Samsung.Sdb.InstalledAppOrder.Size);

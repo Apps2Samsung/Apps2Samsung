@@ -70,6 +70,7 @@ namespace Apps2Samsung.Catalog
                                 RequiresPartner = requiresPartner,
                                 Category = category,
                                 HasVariants = true,
+                                IsGroup = true,
                                 Description = Clean(entry.Description) ?? string.Empty,
                                 PreviewImage = CatalogPreviews.Https(entry.PreviewImage),
                             };

@@ -47,9 +47,10 @@ public partial class InstallerPage : ContentPage
 	private readonly HashSet<string> _favorites = new(
 		MobileSettings.FavoriteApps.Split(';', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
 
-	private void SetFavorite(string name, bool isFavorite)
+	// One app, not every app of its name (#1252): CatalogFavorites keeps the name with the repository.
+	private void SetFavorite(GitHubRelease release, bool isFavorite)
 	{
-		if (isFavorite) _favorites.Add(name); else _favorites.Remove(name);
+		CatalogFavorites.Set(_favorites, release, isFavorite, _allReleases);
 		MobileSettings.FavoriteApps = string.Join(";", _favorites);
 		RebuildCatalog();
 	}
@@ -844,7 +845,7 @@ public partial class InstallerPage : ContentPage
 		if (!string.IsNullOrWhiteSpace(installedVersion))
 			subline = string.Format(L10n.Get("lblInstalledVersionOnTv"), installedVersion) + " · " + subline;
 		var sheet = new AppSheetPage(versions, (version, asset) => CatalogPreviews.For(_manifest, version, asset), subline, tvName, tvReady,
-			_favorites.Contains(release.Name), SetFavorite, showAll, isUpdate,
+			CatalogFavorites.IsFavorite(_favorites, release, _allReleases), (_, on) => SetFavorite(release, on), showAll, isUpdate,
 			// The developer's name tapped: the search box takes it, and the list shows their apps (#888).
 			searchAuthor: author => SearchEntry.Text = author,
 			tvVersion: SelectedTvVersion,
