@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T15:00:54.6879754+00:00",
+  "generatedAt": "2027-01-02T15:30:16.8349396+00:00",
   "manifestSchemaVersion": 2,
   "license": "CC-BY-SA-4.0",
   "attribution": {
@@ -3269,75 +3269,51 @@
       "id": "tizen-community",
       "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases",
       "ok": true,
-      "latestTag": "community-1473",
+      "latestTag": "community-1474",
       "releases": [
         {
-          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507733517",
+          "url": "https://api.github.com/repos/Apps2Samsung/tizen-community-packages/releases/507762508",
           "name": "Tizen Community",
-          "tag_name": "community-1473",
-          "published_at": "2027-01-02T15:00:18Z",
+          "tag_name": "community-1474",
+          "published_at": "2027-01-02T15:29:47Z",
           "draft": false,
           "prerelease": false,
           "assets": [
             {
-              "name": "BoschTV.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/BoschTV.wgt",
-              "size": 9070730,
-              "digest": "sha256:47eab174315a773a280f871c2a92fba2f45e2ff45befc5f13d9508cc6ddaa431",
-              "package_version": "2.49.5",
-              "app_id": "BoschTV001.BoschTV",
-              "package_id": "BoschTV001",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/31e68be700885b9ca6d8d1aef5bebe433d66714555f61f3f333e30b4874dd52a.png",
-              "icon_digest": "sha256:31e68be700885b9ca6d8d1aef5bebe433d66714555f61f3f333e30b4874dd52a"
+              "name": "AniUltimatiumLite.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/AniUltimatiumLite.wgt",
+              "size": 484622,
+              "digest": "sha256:68925d98703a6644d8212f548dbd0538df137e52f55dd82d4297817e84d84226",
+              "package_version": "2.19.0",
+              "app_id": "AnUltLite1.AniUltimatiumLite",
+              "package_id": "AnUltLite1",
+              "required_version": "2.3",
+              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
+              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
             },
             {
-              "name": "EasyPlay-Tizen.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/EasyPlay-Tizen.wgt",
-              "size": 965953,
-              "digest": "sha256:5bf45090b935f6f415d54d7ad4554c623959bc51ec9fa973ed89e4dd4f9011e0",
-              "package_version": "3.16.0",
-              "app_id": "EasyPlayTV.EasyPlay",
-              "package_id": "EasyPlayTV",
-              "required_version": "5.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
-              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
-            },
-            {
-              "name": "GuardianTube-Old-Experimental.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube-Old-Experimental.wgt",
-              "size": 1514695,
-              "digest": "sha256:d5eb65f3ca7fd92bf3d16cd08a3fddd866c800fec8ac8ed3fdc94ec398becf93",
-              "package_version": "1.7.2",
-              "app_id": "GuardnTube.GuardianTube",
-              "package_id": "GuardnTube",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85.png",
-              "icon_digest": "sha256:4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85"
-            },
-            {
-              "name": "GuardianTube.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube.wgt",
-              "size": 1514764,
-              "digest": "sha256:2526cc427293e058d134e8dbdff3466349a23810010f5fd4bdd47adf35297015",
-              "package_version": "1.7.2",
-              "app_id": "GuardnTube.GuardianTube",
-              "package_id": "GuardnTube",
-              "required_version": "3.0",
-              "icon": "https://apps2samsung.com/catalog/icons/4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85.png",
-              "icon_digest": "sha256:4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85"
-            },
-            {
-              "name": "Kinora.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/Kinora.wgt",
-              "size": 55815,
-              "digest": "sha256:8291e1e4cd10dcbda84159ffe9584b10f4531ed328dc9eee05f2a7141f4b7938",
-              "package_version": "0.1.151",
-              "app_id": "KinoraTV01.Kinora",
-              "package_id": "KinoraTV01",
+              "name": "Elementum.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/Elementum.wgt",
+              "size": 234190,
+              "digest": "sha256:d8940af48158032c2c23203b004637b8c73e673c247f9031baa182ece51eae8a",
+              "package_version": "0.7.0",
+              "app_id": "ElmntmTV01.Elementum",
+              "package_id": "ElmntmTV01",
               "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
-              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
+              "icon": "https://apps2samsung.com/catalog/icons/7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593.png",
+              "icon_digest": "sha256:7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593"
+            },
+            {
+              "name": "StremioK.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/StremioK.wgt",
+              "size": 3870170,
+              "digest": "sha256:0700af9e0bf9bc34d05fc93eeff629b8fec25d839325b00b34b923f3b14cb44c",
+              "package_version": "2.5.6",
+              "app_id": "StremioK01.StremioK",
+              "package_id": "StremioK01",
+              "required_version": "2.4",
+              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
+              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
             },
             {
               "name": "1-MakkaIPTVPro.wgt",
@@ -3494,18 +3470,6 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987.png",
               "icon_digest": "sha256:fab99c8e0f8851d372579e073381c0669c1ca0de18d48bd71fc70316ed05d987"
-            },
-            {
-              "name": "AniUltimatiumLite.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1457/AniUltimatiumLite.wgt",
-              "size": 471509,
-              "digest": "sha256:83db5d5857d57b56a732dfc136881b920bf62c45329673682b15a8a15e5784d3",
-              "package_version": "2.19.0",
-              "app_id": "AnUltLite1.AniUltimatiumLite",
-              "package_id": "AnUltLite1",
-              "required_version": "2.3",
-              "icon": "https://apps2samsung.com/catalog/icons/9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add.png",
-              "icon_digest": "sha256:9a1f29d83a26fea78b76d6a49affbe1f5934d97532b814eec9a6c73d04999add"
             },
             {
               "name": "Apex-TV.wgt",
@@ -3742,6 +3706,18 @@
               "required_version": "6.0",
               "icon": "https://apps2samsung.com/catalog/icons/b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c.png",
               "icon_digest": "sha256:b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c"
+            },
+            {
+              "name": "BoschTV.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/BoschTV.wgt",
+              "size": 9070730,
+              "digest": "sha256:47eab174315a773a280f871c2a92fba2f45e2ff45befc5f13d9508cc6ddaa431",
+              "package_version": "2.49.5",
+              "app_id": "BoschTV001.BoschTV",
+              "package_id": "BoschTV001",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/31e68be700885b9ca6d8d1aef5bebe433d66714555f61f3f333e30b4874dd52a.png",
+              "icon_digest": "sha256:31e68be700885b9ca6d8d1aef5bebe433d66714555f61f3f333e30b4874dd52a"
             },
             {
               "name": "BroTV-Tizen5.wgt",
@@ -4056,6 +4032,18 @@
               "icon_digest": "sha256:83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d"
             },
             {
+              "name": "EasyPlay-Tizen.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/EasyPlay-Tizen.wgt",
+              "size": 965953,
+              "digest": "sha256:5bf45090b935f6f415d54d7ad4554c623959bc51ec9fa973ed89e4dd4f9011e0",
+              "package_version": "3.16.0",
+              "app_id": "EasyPlayTV.EasyPlay",
+              "package_id": "EasyPlayTV",
+              "required_version": "5.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0.png",
+              "icon_digest": "sha256:4532ac5461d083a920e87e91ffbfdaa51982e41f8c06670ee571b39ff9a545c0"
+            },
+            {
               "name": "EDuke32.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/EDuke32.wgt",
               "size": 13640578,
@@ -4076,18 +4064,6 @@
               "required_version": "5.5",
               "icon": "https://apps2samsung.com/catalog/icons/6f88ff4ac27e3da14cf55d20e946a03e7df6bb343333146ec68faaf482c9a7d1.png",
               "icon_digest": "sha256:6f88ff4ac27e3da14cf55d20e946a03e7df6bb343333146ec68faaf482c9a7d1"
-            },
-            {
-              "name": "Elementum.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1432/Elementum.wgt",
-              "size": 229600,
-              "digest": "sha256:3d74405dc83ed8d1488cd745886d092bdab059878e52b3b60ef12ec92c5698ca",
-              "package_version": "0.6.0",
-              "app_id": "ElmntmTV01.Elementum",
-              "package_id": "ElmntmTV01",
-              "required_version": "4.0",
-              "icon": "https://apps2samsung.com/catalog/icons/7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593.png",
-              "icon_digest": "sha256:7662da7311c8b9d5f0da23027c46bec6788eb340e4e0e3c1e7b7d398c1d3d593"
             },
             {
               "name": "EN-IPTV_Player.wgt",
@@ -4328,6 +4304,30 @@
               "required_version": "2.4",
               "icon": "https://apps2samsung.com/catalog/icons/4c05e6bc625b4a0921c6cf252dea36954c7555e5eb7ee593cfe7d9ed87709dac.png",
               "icon_digest": "sha256:4c05e6bc625b4a0921c6cf252dea36954c7555e5eb7ee593cfe7d9ed87709dac"
+            },
+            {
+              "name": "GuardianTube-Old-Experimental.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube-Old-Experimental.wgt",
+              "size": 1514695,
+              "digest": "sha256:d5eb65f3ca7fd92bf3d16cd08a3fddd866c800fec8ac8ed3fdc94ec398becf93",
+              "package_version": "1.7.2",
+              "app_id": "GuardnTube.GuardianTube",
+              "package_id": "GuardnTube",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85.png",
+              "icon_digest": "sha256:4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85"
+            },
+            {
+              "name": "GuardianTube.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/GuardianTube.wgt",
+              "size": 1514764,
+              "digest": "sha256:2526cc427293e058d134e8dbdff3466349a23810010f5fd4bdd47adf35297015",
+              "package_version": "1.7.2",
+              "app_id": "GuardnTube.GuardianTube",
+              "package_id": "GuardnTube",
+              "required_version": "3.0",
+              "icon": "https://apps2samsung.com/catalog/icons/4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85.png",
+              "icon_digest": "sha256:4bc0f3ab0407ab7dfc94516aa06918b7f4255101034057152ab610968f585a85"
             },
             {
               "name": "HackTV.wgt",
@@ -4617,6 +4617,18 @@
               "required_version": "4.0",
               "icon": "https://apps2samsung.com/catalog/icons/3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519.png",
               "icon_digest": "sha256:3d619f9f47c75b323179b5e1f1af7159be9ec39c97cac26be04ac008ee61a519"
+            },
+            {
+              "name": "Kinora.wgt",
+              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/Kinora.wgt",
+              "size": 55815,
+              "digest": "sha256:8291e1e4cd10dcbda84159ffe9584b10f4531ed328dc9eee05f2a7141f4b7938",
+              "package_version": "0.1.151",
+              "app_id": "KinoraTV01.Kinora",
+              "package_id": "KinoraTV01",
+              "required_version": "4.0",
+              "icon": "https://apps2samsung.com/catalog/icons/c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491.png",
+              "icon_digest": "sha256:c807cd19249f016272e8833038a18e96ed52e0f2b7b4f316b68cdf74b1b2e491"
             },
             {
               "name": "KLC-IPTV-Player.wgt",
@@ -6219,18 +6231,6 @@
               "icon_digest": "sha256:6f3498489de81b0e5ee3cb486ca1c6ea5b31c4946a49243f6c5b161e988a4f38"
             },
             {
-              "name": "StremioK.wgt",
-              "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/StremioK.wgt",
-              "size": 3867787,
-              "digest": "sha256:fd2d196eaeff6c262236213e04dedb5789a20a5ad517eeb1cf333609b7f303ca",
-              "package_version": "2.5.5",
-              "app_id": "StremioK01.StremioK",
-              "package_id": "StremioK01",
-              "required_version": "2.4",
-              "icon": "https://apps2samsung.com/catalog/icons/56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc.png",
-              "icon_digest": "sha256:56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc"
-            },
-            {
               "name": "SubTizen.wgt",
               "browser_download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1418/SubTizen.wgt",
               "size": 73613,
@@ -7263,7 +7263,7 @@
               "digest": "sha256:295cc8d6c730d4f8b98c62e81f994ef15826b1a1b9aef960626dbc5fbaedfb66"
             }
           ],
-          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1473/catalog.json"
+          "catalog_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/catalog.json"
         }
       ],
       "catalog": {
@@ -7562,9 +7562,9 @@
             "package_id": "AnUltLite1",
             "required_version": "2.3",
             "added": "2026-10-04",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1457/AniUltimatiumLite.wgt",
-            "size": 471509,
-            "sha256": "83db5d5857d57b56a732dfc136881b920bf62c45329673682b15a8a15e5784d3"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/AniUltimatiumLite.wgt",
+            "size": 484622,
+            "sha256": "68925d98703a6644d8212f548dbd0538df137e52f55dd82d4297817e84d84226"
           },
           {
             "file": "Apex-TV.wgt",
@@ -8626,14 +8626,14 @@
             "variant": "Elementum",
             "repo": "ElementumOrg/elementum-tv",
             "host": "github",
-            "version": "0.6.0",
+            "version": "0.7.0",
             "app_id": "ElmntmTV01.Elementum",
             "package_id": "ElmntmTV01",
             "required_version": "4.0",
             "added": "2026-12-30",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1432/Elementum.wgt",
-            "size": 229600,
-            "sha256": "3d74405dc83ed8d1488cd745886d092bdab059878e52b3b60ef12ec92c5698ca",
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/Elementum.wgt",
+            "size": 234190,
+            "sha256": "d8940af48158032c2c23203b004637b8c73e673c247f9031baa182ece51eae8a",
             "preview_image": "https://raw.githubusercontent.com/ElementumOrg/elementum-tv/main/docs/screenshots/01-home.jpg"
           },
           {
@@ -12220,14 +12220,14 @@
             "variant": "StremioK",
             "repo": "Kepler75/StremioK",
             "host": "github",
-            "version": "2.5.5",
+            "version": "2.5.6",
             "app_id": "StremioK01.StremioK",
             "package_id": "StremioK01",
             "required_version": "2.4",
             "added": "2026-10-21",
-            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1438/StremioK.wgt",
-            "size": 3867787,
-            "sha256": "fd2d196eaeff6c262236213e04dedb5789a20a5ad517eeb1cf333609b7f303ca"
+            "download_url": "https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1474/StremioK.wgt",
+            "size": 3870170,
+            "sha256": "0700af9e0bf9bc34d05fc93eeff629b8fec25d839325b00b34b923f3b14cb44c"
           },
           {
             "file": "SubTizen.wgt",
